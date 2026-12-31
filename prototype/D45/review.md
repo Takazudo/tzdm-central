@@ -1,5 +1,21 @@
 # Image log · D45
 
+## Follow-up inspection after the physical layout review
+
+2026-12-31. Compared the regenerated Compact and Play drawings in Chromium at 3 px/mm for every Core, A and B below. Bare and plugged views were paired with cuts and scale sheets. I checked the travel extremes, lever markings, plug exits, slot ends and the two reference ticks. No new blocked control label or missing cut seen. The checks on real hands, cables and paper remain open. The figures give stroke centres measured down from the top, Compact / Play in mm.
+
+| Study | Core | A | B | Hand and cable observations |
+|---|---|---|---|---|
+| P221 | 55 / 49 | 34 / 49 | 55 / 49 | GAP faces FADE in Core. A keeps RST separate from the closer upper jacks. B pairs IN and OUT low, away from KEY. |
+| P222 | 89 / 68 | 34 / 68 | 89 / 68 | The low PINCH grip in Core and B sits beside the blend hand. A raises it for DIP. Play keeps REL above MIX. |
+| P223 | 38 / 36 | 34 / 36 | 39 / 36 | LIFT is high between the FLOOR and HOLD fingers. A moves the gain cable away from QUIET in Play. B keeps CAP below SAFE. |
+| P224 | 76 / 68 | 34 / 68 | 70 / 68 | LOCK approaches MIX in Core and B. A stays high past the six-jack column. Play leaves PHASE outside the stereo pair. |
+| P225 | 69 / 59 | 34 / 59 | 69 / 59 | FLASH sits level with THR on Core. A gathers the lower jacks away from the slot. B keeps the two upper inputs by LOOK. |
+
+## Earlier inspection at 6aace2d
+
+These earlier notes document the original grip trials. Where a position changed, use the follow-up above and the current comparison for that version.
+
 Author desk review, 2026-12-31. Chromium rendered four adjacent pairs per version at 3 px/mm. Compared bare and plugged against cuts and white scale sheets. Checked shaft and stroke positions, plug colours, sight lines, upper then lower switch states and end ticks on the 50 mm references. Cable title coverage is measured in each comparison. Hands may temporarily hide ink at the grip. Check labels before touching the stops. Physical verification and independent review remain open.
 
 ## P221-Core

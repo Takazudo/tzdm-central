@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can three heads start in unison and separate between irregular accents? Send a sustained note to IN. RATE .5 Hz, SIZE 2 ms. Raise DRIFT, then pulse SYNC into the stereo tail. Hold PUSH at +5 V and listen separately to DIFF. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try DRIFT with RATE, DRIFT with SIZE, DRIFT with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kRATE / sDRIFT · 0.25 / 0.1.
+Can three heads start in unison and separate between irregular accents? Send a sustained note to IN. RATE .5 Hz, SIZE 2 ms. Raise DRIFT, then pulse SYNC into the stereo tail. Hold PUSH at +5 V and listen separately to DIFF. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Open DRIFT against SIZE, then pull the wet blend down on resync. Trace the cable path first. Try DRIFT with RATE, DRIFT with SIZE, DRIFT with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kRATE / sDRIFT · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 5 HP. Run a finger up DRIFT beside the cable column. Pinch RATE then SIZE on the right and descend to MIX. Play changes the grip sequence. Straddle DRIFT with RATE and SIZE. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -47,9 +47,9 @@ Parsed circuit digest `224f59351650dfd1560c9ae8e98347fa3b00a4a2c26cd609416a37365
 | iIN | tipIN | IN | Live programme | 5.45, 37.0 | 5.3, 108 |
 | iSYNC | tipSYNC | SYNC | Align heads | 5.45, 19.0 | 16.308, 108 |
 | kRATE | partkRATE | RATE | Central speed | 31, 20 | 9.3, 21 |
-| sDRIFT | partsDRIFT | DRIFT | Detune outer speeds | 16.25, 34 | 32.82, 61 |
-| kSIZE | partkSIZE | SIZE | Travel | 31, 57 | 56.34, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 56.34, 76 |
+| sDRIFT | partsDRIFT | DRIFT | Detune outer speeds | 16.25, 34 | 32.82, 66 |
+| kSIZE | partkSIZE | SIZE | Travel | 31, 68 | 56.34, 42 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 56.34, 77 |
 | oL | partoL | L | Left after MIX | 5.45, 55.0 | 38.324, 108 |
 | oR | partoR | R | Right after MIX | 5.45, 73.0 | 49.332, 108 |
 | iPUSH | tipPUSH | PUSH | Offset divergence | 5.45, 109.0 | 27.316, 108 |
@@ -64,7 +64,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kMIX / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iIN / iSYNC · 18.0 / 13.68 | — |
-| drape | iIN / sDRIFT · 3.3 / 0.1 | kMIX / oDIFF · 21.249031 / 0.1 |
+| drape | iIN / sDRIFT · 3.3 / 0.1 | iPUSH / sDRIFT · 19.810374 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sDRIFT DRIFT / oL L · 4.87 / 0.05 | iSYNC SYNC / iPUSH PUSH · 4.0012 / 0.05 |
 | legend | iSYNC SYNC / iSYNC · 0.626 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
@@ -72,8 +72,8 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | plug | iIN / sDRIFT · 2.45 / 0.1 | iIN / iSYNC · 1.008 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kRATE / sDRIFT · 0.25 / 0.1 | iIN / iSYNC · 1.008 / 0.1 |
-| screw | kRATE / M3-1 · 5.0 / 0.05 | kSIZE / M3-1 · 9.0 / 0.05 |
-| span | sDRIFT / kMIX · 26.354434 / 0 | sDRIFT / kRATE · 44.952078 / 0 |
+| screw | kRATE / M3-1 · 5.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sDRIFT / kMIX · 23.405729 / 0 | sDRIFT / kRATE · 40.321929 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 55.04 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

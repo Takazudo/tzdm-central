@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-How long can I drag a held note to a stop before I have to abandon its history? Feed an irregular phrase to IN. Set DOWN 100 ms, UP 200 ms and STOP full. Hold BRAKE for half a second, release and follow OUT. Patch a positive TIME step before braking and check STILL. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try STOP with DOWN, STOP with UP, STOP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kDOWN / sSTOP · 0.25 / 0.1.
+How long can I drag a held note to a stop before I have to abandon its history? Feed an irregular phrase to IN. Set DOWN 100 ms, UP 200 ms and STOP full. Hold BRAKE for half a second, release and follow OUT. Patch a positive TIME step before braking and check STILL. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Span the brake stroke with DOWN and UP, then rest the release hand over MIX. Trace the cable path first. Try STOP with DOWN, STOP with UP, STOP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kDOWN / sSTOP · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up STOP beside the cable column. Pinch DOWN then UP on the right and descend to MIX. Play changes the grip sequence. Straddle STOP with DOWN and UP. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -28,7 +28,7 @@ architecture/dimensions.mdx · project panel table
 
 Straddle STOP with DOWN and UP. Ride the stroke with a thumb and reach right for MIX above the leads.
 
-Try STOP with DOWN, STOP with UP, STOP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is iBRAKE / iIN · 1.22 / 0.1.
+Try STOP with DOWN, STOP with UP, STOP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / kUP · 1.0 / 0.1.
 
 Patch left to right below the hands. IN → BRAKE → TIME → OUT → STILL. Drop leads vertically. Vertical leads cover 42.2% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -44,15 +44,15 @@ Parsed circuit digest `1b89ba462147d9c1bc70484f4ca67999f1e50b9657babc1f028243f1d
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Live programme | 5.45, 41.5 | 5.3, 108 |
-| iBRAKE | tipBRAKE | BRAKE | Brake while high | 5.45, 19.0 | 16.52, 108 |
-| kDOWN | partkDOWN | DOWN | Deceleration | 31, 20 | 9.3, 21 |
-| kUP | partkUP | UP | Recovery ramp | 31, 57 | 46.18, 24 |
-| sSTOP | partsSTOP | STOP | Speed loss | 16.25, 34 | 27.74, 53 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
-| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 64.0 | 38.96, 108 |
-| iTIME | tipTIME | TIME | Deceleration scale | 5.45, 109.0 | 27.74, 108 |
-| oSTILL | partoSTILL | STILL | Stopped state | 5.45, 86.5 | 50.18, 108 |
+| iIN | tipIN | IN | Live programme | 5.45, 50 | 5.3, 108 |
+| iBRAKE | tipBRAKE | BRAKE | Brake while high | 5.45, 19 | 16.52, 108 |
+| kDOWN | partkDOWN | DOWN | Deceleration | 31, 19 | 9.3, 19 |
+| kUP | partkUP | UP | Recovery ramp | 31, 54 | 46.18, 51 |
+| sSTOP | partsSTOP | STOP | Speed loss | 16.25, 34 | 27.74, 47 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 70 |
+| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 74 | 38.96, 108 |
+| iTIME | tipTIME | TIME | Deceleration scale | 5.45, 109 | 27.74, 108 |
+| oSTILL | partoSTILL | STILL | Stopped state | 5.45, 90 | 50.18, 108 |
 
 ## Limiting distances
 
@@ -62,17 +62,17 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | --- | --- | --- |
 | adjacent | kDOWN / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iBRAKE / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
-| column | iBRAKE / iIN · 22.5 / 13.68 | — |
-| drape | iBRAKE / sSTOP · 3.3 / 0.1 | kMIX / oSTILL · 21.249031 / 0.1 |
+| column | oOUT / oSTILL · 16.0 / 13.68 | — |
+| drape | iBRAKE / sSTOP · 3.3 / 0.1 | kMIX / oSTILL · 27.209946 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sSTOP STOP / oOUT OUT · 0.6788 / 0.05 | iTIME TIME / iBRAKE BRAKE · 3.6756 / 0.05 |
+| label | sSTOP STOP / iIN IN · 9.7476 / 0.05 | iTIME TIME / iBRAKE BRAKE · 3.6756 / 0.05 |
 | legend | iBRAKE BRAKE / iBRAKE · 0.71 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kDOWN / sSTOP · 5.4 / 0.1 | kMIX / sSTOP · 10.652402 / 0.1 |
+| motion | kDOWN / sSTOP · 5.4 / 0.1 | kMIX / kUP · 7.0 / 0.1 |
 | plug | iBRAKE / sSTOP · 2.45 / 0.1 | iBRAKE / iIN · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | kDOWN / sSTOP · 0.25 / 0.1 | iBRAKE / iIN · 1.22 / 0.1 |
-| screw | kDOWN / M3-1 · 5.0 / 0.05 | kUP / M3-1 · 9.0 / 0.05 |
-| span | sSTOP / kMIX · 26.354434 / 0 | sSTOP / kDOWN · 54.279234 / 0 |
+| reach | kDOWN / sSTOP · 0.25 / 0.1 | kMIX / kUP · 1.0 / 0.1 |
+| screw | kDOWN / M3-1 · 4.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sSTOP / kMIX · 23.405729 / 0 | sSTOP / kDOWN · 57.983023 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

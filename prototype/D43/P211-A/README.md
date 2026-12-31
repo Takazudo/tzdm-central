@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I revolve two equal Hertz offsets while leaving the original pitch centre in place? Patch a 440 Hz test signal to IN. Centre SHIFT and set FB to zero, RATE open. Raise SPIN after checking L and R with SHIFT at +10 Hz. Trigger RST near a circulation crossing. Patch UP to a third strip. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try SPIN with SHIFT, SPIN with FB, SPIN with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is bSHIFT / sSPIN · 0.25 / 0.1.
+Can I revolve two equal Hertz offsets while leaving the original pitch centre in place? Patch a 440 Hz test signal to IN. Centre SHIFT and set FB to zero, RATE open. Raise SPIN after checking L and R with SHIFT at +10 Hz. Trigger RST near a circulation crossing. Patch UP to a third strip. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Set the detent first, then turn FB with the SPIN hand still centred. Trace the cable path first. Try SPIN with SHIFT, SPIN with FB, SPIN with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is bSHIFT / sSPIN · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 5 HP. Run a finger up SPIN beside the cable column. Pinch SHIFT then FB on the right and descend to MIX. Play changes the grip sequence. Straddle SPIN with SHIFT and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -46,10 +46,10 @@ Parsed circuit digest `84dac4b795d0a7595371d420257e29c3a364fb89da1a8efc5af59d579
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 37.0 | 5.3, 108 |
 | iRATE | tipRATE | RATE | Offset translation | 5.45, 19.0 | 16.308, 108 |
-| bSHIFT | partbSHIFT | SHIFT | Signed displacement | 31, 20 | 9.3, 21 |
-| sSPIN | partsSPIN | SPIN | Circulation rate | 16.25, 34 | 32.82, 49 |
-| kFB | partkFB | FB | Return mean | 31, 57 | 56.34, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 56.34, 76 |
+| bSHIFT | partbSHIFT | SHIFT | Signed displacement | 31, 26 | 9.3, 21 |
+| sSPIN | partsSPIN | SPIN | Circulation rate | 16.25, 34 | 32.82, 45 |
+| kFB | partkFB | FB | Return mean | 31, 60 | 56.34, 36 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 56.34, 77 |
 | oL | partoL | L | Left after MIX | 5.45, 55.0 | 38.324, 108 |
 | oR | partoR | R | Right after MIX | 5.45, 73.0 | 49.332, 108 |
 | iRST | tipRST | RST | Reorient orbit | 5.45, 109.0 | 27.316, 108 |
@@ -65,16 +65,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | centre | bSHIFT / label mask · 11.299587 / 0.05 | bSHIFT / label mask · 5.4 / 0.05 |
 | column | iIN / iRATE · 18.0 / 13.68 | — |
-| drape | iIN / sSPIN · 3.3 / 0.1 | kMIX / oUP · 21.249031 / 0.1 |
+| drape | iIN / sSPIN · 3.3 / 0.1 | kMIX / oUP · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | bSHIFT + / bSHIFT SHIFT · 0.7692 / 0.05 | bSHIFT + / bSHIFT SHIFT · 0.7692 / 0.05 |
 | legend | iRATE RATE / iRATE · 0.71 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | bSHIFT / sSPIN · 5.4 / 0.1 | kFB / sSPIN · 16.110811 / 0.1 |
+| motion | bSHIFT / sSPIN · 5.4 / 0.1 | kFB / sSPIN · 14.17 / 0.1 |
 | plug | iIN / sSPIN · 2.45 / 0.1 | iIN / iRATE · 1.008 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | bSHIFT / sSPIN · 0.25 / 0.1 | iIN / iRATE · 1.008 / 0.1 |
-| screw | bSHIFT / M3-1 · 5.0 / 0.05 | kFB / M3-1 · 9.0 / 0.05 |
-| span | sSPIN / kMIX · 26.354434 / 0 | sSPIN / bSHIFT · 55.768375 / 0 |
+| screw | iRST / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sSPIN / kMIX · 23.405729 / 0 | sSPIN / kMIX · 52.219768 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 55.04 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I lift a ceiling while keeping my feet in the same place? Pulse IN, set SIZE .5 and ABS .4. Raise ROOF with HEIGHT at zero. Compare L and R. Select OPEN and turn WIND up. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try ROOF with SIZE, ROOF with ABS, ROOF with MIX, OPEN with ROOF, WIND with ROOF. Release the grip to read the marks. Closest simultaneous clearance in mm is kABS / sROOF · 0.25 / 0.1.
+Can I lift a ceiling while keeping my feet in the same place? Pulse IN, set SIZE .5 and ABS .4. Raise ROOF with HEIGHT at zero. Compare L and R. Select OPEN and turn WIND up. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Pair the overhead stroke with ABS while holding the floor spacing steady. Trace the cable path first. Try ROOF with SIZE, ROOF with ABS, ROOF with MIX, OPEN with ROOF, WIND with ROOF. Release the grip to read the marks. Closest simultaneous clearance in mm is kABS / sROOF · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up ROOF beside the cable column. Pinch SIZE then ABS on the right and descend to MIX. Play changes the grip sequence. Straddle ROOF with SIZE and ABS. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -44,14 +44,14 @@ Parsed circuit digest `061339acf8c681c598e5bb2a95dac122b2ed39ca65c79d3d85ecd39d9
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Live programme | 5.45, 49.0 | 5.3, 108 |
-| iHEIGHT | tipHEIGHT | HEIGHT | Offset roof | 5.45, 19.0 | 18.6, 108 |
+| iIN | tipIN | IN | Live programme | 5.45, 49 | 5.3, 108 |
+| iHEIGHT | tipHEIGHT | HEIGHT | Offset roof | 5.45, 19 | 18.6, 108 |
 | kSIZE | partkSIZE | SIZE | Floor spread | 31, 19 | 9.3, 21 |
 | sROOF | partsROOF | ROOF | Add flight | 16.25, 35 | 25.25, 57 |
 | kABS | partkABS | ABS | Absorb highs | 31, 40 | 41.2, 24 |
 | kMIX | partkMIX | MIX | Fade dry to wet | 31, 103 | 41.2, 77 |
-| oL | partoL | L | Left after MIX | 5.45, 79.0 | 31.9, 108 |
-| oR | partoR | R | Right after MIX | 5.45, 109.0 | 45.2, 108 |
+| oL | partoL | L | Left after MIX | 5.45, 87 | 31.9, 108 |
+| oR | partoR | R | Right after MIX | 5.45, 109 | 45.2, 108 |
 | tOPEN | swOPEN.panel | OPEN · SHUT · OPEN | Vent ceiling | 31, 61 | 9.3, 48 |
 | kWIND | partkWIND | WIND | Increase wander | 31, 82 | 9.3, 76 |
 
@@ -63,7 +63,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | --- | --- | --- |
 | adjacent | kABS / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iHEIGHT / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
-| column | iHEIGHT / iIN · 30.0 / 13.68 | — |
+| column | oL / oR · 22.0 / 13.68 | — |
 | drape | iHEIGHT / sROOF · 3.3 / 0.1 | kMIX / oR · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | tOPEN SHUT / tOPEN OPEN · 0.6761 / 0.05 | tOPEN SHUT / tOPEN OPEN · 0.6761 / 0.05 |

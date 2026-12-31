@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a single thrown attack lose brightness in countable stages and finish exactly? Arm THROW, then send two unequal attacks to IN. TIME 120 ms, LIFE three, BITE halfway. Monitor OUT wet. Set LIFECV to +5 V before the strike and use END to advance a gate. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try LIFE with TIME, LIFE with BITE, LIFE with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sLIFE · 0.25 / 0.1.
+Can a single thrown attack lose brightness in countable stages and finish exactly? Arm THROW, then send two unequal attacks to IN. TIME 120 ms, LIFE three, BITE halfway. Monitor OUT wet. Set LIFECV to +5 V before the strike and use END to advance a gate. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Release LIFE toward MIX after choosing the colour loss with BITE. Trace the cable path first. Try LIFE with TIME, LIFE with BITE, LIFE with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sLIFE · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up LIFE beside the cable column. Pinch TIME then BITE on the right and descend to MIX. Play changes the grip sequence. Straddle LIFE with TIME and BITE. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -44,15 +44,15 @@ Parsed circuit digest `b98f069d48ee947befc336d75ab1f2be4ae4771c4e45deb10c994ce30
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Live programme | 5.45, 64.0 | 5.3, 108 |
-| iTHROW | tipTHROW | THROW | Arm next onset | 5.45, 41.5 | 16.52, 108 |
+| iIN | tipIN | IN | Live programme | 5.45, 55 | 5.3, 108 |
+| iTHROW | tipTHROW | THROW | Arm next onset | 5.45, 33 | 16.52, 108 |
 | kTIME | partkTIME | TIME | Set stage delay | 31, 20 | 9.3, 21 |
 | sLIFE | partsLIFE | LIFE | Count responses | 16.25, 87 | 27.74, 45 |
 | kBITE | partkBITE | BITE | Lower successive cutoff | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
-| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 86.5 | 38.96, 108 |
-| iLIFECV | tipLIFECV | LIFECV | Offset count | 5.45, 19.0 | 27.74, 108 |
-| oEND | partoEND | END | Signal expiry | 5.45, 109.0 | 50.18, 108 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
+| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 86 | 38.96, 108 |
+| iLIFECV | tipLIFECV | LIFECV | Offset count | 5.45, 19 | 27.74, 108 |
+| oEND | partoEND | END | Signal expiry | 5.45, 109 | 50.18, 108 |
 
 ## Limiting distances
 
@@ -61,9 +61,9 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | Screen | Compact | Play |
 | --- | --- | --- |
 | adjacent | kBITE / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
-| body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
-| column | iIN / iTHROW · 22.5 / 13.68 | — |
-| drape | iIN / sLIFE · 3.3 / 0.1 | kMIX / oEND · 21.249031 / 0.1 |
+| body | iLIFECV / iTHROW · 0.32 / 0.1 | iIN / support · 0.45 / 0.05 |
+| column | iLIFECV / iTHROW · 14.0 / 13.68 | — |
+| drape | iIN / sLIFE · 3.3 / 0.1 | kMIX / oEND · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sLIFE LIFE / oEND END · 3.786 / 0.05 | iTHROW THROW / iLIFECV LIFECV · 1.5432 / 0.05 |
 | legend | iLIFECV LIFECV / iLIFECV · 0.6044 / 0.05 | iLIFECV LIFECV / iLIFECV · 0.6044 / 0.05 |
@@ -72,7 +72,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kMIX / sLIFE · 0.25 / 0.1 | iIN / iTHROW · 1.22 / 0.1 |
 | screw | kTIME / M3-1 · 5.0 / 0.05 | kBITE / M3-1 · 9.0 / 0.05 |
-| span | sLIFE / kTIME · 21.437897 / 0 | sLIFE / kMIX · 55.209478 / 0 |
+| span | sLIFE / kTIME · 21.437897 / 0 | sLIFE / kMIX · 54.279234 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

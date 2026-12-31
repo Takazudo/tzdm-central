@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a single thrown attack lose brightness in countable stages and finish exactly? Arm THROW, then send two unequal attacks to IN. TIME 120 ms, LIFE three, BITE halfway. Monitor OUT wet. Select TAIL and raise FADE while preparing another THROW. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try LIFE with TIME, LIFE with BITE, LIFE with MIX, TAIL with LIFE, FADE with LIFE. Release the grip to read the marks. Closest simultaneous clearance in mm is kFADE / sLIFE · 0.25 / 0.1.
+Can a single thrown attack lose brightness in countable stages and finish exactly? Arm THROW, then send two unequal attacks to IN. TIME 120 ms, LIFE three, BITE halfway. Monitor OUT wet. Select TAIL and raise FADE while preparing another THROW. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Release LIFE toward MIX after choosing the colour loss with BITE. Trace the cable path first. Try LIFE with TIME, LIFE with BITE, LIFE with MIX, TAIL with LIFE, FADE with LIFE. Release the grip to read the marks. Closest simultaneous clearance in mm is kFADE / sLIFE · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up LIFE beside the cable column. Pinch TIME then BITE on the right and descend to MIX. Play changes the grip sequence. Straddle LIFE with TIME and BITE. Ride the stroke with a thumb and reach right for MIX above the leads.
 

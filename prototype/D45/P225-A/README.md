@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can an EQ lift start before the strike it belongs to? Feed two unequal attacks to IN. LOOK 40 ms, THR .2. Increase FLASH and monitor OUT. Patch DUR at +5 V and use FIRE to cue a light. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try FLASH with LOOK, FLASH with THR, FLASH with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kLOOK / sFLASH · 0.25 / 0.1.
+Can an EQ lift start before the strike it belongs to? Feed two unequal attacks to IN. LOOK 40 ms, THR .2. Increase FLASH and monitor OUT. Patch DUR at +5 V and use FIRE to cue a light. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Put THR alongside FLASH for finding which hits light the shelf. Trace the cable path first. Try FLASH with LOOK, FLASH with THR, FLASH with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kLOOK / sFLASH · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up FLASH beside the cable column. Pinch LOOK then THR on the right and descend to MIX. Play changes the grip sequence. Straddle FLASH with LOOK and THR. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -44,15 +44,15 @@ Parsed circuit digest `ca7d08f1414626581d6a9961fee45bad06d3346f6900b8e1f672e792d
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Live programme | 5.45, 41.5 | 5.3, 108 |
-| iSYNC | tipSYNC | SYNC | Rearm and clear windows | 5.45, 19.0 | 16.52, 108 |
-| kLOOK | partkLOOK | LOOK | Delay both legs | 31, 20 | 9.3, 21 |
-| sFLASH | partsFLASH | FLASH | Boost shelf | 16.25, 34 | 27.74, 45 |
-| kTHR | partkTHR | THR | Strike threshold | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
-| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 64.0 | 38.96, 108 |
-| iDUR | tipDUR | DUR | Lead offset | 5.45, 109.0 | 27.74, 108 |
-| oFIRE | partoFIRE | FIRE | Window cue | 5.45, 86.5 | 50.18, 108 |
+| iIN | tipIN | IN | Live programme | 5.45, 53 | 5.3, 108 |
+| iSYNC | tipSYNC | SYNC | Rearm and clear windows | 5.45, 19 | 16.52, 108 |
+| kLOOK | partkLOOK | LOOK | Delay both legs | 31, 30 | 9.3, 21 |
+| sFLASH | partsFLASH | FLASH | Boost shelf | 16.25, 34 | 27.74, 59 |
+| kTHR | partkTHR | THR | Strike threshold | 31, 69 | 46.18, 49 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
+| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 80 | 38.96, 108 |
+| iDUR | tipDUR | DUR | Lead offset | 5.45, 109 | 27.74, 108 |
+| oFIRE | partoFIRE | FIRE | Window cue | 5.45, 95 | 50.18, 108 |
 
 ## Limiting distances
 
@@ -61,18 +61,18 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | Screen | Compact | Play |
 | --- | --- | --- |
 | adjacent | kLOOK / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
-| body | iDUR / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
-| column | iDUR / oFIRE · 22.5 / 13.68 | — |
-| drape | iIN / sFLASH · 3.3 / 0.1 | kMIX / oFIRE · 21.249031 / 0.1 |
+| body | iDUR / oFIRE · 0.32 / 0.1 | iIN / support · 0.45 / 0.05 |
+| column | iDUR / oFIRE · 14.0 / 13.68 | — |
+| drape | iSYNC / sFLASH · 3.3 / 0.1 | kMIX / oFIRE · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sFLASH FLASH / oOUT OUT · 0.6788 / 0.05 | iSYNC SYNC / iDUR DUR · 5.118 / 0.05 |
+| label | sFLASH FLASH / iIN IN · 6.6804 / 0.05 | iSYNC SYNC / iDUR DUR · 5.118 / 0.05 |
 | legend | iSYNC SYNC / iSYNC · 0.626 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kLOOK / sFLASH · 5.4 / 0.1 | kTHR / sFLASH · 9.965696 / 0.1 |
-| plug | iIN / sFLASH · 2.45 / 0.1 | iDUR / iSYNC · 1.22 / 0.1 |
+| motion | kLOOK / sFLASH · 5.4 / 0.1 | kTHR / sFLASH · 9.09 / 0.1 |
+| plug | iSYNC / sFLASH · 2.45 / 0.1 | iDUR / iSYNC · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kLOOK / sFLASH · 0.25 / 0.1 | iDUR / iSYNC · 1.22 / 0.1 |
-| screw | kLOOK / M3-1 · 5.0 / 0.05 | kTHR / M3-1 · 9.0 / 0.05 |
-| span | sFLASH / kMIX · 26.354434 / 0 | sFLASH / kMIX · 55.209478 / 0 |
+| screw | iDUR / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sFLASH / kMIX · 23.405729 / 0 | sFLASH / kLOOK · 48.647572 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I remove bounce two while still throwing sound to bounce three? Strike IN once and listen at OUT. Set CLK to 150 BPM, SPAN to half a beat, FB to .5 and SKIP to full. Pulse RESET before a new strike. Send TAP to a second channel. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try SKIP with SPAN, SKIP with FB, SKIP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sSKIP · 0.25 / 0.1.
+Can I remove bounce two while still throwing sound to bounce three? Strike IN once and listen at OUT. Set CLK to 150 BPM, SPAN to half a beat, FB to .5 and SKIP to full. Pulse RESET before a new strike. Send TAP to a second channel. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Centre SKIP near the feedback finger so a missing return can be restored immediately. Trace the cable path first. Try SKIP with SPAN, SKIP with FB, SKIP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sSKIP · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up SKIP beside the cable column. Pinch SPAN then FB on the right and descend to MIX. Play changes the grip sequence. Straddle SKIP with SPAN and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -40,16 +40,16 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C41 signal trace](../../C41/P203-A.md) · [All 190 fitted instances](../../C41/P203-A.csv) · [BOM](../../C41/P203-A-bom.md)
 
-Parsed circuit digest `5b25f3f5e25a67c45ffd3a459ea09e82f6936b21ea799822c2ba1c77cb77ba25`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `b2c5abff26fafd4bd394b28419d73d8d3f5c91104f34ef85044f601c060effdb`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 19.0 | 5.3, 108 |
 | iCLK | tipCLK | CLK | Set beat | 5.45, 41.5 | 16.52, 108 |
-| kSPAN | partkSPAN | SPAN | Choose bounce interval | 31, 20 | 9.3, 21 |
+| kSPAN | partkSPAN | SPAN | Choose bounce interval | 31, 20 | 9.3, 27 |
 | sSKIP | partsSKIP | SKIP | Close even gate | 16.25, 86 | 27.74, 57 |
 | kFB | partkFB | FB | Feed both lines | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 86.5 | 38.96, 108 |
 | iRESET | tipRESET | RESET | Clear history | 5.45, 64.0 | 27.74, 108 |
 | oTAP | partoTAP | TAP | Even before gate | 5.45, 109.0 | 50.18, 108 |
@@ -63,16 +63,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kFB / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iCLK / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iCLK / iIN · 22.5 / 13.68 | — |
-| drape | iCLK / sSKIP · 3.3 / 0.1 | kMIX / oTAP · 21.249031 / 0.1 |
+| drape | iCLK / sSKIP · 3.3 / 0.1 | kMIX / oTAP · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sSKIP SKIP / oTAP TAP · 2.8316 / 0.05 | oOUT OUT / iRESET RESET · 4.4424 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kMIX / sSKIP · 5.4 / 0.1 | kMIX / sSKIP · 9.467441 / 0.1 |
+| motion | kMIX / sSKIP · 5.4 / 0.1 | kMIX / sSKIP · 9.691956 / 0.1 |
 | plug | oOUT / sSKIP · 2.45 / 0.1 | iCLK / iIN · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kMIX / sSKIP · 0.25 / 0.1 | iCLK / iIN · 1.22 / 0.1 |
 | screw | kSPAN / M3-1 · 5.0 / 0.05 | kFB / M3-1 · 9.0 / 0.05 |
-| span | sSKIP / kSPAN · 22.422007 / 0 | sSKIP / kSPAN · 50.533532 / 0 |
+| span | sSKIP / kSPAN · 22.422007 / 0 | sSKIP / kFB · 53.346383 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

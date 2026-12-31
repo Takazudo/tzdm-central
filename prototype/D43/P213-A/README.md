@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a single tone cluster lean both ways across a movable split? Feed a two-band burst to IN, RATE open, SPLIT 800 Hz. Set HIGH and LOW to zero then raise both to half on OUT. Sweep XCV slowly and route TOP separately. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try HIGH with SPLIT, HIGH with LOW, HIGH with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kSPLIT / sHIGH · 0.25 / 0.1.
+Can a single tone cluster lean both ways across a movable split? Feed a two-band burst to IN, RATE open, SPLIT 800 Hz. Set HIGH and LOW to zero then raise both to half on OUT. Sweep XCV slowly and route TOP separately. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Pair HIGH with a lowered LOW grip to compare opposite excursions. Trace the cable path first. Try HIGH with SPLIT, HIGH with LOW, HIGH with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kSPLIT / sHIGH · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up HIGH beside the cable column. Pinch SPLIT then LOW on the right and descend to MIX. Play changes the grip sequence. Straddle HIGH with SPLIT and LOW. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -40,16 +40,16 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C43 signal trace](../../C43/P213-A.md) · [All 193 fitted instances](../../C43/P213-A.csv) · [BOM](../../C43/P213-A-bom.md)
 
-Parsed circuit digest `fe90e0eef1cc5b32c8dd9f82567066b5b1011404786a62a73ad6d7761581162a`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `6e59b39ebb5ac646d0aa967fe442040c374373efa55b2cae38bd650377d6ed94`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 41.5 | 5.3, 108 |
 | iRATE | tipRATE | RATE | Offset motion | 5.45, 19.0 | 16.52, 108 |
-| kSPLIT | partkSPLIT | SPLIT | Crossover | 31, 20 | 9.3, 21 |
-| sHIGH | partsHIGH | HIGH | Upper travel | 16.25, 34 | 27.74, 57 |
-| kLOW | partkLOW | LOW | Lower travel | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
+| kSPLIT | partkSPLIT | SPLIT | Crossover | 31, 26 | 9.3, 21 |
+| sHIGH | partsHIGH | HIGH | Upper travel | 16.25, 34 | 27.74, 65 |
+| kLOW | partkLOW | LOW | Lower travel | 31, 72 | 46.18, 43 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 64.0 | 38.96, 108 |
 | iXCV | tipXCV | XCV | Move crossover | 5.45, 109.0 | 27.74, 108 |
 | oTOP | partoTOP | TOP | Upper band only | 5.45, 86.5 | 50.18, 108 |
@@ -63,16 +63,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kLOW / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iIN / iRATE · 22.5 / 13.68 | — |
-| drape | iIN / sHIGH · 3.3 / 0.1 | kMIX / oTOP · 21.249031 / 0.1 |
+| drape | iIN / sHIGH · 3.3 / 0.1 | iXCV / sHIGH · 20.25 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sHIGH HIGH / oOUT OUT · 0.6788 / 0.05 | iXCV XCV / iRATE RATE · 5.1816 / 0.05 |
 | legend | iRATE RATE / iRATE · 0.71 / 0.05 | iXCV XCV / iXCV · 0.6044 / 0.05 |
-| motion | kSPLIT / sHIGH · 5.4 / 0.1 | kMIX / sHIGH · 9.467441 / 0.1 |
+| motion | kSPLIT / sHIGH · 5.4 / 0.1 | kMIX / sHIGH · 9.09 / 0.1 |
 | plug | iIN / sHIGH · 2.45 / 0.1 | iIN / iRATE · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kSPLIT / sHIGH · 0.25 / 0.1 | iIN / iRATE · 1.22 / 0.1 |
-| screw | kSPLIT / M3-1 · 5.0 / 0.05 | kLOW / M3-1 · 9.0 / 0.05 |
-| span | sHIGH / kMIX · 26.354434 / 0 | sHIGH / kSPLIT · 50.533532 / 0 |
+| screw | iXCV / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sHIGH / kMIX · 23.405729 / 0 | sHIGH / kSPLIT · 42.946828 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

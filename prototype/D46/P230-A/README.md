@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I let an external effect answer in the next bar while returning to fresh dry sound? Feed IN, patch SEND through an external processor at unity to RET, clock TAKE at 150 BPM. DELAY zero, FADE 80 ms. Compare OUT through two bars. Pulse SWAP before the next downbeat and monitor GATE. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try FADE with DELAY, FADE with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kDELAY / sFADE · 0.25 / 0.1.
+Can I let an external effect answer in the next bar while returning to fresh dry sound? Feed IN, patch SEND through an external processor at unity to RET, clock TAKE at 150 BPM. DELAY zero, FADE 80 ms. Compare OUT through two bars. Pulse SWAP before the next downbeat and monitor GATE. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Watch the return lead while sweeping FADE from the delay grip toward dry. Trace the cable path first. Try FADE with DELAY, FADE with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kDELAY / sFADE · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 7 HP. Sweep FADE beside RET, above the send hand. Reach down the right column from DELAY to MIX. Play changes the grip sequence. Sweep FADE between DELAY at upper left and MIX at lower right. Patch the return below both.
 
@@ -49,7 +49,7 @@ Parsed circuit digest `0ad89050f876243697e6721fd279233acee3233cd0f639beabd3f1344
 | iTAKE | tipTAKE | TAKE | Quarter clock | 5.45, 109.0 | 27.033, 108 |
 | kDELAY | partkDELAY | DELAY | Release offset | 31, 20 | 9.3, 21 |
 | sFADE | partsFADE | FADE | Handover | 16.25, 34 | 37.9, 45 |
-| kMIX | partkMIX | MIX | Dry to timed insert | 31, 96 | 66.5, 77 |
+| kMIX | partkMIX | MIX | Dry to timed insert | 31, 96 | 66.5, 65 |
 | oSEND | partoSEND | SEND | Quarter gain from IN | 5.45, 64.0 | 48.767, 108 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 79.0 | 59.633, 108 |
 | iSWAP | tipSWAP | SWAP | Exchange halves | 5.45, 19.0 | 37.9, 108 |
@@ -64,16 +64,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kDELAY / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iIN / iRET · 15.0 / 13.68 | — |
-| drape | iIN / sFADE · 3.3 / 0.1 | kMIX / oGATE · 20.256999 / 0.1 |
+| drape | iIN / sFADE · 3.3 / 0.1 | kMIX / oGATE · 32.185646 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sFADE FADE / oSEND SEND · 0.686 / 0.05 | oSEND SEND / iSWAP SWAP · 3.3442 / 0.05 |
 | legend | iSWAP SWAP / iSWAP · 0.6116 / 0.05 | iSWAP SWAP / iSWAP · 0.6116 / 0.05 |
-| motion | kDELAY / sFADE · 5.4 / 0.1 | kDELAY / sFADE · 20.558569 / 0.1 |
+| motion | kDELAY / sFADE · 5.4 / 0.1 | kMIX / sFADE · 19.641766 / 0.1 |
 | plug | iIN / sFADE · 2.45 / 0.1 | iRET / iTAKE · 0.866 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kDELAY / sFADE · 0.25 / 0.1 | iRET / iTAKE · 0.866 / 0.1 |
 | screw | kDELAY / M3-1 · 5.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
-| span | sFADE / kMIX · 26.354434 / 0 | sFADE / kMIX · 49.768465 / 0 |
+| span | sFADE / kMIX · 26.354434 / 0 | sFADE / kDELAY · 56.435378 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 65.2 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

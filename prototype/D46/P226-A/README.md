@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I replace just the last hit on a loop without erasing its pickup? Patch IN and quarter pulses to CLK at 150 BPM. Set LEN two, gate PUNCH over the last eighth and lift OVER on pass two. Monitor OUT. Send RST with a punch and check END against CLK. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try OVER with LEN, OVER with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kLEN / sOVER · 0.25 / 0.1.
+Can I replace just the last hit on a loop without erasing its pickup? Patch IN and quarter pulses to CLK at 150 BPM. Set LEN two, gate PUNCH over the last eighth and lift OVER on pass two. Monitor OUT. Send RST with a punch and check END against CLK. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Set LEN before punching and pull OVER toward MIX to check the stored pass. Trace the cable path first. Try OVER with LEN, OVER with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kLEN / sOVER · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 5 HP. Sweep FADE beside RET, above the send hand. Reach down the right column from DELAY to MIX. Play changes the grip sequence. Sweep FADE between DELAY at upper left and MIX at lower right. Patch the return below both.
 
@@ -48,7 +48,7 @@ Parsed circuit digest `c054bbc4cae8abc944d517561d56f6574934354d0aaf6566c2c6284e0
 | iPUNCH | tipPUNCH | PUNCH | Enable overdub | 5.45, 19.0 | 16.308, 108 |
 | iCLK | tipCLK | CLK | Quarter edge | 5.45, 109.0 | 27.316, 108 |
 | kLEN | partkLEN | LEN | Loop quarters | 31, 20 | 9.3, 21 |
-| sOVER | partsOVER | OVER | New fraction | 16.25, 34 | 32.82, 49 |
+| sOVER | partsOVER | OVER | New fraction | 16.25, 34 | 32.82, 45 |
 | kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 56.34, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 73.0 | 49.332, 108 |
 | iRST | tipRST | RST | Cancel loop | 5.45, 55.0 | 38.324, 108 |
@@ -67,12 +67,12 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sOVER OVER / iRST RST · 4.7788 / 0.05 | iPUNCH PUNCH / iCLK CLK · 3.9052 / 0.05 |
 | legend | iPUNCH PUNCH / iPUNCH · 0.626 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kLEN / sOVER · 5.4 / 0.1 | kLEN / sOVER · 17.403559 / 0.1 |
+| motion | kLEN / sOVER · 5.4 / 0.1 | kLEN / sOVER · 15.744878 / 0.1 |
 | plug | iIN / sOVER · 2.45 / 0.1 | iCLK / iPUNCH · 1.008 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kLEN / sOVER · 0.25 / 0.1 | iCLK / iPUNCH · 1.008 / 0.1 |
 | screw | kLEN / M3-1 · 5.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
-| span | sOVER / kMIX · 26.354434 / 0 | sOVER / kLEN · 55.768375 / 0 |
+| span | sOVER / kMIX · 26.354434 / 0 | sOVER / kMIX · 52.219768 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 55.04 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

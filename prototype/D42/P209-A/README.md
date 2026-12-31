@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I swell into a future strike without moving the dry attack when I disarm? Raise ARM before a knock on IN. WAIT 200 ms, TAIL .4. Lift RISE at OUT. Send RST between strikes and time CUE against OUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try RISE with WAIT, RISE with TAIL, RISE with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kWAIT / sRISE · 0.25 / 0.1.
+Can I swell into a future strike without moving the dry attack when I disarm? Raise ARM before a knock on IN. WAIT 200 ms, TAIL .4. Lift RISE at OUT. Send RST between strikes and time CUE against OUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Bring RISE toward the TAIL grip while leaving WAIT fixed. Trace the cable path first. Try RISE with WAIT, RISE with TAIL, RISE with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kWAIT / sRISE · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up RISE beside the cable column. Pinch WAIT then TAIL on the right and descend to MIX. Play changes the grip sequence. Straddle RISE with WAIT and TAIL. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -46,10 +46,10 @@ Parsed circuit digest `358ed8fc53f6f95ea6b7ca28bad6a54679104232a1cd5eabbbf7859ca
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 19.0 | 5.3, 108 |
 | iARM | tipARM | ARM | Arm next strike | 5.45, 41.5 | 16.52, 108 |
-| kWAIT | partkWAIT | WAIT | Set lookahead | 31, 20 | 9.3, 21 |
-| sRISE | partsRISE | RISE | Stretch reverse rise | 16.25, 33 | 27.74, 61 |
-| kTAIL | partkTAIL | TAIL | Echo gain | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
+| kWAIT | partkWAIT | WAIT | Set lookahead | 31, 32 | 9.3, 21 |
+| sRISE | partsRISE | RISE | Stretch reverse rise | 16.25, 33 | 27.74, 67 |
+| kTAIL | partkTAIL | TAIL | Echo gain | 31, 68 | 46.18, 34 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 86.5 | 38.96, 108 |
 | iRST | tipRST | RST | Discard pending | 5.45, 64.0 | 27.74, 108 |
 | oCUE | partoCUE | CUE | Mark onset | 5.45, 109.0 | 50.18, 108 |
@@ -63,7 +63,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kMIX / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iARM / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iARM / iIN · 22.5 / 13.68 | — |
-| drape | iARM / sRISE · 3.3 / 0.1 | kMIX / oCUE · 21.249031 / 0.1 |
+| drape | iARM / sRISE · 3.3 / 0.1 | iRST / sRISE · 18.25 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sRISE RISE / iRST RST · 1.6788 / 0.05 | oOUT OUT / oCUE CUE · 5.9232 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
@@ -71,8 +71,8 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | plug | iARM / sRISE · 2.45 / 0.1 | iARM / iIN · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kWAIT / sRISE · 0.25 / 0.1 | iARM / iIN · 1.22 / 0.1 |
-| screw | kWAIT / M3-1 · 5.0 / 0.05 | kTAIL / M3-1 · 9.0 / 0.05 |
-| span | sRISE / kMIX · 25.371958 / 0 | sRISE / kWAIT · 46.754004 / 0 |
+| screw | oCUE / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sRISE / kMIX · 22.422007 / 0 | sRISE / kWAIT · 41.034415 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

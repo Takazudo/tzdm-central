@@ -1,5 +1,21 @@
 # Image log · D44
 
+## Follow-up inspection after the physical layout review
+
+2026-12-31. Compared the regenerated Compact and Play drawings in Chromium at 3 px/mm for every Core, A and B below. Bare and plugged views were paired with cuts and scale sheets. I checked the travel extremes, lever markings, plug exits, slot ends and the two reference ticks. No new blocked control label or missing cut seen. The checks on real hands, cables and paper remain open. The figures give stroke centres measured down from the top, Compact / Play in mm.
+
+| Study | Core | A | B | Hand and cable observations |
+|---|---|---|---|---|
+| P216 | 43 / 46 | 34 / 46 | 44 / 46 | The Core gain and knee dials flank STAGE on the right. A raises the slot above PRE. B groups IN and ACC at the top. |
+| P217 | 63 / 56 | 34 / 56 | 64 / 56 | ASH and SAG face one another in Core. A groups the two inputs high and leaves GRIT distinct from OUT. B puts CLEAN near the low grip. |
+| P218 | 89 / 64 | 34 / 64 | 88 / 64 | WEAR rests low on Core and B. A raises it clear of the grouped lower plugs. Play keeps HEAL outside the left switch hand. |
+| P219 | 35 / 37 | 34 / 37 | 38 / 37 | Core and B place DEPTH high at GAIN. A brings the two red plugs together. The Play TONE grip is below the top of travel. |
+| P220 | 64 / 58 | 34 / 58 | 63 / 58 | Core aligns SAG and REL. A clears RAIL with the high stroke. Play B keeps the BIAS and MIX hands apart. |
+
+## Earlier inspection at 6aace2d
+
+These earlier notes document the original grip trials. Where a position changed, use the follow-up above and the current comparison for that version.
+
 Author desk review, 2026-12-31. Chromium rendered four adjacent pairs per version at 3 px/mm. Compared bare and plugged against cuts and white scale sheets. Checked shaft and stroke positions, plug colours, sight lines, upper then lower switch states and end ticks on the 50 mm references. Cable title coverage is measured in each comparison. Hands may temporarily hide ink at the grip. Check labels before touching the stops. Physical verification and independent review remain open.
 
 ## P216-Core

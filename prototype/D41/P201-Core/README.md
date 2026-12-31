@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can the third answer cross the room without slowing the other two? Feed one short knock to IN, monitor L and R, clock 150 BPM into CLK, TIME at half a beat and FB at .5. Raise TURN from zero to full. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try TURN with TIME, TURN with FB, TURN with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kFB / sTURN · 0.25 / 0.1.
+Can the third answer cross the room without slowing the other two? Feed one short knock to IN, monitor L and R, clock 150 BPM into CLK, TIME at half a beat and FB at .5. Raise TURN from zero to full. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Reach from TIME to TURN, then trim FB while checking the alternating sides. Trace the cable path first. Try TURN with TIME, TURN with FB, TURN with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kFB / sTURN · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up TURN beside the cable column. Pinch TIME then FB on the right and descend to MIX. Play changes the grip sequence. Straddle TURN with TIME and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -49,7 +49,7 @@ Parsed circuit digest `1800c877b65b418e8cb68588e963043bbadb89fbd1f8a6af1e6aeef85
 | kTIME | partkTIME | TIME | Choose return spacing | 31, 20 | 9.3, 21 |
 | sTURN | partsTURN | TURN | Place every third return | 16.25, 43 | 25.25, 49 |
 | kFB | partkFB | FB | Feed all lines | 31, 57 | 41.2, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 41.2, 76 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 41.2, 77 |
 | oL | partoL | L | Left after MIX | 5.45, 79.0 | 31.9, 108 |
 | oR | partoR | R | Right after MIX | 5.45, 109.0 | 45.2, 108 |
 
@@ -62,7 +62,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kFB / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iCLK / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iCLK / iIN · 30.0 / 13.68 | — |
-| drape | iCLK / sTURN · 3.3 / 0.1 | kMIX / oR · 21.249031 / 0.1 |
+| drape | iCLK / sTURN · 3.3 / 0.1 | kMIX / oR · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sTURN TURN / oL L · 6.686 / 0.05 | iIN IN / iCLK CLK · 9.5488 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
@@ -71,7 +71,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kFB / sTURN · 0.25 / 0.1 | iCLK / iIN · 3.3 / 0.1 |
 | screw | kTIME / M3-1 · 5.0 / 0.05 | kFB / M3-1 · 9.0 / 0.05 |
-| span | sTURN / kMIX · 35.174324 / 0 | sTURN / kTIME · 58.902657 / 0 |
+| span | sTURN / kMIX · 32.239262 / 0 | sTURN / kTIME · 58.902657 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.9 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

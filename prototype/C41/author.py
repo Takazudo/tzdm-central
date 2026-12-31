@@ -11,6 +11,20 @@ from .hardware import API, assemble, budget
 from .front import CV_OUT
 
 
+# Mono inserts use DAC L for MIX and DAC R for a parallel tap in A.
+TAPS = {
+    "WET": "Interpolated read",
+    "TAP": "Even line before skip gate",
+    "LATE": "Late field after splice weight",
+    "WALL": "Blocked high band before diffusion",
+    "TOP": "Moving upper band before sum",
+    "PRE": "Unbiased gain × .25 before clipping",
+    "GRIT": "Sagged residual before clean sum",
+    "DIFF": "Scaled fold difference before TONE",
+    "BAND": "Gated band before diffusion",
+}
+
+
 def record(i, source):
     k = i["key"]
     n = int(k[1:4])
@@ -33,9 +47,11 @@ def record(i, source):
     blocks = {x["id"]:x for x in b.blocks}
     blocks["send"]["topology"] = "Local unity feedback and 1.5 kΩ per tip"
     direct = [x["id"][1:] for x in b.controls if x["id"][0]=="o" and x["id"][1:] in CV_OUT]
+    split = len(b.returns)==2 and b.returns[0]=="OUT"
+    insert = "OUT DAC L → driver" if split else "/".join(b.returns)+" DAC → drivers"
     flow = "\n".join([
         " / ".join(b.audio)+" → pad → ADC → dry alignment ────────────────────┐",
-        "                       ↳ send → "+i["family"]+" → wet guard → MIX → "+"/".join(b.returns)+" DAC → drivers",
+        "                       ↳ send → "+i["family"]+" → wet guard → MIX → "+insert,
         "Detector / event → "+(", ".join(b.bits) or "audio state only"),
         "GP40 onward → "+", ".join(b.scan)+" → smoothed commands",
         ("GP10 → two poles → "+"/".join(direct)+" before MIX" if direct else "No separate control output"),
@@ -45,9 +61,9 @@ def record(i, source):
                         "              ↳ ×.25 → SEND DAC L → driver",
                         "RETbus → ADC R → capture guard → 4 beats → release ×limit ↗",
                         *flow.splitlines()[2:]])
-    if n==228 and b.v=="A":
-        flow=flow.replace("MIX → OUT/BAND DAC → drivers","MIX → OUT DAC L → driver")
-        flow+="\nBand × send gate → BAND DAC R → driver before diffusion and MIX"
+    if split:
+        tap = b.returns[1]
+        flow += f"\n{TAPS[tap]} → {tap} DAC R → driver before MIX"
     if b.auxiliary:
         flow += "\nGP12 → 3 poles → AC recovery → "+b.auxiliary[0]+" before MIX"
     blocks["clock"]["behavior"] = flow.replace("\n"," · ")

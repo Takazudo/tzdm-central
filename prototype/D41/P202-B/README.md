@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I pull the recording behind the playback without winding the reader into live data? Send two unequal swells into IN. Return OUT. Set TIME to 160 ms, FB to .3 and PULL high. Hold GRAB for a second. Select SLIP and drag the control clockwise at the brake point. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try PULL with TIME, PULL with FB, PULL with MIX, SLIP with PULL, DRAG with PULL. Release the grip to read the marks. Closest simultaneous clearance in mm is kDRAG / sPULL · 0.25 / 0.1.
+Can I pull the recording behind the playback without winding the reader into live data? Send two unequal swells into IN. Return OUT. Set TIME to 160 ms, FB to .3 and PULL high. Hold GRAB for a second. Select SLIP and drag the control clockwise at the brake point. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Hold PULL near the blend end while the other hand sets the coasting interval. Trace the cable path first. Try PULL with TIME, PULL with FB, PULL with MIX, SLIP with PULL, DRAG with PULL. Release the grip to read the marks. Closest simultaneous clearance in mm is kDRAG / sPULL · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up PULL beside the cable column. Pinch TIME then FB on the right and descend to MIX. Play changes the grip sequence. Straddle PULL with TIME and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 

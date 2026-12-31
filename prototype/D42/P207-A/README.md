@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can the late room interrupt the last early flash without jumping in level? Strike IN over CLK at 120 BPM. Use SIZE halfway, DEC .55. Push EXIT up and compare OUT. Sweep EXITV from −5 to +5 V and patch LATE to a spare fader. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try EXIT with SIZE, EXIT with DEC, EXIT with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kSIZE / sEXIT · 0.25 / 0.1.
+Can the late room interrupt the last early flash without jumping in level? Strike IN over CLK at 120 BPM. Use SIZE halfway, DEC .55. Push EXIT up and compare OUT. Sweep EXITV from −5 to +5 V and patch LATE to a spare fader. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Reach from EXIT to DEC to hear the splice on an extended tail. Trace the cable path first. Try EXIT with SIZE, EXIT with DEC, EXIT with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kSIZE / sEXIT · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up EXIT beside the cable column. Pinch SIZE then DEC on the right and descend to MIX. Play changes the grip sequence. Straddle EXIT with SIZE and DEC. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -40,16 +40,16 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C42 signal trace](../../C42/P207-A.md) · [All 194 fitted instances](../../C42/P207-A.csv) · [BOM](../../C42/P207-A-bom.md)
 
-Parsed circuit digest `808cc932da921833c54a85ca93ea1fea23f2a5fc127bc55dc6da2cf77afd4505`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `55eb17629acc17da1a99d539c9f3fe228a473db8445ebdc021f0baad48d14376`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 64.0 | 5.3, 108 |
 | iCLK | tipCLK | CLK | Set quarter | 5.45, 41.5 | 16.52, 108 |
-| kSIZE | partkSIZE | SIZE | Scale last tap | 31, 20 | 9.3, 21 |
-| sEXIT | partsEXIT | EXIT | Advance splice | 16.25, 33 | 27.74, 53 |
-| kDEC | partkDEC | DEC | Late gain | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
+| kSIZE | partkSIZE | SIZE | Scale last tap | 31, 27 | 9.3, 21 |
+| sEXIT | partsEXIT | EXIT | Advance splice | 16.25, 33 | 27.74, 46 |
+| kDEC | partkDEC | DEC | Late gain | 31, 57 | 46.18, 48 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 86.5 | 38.96, 108 |
 | iEXITV | tipEXITV | EXITV | Offset transition | 5.45, 19.0 | 27.74, 108 |
 | oLATE | partoLATE | LATE | Weighted late only | 5.45, 109.0 | 50.18, 108 |
@@ -63,16 +63,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kDEC / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iCLK / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iCLK / iEXITV · 22.5 / 13.68 | — |
-| drape | iCLK / sEXIT · 3.3 / 0.1 | kMIX / oLATE · 21.249031 / 0.1 |
+| drape | iCLK / sEXIT · 3.3 / 0.1 | kMIX / oLATE · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sEXIT EXIT / iIN IN · 1.7344 / 0.05 | oOUT OUT / iEXITV EXITV · 4.5936 / 0.05 |
 | legend | iEXITV EXITV / iEXITV · 0.6044 / 0.05 | iEXITV EXITV / iEXITV · 0.6044 / 0.05 |
-| motion | kSIZE / sEXIT · 5.4 / 0.1 | kMIX / sEXIT · 10.652402 / 0.1 |
+| motion | kSIZE / sEXIT · 5.4 / 0.1 | kDEC / sEXIT · 9.09 / 0.1 |
 | plug | iCLK / sEXIT · 2.45 / 0.1 | iCLK / iEXITV · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kSIZE / sEXIT · 0.25 / 0.1 | iCLK / iEXITV · 1.22 / 0.1 |
-| screw | kSIZE / M3-1 · 5.0 / 0.05 | kDEC / M3-1 · 9.0 / 0.05 |
-| span | sEXIT / kMIX · 25.371958 / 0 | sEXIT / kSIZE · 54.279234 / 0 |
+| screw | oLATE / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sEXIT / kMIX · 22.422007 / 0 | sEXIT / kMIX · 55.209478 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

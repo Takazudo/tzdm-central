@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I remove bounce two while still throwing sound to bounce three? Strike IN once and listen at OUT. Set CLK to 150 BPM, SPAN to half a beat, FB to .5 and SKIP to full. Set FILL halfway and toggle LATE during decay. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try SKIP with SPAN, SKIP with FB, SKIP with MIX, FILL with SKIP, LATE with SKIP. Release the grip to read the marks. Closest simultaneous clearance in mm is kFB / sSKIP · 0.25 / 0.1.
+Can I remove bounce two while still throwing sound to bounce three? Strike IN once and listen at OUT. Set CLK to 150 BPM, SPAN to half a beat, FB to .5 and SKIP to full. Set FILL halfway and toggle LATE during decay. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Centre SKIP near the feedback finger so a missing return can be restored immediately. Trace the cable path first. Try SKIP with SPAN, SKIP with FB, SKIP with MIX, FILL with SKIP, LATE with SKIP. Release the grip to read the marks. Closest simultaneous clearance in mm is kFB / sSKIP · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up SKIP beside the cable column. Pinch SPAN then FB on the right and descend to MIX. Play changes the grip sequence. Straddle SKIP with SPAN and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -46,7 +46,7 @@ Parsed circuit digest `374af2eb25b267371e1df5e7ad099e665d1113d8435937eef5775cddd
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 19.0 | 5.3, 108 |
 | iCLK | tipCLK | CLK | Set beat | 5.45, 64.0 | 25.25, 108 |
-| kSPAN | partkSPAN | SPAN | Choose bounce interval | 31, 19 | 9.3, 21 |
+| kSPAN | partkSPAN | SPAN | Choose bounce interval | 31, 19 | 9.3, 27 |
 | sSKIP | partsSKIP | SKIP | Close even gate | 16.25, 51 | 25.25, 57 |
 | kFB | partkFB | FB | Feed both lines | 31, 40 | 41.2, 24 |
 | kMIX | partkMIX | MIX | Fade dry to wet | 31, 103 | 41.2, 77 |
@@ -72,7 +72,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kFB / sSKIP · 0.25 / 0.1 | kFILL / sSKIP · 1.45 / 0.1 |
 | screw | kSPAN / M3-1 · 4.0 / 0.05 | kFB / M3-1 · 9.0 / 0.05 |
-| span | sSKIP / kMIX · 36.151434 / 0 | sSKIP / kSPAN · 51.325378 / 0 |
+| span | sSKIP / kMIX · 36.151434 / 0 | sSKIP / kFB · 54.182041 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.9 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

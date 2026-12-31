@@ -65828,7 +65828,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → phase-effects → wet guard → MIX → OUT/TOP DAC → drivers · Detector / event → audio state only · GP40 onward → RATEbus, SPLIT, HIGH, LOW, MIX, XCVbus → smoothed commands · No separate control output · Engine → Separate a low-pass and its exact residual. Two delay readers traverse opposite sinusoidal excursions about a shared 6 ms reference. HIGH sets upper travel, LOW lower. RATE offsets the free 2 Hz motion. No recirculation. XCV shifts SPLIT by one octave each way. TOP exports the moving high residual before summing.",
+     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → phase-effects → wet guard → MIX → OUT DAC L → driver · Detector / event → audio state only · GP40 onward → RATEbus, SPLIT, HIGH, LOW, MIX, XCVbus → smoothed commands · No separate control output · Engine → Separate a low-pass and its exact residual. Two delay readers traverse opposite sinusoidal excursions about a shared 6 ms reference. HIGH sets upper travel, LOW lower. RATE offsets the free 2 Hz motion. No recirculation. XCV shifts SPLIT by one octave each way. TOP exports the moving high residual before summing. · Moving upper band before sum → TOP DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",

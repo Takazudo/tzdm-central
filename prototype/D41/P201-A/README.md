@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can the third answer cross the room without slowing the other two? Feed one short knock to IN, monitor L and R, clock 150 BPM into CLK, TIME at half a beat and FB at .5. Raise TURN from zero to full. Modulate TURNCV with alternating ±5 V. Trigger a counter from LAP. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try TURN with TIME, TURN with FB, TURN with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sTURN · 0.25 / 0.1.
+Can the third answer cross the room without slowing the other two? Feed one short knock to IN, monitor L and R, clock 150 BPM into CLK, TIME at half a beat and FB at .5. Raise TURN from zero to full. Modulate TURNCV with alternating ±5 V. Trigger a counter from LAP. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Reach from TIME to TURN, then trim FB while checking the alternating sides. Trace the cable path first. Try TURN with TIME, TURN with FB, TURN with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sTURN · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 5 HP. Run a finger up TURN beside the cable column. Pinch TIME then FB on the right and descend to MIX. Play changes the grip sequence. Straddle TURN with TIME and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -49,7 +49,7 @@ Parsed circuit digest `4c6138caf066ded2bce9475f515d42be4abd83615c559f3315789f5fe
 | kTIME | partkTIME | TIME | Choose return spacing | 31, 20 | 9.3, 21 |
 | sTURN | partsTURN | TURN | Place every third return | 16.25, 86 | 32.82, 49 |
 | kFB | partkFB | FB | Feed all lines | 31, 57 | 56.34, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 56.34, 76 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 56.34, 77 |
 | oL | partoL | L | Left after MIX | 5.45, 73.0 | 38.324, 108 |
 | oR | partoR | R | Right after MIX | 5.45, 91.0 | 49.332, 108 |
 | iTURNCV | tipTURNCV | TURNCV | Offset angle | 5.45, 55.0 | 27.316, 108 |
@@ -64,7 +64,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kFB / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iCLK / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iCLK / iIN · 18.0 / 13.68 | — |
-| drape | iCLK / sTURN · 3.3 / 0.1 | kMIX / oLAP · 21.249031 / 0.1 |
+| drape | iCLK / sTURN · 3.3 / 0.1 | kMIX / oLAP · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sTURN TURN / oLAP LAP · 2.786 / 0.05 | iTURNCV TURNCV / iCLK CLK · 2.8948 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | iTURNCV TURNCV / iTURNCV · 0.6044 / 0.05 |

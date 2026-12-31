@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Will a hole in a held tone repeat even after I release the key? Feed a sustained note to IN and a 5 ms pulse to KEY. TIME 250 ms, FB .5, WIDTH 60 ms. Compare OUT during the hit and one period later. Move SHIFT to +5 V and scope MASK with KEY. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try WIDTH with TIME, WIDTH with FB, WIDTH with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kTIME / sWIDTH · 0.25 / 0.1.
+Will a hole in a held tone repeat even after I release the key? Feed a sustained note to IN and a 5 ms pulse to KEY. TIME 250 ms, FB .5, WIDTH 60 ms. Compare OUT during the hit and one period later. Move SHIFT to +5 V and scope MASK with KEY. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Widen the key window against FB without touching the timing dial. Trace the cable path first. Try WIDTH with TIME, WIDTH with FB, WIDTH with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kTIME / sWIDTH · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up WIDTH beside the cable column. Pinch TIME then FB on the right and descend to MIX. Play changes the grip sequence. Straddle WIDTH with TIME and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -48,8 +48,8 @@ Parsed circuit digest `2fda0bf163d198d71dd68f632861a3eec0dc91535be442ea46dbc6278
 | iKEY | tipKEY | KEY | Start hole | 5.45, 41.5 | 16.52, 108 |
 | kTIME | partkTIME | TIME | Set loop | 31, 20 | 9.3, 21 |
 | sWIDTH | partsWIDTH | WIDTH | Lengthen gap | 16.25, 33 | 27.74, 61 |
-| kFB | partkFB | FB | Reinject read | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
+| kFB | partkFB | FB | Reinject read | 31, 61 | 46.18, 24 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 86.5 | 38.96, 108 |
 | iSHIFT | tipSHIFT | SHIFT | Offset key | 5.45, 19.0 | 27.74, 108 |
 | oMASK | partoMASK | MASK | Write permission | 5.45, 109.0 | 50.18, 108 |
@@ -63,16 +63,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kFB / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iIN / iKEY · 22.5 / 13.68 | — |
-| drape | iKEY / sWIDTH · 3.3 / 0.1 | kMIX / oMASK · 21.249031 / 0.1 |
+| drape | iKEY / sWIDTH · 3.3 / 0.1 | kMIX / oMASK · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sWIDTH WIDTH / iIN IN · 1.5876 / 0.05 | oOUT OUT / oMASK MASK · 4.6692 / 0.05 |
 | legend | iSHIFT SHIFT / iSHIFT · 0.6572 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kTIME / sWIDTH · 5.4 / 0.1 | kMIX / sWIDTH · 9.09 / 0.1 |
+| motion | kTIME / sWIDTH · 5.4 / 0.1 | kMIX / sWIDTH · 9.105246 / 0.1 |
 | plug | iKEY / sWIDTH · 2.45 / 0.1 | iIN / iKEY · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kTIME / sWIDTH · 0.25 / 0.1 | iIN / iKEY · 1.22 / 0.1 |
 | screw | kTIME / M3-1 · 5.0 / 0.05 | kFB / M3-1 · 9.0 / 0.05 |
-| span | sWIDTH / kMIX · 25.371958 / 0 | sWIDTH / kTIME · 46.754004 / 0 |
+| span | sWIDTH / kMIX · 22.422007 / 0 | sWIDTH / kTIME · 46.754004 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

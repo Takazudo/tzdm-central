@@ -1,5 +1,21 @@
 # D41 · private rendering review
 
+## Follow-up inspection after the physical layout review
+
+2026-12-31. Compared the regenerated Compact and Play drawings in Chromium at 3 px/mm for every Core, A and B below. Bare and plugged views were paired with cuts and scale sheets. I checked the travel extremes, lever markings, plug exits, slot ends and the two reference ticks. No new blocked control label or missing cut seen. The checks on real hands, cables and paper remain open. The figures give stroke centres measured down from the top, Compact / Play in mm.
+
+| Study | Core | A | B | Hand and cable observations |
+|---|---|---|---|---|
+| P201 | 43 / 49 | 86 / 49 | 43 / 49 | TURN stays above the output pair. A drops it below the CV legend. B leaves SLOW under the left Play hand. |
+| P202 | 78 / 53 | 86 / 53 | 78 / 53 | PULL now reaches across to a lower FB. A puts the same reach beside WET. B leaves DRAG facing the low stop. |
+| P203 | 51 / 57 | 86 / 57 | 51 / 57 | Play brings SPAN closer to SKIP in all three. Compact A lowers the slot for RESET while B brings FILL under FB. |
+| P204 | 62 / 61 | 33 / 61 | 62 / 61 | WIDTH aligns with FB. A raises the slot to clear the SHIFT patch. B puts EDGE opposite the lower travel. |
+| P205 | 87 / 45 | 87 / 45 | 87 / 45 | LIFE remains low in Compact. The closer first pair on A leaves the red leads free below. Play B separates FADE from MIX. |
+
+## Earlier inspection at 6aace2d
+
+These earlier notes document the original grip trials. Where a position changed, use the follow-up above and the current comparison for that version.
+
 Author inspection, 2026-12-31. Chromium at 3 px/mm. Compared each row of eight rendered SVGs at the same scale, in Compact/Play pairs for bare, plugged, cut and scale views. Checked red output rings, dark input sleeves, vertical drapes, knob stops, the rising stroke, end holes, screw slots, two-state order and both ticks on every 50 mm bar. No missing aperture or reversed label pair seen. The translucent overlay is supplemented by the opaque legend check. Title ink under bottom leads is quantified per layout. Read the panel before patching. No real fingers, printer or independent review claimed.
 
 ## P201-Core

@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-How long can I drag a held note to a stop before I have to abandon its history? Feed an irregular phrase to IN. Set DOWN 100 ms, UP 200 ms and STOP full. Hold BRAKE for half a second, release and follow OUT. Select BACK and raise FLUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try STOP with DOWN, STOP with UP, STOP with MIX, BACK with STOP, FLUT with STOP. Release the grip to read the marks. Closest simultaneous clearance in mm is kDOWN / sSTOP · 0.25 / 0.1.
+How long can I drag a held note to a stop before I have to abandon its history? Feed an irregular phrase to IN. Set DOWN 100 ms, UP 200 ms and STOP full. Hold BRAKE for half a second, release and follow OUT. Select BACK and raise FLUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Span the brake stroke with DOWN and UP, then rest the release hand over MIX. Trace the cable path first. Try STOP with DOWN, STOP with UP, STOP with MIX, BACK with STOP, FLUT with STOP. Release the grip to read the marks. Closest simultaneous clearance in mm is kUP / sSTOP · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up STOP beside the cable column. Pinch DOWN then UP on the right and descend to MIX. Play changes the grip sequence. Straddle STOP with DOWN and UP. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -16,7 +16,7 @@ Reject if either hand grazes a lead, masks the end scale or moves MIX unintentio
 
 Run a finger up STOP beside the cable column. Pinch DOWN then UP on the right and descend to MIX.
 
-Try STOP with DOWN, STOP with UP, STOP with MIX, BACK with STOP, FLUT with STOP. Release the grip to read the marks. Closest simultaneous clearance in mm is kDOWN / sSTOP · 0.25 / 0.1.
+Try STOP with DOWN, STOP with UP, STOP with MIX, BACK with STOP, FLUT with STOP. Release the grip to read the marks. Closest simultaneous clearance in mm is kUP / sSTOP · 0.25 / 0.1.
 
 Patch top to bottom at left. BRAKE → IN → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -28,7 +28,7 @@ architecture/dimensions.mdx · project panel table
 
 Straddle STOP with DOWN and UP. Ride the stroke with a thumb and reach right for MIX above the leads.
 
-Try STOP with DOWN, STOP with UP, STOP with MIX, BACK with STOP, FLUT with STOP. Release the grip to read the marks. Closest simultaneous clearance in mm is kFLUT / sSTOP · 3.233161 / 0.1.
+Try STOP with DOWN, STOP with UP, STOP with MIX, BACK with STOP, FLUT with STOP. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / kUP · 1.0 / 0.1.
 
 Patch left to right below the hands. IN → BRAKE → OUT. Drop leads vertically. Vertical leads cover 18.2% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -44,13 +44,13 @@ Parsed circuit digest `f4fb1d9ec0ed40309427ec694888884af9d18287fb797c644908c7329
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Live programme | 5.45, 64.0 | 5.3, 108 |
-| iBRAKE | tipBRAKE | BRAKE | Brake while high | 5.45, 19.0 | 25.25, 108 |
-| kDOWN | partkDOWN | DOWN | Deceleration | 31, 19 | 9.3, 21 |
-| kUP | partkUP | UP | Recovery ramp | 31, 40 | 41.2, 24 |
-| sSTOP | partsSTOP | STOP | Speed loss | 16.25, 34 | 25.25, 53 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 103 | 41.2, 77 |
-| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 109.0 | 45.2, 108 |
+| iIN | tipIN | IN | Live programme | 5.45, 75 | 5.3, 108 |
+| iBRAKE | tipBRAKE | BRAKE | Brake while high | 5.45, 19 | 25.25, 108 |
+| kDOWN | partkDOWN | DOWN | Deceleration | 31, 19 | 9.3, 19 |
+| kUP | partkUP | UP | Recovery ramp | 31, 40 | 41.2, 51 |
+| sSTOP | partsSTOP | STOP | Speed loss | 16.25, 49 | 25.25, 47 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 103 | 41.2, 70 |
+| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 109 | 45.2, 108 |
 | tBACK | swBACK.panel | BACK · STOP · BACK | End direction | 31, 61 | 9.3, 48 |
 | kFLUT | partkFLUT | FLUT | Flutter depth | 31, 82 | 9.3, 76 |
 
@@ -62,17 +62,17 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | --- | --- | --- |
 | adjacent | kDOWN / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iBRAKE / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
-| column | iBRAKE / iIN · 45.0 / 13.68 | — |
-| drape | iBRAKE / sSTOP · 3.3 / 0.1 | kMIX / oOUT · 20.256999 / 0.1 |
+| column | iIN / oOUT · 34.0 / 13.68 | — |
+| drape | iBRAKE / sSTOP · 3.3 / 0.1 | iIN / kFLUT · 21.249031 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | tBACK STOP / tBACK BACK · 0.7141 / 0.05 | tBACK STOP / tBACK BACK · 0.7141 / 0.05 |
 | legend | tBACK STOP / tBACK · 0.1362 / 0.05 | tBACK STOP / tBACK · 0.1362 / 0.05 |
-| motion | kDOWN / sSTOP · 5.4 / 0.1 | kFLUT / sSTOP · 8.383161 / 0.1 |
-| plug | iBRAKE / sSTOP · 2.45 / 0.1 | iBRAKE / iIN · 9.95 / 0.1 |
+| motion | kUP / sSTOP · 5.4 / 0.1 | kUP / sSTOP · 6.6 / 0.1 |
+| plug | iIN / sSTOP · 6.888192 / 0.1 | iBRAKE / iIN · 9.95 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | kDOWN / sSTOP · 0.25 / 0.1 | kFLUT / sSTOP · 3.233161 / 0.1 |
-| screw | kDOWN / M3-1 · 4.0 / 0.05 | kUP / M3-1 · 9.0 / 0.05 |
-| span | sSTOP / kMIX · 19.468573 / 0 | sSTOP / kDOWN · 55.13052 / 0 |
+| reach | kUP / sSTOP · 0.25 / 0.1 | kMIX / kUP · 1.0 / 0.1 |
+| screw | kDOWN / M3-1 · 4.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sSTOP / kMIX · 34.196575 / 0 | kFLUT / sSTOP · 57.963153 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.9 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
@@ -83,10 +83,10 @@ The optimistic rear-area bound is 3 HP. Both arrangements were compressed separa
 
 | HP | Width and source | Compact | Play |
 | --- | --- | --- | --- |
-| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kDOWN / sSTOP · -9.0466 / 0.1 | column · iBRAKE / iIN · 0.0 / 13.68 |
-| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kDOWN / sSTOP · -7.1799 / 0.1 | column · iBRAKE / iIN · 0.0 / 13.68 |
-| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kDOWN / sSTOP · -5.3498 / 0.1 | adjacent · kDOWN / neighbour · -4.396 / 0.05 |
-| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kDOWN / sSTOP · -3.5199 / 0.1 | adjacent · kDOWN / neighbour · -3.4752 / 0.05 |
-| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kDOWN / sSTOP · -1.6312 / 0.1 | adjacent · kDOWN / neighbour · -2.525 / 0.05 |
-| 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | adjacent · kDOWN / neighbour · -1.5784 / 0.05 |
+| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kUP / sSTOP · -9.0466 / 0.1 | column · iBRAKE / iIN · 0.0 / 13.68 |
+| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kUP / sSTOP · -7.1799 / 0.1 | column · iBRAKE / iIN · 0.0 / 13.68 |
+| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kUP / sSTOP · -5.3498 / 0.1 | reach · kUP / sSTOP · -6.604 / 0.1 |
+| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kUP / sSTOP · -3.5199 / 0.1 | reach · kUP / sSTOP · -5.0248 / 0.1 |
+| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kUP / sSTOP · -1.6312 / 0.1 | reach · kUP / sSTOP · -3.395 / 0.1 |
+| 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | reach · kUP / sSTOP · -1.7716 / 0.1 |
 | 9 | 45.32 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | See chosen front above | adjacent · kDOWN / neighbour · -0.6539 / 0.05 |

@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a single tone cluster lean both ways across a movable split? Feed a two-band burst to IN, RATE open, SPLIT 800 Hz. Set HIGH and LOW to zero then raise both to half on OUT. Select LOCK and turn LAG up. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try HIGH with SPLIT, HIGH with LOW, HIGH with MIX, LOCK with HIGH, LAG with HIGH. Release the grip to read the marks. Closest simultaneous clearance in mm is kLOW / sHIGH · 0.25 / 0.1.
+Can a single tone cluster lean both ways across a movable split? Feed a two-band burst to IN, RATE open, SPLIT 800 Hz. Set HIGH and LOW to zero then raise both to half on OUT. Select LOCK and turn LAG up. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Pair HIGH with a lowered LOW grip to compare opposite excursions. Trace the cable path first. Try HIGH with SPLIT, HIGH with LOW, HIGH with MIX, LOCK with HIGH, LAG with HIGH. Release the grip to read the marks. Closest simultaneous clearance in mm is kLAG / sHIGH · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up HIGH beside the cable column. Pinch SPLIT then LOW on the right and descend to MIX. Play changes the grip sequence. Straddle HIGH with SPLIT and LOW. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -16,7 +16,7 @@ Reject if either hand grazes a lead, masks the end scale or moves MIX unintentio
 
 Run a finger up HIGH beside the cable column. Pinch SPLIT then LOW on the right and descend to MIX.
 
-Try HIGH with SPLIT, HIGH with LOW, HIGH with MIX, LOCK with HIGH, LAG with HIGH. Release the grip to read the marks. Closest simultaneous clearance in mm is kLOW / sHIGH · 0.25 / 0.1.
+Try HIGH with SPLIT, HIGH with LOW, HIGH with MIX, LOCK with HIGH, LAG with HIGH. Release the grip to read the marks. Closest simultaneous clearance in mm is kLAG / sHIGH · 0.25 / 0.1.
 
 Patch top to bottom at left. RATE → IN → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -28,7 +28,7 @@ architecture/dimensions.mdx · project panel table
 
 Straddle HIGH with SPLIT and LOW. Ride the stroke with a thumb and reach right for MIX above the leads.
 
-Try HIGH with SPLIT, HIGH with LOW, HIGH with MIX, LOCK with HIGH, LAG with HIGH. Release the grip to read the marks. Closest simultaneous clearance in mm is kLAG / sHIGH · 1.884902 / 0.1.
+Try HIGH with SPLIT, HIGH with LOW, HIGH with MIX, LOCK with HIGH, LAG with HIGH. Release the grip to read the marks. Closest simultaneous clearance in mm is kLAG / sHIGH · 1.45 / 0.1.
 
 Patch left to right below the hands. IN → RATE → OUT. Drop leads vertically. Vertical leads cover 20.0% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -47,8 +47,8 @@ Parsed circuit digest `3d7a84d49532602bb43a96703d7c2151c6fe5de25a62e849694f9e614
 | iIN | tipIN | IN | Live programme | 5.45, 64.0 | 5.3, 108 |
 | iRATE | tipRATE | RATE | Offset motion | 5.45, 19.0 | 25.25, 108 |
 | kSPLIT | partkSPLIT | SPLIT | Crossover | 31, 19 | 9.3, 21 |
-| sHIGH | partsHIGH | HIGH | Upper travel | 16.25, 34 | 25.25, 57 |
-| kLOW | partkLOW | LOW | Lower travel | 31, 40 | 41.2, 24 |
+| sHIGH | partsHIGH | HIGH | Upper travel | 16.25, 70 | 25.25, 65 |
+| kLOW | partkLOW | LOW | Lower travel | 31, 40 | 41.2, 43 |
 | kMIX | partkMIX | MIX | Fade dry to wet | 31, 103 | 41.2, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 109.0 | 45.2, 108 |
 | tLOCK | swLOCK.panel | LOCK · OPP · LOCK | Coordinate motion | 31, 61 | 9.3, 48 |
@@ -63,16 +63,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kLAG / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iIN / iRATE · 45.0 / 13.68 | — |
-| drape | iRATE / sHIGH · 3.3 / 0.1 | kMIX / oOUT · 20.256999 / 0.1 |
+| drape | iIN / sHIGH · 3.3 / 0.1 | iRATE / sHIGH · 20.25 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | tLOCK OPP / tLOCK LOCK · 0.7021 / 0.05 | tLOCK OPP / tLOCK LOCK · 0.7021 / 0.05 |
 | legend | tLOCK OPP / tLOCK · 0.1362 / 0.05 | tLOCK OPP / tLOCK · 0.1362 / 0.05 |
-| motion | kLOW / sHIGH · 5.4 / 0.1 | kLAG / sHIGH · 7.034902 / 0.1 |
-| plug | iRATE / sHIGH · 2.45 / 0.1 | iIN / iRATE · 9.95 / 0.1 |
+| motion | kLAG / sHIGH · 5.4 / 0.1 | kLAG / sHIGH · 6.6 / 0.1 |
+| plug | iIN / sHIGH · 2.45 / 0.1 | iIN / iRATE · 9.95 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | kLOW / sHIGH · 0.25 / 0.1 | kLAG / sHIGH · 1.884902 / 0.1 |
-| screw | kSPLIT / M3-1 · 4.0 / 0.05 | kLOW / M3-1 · 9.0 / 0.05 |
-| span | sHIGH / kMIX · 19.468573 / 0 | sHIGH / kSPLIT · 51.325378 / 0 |
+| reach | kLAG / sHIGH · 0.25 / 0.1 | kLAG / sHIGH · 1.45 / 0.1 |
+| screw | kSPLIT / M3-1 · 4.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sHIGH / kSPLIT · 37.127878 / 0 | sHIGH / kSPLIT · 43.640689 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.9 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
@@ -83,10 +83,10 @@ The optimistic rear-area bound is 3 HP. Both arrangements were compressed separa
 
 | HP | Width and source | Compact | Play |
 | --- | --- | --- | --- |
-| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kLOW / sHIGH · -9.0466 / 0.1 | column · iIN / iRATE · 0.0 / 13.68 |
-| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kLOW / sHIGH · -7.1799 / 0.1 | column · iIN / iRATE · 0.0 / 13.68 |
-| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kLOW / sHIGH · -5.3498 / 0.1 | reach · kLAG / sHIGH · -5.758758 / 0.1 |
-| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kLOW / sHIGH · -3.5199 / 0.1 | reach · kLAG / sHIGH · -4.309715 / 0.1 |
-| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kLOW / sHIGH · -1.6312 / 0.1 | reach · kLAG / sHIGH · -2.778928 / 0.1 |
-| 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | adjacent · kLAG / neighbour · -1.5784 / 0.05 |
+| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kLAG / sHIGH · -9.0466 / 0.1 | column · iIN / iRATE · 0.0 / 13.68 |
+| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kLAG / sHIGH · -7.1799 / 0.1 | column · iIN / iRATE · 0.0 / 13.68 |
+| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kLAG / sHIGH · -5.3498 / 0.1 | reach · kLAG / sHIGH · -6.604 / 0.1 |
+| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kLAG / sHIGH · -3.5199 / 0.1 | reach · kLAG / sHIGH · -5.0248 / 0.1 |
+| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kLAG / sHIGH · -1.6312 / 0.1 | reach · kLAG / sHIGH · -3.395 / 0.1 |
+| 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | reach · kLAG / sHIGH · -1.7716 / 0.1 |
 | 9 | 45.32 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | See chosen front above | adjacent · kLAG / neighbour · -0.6539 / 0.05 |

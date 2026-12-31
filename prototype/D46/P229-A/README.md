@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I widen a sequence of stereo positions without moving its pulse count? Feed IN and quarter edges to STEP. Set COUNT five and SLEW 10 ms. Increase ARC over one revolution while monitoring L and R. Send RST one edge before wrap. Read LAP. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try ARC with COUNT, ARC with SLEW, ARC with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kCOUNT / sARC · 0.25 / 0.1.
+Can I widen a sequence of stereo positions without moving its pulse count? Feed IN and quarter edges to STEP. Set COUNT five and SLEW 10 ms. Increase ARC over one revolution while monitoring L and R. Send RST one edge before wrap. Read LAP. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Bracket ARC with COUNT and SLEW before taking the next step. Trace the cable path first. Try ARC with COUNT, ARC with SLEW, ARC with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kCOUNT / sARC · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 5 HP. Run a finger up ARC beside the cable column. Pinch COUNT then SLEW on the right and descend to MIX. Play changes the grip sequence. Straddle ARC with COUNT and SLEW. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -46,10 +46,10 @@ Parsed circuit digest `f5cb3eca71a5d28df3de5131d0c13d02874ad68e3a24c62e4f8995ebe
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 37.0 | 5.3, 108 |
 | iSTEP | tipSTEP | STEP | Advance position | 5.45, 19.0 | 16.308, 108 |
-| kCOUNT | partkCOUNT | COUNT | Positions | 31, 20 | 9.3, 21 |
-| sARC | partsARC | ARC | Spread | 16.25, 34 | 32.82, 61 |
-| kSLEW | partkSLEW | SLEW | Angular travel | 31, 57 | 56.34, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 56.34, 76 |
+| kCOUNT | partkCOUNT | COUNT | Positions | 31, 19 | 9.3, 21 |
+| sARC | partsARC | ARC | Spread | 16.25, 34 | 32.82, 44 |
+| kSLEW | partkSLEW | SLEW | Angular travel | 31, 44 | 56.34, 47 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 56.34, 77 |
 | oL | partoL | L | Left after MIX | 5.45, 55.0 | 38.324, 108 |
 | oR | partoR | R | Right after MIX | 5.45, 73.0 | 49.332, 108 |
 | iRST | tipRST | RST | Home on low index | 5.45, 109.0 | 27.316, 108 |
@@ -64,16 +64,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kCOUNT / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iIN / iSTEP · 18.0 / 13.68 | — |
-| drape | iIN / sARC · 3.3 / 0.1 | kMIX / oLAP · 21.249031 / 0.1 |
+| drape | iIN / sARC · 3.3 / 0.1 | kMIX / oLAP · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sARC ARC / oL L · 4.7644 / 0.05 | iSTEP STEP / iRST RST · 5.5732 / 0.05 |
 | legend | iSTEP STEP / iSTEP · 0.6572 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kCOUNT / sARC · 5.4 / 0.1 | kMIX / sARC · 14.17 / 0.1 |
+| motion | kCOUNT / sARC · 5.4 / 0.1 | kSLEW / sARC · 14.17 / 0.1 |
 | plug | iIN / sARC · 2.45 / 0.1 | iIN / iSTEP · 1.008 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kCOUNT / sARC · 0.25 / 0.1 | iIN / iSTEP · 1.008 / 0.1 |
-| screw | kCOUNT / M3-1 · 5.0 / 0.05 | kSLEW / M3-1 · 9.0 / 0.05 |
-| span | sARC / kMIX · 26.354434 / 0 | sARC / kCOUNT · 44.952078 / 0 |
+| screw | kCOUNT / M3-1 · 4.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sARC / kMIX · 23.405729 / 0 | sARC / kMIX · 51.322697 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 55.04 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

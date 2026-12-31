@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a gate let a short room breathe into a longer one? Send a clap to IN, hold GATE, NEAR .3, FAR .7. Raise OPEN while comparing L to R. Alternate OPENV ±5 V and send BACK to another channel. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try OPEN with NEAR, OPEN with FAR, OPEN with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kNEAR / sOPEN · 0.25 / 0.1.
+Can a gate let a short room breathe into a longer one? Send a clap to IN, hold GATE, NEAR .3, FAR .7. Raise OPEN while comparing L to R. Alternate OPENV ±5 V and send BACK to another channel. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Keep OPEN close to NEAR to compare the first room with the coupled pair. Trace the cable path first. Try OPEN with NEAR, OPEN with FAR, OPEN with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kNEAR / sOPEN · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 5 HP. Run a finger up OPEN beside the cable column. Pinch NEAR then FAR on the right and descend to MIX. Play changes the grip sequence. Straddle OPEN with NEAR and FAR. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -47,9 +47,9 @@ Parsed circuit digest `907e5a129049978ef0d6f717e966ade37a1a1dcbf94a724afcf4bc3df
 | iIN | tipIN | IN | Live programme | 5.45, 37.0 | 5.3, 108 |
 | iGATE | tipGATE | GATE | Permit exchange | 5.45, 19.0 | 16.308, 108 |
 | kNEAR | partkNEAR | NEAR | Near feedback | 31, 20 | 9.3, 21 |
-| kFAR | partkFAR | FAR | Far feedback | 31, 57 | 56.34, 24 |
-| sOPEN | partsOPEN | OPEN | Increase exchange | 16.25, 35 | 32.82, 49 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 56.34, 76 |
+| kFAR | partkFAR | FAR | Far feedback | 31, 57 | 56.34, 43 |
+| sOPEN | partsOPEN | OPEN | Increase exchange | 16.25, 35 | 32.82, 38 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 56.34, 77 |
 | oL | partoL | L | Left after MIX | 5.45, 55.0 | 38.324, 108 |
 | oR | partoR | R | Right after MIX | 5.45, 73.0 | 49.332, 108 |
 | iOPENV | tipOPENV | OPENV | Offset opening | 5.45, 91.0 | 27.316, 108 |
@@ -64,16 +64,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kFAR / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iGATE / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iGATE / iIN · 18.0 / 13.68 | — |
-| drape | iGATE / sOPEN · 3.3 / 0.1 | kMIX / oBACK · 21.249031 / 0.1 |
+| drape | iGATE / sOPEN · 3.3 / 0.1 | kMIX / oBACK · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sOPEN OPEN / oL L · 5.786 / 0.05 | iOPENV OPENV / iGATE GATE · 2.8564 / 0.05 |
 | legend | iGATE GATE / iGATE · 0.6572 / 0.05 | iOPENV OPENV / iOPENV · 0.6044 / 0.05 |
-| motion | kNEAR / sOPEN · 5.4 / 0.1 | kFAR / sOPEN · 16.110811 / 0.1 |
+| motion | kNEAR / sOPEN · 5.4 / 0.1 | kFAR / sOPEN · 14.17 / 0.1 |
 | plug | iIN / sOPEN · 2.45 / 0.1 | iGATE / iIN · 1.008 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kNEAR / sOPEN · 0.25 / 0.1 | iGATE / iIN · 1.008 / 0.1 |
-| screw | kNEAR / M3-1 · 5.0 / 0.05 | kFAR / M3-1 · 9.0 / 0.05 |
-| span | sOPEN / kMIX · 27.336463 / 0 | sOPEN / kNEAR · 55.768375 / 0 |
+| screw | kNEAR / M3-1 · 5.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sOPEN / kMIX · 24.389052 / 0 | sOPEN / kMIX · 45.870879 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 55.04 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

@@ -42,7 +42,7 @@ def track(stamps):
             last = t
             continue
         dt=t-last
-        if dt < .299999:
+        if dt < .3-1e-12:
             continue
         last=t
         if dt > .750001:
@@ -82,6 +82,25 @@ def unit(x):
     return [v/rms for v in x] if rms else list(x)
 
 
+def output_contract(row):
+    key = row["key"]
+    taps = {202:"WET",203:"TAP",207:"LATE",210:"WALL",213:"TOP",
+            216:"PRE",217:"GRIT",219:"DIFF",228:"BAND"}
+    n = int(key[1:4])
+    if key.endswith("-A") and n in taps:
+        flow = next(b["behavior"] for b in row["diagram"]["blocks"] if b["id"]=="clock")
+        edges = flow.split(" · ")
+        main = [e.partition("MIX → ")[2] for e in edges if "→ MIX → " in e]
+        require(main==["OUT DAC L → driver"],key+" MIX must feed only OUT")
+        tap = taps[n]+" DAC R → driver before MIX"
+        require(sum(e.endswith(tap) and "MIX →" not in e for e in edges)==1,
+                key+" missing independent DAC R")
+    for ctrl in row["controls"]:
+        if ctrl["id"] in {"oRAIL","oOPEN","oPHASE"}:
+            require(ctrl["normal"].startswith("5 V idle") and "zero during reset or fault" in ctrl["normal"],
+                    key+" high idle after startup")
+
+
 def records(file):
     root=Path(file).resolve().parent
     def read(stem):
@@ -94,6 +113,17 @@ def records(file):
         expected=ids[key]
         check_circuit(row,expected)
         assert digest(row)==locks[key]
+        output_contract(row)
+        broken=deepcopy(row)
+        clock=next(b for b in broken["diagram"]["blocks"] if b["id"]=="clock")
+        if "DAC R → driver before MIX" in clock["behavior"]:
+            tap=next(c["label"] for c in row["controls"] if c["role"]=="output" and c["id"]!="oOUT")
+            clock["behavior"]=clock["behavior"].replace("OUT DAC L",f"OUT/{tap} DAC")
+            reject(output_contract,broken)
+        for ctrl in broken["controls"]:
+            if ctrl["id"] in {"oRAIL","oOPEN","oPHASE"}:
+                ctrl["normal"]="Zero idle, TN isolated"
+                reject(output_contract,broken)
         cal={a["subject"]:a["result"] for a in row["calculations"]}
         assert min(cal[x] for x in ("Hot margin","Free SRAM","Frame scheduling reserve"))>0
         assert cal["External ADC reserve"]>=0

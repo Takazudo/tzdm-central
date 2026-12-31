@@ -9,7 +9,7 @@ from shapely.ops import unary_union
 
 from prototype.shared.contract import digest, require
 from prototype.shared.designs import check_design
-from .fronts import adapter, plan, widths
+from .fronts import adapter, plan, widths, GRIPS
 import argparse
 
 evidence = import_module("prototype.panel-tools.evidence")
@@ -145,7 +145,8 @@ def version(c):
     other_lower, other = evidence.ladder(c, large, second)
     require(lower == other_lower and small["hp"] < large["hp"], key)
     save(folder / "study.json", dict(Compact=first, Play=second, lower_hp=lower, trials=[]))
-    task = "Trace the cable path first, then try "+small["reach"]
+    intent = GRIPS[int(key[1:4])][-1]
+    task = intent+" Trace the cable path first. "+small["reach"]
     reject = "Reject if either hand grazes a lead, masks the end scale or moves MIX unintentionally. "+c["experiment"]["criterion"]
     choice = (f"Choose Compact at {small['hp']} HP. It saves {large['hp']-small['hp']} HP. "
               f"{small['grouping']} Play changes the grip sequence. {large['grouping']}")

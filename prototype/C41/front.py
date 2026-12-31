@@ -61,6 +61,8 @@ def surface(b, spec):
             block = "send"
             normal = "Zero idle, TN isolated"
             load = "1.5 kΩ series to ≥100 kΩ, ≤1 nF"
+            if n in {"RAIL","OPEN","PHASE"}:
+                normal = "5 V idle after startup, zero during reset or fault, TN isolated"
             b.front(c,"C56407603",n+" tip, S ground, TN open",block)
             b.amp(n+"drive",n,block=block)
             b.rc(n+"out","R15",n+"drive to "+n+" tip",24,block)

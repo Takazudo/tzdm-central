@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I lift a ceiling while keeping my feet in the same place? Pulse IN, set SIZE .5 and ABS .4. Raise ROOF with HEIGHT at zero. Compare L and R. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try ROOF with SIZE, ROOF with ABS, ROOF with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kSIZE / sROOF · 0.25 / 0.1.
+Can I lift a ceiling while keeping my feet in the same place? Pulse IN, set SIZE .5 and ABS .4. Raise ROOF with HEIGHT at zero. Compare L and R. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Pair the overhead stroke with ABS while holding the floor spacing steady. Trace the cable path first. Try ROOF with SIZE, ROOF with ABS, ROOF with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kABS / sROOF · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up ROOF beside the cable column. Pinch SIZE then ABS on the right and descend to MIX. Play changes the grip sequence. Straddle ROOF with SIZE and ABS. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -16,7 +16,7 @@ Reject if either hand grazes a lead, masks the end scale or moves MIX unintentio
 
 Run a finger up ROOF beside the cable column. Pinch SIZE then ABS on the right and descend to MIX.
 
-Try ROOF with SIZE, ROOF with ABS, ROOF with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kSIZE / sROOF · 0.25 / 0.1.
+Try ROOF with SIZE, ROOF with ABS, ROOF with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kABS / sROOF · 0.25 / 0.1.
 
 Patch top to bottom at left. HEIGHT → IN → L → R. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -28,7 +28,7 @@ architecture/dimensions.mdx · project panel table
 
 Straddle ROOF with SIZE and ABS. Ride the stroke with a thumb and reach right for MIX above the leads.
 
-Try ROOF with SIZE, ROOF with ABS, ROOF with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sROOF · 1.884902 / 0.1.
+Try ROOF with SIZE, ROOF with ABS, ROOF with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sROOF · 2.142265 / 0.1.
 
 Patch left to right below the hands. IN → HEIGHT → L → R. Drop leads vertically. Vertical leads cover 28.0% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -48,8 +48,8 @@ Parsed circuit digest `ea99a90fe648ac04f3f623a325a4b4640cc52ff5be9da8a23ceb7e367
 | iHEIGHT | tipHEIGHT | HEIGHT | Offset roof | 5.45, 19.0 | 18.6, 108 |
 | kSIZE | partkSIZE | SIZE | Floor spread | 31, 20 | 9.3, 21 |
 | sROOF | partsROOF | ROOF | Add flight | 16.25, 35 | 25.25, 57 |
-| kABS | partkABS | ABS | Absorb highs | 31, 57 | 41.2, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 41.2, 76 |
+| kABS | partkABS | ABS | Absorb highs | 31, 49 | 41.2, 24 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 41.2, 77 |
 | oL | partoL | L | Left after MIX | 5.45, 79.0 | 31.9, 108 |
 | oR | partoR | R | Right after MIX | 5.45, 109.0 | 45.2, 108 |
 
@@ -62,16 +62,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kABS / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iHEIGHT / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iHEIGHT / iIN · 30.0 / 13.68 | — |
-| drape | iHEIGHT / sROOF · 3.3 / 0.1 | kMIX / oR · 21.249031 / 0.1 |
+| drape | iHEIGHT / sROOF · 3.3 / 0.1 | kMIX / oR · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sROOF ROOF / kABS ABS · 8.438 / 0.05 | iIN IN / iHEIGHT HEIGHT · 6.9544 / 0.05 |
 | legend | iHEIGHT HEIGHT / iHEIGHT · 0.6572 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kSIZE / sROOF · 5.4 / 0.1 | kMIX / sROOF · 7.034902 / 0.1 |
+| motion | kABS / sROOF · 5.4 / 0.1 | kMIX / sROOF · 7.292265 / 0.1 |
 | plug | iIN / sROOF · 2.45 / 0.1 | iHEIGHT / iIN · 3.3 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | kSIZE / sROOF · 0.25 / 0.1 | kMIX / sROOF · 1.884902 / 0.1 |
+| reach | kABS / sROOF · 0.25 / 0.1 | kMIX / sROOF · 2.142265 / 0.1 |
 | screw | kSIZE / M3-1 · 5.0 / 0.05 | kABS / M3-1 · 9.0 / 0.05 |
-| span | sROOF / kMIX · 27.336463 / 0 | sROOF / kSIZE · 51.325378 / 0 |
+| span | sROOF / kMIX · 24.389052 / 0 | sROOF / kSIZE · 51.325378 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.9 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
@@ -82,10 +82,10 @@ The optimistic rear-area bound is 3 HP. Both arrangements were compressed separa
 
 | HP | Width and source | Compact | Play |
 | --- | --- | --- | --- |
-| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kSIZE / sROOF · -9.0466 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
-| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kSIZE / sROOF · -7.1799 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
-| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kSIZE / sROOF · -5.3498 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
-| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kSIZE / sROOF · -3.5199 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
-| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kSIZE / sROOF · -1.6312 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
+| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kABS / sROOF · -9.0466 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
+| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kABS / sROOF · -7.1799 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
+| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kABS / sROOF · -5.3498 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
+| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kABS / sROOF · -3.5199 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
+| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kABS / sROOF · -1.6312 / 0.1 | column · iHEIGHT / iIN · 0.0 / 13.68 |
 | 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | adjacent · kABS / neighbour · -1.5784 / 0.05 |
 | 9 | 45.32 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | See chosen front above | adjacent · kABS / neighbour · -0.6539 / 0.05 |

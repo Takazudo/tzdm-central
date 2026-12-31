@@ -1,5 +1,21 @@
 # Image log · D46
 
+## Follow-up inspection after the physical layout review
+
+2026-12-31. Compared the regenerated Compact and Play drawings in Chromium at 3 px/mm for every Core, A and B below. Bare and plugged views were paired with cuts and scale sheets. I checked the travel extremes, lever markings, plug exits, slot ends and the two reference ticks. No new blocked control label or missing cut seen. The checks on real hands, cables and paper remain open. The figures give stroke centres measured down from the top, Compact / Play in mm.
+
+| Study | Core | A | B | Hand and cable observations |
+|---|---|---|---|---|
+| P226 | 48 / 45 | 34 / 45 | 72 / 45 | OVER falls between LEN and MIX on Core. A lifts it clear of END. B puts the lower stop by SEAM. |
+| P227 | 47 / 47 | 34 / 47 | 49 / 47 | The Play UP hand sits across from STOP with MIX immediately below. A lifts the Compact slot away from STILL. B separates FLUT and MIX. |
+| P228 | 61 / 60 | 34 / 60 | 59 / 60 | LO and HI sit close together on Core. A lifts SEND above the BAND patch. B groups THROW and IN high away from OUT. |
+| P229 | 46 / 44 | 34 / 44 | 46 / 44 | ARC sits level with SLEW in Core. A gives LAP the outer right position in Play. B raises the stroke away from SKIP. |
+| P230 | 34 / 45 | 34 / 45 | 34 / 45 | Play brings MIX up away from the plug bank. A retains the high SWAP lead and seven separate apertures. B keeps LIMIT across from MIX. |
+
+## Earlier inspection at 6aace2d
+
+These earlier notes document the original grip trials. Where a position changed, use the follow-up above and the current comparison for that version.
+
 Author desk review, 2026-12-31. Chromium rendered four adjacent pairs per version at 3 px/mm. Compared bare and plugged against cuts and white scale sheets. Checked shaft and stroke positions, plug colours, sight lines, upper then lower switch states and end ticks on the 50 mm references. Cable title coverage is measured in each comparison. Hands may temporarily hide ink at the grip. Check labels before touching the stops. Physical verification and independent review remain open.
 
 ## P226-Core

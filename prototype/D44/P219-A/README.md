@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a fold be heard only where a peak actually turns back? Use alternating small and large bursts on IN and a 0…5 V envelope on FOLD. GAIN two and TONE 4 kHz. Raise DEPTH on OUT. Patch DEPCV at ±5 V and compare DIFF to OUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try DEPTH with GAIN, DEPTH with TONE, DEPTH with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kGAIN / sDEPTH · 0.25 / 0.1.
+Can a fold be heard only where a peak actually turns back? Use alternating small and large bursts on IN and a 0…5 V envelope on FOLD. GAIN two and TONE 4 kHz. Raise DEPTH on OUT. Patch DEPCV at ±5 V and compare DIFF to OUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Set DEPTH beside GAIN to find the first fold before moving TONE. Trace the cable path first. Try DEPTH with GAIN, DEPTH with TONE, DEPTH with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kGAIN / sDEPTH · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up DEPTH beside the cable column. Pinch GAIN then TONE on the right and descend to MIX. Play changes the grip sequence. Straddle DEPTH with GAIN and TONE. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -40,19 +40,19 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C44 signal trace](../../C44/P219-A.md) · [All 191 fitted instances](../../C44/P219-A.csv) · [BOM](../../C44/P219-A-bom.md)
 
-Parsed circuit digest `4ba92f6e7e7f1247189f3af85368faa23a2d135623aa23053ace91b47fb9a70a`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `0bc253ab0f7000240bca3bdc204f7b543056165019d56d5d084c8d54954e0d2b`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Live programme | 5.45, 41.5 | 5.3, 108 |
-| iFOLD | tipFOLD | FOLD | Lower threshold | 5.45, 19.0 | 16.52, 108 |
-| kGAIN | partkGAIN | GAIN | Amplify | 31, 20 | 9.3, 21 |
-| sDEPTH | partsDEPTH | DEPTH | Amount of residual | 16.25, 34 | 27.74, 61 |
-| kTONE | partkTONE | TONE | Filter corner | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
-| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 64.0 | 38.96, 108 |
-| iDEPCV | tipDEPCV | DEPCV | Offset depth | 5.45, 109.0 | 27.74, 108 |
-| oDIFF | partoDIFF | DIFF | Before TONE | 5.45, 86.5 | 50.18, 108 |
+| iIN | tipIN | IN | Live programme | 5.45, 49 | 5.3, 108 |
+| iFOLD | tipFOLD | FOLD | Lower threshold | 5.45, 19 | 16.52, 108 |
+| kGAIN | partkGAIN | GAIN | Amplify | 31, 32 | 9.3, 21 |
+| sDEPTH | partsDEPTH | DEPTH | Amount of residual | 16.25, 34 | 27.74, 37 |
+| kTONE | partkTONE | TONE | Filter corner | 31, 66 | 46.18, 48 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
+| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 65 | 38.96, 108 |
+| iDEPCV | tipDEPCV | DEPCV | Offset depth | 5.45, 109 | 27.74, 108 |
+| oDIFF | partoDIFF | DIFF | Before TONE | 5.45, 81 | 50.18, 108 |
 
 ## Limiting distances
 
@@ -62,17 +62,17 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | --- | --- | --- |
 | adjacent | kGAIN / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iDEPCV / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
-| column | iDEPCV / oDIFF · 22.5 / 13.68 | — |
-| drape | iFOLD / sDEPTH · 3.3 / 0.1 | kMIX / oDIFF · 21.249031 / 0.1 |
+| column | iIN / oOUT · 16.0 / 13.68 | — |
+| drape | iFOLD / sDEPTH · 3.3 / 0.1 | kMIX / oDIFF · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sDEPTH DEPTH / oOUT OUT · 0.7316 / 0.05 | iFOLD FOLD / iDEPCV DEPCV · 3.4032 / 0.05 |
+| label | sDEPTH DEPTH / oOUT OUT · 1.7316 / 0.05 | iFOLD FOLD / iDEPCV DEPCV · 3.4032 / 0.05 |
 | legend | iFOLD FOLD / iFOLD · 0.6572 / 0.05 | iDEPCV DEPCV / iDEPCV · 0.6044 / 0.05 |
-| motion | kGAIN / sDEPTH · 5.4 / 0.1 | kMIX / sDEPTH · 9.09 / 0.1 |
+| motion | kGAIN / sDEPTH · 5.4 / 0.1 | kTONE / sDEPTH · 9.09 / 0.1 |
 | plug | iFOLD / sDEPTH · 2.45 / 0.1 | iDEPCV / iFOLD · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kGAIN / sDEPTH · 0.25 / 0.1 | iDEPCV / iFOLD · 1.22 / 0.1 |
-| screw | kGAIN / M3-1 · 5.0 / 0.05 | kTONE / M3-1 · 9.0 / 0.05 |
-| span | sDEPTH / kMIX · 26.354434 / 0 | sDEPTH / kGAIN · 46.754004 / 0 |
+| screw | iDEPCV / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sDEPTH / kMIX · 23.405729 / 0 | sDEPTH / kMIX · 46.754004 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

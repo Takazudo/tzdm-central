@@ -38155,7 +38155,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → echo-motion → wet guard → MIX → OUT/WET DAC → drivers · Detector / event → GRABQ · GP40 onward → TIME, PULL, FB, MIX, RATEbus → smoothed commands · No separate control output · Engine → Read at unity. Reduce write speed to 1 − .75 PULL while GRAB is high. A second head follows the slowdown before the guard band. Release accelerates the writer to at most 1.25 until target separation returns. Deposit interpolated input plus g·read at each crossed integer address. RATE adds ±.25 to the brake depth before clipping it to 0… .75. Route interpolated read to WET before MIX.",
+     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → echo-motion → wet guard → MIX → OUT DAC L → driver · Detector / event → GRABQ · GP40 onward → TIME, PULL, FB, MIX, RATEbus → smoothed commands · No separate control output · Engine → Read at unity. Reduce write speed to 1 − .75 PULL while GRAB is high. A second head follows the slowdown before the guard band. Release accelerates the writer to at most 1.25 until target separation returns. Deposit interpolated input plus g·read at each crossed integer address. RATE adds ±.25 to the brake depth before clipping it to 0… .75. Route interpolated read to WET before MIX. · Interpolated read → WET DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -65786,7 +65786,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → echo-motion → wet guard → MIX → OUT/TAP DAC → drivers · Detector / event → CLKQ, RESETQ · GP40 onward → SPAN, SKIP, FB, MIX → smoothed commands · No separate control output · Engine → Two equal delays alternate. Read odd and even before writing IN + g·even to odd and g·odd to even. Wet = odd + (1 − SKIP)·even. Neither feedback multiplier sees the monitor gate. RESET wins over clock. Fade and invalidate both lines, restart odd. TAP exports ungated even before MIX.",
+     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → echo-motion → wet guard → MIX → OUT DAC L → driver · Detector / event → CLKQ, RESETQ · GP40 onward → SPAN, SKIP, FB, MIX → smoothed commands · No separate control output · Engine → Two equal delays alternate. Read odd and even before writing IN + g·even to odd and g·odd to even. Wet = odd + (1 − SKIP)·even. Neither feedback multiplier sees the monitor gate. RESET wins over clock. Fade and invalidate both lines, restart odd. TAP exports ungated even before MIX. · Even line before skip gate → TAP DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",

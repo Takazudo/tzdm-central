@@ -8842,7 +8842,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → drive-effects → wet guard → MIX → OUT/PRE DAC → drivers · Detector / event → audio state only · GP40 onward → ACCbus, GAIN, STAGE, KNEE, MIX, BIASbus → smoothed commands · No separate control output · Engine → Move continuously through three progressively tighter piecewise-linear knees. ACC adds up to one stage. Each knee reduces only the excess over threshold. Subtract the biased zero response then block DC. Offset the knee input by .1 per volt. PRE takes the unbiased gain stage with fixed quarter scaling before the ladder.",
+     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → drive-effects → wet guard → MIX → OUT DAC L → driver · Detector / event → audio state only · GP40 onward → ACCbus, GAIN, STAGE, KNEE, MIX, BIASbus → smoothed commands · No separate control output · Engine → Move continuously through three progressively tighter piecewise-linear knees. ACC adds up to one stage. Each knee reduces only the excess over threshold. Subtract the biased zero response then block DC. Offset the knee input by .1 per volt. PRE takes the unbiased gain stage with fixed quarter scaling before the ladder. · Unbiased gain × .25 before clipping → PRE DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -35968,7 +35968,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus / KEYbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → drive-effects → wet guard → MIX → OUT/GRIT DAC → drivers · Detector / event → audio state only · GP40 onward → SPLIT, ASH, SAG, MIX, ASHCVbus → smoothed commands · No separate control output · Engine → Add a keyed residual to a unity full-band reference. Subtract clean high from its saturated counterpart after matched filtering. Key envelope increases curvature. SAG droops only the extra branch. Clip ASH + V/5. GRIT takes the sagged difference alone before dry addition.",
+     "behavior": "INbus / KEYbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → drive-effects → wet guard → MIX → OUT DAC L → driver · Detector / event → audio state only · GP40 onward → SPLIT, ASH, SAG, MIX, ASHCVbus → smoothed commands · No separate control output · Engine → Add a keyed residual to a unity full-band reference. Subtract clean high from its saturated counterpart after matched filtering. Key envelope increases curvature. SAG droops only the extra branch. Clip ASH + V/5. GRIT takes the sagged difference alone before dry addition. · Sagged residual before clean sum → GRIT DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -90268,7 +90268,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → drive-effects → wet guard → MIX → OUT/DIFF DAC → drivers · Detector / event → audio state only · GP40 onward → FOLDbus, GAIN, DEPTH, TONE, MIX, DEPCVbus → smoothed commands · No separate control output · Engine → Fold the amplified signal at a moving threshold. Subtract the identical oversampled linear leg. Scale the difference, then apply TONE. Wet contains only this shadow. Clamp DEPTH + V/5. DIFF is the scaled difference before tone filtering.",
+     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → drive-effects → wet guard → MIX → OUT DAC L → driver · Detector / event → audio state only · GP40 onward → FOLDbus, GAIN, DEPTH, TONE, MIX, DEPCVbus → smoothed commands · No separate control output · Engine → Fold the amplified signal at a moving threshold. Subtract the identical oversampled linear leg. Scale the difference, then apply TONE. Wet contains only this shadow. Clamp DEPTH + V/5. DIFF is the scaled difference before tone filtering. · Scaled fold difference before TONE → DIFF DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -117700,7 +117700,7 @@
     "function": "Supply estimate",
     "priority": "patch",
     "range": "2…5 V",
-    "normal": "Zero idle, TN isolated",
+    "normal": "5 V idle after startup, zero during reset or fault, TN isolated",
     "load": "1.5 kΩ series to ≥100 kΩ, ≤1 nF",
     "states": [],
     "lamp": null,

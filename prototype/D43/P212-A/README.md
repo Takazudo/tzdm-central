@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can the next pulse restore a low notch without announcing the top of the sweep? Feed bright noise to IN, CLK at 150 BPM. Set RATE at 2, PEAK halfway. Advance STEP on OUT. Pulse HOME mid-cycle. Use WRAP as an external clock. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try STEP with RATE, STEP with PEAK, STEP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kRATE / sSTEP · 0.25 / 0.1.
+Can the next pulse restore a low notch without announcing the top of the sweep? Feed bright noise to IN, CLK at 150 BPM. Set RATE at 2, PEAK halfway. Advance STEP on OUT. Pulse HOME mid-cycle. Use WRAP as an external clock. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Keep STEP high beside RATE to count notches before adding PEAK. Trace the cable path first. Try STEP with RATE, STEP with PEAK, STEP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kRATE / sSTEP · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up STEP beside the cable column. Pinch RATE then PEAK on the right and descend to MIX. Play changes the grip sequence. Straddle STEP with RATE and PEAK. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -44,15 +44,15 @@ Parsed circuit digest `a5e4afdded96e7d371398af30225f40e343674ebbfabd296d4fc86d2a
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Live programme | 5.45, 41.5 | 5.3, 108 |
-| iCLK | tipCLK | CLK | Advance one notch | 5.45, 19.0 | 16.52, 108 |
+| iIN | tipIN | IN | Live programme | 5.45, 36 | 5.3, 108 |
+| iCLK | tipCLK | CLK | Advance one notch | 5.45, 19 | 16.52, 108 |
 | kRATE | partkRATE | RATE | Step multiplier | 31, 20 | 9.3, 21 |
-| sSTEP | partsSTEP | STEP | Set increment | 16.25, 34 | 27.74, 53 |
-| kPEAK | partkPEAK | PEAK | Set cancellation | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
-| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 64.0 | 38.96, 108 |
-| iHOME | tipHOME | HOME | Return to origin | 5.45, 109.0 | 27.74, 108 |
-| oWRAP | partoWRAP | WRAP | Notify crossing | 5.45, 86.5 | 50.18, 108 |
+| sSTEP | partsSTEP | STEP | Set increment | 16.25, 34 | 27.74, 38 |
+| kPEAK | partkPEAK | PEAK | Set cancellation | 31, 57 | 46.18, 21 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
+| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 66 | 38.96, 108 |
+| iHOME | tipHOME | HOME | Return to origin | 5.45, 109 | 27.74, 108 |
+| oWRAP | partoWRAP | WRAP | Notify crossing | 5.45, 92 | 50.18, 108 |
 
 ## Limiting distances
 
@@ -62,17 +62,17 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | --- | --- | --- |
 | adjacent | kMIX / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iCLK / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
-| column | iCLK / iIN · 22.5 / 13.68 | — |
-| drape | iCLK / sSTEP · 3.3 / 0.1 | kMIX / oWRAP · 21.249031 / 0.1 |
+| column | iCLK / iIN · 17.0 / 13.68 | — |
+| drape | iCLK / sSTEP · 3.3 / 0.1 | kMIX / oWRAP · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sSTEP STEP / oOUT OUT · 0.6788 / 0.05 | oWRAP WRAP / oOUT OUT · 4.4532 / 0.05 |
+| label | sSTEP STEP / oOUT OUT · 2.6788 / 0.05 | oWRAP WRAP / oOUT OUT · 4.4532 / 0.05 |
 | legend | iCLK CLK / iCLK · 0.6716 / 0.05 | oWRAP WRAP / oWRAP · 0.6116 / 0.05 |
-| motion | kRATE / sSTEP · 5.4 / 0.1 | kMIX / sSTEP · 10.652402 / 0.1 |
+| motion | kRATE / sSTEP · 5.4 / 0.1 | kPEAK / sSTEP · 9.172853 / 0.1 |
 | plug | iCLK / sSTEP · 2.45 / 0.1 | iCLK / iHOME · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kRATE / sSTEP · 0.25 / 0.1 | iCLK / iHOME · 1.22 / 0.1 |
-| screw | kRATE / M3-1 · 5.0 / 0.05 | kPEAK / M3-1 · 9.0 / 0.05 |
-| span | sSTEP / kMIX · 26.354434 / 0 | sSTEP / kRATE · 54.279234 / 0 |
+| screw | kRATE / M3-1 · 5.0 / 0.05 | kPEAK / M3-1 · 6.0 / 0.05 |
+| span | sSTEP / kMIX · 23.405729 / 0 | sSTEP / kMIX · 47.701692 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

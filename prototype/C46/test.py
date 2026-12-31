@@ -72,11 +72,14 @@ def walk(count,steps,change,stride=1,bounce=False,rst=-1):
 def capture(edges,period):
     # Predict the four post-downbeat deadlines. Ignore fast doublets.
     j=0
+    previous=0.
     for t in edges:
-        if t-j*period < .299999:
+        # Debounce from the last real edge. Keep deadlines on the bar grid.
+        if t-previous < .3-1e-12:
             continue
         if abs(t-(j+1)*period)>.02*period:
             return False
+        previous=t
         j+=1
         if j==4:
             return True
@@ -108,6 +111,10 @@ def ticket(program,ret,limit=.25,swap=False,trail=False,delay=0,fade=80,clock=Tr
 
 def numeric():
     x=controls()
+    assert not capture([.305,.600,.900,1.200],.3)
+    assert not capture([.305,.604999,.905,1.205],.3)
+    assert capture([.305,.600,.605,.905,1.205],.3)
+    assert capture([.300,.600,.900,1.200],.3)
     silence=[0]*len(x)
     first=[3<=i<7 for i in range(len(x))]
     second=[19<=i<26 for i in range(len(x))]

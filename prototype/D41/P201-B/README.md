@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can the third answer cross the room without slowing the other two? Feed one short knock to IN, monitor L and R, clock 150 BPM into CLK, TIME at half a beat and FB at .5. Raise TURN from zero to full. Hold CUT through a third reply with SLOW halfway. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try TURN with TIME, TURN with FB, TURN with MIX, SLOW with TURN. Release the grip to read the marks. Closest simultaneous clearance in mm is kFB / sTURN · 0.25 / 0.1.
+Can the third answer cross the room without slowing the other two? Feed one short knock to IN, monitor L and R, clock 150 BPM into CLK, TIME at half a beat and FB at .5. Raise TURN from zero to full. Hold CUT through a third reply with SLOW halfway. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Reach from TIME to TURN, then trim FB while checking the alternating sides. Trace the cable path first. Try TURN with TIME, TURN with FB, TURN with MIX, SLOW with TURN. Release the grip to read the marks. Closest simultaneous clearance in mm is kFB / sTURN · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up TURN beside the cable column. Pinch TIME then FB on the right and descend to MIX. Play changes the grip sequence. Straddle TURN with TIME and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 

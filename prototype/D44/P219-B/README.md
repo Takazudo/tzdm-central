@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a fold be heard only where a peak actually turns back? Use alternating small and large bursts on IN and a 0…5 V envelope on FOLD. GAIN two and TONE 4 kHz. Raise DEPTH on OUT. Choose RECT and increase SOFT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try DEPTH with GAIN, DEPTH with TONE, DEPTH with MIX, RECT with DEPTH, SOFT with DEPTH. Release the grip to read the marks. Closest simultaneous clearance in mm is kGAIN / sDEPTH · 0.25 / 0.1.
+Can a fold be heard only where a peak actually turns back? Use alternating small and large bursts on IN and a 0…5 V envelope on FOLD. GAIN two and TONE 4 kHz. Raise DEPTH on OUT. Choose RECT and increase SOFT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Set DEPTH beside GAIN to find the first fold before moving TONE. Trace the cable path first. Try DEPTH with GAIN, DEPTH with TONE, DEPTH with MIX, RECT with DEPTH, SOFT with DEPTH. Release the grip to read the marks. Closest simultaneous clearance in mm is kTONE / sDEPTH · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up DEPTH beside the cable column. Pinch GAIN then TONE on the right and descend to MIX. Play changes the grip sequence. Straddle DEPTH with GAIN and TONE. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -16,7 +16,7 @@ Reject if either hand grazes a lead, masks the end scale or moves MIX unintentio
 
 Run a finger up DEPTH beside the cable column. Pinch GAIN then TONE on the right and descend to MIX.
 
-Try DEPTH with GAIN, DEPTH with TONE, DEPTH with MIX, RECT with DEPTH, SOFT with DEPTH. Release the grip to read the marks. Closest simultaneous clearance in mm is kGAIN / sDEPTH · 0.25 / 0.1.
+Try DEPTH with GAIN, DEPTH with TONE, DEPTH with MIX, RECT with DEPTH, SOFT with DEPTH. Release the grip to read the marks. Closest simultaneous clearance in mm is kTONE / sDEPTH · 0.25 / 0.1.
 
 Patch top to bottom at left. FOLD → IN → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -28,7 +28,7 @@ architecture/dimensions.mdx · project panel table
 
 Straddle DEPTH with GAIN and TONE. Ride the stroke with a thumb and reach right for MIX above the leads.
 
-Try DEPTH with GAIN, DEPTH with TONE, DEPTH with MIX, RECT with DEPTH, SOFT with DEPTH. Release the grip to read the marks. Closest simultaneous clearance in mm is kSOFT / sDEPTH · 1.45 / 0.1.
+Try DEPTH with GAIN, DEPTH with TONE, DEPTH with MIX, RECT with DEPTH, SOFT with DEPTH. Release the grip to read the marks. Closest simultaneous clearance in mm is kTONE / sDEPTH · 1.45 / 0.1.
 
 Patch left to right below the hands. IN → FOLD → OUT. Drop leads vertically. Vertical leads cover 20.3% of the bottom title ink and no control legend. Read the version before patching.
 
@@ -44,13 +44,13 @@ Parsed circuit digest `a0b3f679d5af1e2d5fe1b2b4e14852c3ce71b2173e0a13b8761de6985
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Live programme | 5.45, 64.0 | 5.3, 108 |
-| iFOLD | tipFOLD | FOLD | Lower threshold | 5.45, 19.0 | 25.25, 108 |
+| iIN | tipIN | IN | Live programme | 5.45, 84 | 5.3, 108 |
+| iFOLD | tipFOLD | FOLD | Lower threshold | 5.45, 19 | 25.25, 108 |
 | kGAIN | partkGAIN | GAIN | Amplify | 31, 19 | 9.3, 21 |
-| sDEPTH | partsDEPTH | DEPTH | Amount of residual | 16.25, 34 | 25.25, 61 |
-| kTONE | partkTONE | TONE | Filter corner | 31, 40 | 41.2, 24 |
+| sDEPTH | partsDEPTH | DEPTH | Amount of residual | 16.25, 38 | 25.25, 37 |
+| kTONE | partkTONE | TONE | Filter corner | 31, 40 | 41.2, 48 |
 | kMIX | partkMIX | MIX | Fade dry to wet | 31, 103 | 41.2, 77 |
-| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 109.0 | 45.2, 108 |
+| oOUT | partoOUT | OUT | Insert after MIX | 5.45, 109 | 45.2, 108 |
 | tRECT | swRECT.panel | RECT · RAW · RECT | Rectify residue | 31, 61 | 9.3, 48 |
 | kSOFT | partkSOFT | SOFT | Round excess | 31, 82 | 9.3, 76 |
 
@@ -62,17 +62,17 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | --- | --- | --- |
 | adjacent | kGAIN / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iFOLD / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
-| column | iFOLD / iIN · 45.0 / 13.68 | — |
+| column | iIN / oOUT · 25.0 / 13.68 | — |
 | drape | iFOLD / sDEPTH · 3.3 / 0.1 | kMIX / oOUT · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | tRECT RAW / tRECT RECT · 0.6679 / 0.05 | tRECT RAW / tRECT RECT · 0.6679 / 0.05 |
 | legend | tRECT RAW / tRECT · 0.10485 / 0.05 | tRECT RAW / tRECT · 0.10485 / 0.05 |
-| motion | kGAIN / sDEPTH · 5.4 / 0.1 | kSOFT / sDEPTH · 6.6 / 0.1 |
-| plug | iFOLD / sDEPTH · 2.45 / 0.1 | iFOLD / iIN · 9.95 / 0.1 |
+| motion | kTONE / sDEPTH · 5.4 / 0.1 | kTONE / sDEPTH · 6.6 / 0.1 |
+| plug | iFOLD / sDEPTH · 3.082519 / 0.1 | iFOLD / iIN · 9.95 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | kGAIN / sDEPTH · 0.25 / 0.1 | kSOFT / sDEPTH · 1.45 / 0.1 |
-| screw | kGAIN / M3-1 · 4.0 / 0.05 | kTONE / M3-1 · 9.0 / 0.05 |
-| span | sDEPTH / kMIX · 19.468573 / 0 | sDEPTH / kGAIN · 47.493783 / 0 |
+| reach | kTONE / sDEPTH · 0.25 / 0.1 | kTONE / sDEPTH · 1.45 / 0.1 |
+| screw | kGAIN / M3-1 · 4.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sDEPTH / kMIX · 23.405729 / 0 | sDEPTH / kMIX · 47.493783 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.9 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
@@ -83,10 +83,10 @@ The optimistic rear-area bound is 3 HP. Both arrangements were compressed separa
 
 | HP | Width and source | Compact | Play |
 | --- | --- | --- | --- |
-| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kGAIN / sDEPTH · -9.0466 / 0.1 | column · iFOLD / iIN · 0.0 / 13.68 |
-| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kGAIN / sDEPTH · -7.1799 / 0.1 | column · iFOLD / iIN · 0.0 / 13.68 |
-| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kGAIN / sDEPTH · -5.3498 / 0.1 | reach · kSOFT / sDEPTH · -6.604 / 0.1 |
-| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kGAIN / sDEPTH · -3.5199 / 0.1 | reach · kSOFT / sDEPTH · -5.0248 / 0.1 |
-| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kGAIN / sDEPTH · -1.6312 / 0.1 | reach · kSOFT / sDEPTH · -3.395 / 0.1 |
-| 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | reach · kSOFT / sDEPTH · -1.7716 / 0.1 |
+| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kTONE / sDEPTH · -9.0466 / 0.1 | column · iFOLD / iIN · 0.0 / 13.68 |
+| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kTONE / sDEPTH · -7.1799 / 0.1 | column · iFOLD / iIN · 0.0 / 13.68 |
+| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kTONE / sDEPTH · -5.3498 / 0.1 | reach · kTONE / sDEPTH · -6.604 / 0.1 |
+| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kTONE / sDEPTH · -3.5199 / 0.1 | reach · kTONE / sDEPTH · -5.0248 / 0.1 |
+| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kTONE / sDEPTH · -1.6312 / 0.1 | reach · kTONE / sDEPTH · -3.395 / 0.1 |
+| 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | reach · kTONE / sDEPTH · -1.7716 / 0.1 |
 | 9 | 45.32 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | See chosen front above | adjacent · kGAIN / neighbour · -0.6539 / 0.05 |

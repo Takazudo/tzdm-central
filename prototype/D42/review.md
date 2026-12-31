@@ -1,5 +1,21 @@
 # Image log · D42
 
+## Follow-up inspection after the physical layout review
+
+2026-12-31. Compared the regenerated Compact and Play drawings in Chromium at 3 px/mm for every Core, A and B below. Bare and plugged views were paired with cuts and scale sheets. I checked the travel extremes, lever markings, plug exits, slot ends and the two reference ticks. No new blocked control label or missing cut seen. The checks on real hands, cables and paper remain open. The figures give stroke centres measured down from the top, Compact / Play in mm.
+
+| Study | Core | A | B | Hand and cable observations |
+|---|---|---|---|---|
+| P206 | 35 / 38 | 35 / 38 | 35 / 38 | Play lowers FAR opposite OPEN. A still leaves BACK outside R. On B the left lever is clear of the FAR hand. |
+| P207 | 44 / 46 | 33 / 46 | 44 / 46 | DEC now faces EXIT in Play. A keeps the early cable off the slot. B groups CLK with IN above the long gap to OUT. |
+| P208 | 35 / 57 | 35 / 57 | 35 / 57 | Compact ABS moves closer to ROOF on Core and A. B groups the stereo pair below the HEIGHT and IN plugs. |
+| P209 | 62 / 67 | 33 / 67 | 62 / 67 | WAIT and TAIL bracket the Core stroke in Compact. A lifts RISE away from CUE. B brings TRIM below DRY on the right. |
+| P210 | 40 / 54 | 40 / 54 | 40 / 54 | The Play DEC hand can move down to MIX. A leaves WALL at the rail end. B clusters BAND and AIR across from DEC. |
+
+## Earlier inspection at 6aace2d
+
+These earlier notes document the original grip trials. Where a position changed, use the follow-up above and the current comparison for that version.
+
 Author desk review, 2026-12-31. Chromium rendered four adjacent pairs per version at 3 px/mm. Compared bare and plugged against cuts and white scale sheets. Checked shaft and stroke positions, plug colours, sight lines, upper then lower switch states and end ticks on the 50 mm references. Cable title coverage is measured in each comparison. Hands may temporarily hide ink at the grip. Check labels before touching the stops. Physical verification and independent review remain open.
 
 ## P206-Core

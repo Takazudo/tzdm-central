@@ -64478,7 +64478,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → performance-fx → wet guard → MIX → OUT DAC L → driver · Detector / event → THROWQ · GP40 onward → LO, HI, SEND, MIX, MIDbus → smoothed commands · No separate control output · Engine → Subtract two parallel low passes to extract a band. Subtract the gated fraction from the direct centre and put it through unequal taps with .35 recirculation. Feed the diffuser only during the throw. Keep the dry remainder in the wet mix. MID translates both cutoffs by ±1 octave. BAND exports the gated send before diffusion and MIX. · Band × send gate → BAND DAC R → driver before diffusion and MIX",
+     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → performance-fx → wet guard → MIX → OUT DAC L → driver · Detector / event → THROWQ · GP40 onward → LO, HI, SEND, MIX, MIDbus → smoothed commands · No separate control output · Engine → Subtract two parallel low passes to extract a band. Subtract the gated fraction from the direct centre and put it through unequal taps with .35 recirculation. Feed the diffuser only during the throw. Keep the dry remainder in the wet mix. MID translates both cutoffs by ±1 octave. BAND exports the gated send before diffusion and MIX. · Gated band before diffusion → BAND DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",

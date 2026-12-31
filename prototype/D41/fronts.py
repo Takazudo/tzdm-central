@@ -1,6 +1,7 @@
 """Try the narrow cable spine against a two-handed arc above the lower rail."""
 from importlib import import_module
 from prototype.C41.front import event_input
+from .grips import GRIPS
 
 adapter = import_module("prototype.panel-tools.adapter")
 widths = import_module("prototype.panel-tools.widths")
@@ -90,32 +91,66 @@ def plan(c, play):
     w = widths.WIDTHS[hp]
     def put(ref,x,y,group):
         points.append(dict(control=ref,x=round(x,3),y=round(y,3),rotation=0,group=group))
+    # Split the jack column into nearby sources, grouped monitor pairs
+    # or a low insert pair. Centre spacing changes with the cable task.
+    columns = {
+        "P205-A":[19,33,55,86,109],
+        "P207-B":[19,40,109],
+        "P212-A":[19,36,66,92,109],
+        "P216-B":[19,46,109],
+        "P217-Core":[19,38,109],
+        "P217-A":[19,35,52,89,109],
+        "P217-B":[19,39,109],
+        "P218-A":[19,46,78,94,109],
+        "P218-B":[19,35,109],
+        "P219-A":[19,49,65,81,109],
+        "P219-B":[19,84,109],
+        "P220-A":[19,36,65,79,94,109],
+        "P221-A":[19,37,55,73,109],
+        "P221-B":[19,90,109],
+        "P222-B":[19,84,109],
+        "P223-B":[19,73,109],
+        "P225-A":[19,53,80,95,109],
+        "P225-B":[19,45,109],
+        "P227-Core":[19,39,109],
+        "P227-A":[19,50,74,90,109],
+        "P227-B":[19,75,109],
+        "P228-B":[19,47,109],
+        "P208-B":[19,49,87,109],
+        "P215-B":[19,38,79,109],
+    }
+    column=columns.get(c["key"])
     for j,ref in enumerate(ports):
         u = j/(len(ports)-1)
         if play:
             put(ref,5.3+u*(w-10.6),108,"Patch rail")
         else:
-            put(ref,5.45,19+90*u,"Cable column")
+            put(ref,5.45,column[j] if column else 19+90*u,"Cable column")
             if j:
                 offsets.append(dict(control=ref,dx=3.15+len(ref[1:])*.83,dy=-6.55))
     if not play and c["key"] in ("P204-A","P205-A","P207-A"):
         points[0]["control"],points[2]["control"] = points[2]["control"],points[0]["control"]
         offsets[1].update(control="iIN",dx=5)
-    pos = int(c["key"][1:4]) % 5
+    core, a, b, first, second, stroke, pivot, _ = GRIPS[n]
+    height = {"Core":core, "A":a, "B":b}[c["key"].split("-")[1]]
     if play:
-        put(main,w/2,45+pos*4,"Gesture")
-        spots = [(9.3,21),(w-9.3,24),(9.3,76),(w-9.3,77)]
+        put(main,w/2,stroke,"Gesture")
+        # Drop the lead dial toward the gesture for a one-handed adjustment.
+        # Raising MIX frees space above the plugs on the shortest release paths.
+        lead = {203:27,215:28,218:28,221:27,227:19}.get(n,21)
+        mix = {227:70,230:65}.get(n,77)
+        spots = [(9.3,lead),(w-9.3,pivot),(9.3,76),(w-9.3,mix)]
         if len(dials)==2:
             spots=[spots[0],spots[-1]]
         if len(dials)==5:
             spots.insert(2,(9.3,48))
         for ref, (x,y) in zip(dials,spots,strict=False):
             if ref=="kMIX" and len(dials)==3:
-                x=w-9.3
+                x,y=w-9.3,mix
             put(ref,x,y,"Blend" if ref=="kMIX" else "Shape")
     else:
-        put(main,16.25, 34 if 211<=n<=230 else (35 if n != 210 else 40) if n in {206,208,210} else (87 if pos==0 else 33 if pos==4 or n==207 else 86) if c["key"].endswith("-A") else [87,43,78,51,62][pos],"Gesture")
-        levels = {2:[20,96],3:[20,57,96],4:[19,47,76,102],5:[19,40,61,82,103]}
+        put(main,16.25,height,"Gesture")
+        levels = {2:[20,96],3:[first,second,99],4:[19,47,76,102],5:[19,40,61,82,103]}
         for ref,y in zip(dials,levels[len(dials)],strict=True):
             put(ref,31,y,"Blend" if ref=="kMIX" else "Shape")
     return hp,points,dict(signal=signal,pairs=pairs,offsets=offsets,faders=adapter.tracks(points))

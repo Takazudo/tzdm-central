@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I pull the recording behind the playback without winding the reader into live data? Send two unequal swells into IN. Return OUT. Set TIME to 160 ms, FB to .3 and PULL high. Hold GRAB for a second. Sweep RATE ±5 V as GRAB falls and patch WET to a separate bus. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try PULL with TIME, PULL with FB, PULL with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sPULL · 0.25 / 0.1.
+Can I pull the recording behind the playback without winding the reader into live data? Send two unequal swells into IN. Return OUT. Set TIME to 160 ms, FB to .3 and PULL high. Hold GRAB for a second. Sweep RATE ±5 V as GRAB falls and patch WET to a separate bus. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Hold PULL near the blend end while the other hand sets the coasting interval. Trace the cable path first. Try PULL with TIME, PULL with FB, PULL with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kMIX / sPULL · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up PULL beside the cable column. Pinch TIME then FB on the right and descend to MIX. Play changes the grip sequence. Straddle PULL with TIME and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -40,7 +40,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C41 signal trace](../../C41/P202-A.md) · [All 194 fitted instances](../../C41/P202-A.csv) · [BOM](../../C41/P202-A-bom.md)
 
-Parsed circuit digest `d4e77bc34313aa845e661a3a4a5d52057831d5fe937381f3b902a63ca1a76e4c`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `5a3f304e6ece6c576bf18c2c081598b00670d9d76a7f3301b26b35d1ffeb0286`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
@@ -48,8 +48,8 @@ Parsed circuit digest `d4e77bc34313aa845e661a3a4a5d52057831d5fe937381f3b902a63ca
 | iGRAB | tipGRAB | GRAB | Slow recording | 5.45, 41.5 | 16.52, 108 |
 | kTIME | partkTIME | TIME | Set target gap | 31, 20 | 9.3, 21 |
 | sPULL | partsPULL | PULL | Increase braking | 16.25, 86 | 27.74, 53 |
-| kFB | partkFB | FB | Feed read to record | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
+| kFB | partkFB | FB | Feed read to record | 31, 70 | 46.18, 24 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 86.5 | 38.96, 108 |
 | iRATE | tipRATE | RATE | Offset brake | 5.45, 64.0 | 27.74, 108 |
 | oWET | partoWET | WET | Read before blend | 5.45, 109.0 | 50.18, 108 |
@@ -63,11 +63,11 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kFB / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iGRAB / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iGRAB / iIN · 22.5 / 13.68 | — |
-| drape | iGRAB / sPULL · 3.3 / 0.1 | kMIX / oWET · 21.249031 / 0.1 |
+| drape | iGRAB / sPULL · 3.3 / 0.1 | kMIX / oWET · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sPULL PULL / oWET WET · 2.7716 / 0.05 | iRATE RATE / iGRAB GRAB · 4.296 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | oWET WET / oWET · 0.6116 / 0.05 |
-| motion | kMIX / sPULL · 5.4 / 0.1 | kMIX / sPULL · 10.652402 / 0.1 |
+| motion | kMIX / sPULL · 5.4 / 0.1 | kMIX / sPULL · 11.060686 / 0.1 |
 | plug | oOUT / sPULL · 2.45 / 0.1 | iGRAB / iIN · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kMIX / sPULL · 0.25 / 0.1 | iGRAB / iIN · 1.22 / 0.1 |

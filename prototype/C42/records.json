@@ -38237,7 +38237,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → space-effects → wet guard → MIX → OUT/LATE DAC → drivers · Detector / event → CLKQ · GP40 onward → SIZE, EXIT, DEC, MIX, EXITVbus → smoothed commands · No separate control output · Engine → Three early taps enter a moving splice. EXIT moves late onset from 1.25 to .65 of the last arrival. Complementary cosine weights trade early reflections for a primed diffuse bank with feedback DEC. Offset EXIT by V/5, clamp. LATE reads the emerging late field after splice weight before MIX.",
+     "behavior": "INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → space-effects → wet guard → MIX → OUT DAC L → driver · Detector / event → CLKQ · GP40 onward → SIZE, EXIT, DEC, MIX, EXITVbus → smoothed commands · No separate control output · Engine → Three early taps enter a moving splice. EXIT moves late onset from 1.25 to .65 of the last arrival. Complementary cosine weights trade early reflections for a primed diffuse bank with feedback DEC. Offset EXIT by V/5, clamp. LATE reads the emerging late field after splice weight before MIX. · Late field after splice weight → LATE DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -122128,7 +122128,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "INbus / SIDEbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → space-effects → wet guard → MIX → OUT/WALL DAC → drivers · Detector / event → audio state only · GP40 onward → ROOM, POROS, DEC, MIX, PORbus → smoothed commands · No separate control output · Engine → Split IN at 800 Hz. Low spill survives. The SIDE peak follower opens a complementary high send by POROS. Diffuse both in separate short banks with high decay shorter than low. Never sum SIDE audio. Offset POROS by V/5 and clamp. WALL takes blocked high energy before diffusion, independent of MIX.",
+     "behavior": "INbus / SIDEbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → space-effects → wet guard → MIX → OUT DAC L → driver · Detector / event → audio state only · GP40 onward → ROOM, POROS, DEC, MIX, PORbus → smoothed commands · No separate control output · Engine → Split IN at 800 Hz. Low spill survives. The SIDE peak follower opens a complementary high send by POROS. Diffuse both in separate short banks with high decay shorter than low. Never sum SIDE audio. Offset POROS by V/5 and clamp. WALL takes blocked high energy before diffusion, independent of MIX. · Blocked high band before diffusion → WALL DAC R → driver before MIX",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",

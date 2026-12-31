@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I throw a narrow moving colour while keeping the rest of a chord steady? Feed a broadband burst to IN. Set LO 400 Hz and HI 2 kHz. Gate THROW while raising SEND, then cross the frequency controls. Monitor OUT. Sweep MID and patch BAND to a second insert. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try SEND with LO, SEND with HI, SEND with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kLO / sSEND · 0.25 / 0.1.
+Can I throw a narrow moving colour while keeping the rest of a chord steady? Feed a broadband burst to IN. Set LO 400 Hz and HI 2 kHz. Gate THROW while raising SEND, then cross the frequency controls. Monitor OUT. Sweep MID and patch BAND to a second insert. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Reach between adjacent cutoff dials while lifting SEND toward the upper edge. Trace the cable path first. Try SEND with LO, SEND with HI, SEND with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kLO / sSEND · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up SEND beside the cable column. Pinch LO then HI on the right and descend to MIX. Play changes the grip sequence. Straddle SEND with LO and HI. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -40,16 +40,16 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C46 signal trace](../../C46/P228-A.md) · [All 194 fitted instances](../../C46/P228-A.csv) · [BOM](../../C46/P228-A-bom.md)
 
-Parsed circuit digest `d03a02a83ae97029b2ffc19bcf38303a804184208682b442cc77b2327662985b`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `f34d5f9834686c548b2c54bfb69dd7c17a178bb39153e6b25d47a21b7ffedf8f`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 41.5 | 5.3, 108 |
 | iTHROW | tipTHROW | THROW | Launch band | 5.45, 19.0 | 16.52, 108 |
-| kLO | partkLO | LO | First pole | 31, 20 | 9.3, 21 |
-| kHI | partkHI | HI | Second pole | 31, 57 | 46.18, 24 |
-| sSEND | partsSEND | SEND | Band weight | 16.25, 34 | 27.74, 57 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
+| kLO | partkLO | LO | First pole | 31, 34 | 9.3, 21 |
+| kHI | partkHI | HI | Second pole | 31, 56 | 46.18, 34 |
+| sSEND | partsSEND | SEND | Band weight | 16.25, 34 | 27.74, 60 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 64.0 | 38.96, 108 |
 | iMID | tipMID | MID | Translate edges | 5.45, 109.0 | 27.74, 108 |
 | oBAND | partoBAND | BAND | Raw gated band | 5.45, 86.5 | 50.18, 108 |
@@ -63,16 +63,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kHI / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iIN / iTHROW · 22.5 / 13.68 | — |
-| drape | iIN / sSEND · 3.3 / 0.1 | kMIX / oBAND · 21.249031 / 0.1 |
+| drape | iIN / sSEND · 3.3 / 0.1 | kMIX / oBAND · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sSEND SEND / oOUT OUT · 0.6476 / 0.05 | iTHROW THROW / iMID MID · 3.6024 / 0.05 |
 | legend | iTHROW THROW / iTHROW · 0.6116 / 0.05 | iTHROW THROW / iTHROW · 0.6116 / 0.05 |
-| motion | kLO / sSEND · 5.4 / 0.1 | kMIX / sSEND · 9.467441 / 0.1 |
+| motion | kLO / sSEND · 5.4 / 0.1 | kMIX / sSEND · 9.172853 / 0.1 |
 | plug | iIN / sSEND · 2.45 / 0.1 | iIN / iTHROW · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kLO / sSEND · 0.25 / 0.1 | iIN / iTHROW · 1.22 / 0.1 |
-| screw | kLO / M3-1 · 5.0 / 0.05 | kHI / M3-1 · 9.0 / 0.05 |
-| span | sSEND / kMIX · 26.354434 / 0 | sSEND / kLO · 50.533532 / 0 |
+| screw | iMID / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sSEND / kMIX · 23.405729 / 0 | sSEND / kLO · 47.701692 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

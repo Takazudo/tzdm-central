@@ -1,6 +1,6 @@
 from prototype.D41.author import main
 
-REVIEWED = "7fefae34da0d4a2d6d037d58e1b3c82c3852d6575834966dc9281a618681e703"
+REVIEWED = "8bbad2b6132cd5ffe862a115b4c16fe0ebd6f5b8fda9b620c6d505b48373f3de"
 
 if __name__=="__main__":
     main(__file__, REVIEWED)

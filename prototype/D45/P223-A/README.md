@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can I bring up the body between strikes without lifting the empty space? Patch a decaying note to IN. Pulse TRIG with each onset. FLOOR .03 and HOLD 80 ms. Raise LIFT on OUT. Sweep GAIN ±5 V and drive a second envelope from QUIET. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try LIFT with FLOOR, LIFT with HOLD, LIFT with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kFLOOR / sLIFT · 0.25 / 0.1.
+Can I bring up the body between strikes without lifting the empty space? Patch a decaying note to IN. Pulse TRIG with each onset. FLOOR .03 and HOLD 80 ms. Raise LIFT on OUT. Sweep GAIN ±5 V and drive a second envelope from QUIET. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Keep LIFT between FLOOR and HOLD when searching for a quiet sustain. Trace the cable path first. Try LIFT with FLOOR, LIFT with HOLD, LIFT with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kFLOOR / sLIFT · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 3 HP. Run a finger up LIFT beside the cable column. Pinch FLOOR then HOLD on the right and descend to MIX. Play changes the grip sequence. Straddle LIFT with FLOOR and HOLD. Ride the stroke with a thumb and reach right for MIX above the leads.
 
@@ -46,10 +46,10 @@ Parsed circuit digest `5023117380e4d7933b9dc8f68bfac3f87478557c24e1a3b0e98568071
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Live programme | 5.45, 41.5 | 5.3, 108 |
 | iTRIG | tipTRIG | TRIG | Inhibit boost | 5.45, 19.0 | 16.52, 108 |
-| kFLOOR | partkFLOOR | FLOOR | Close threshold | 31, 20 | 9.3, 21 |
-| sLIFT | partsLIFT | LIFT | Boost cap | 16.25, 34 | 27.74, 57 |
-| kHOLD | partkHOLD | HOLD | Unity duration | 31, 57 | 46.18, 24 |
-| kMIX | partkMIX | MIX | Fade dry to wet | 31, 96 | 46.18, 76 |
+| kFLOOR | partkFLOOR | FLOOR | Close threshold | 31, 21 | 9.3, 21 |
+| sLIFT | partsLIFT | LIFT | Boost cap | 16.25, 34 | 27.74, 36 |
+| kHOLD | partkHOLD | HOLD | Unity duration | 31, 45 | 46.18, 31 |
+| kMIX | partkMIX | MIX | Fade dry to wet | 31, 99 | 46.18, 77 |
 | oOUT | partoOUT | OUT | Insert after MIX | 5.45, 64.0 | 38.96, 108 |
 | iGAIN | tipGAIN | GAIN | Offset cap | 5.45, 109.0 | 27.74, 108 |
 | oQUIET | partoQUIET | QUIET | Sustain valid | 5.45, 86.5 | 50.18, 108 |
@@ -63,16 +63,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kFLOOR / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.3 / 0.05 |
 | body | iGAIN / support · 0.6 / 0.05 | iIN / support · 0.45 / 0.05 |
 | column | iGAIN / oQUIET · 22.5 / 13.68 | — |
-| drape | iIN / sLIFT · 3.3 / 0.1 | kMIX / oQUIET · 21.249031 / 0.1 |
+| drape | iIN / sLIFT · 3.3 / 0.1 | kMIX / oQUIET · 20.256999 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sLIFT LIFT / oOUT OUT · 0.7316 / 0.05 | oQUIET QUIET / oOUT OUT · 4.4316 / 0.05 |
 | legend | iTRIG TRIG / iTRIG · 0.6572 / 0.05 | iGAIN GAIN / iGAIN · 0.626 / 0.05 |
-| motion | kFLOOR / sLIFT · 5.4 / 0.1 | kMIX / sLIFT · 9.467441 / 0.1 |
+| motion | kFLOOR / sLIFT · 5.4 / 0.1 | kFLOOR / sLIFT · 9.09 / 0.1 |
 | plug | iIN / sLIFT · 2.45 / 0.1 | iGAIN / iTRIG · 1.22 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kFLOOR / sLIFT · 0.25 / 0.1 | iGAIN / iTRIG · 1.22 / 0.1 |
-| screw | kFLOOR / M3-1 · 5.0 / 0.05 | kHOLD / M3-1 · 9.0 / 0.05 |
-| span | sLIFT / kMIX · 26.354434 / 0 | sLIFT / kFLOOR · 50.533532 / 0 |
+| screw | kFLOOR / M3-1 · 6.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
+| span | sLIFT / kMIX · 23.405729 / 0 | sLIFT / kMIX · 45.804594 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.88 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

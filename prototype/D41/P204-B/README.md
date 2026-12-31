@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Will a hole in a held tone repeat even after I release the key? Feed a sustained note to IN and a 5 ms pulse to KEY. TIME 250 ms, FB .5, WIDTH 60 ms. Compare OUT during the hit and one period later. Assert INV before KEY with EDGE high. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Trace the cable path first, then try Try WIDTH with TIME, WIDTH with FB, WIDTH with MIX, EDGE with WIDTH. Release the grip to read the marks. Closest simultaneous clearance in mm is kEDGE / sWIDTH · 0.25 / 0.1.
+Will a hole in a held tone repeat even after I release the key? Feed a sustained note to IN and a 5 ms pulse to KEY. TIME 250 ms, FB .5, WIDTH 60 ms. Compare OUT during the hit and one period later. Assert INV before KEY with EDGE high. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Widen the key window against FB without touching the timing dial. Trace the cable path first. Try WIDTH with TIME, WIDTH with FB, WIDTH with MIX, EDGE with WIDTH. Release the grip to read the marks. Closest simultaneous clearance in mm is kEDGE / sWIDTH · 0.25 / 0.1.
 
 Choose Compact at 8 HP. It saves 2 HP. Run a finger up WIDTH beside the cable column. Pinch TIME then FB on the right and descend to MIX. Play changes the grip sequence. Straddle WIDTH with TIME and FB. Ride the stroke with a thumb and reach right for MIX above the leads.
 
