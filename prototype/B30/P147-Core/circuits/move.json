@@ -1,0 +1,204 @@
+{
+ "version": "1",
+ "project": "move",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "movegoidle",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "moverest",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "movelimit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "tp-move-sel",
+   "ref": "TP1",
+   "value": "MOVE.sel",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-d",
+   "ref": "TP2",
+   "value": "MOVE.D",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-plus",
+   "ref": "TP3",
+   "value": "MOVE.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-drive",
+   "ref": "TP4",
+   "value": "MOVE.drive",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-t",
+   "ref": "TP5",
+   "value": "MOVE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-s",
+   "ref": "TP6",
+   "value": "MOVE.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "movegoidle",
+     "pin": "b"
+    },
+    {
+     "component": "moverest",
+     "pin": "b"
+    },
+    {
+     "component": "tp-move-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "movego",
+   "name": "MOVEGO",
+   "terminals": [
+    {
+     "component": "movegoidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-move-sel",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "movev",
+   "name": "MOVEV",
+   "terminals": [
+    {
+     "component": "moverest",
+     "pin": "a"
+    },
+    {
+     "component": "tp-move-d",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-move-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "moved",
+   "name": "MOVED",
+   "terminals": [
+    {
+     "component": "movelimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-move-drive",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "movet",
+   "name": "MOVET",
+   "terminals": [
+    {
+     "component": "movelimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-move-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

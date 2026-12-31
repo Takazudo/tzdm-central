@@ -1,0 +1,204 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "differgoidle",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "differrest",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "differlimit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "tp-differ-sel",
+   "ref": "TP1",
+   "value": "DIFFER.sel",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-differ-d",
+   "ref": "TP2",
+   "value": "DIFFER.D",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-differ-plus",
+   "ref": "TP3",
+   "value": "DIFFER.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-differ-drive",
+   "ref": "TP4",
+   "value": "DIFFER.drive",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-differ-t",
+   "ref": "TP5",
+   "value": "DIFFER.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-differ-s",
+   "ref": "TP6",
+   "value": "DIFFER.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "differgoidle",
+     "pin": "b"
+    },
+    {
+     "component": "differrest",
+     "pin": "b"
+    },
+    {
+     "component": "tp-differ-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "differgo",
+   "name": "DIFFERGO",
+   "terminals": [
+    {
+     "component": "differgoidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-differ-sel",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "differv",
+   "name": "DIFFERV",
+   "terminals": [
+    {
+     "component": "differrest",
+     "pin": "a"
+    },
+    {
+     "component": "tp-differ-d",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-differ-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "differd",
+   "name": "DIFFERD",
+   "terminals": [
+    {
+     "component": "differlimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-differ-drive",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "differt",
+   "name": "DIFFERT",
+   "terminals": [
+    {
+     "component": "differlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-differ-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

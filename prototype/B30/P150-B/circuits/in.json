@@ -1,0 +1,342 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "inload",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "inarm",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "scale-arm",
+   "ref": "R3",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "inlift",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "indown",
+   "ref": "R5",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "inkick",
+   "ref": "R6",
+   "value": "100",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "inpool",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-in-t",
+   "ref": "TP1",
+   "value": "IN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-plus",
+   "ref": "TP2",
+   "value": "IN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-guard",
+   "ref": "TP3",
+   "value": "IN.guard",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-s",
+   "ref": "TP4",
+   "value": "IN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-inb",
+   "ref": "TP5",
+   "value": "INb",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP6",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-inx",
+   "ref": "TP7",
+   "value": "INx",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iny",
+   "ref": "TP8",
+   "value": "INy",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sar-ainp",
+   "ref": "TP9",
+   "value": "sar.AINP",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sar-gnd",
+   "ref": "TP10",
+   "value": "sar.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "inload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-s",
+     "pin": "tip"
+    },
+    {
+     "component": "indown",
+     "pin": "b"
+    },
+    {
+     "component": "inpool",
+     "pin": "b"
+    },
+    {
+     "component": "tp-sar-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "inb",
+   "name": "INB",
+   "terminals": [
+    {
+     "component": "scale-arm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-inb",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "inx",
+   "name": "INX",
+   "terminals": [
+    {
+     "component": "scale-arm",
+     "pin": "b"
+    },
+    {
+     "component": "inlift",
+     "pin": "b"
+    },
+    {
+     "component": "indown",
+     "pin": "a"
+    },
+    {
+     "component": "tp-inx",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "iny",
+   "name": "INY",
+   "terminals": [
+    {
+     "component": "inkick",
+     "pin": "a"
+    },
+    {
+     "component": "tp-iny",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ain",
+   "name": "AIN",
+   "terminals": [
+    {
+     "component": "inkick",
+     "pin": "b"
+    },
+    {
+     "component": "inpool",
+     "pin": "a"
+    },
+    {
+     "component": "tp-sar-ainp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "inlift",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "name": "IN",
+   "terminals": [
+    {
+     "component": "tp-in-t",
+     "pin": "tip"
+    },
+    {
+     "component": "inload",
+     "pin": "a"
+    },
+    {
+     "component": "inarm",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "ins",
+   "name": "INS",
+   "terminals": [
+    {
+     "component": "inarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-in-guard",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
