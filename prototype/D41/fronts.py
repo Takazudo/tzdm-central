@@ -46,6 +46,16 @@ def actions(c):
         "oPHASE":"iIN iAUX sLOCK",
         "oFIRE":"iIN iSYNC kLOOK kTHR iDUR",
     })
+    influences.update({
+        "oSTILL":"iBRAKE kDOWN kUP sSTOP iTIME",
+        "oBAND":"iIN iTHROW kLO kHI sSEND iMID",
+        "oGATE":"iTAKE kDELAY iRET",
+        "oSEND":"iIN",
+    })
+    if n==229:
+        influences["oLAP"]="iSTEP kCOUNT iRST"
+    if n==226:
+        influences["oEND"]="iCLK kLEN iRST"
     signal = []
     for out in (x for x in ids if x[0]=="o"):
         for ref in ids:
@@ -54,6 +64,8 @@ def actions(c):
             route = ["clock","path"] if ref[0]=="t" or ref[0]=="i" and event_input(n,ref[1:]) else ["path","clock","path"]
             signal.append([ref,*route,out])
     pairs = [[main,dials[0]],[main,dials[1]],[main,"kMIX"]]
+    if len(dials)==2:
+        pairs.pop()
     for ref in dials[2:-1]:
         pairs.append([ref,main])
     return ports, main, dials, signal, pairs
@@ -63,10 +75,12 @@ def plan(c, play):
     ports, main, dials, signal, pairs = actions(c)
     points, offsets = [], []
     n = int(c["key"][1:4])
-    if not play and 211<=n<=225:
+    if not play and 211<=n<=230:
         ports[0],ports[1]=ports[1],ports[0]
         if len(ports)>=5:
             ports[2:]=ports[3:]+ports[2:3]
+    if not play and c["key"]=="P230-A":
+        ports[0],ports[2]=ports[2],ports[0]
     if not play and n in {206,208,210}:
         ports[0],ports[1]=ports[1],ports[0]
         if len(ports)==6:
@@ -91,6 +105,8 @@ def plan(c, play):
     if play:
         put(main,w/2,45+pos*4,"Gesture")
         spots = [(9.3,21),(w-9.3,24),(9.3,76),(w-9.3,77)]
+        if len(dials)==2:
+            spots=[spots[0],spots[-1]]
         if len(dials)==5:
             spots.insert(2,(9.3,48))
         for ref, (x,y) in zip(dials,spots,strict=False):
@@ -98,8 +114,8 @@ def plan(c, play):
                 x=w-9.3
             put(ref,x,y,"Blend" if ref=="kMIX" else "Shape")
     else:
-        put(main,16.25, 34 if 211<=n<=225 else (35 if n != 210 else 40) if n in {206,208,210} else (87 if pos==0 else 33 if pos==4 or n==207 else 86) if c["key"].endswith("-A") else [87,43,78,51,62][pos],"Gesture")
-        levels = {3:[20,57,96],4:[19,47,76,102],5:[19,40,61,82,103]}
+        put(main,16.25, 34 if 211<=n<=230 else (35 if n != 210 else 40) if n in {206,208,210} else (87 if pos==0 else 33 if pos==4 or n==207 else 86) if c["key"].endswith("-A") else [87,43,78,51,62][pos],"Gesture")
+        levels = {2:[20,96],3:[20,57,96],4:[19,47,76,102],5:[19,40,61,82,103]}
         for ref,y in zip(dials,levels[len(dials)],strict=True):
             put(ref,31,y,"Blend" if ref=="kMIX" else "Shape")
     return hp,points,dict(signal=signal,pairs=pairs,offsets=offsets,faders=adapter.tracks(points))

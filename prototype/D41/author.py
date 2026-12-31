@@ -166,6 +166,10 @@ def grouping(c, play):
     _, pts, study = plan(c,play)
     stroke, dial = study["pairs"][0]
     other = study["pairs"][1][1]
+    if other=="kMIX":
+        if play:
+            return "Sweep FADE between DELAY at upper left and MIX at lower right. Patch the return below both."
+        return "Sweep FADE beside RET, above the send hand. Reach down the right column from DELAY to MIX."
     if play:
         return f"Straddle {stroke[1:]} with {dial[1:]} and {other[1:]}. Ride the stroke with a thumb and reach right for MIX above the leads."
     return f"Run a finger up {stroke[1:]} beside the cable column. Pinch {dial[1:]} then {other[1:]} on the right and descend to MIX."

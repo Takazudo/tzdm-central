@@ -40,6 +40,14 @@ def record(i, source):
         "GP40 onward → "+", ".join(b.scan)+" → smoothed commands",
         ("GP10 → two poles → "+"/".join(direct)+" before MIX" if direct else "No separate control output"),
         "Engine → "+path])
+    if n==230:
+        flow="\n".join(["INbus → ADC L → dry ──────────→ timed insert MIX → OUT DAC R → driver",
+                        "              ↳ ×.25 → SEND DAC L → driver",
+                        "RETbus → ADC R → capture guard → 4 beats → release ×limit ↗",
+                        *flow.splitlines()[2:]])
+    if n==228 and b.v=="A":
+        flow=flow.replace("MIX → OUT/BAND DAC → drivers","MIX → OUT DAC L → driver")
+        flow+="\nBand × send gate → BAND DAC R → driver before diffusion and MIX"
     if b.auxiliary:
         flow += "\nGP12 → 3 poles → AC recovery → "+b.auxiliary[0]+" before MIX"
     blocks["clock"]["behavior"] = flow.replace("\n"," · ")
