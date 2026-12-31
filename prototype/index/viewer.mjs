@@ -583,10 +583,11 @@ async function edgeCases() {
   await page.goBack();
   await figures.last().waitFor();
   assert.equal(await pv.count(), 1);
+  const tail = Math.floor((studies - 1) / 20) * 20;
   await page.goto(url + "?page=99999");
-  await figures.nth(120).locator("button:focus").waitFor();
+  await figures.nth(tail).locator("button:focus").waitFor();
   await ready();
-  const spot = figures.nth(120).locator("button");
+  const spot = figures.nth(tail).locator("button");
   const y = (await spot.boundingBox()).y;
   await page.keyboard.press("Enter");
   await byName("Return to results").first().waitFor();
@@ -594,7 +595,7 @@ async function edgeCases() {
   await spot.evaluate(b => b.getBoundingClientRect());
   await ready();
   assert(Math.abs((await spot.boundingBox()).y - y) < 1);
-  assert(await figures.nth(120).locator("button:focus").count());
+  assert(await figures.nth(tail).locator("button:focus").count());
   await page.goForward();
   await byName("Return to results").first().waitFor();
   await page.goBack();
