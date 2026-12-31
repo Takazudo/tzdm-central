@@ -25,17 +25,40 @@ type SearchWire = { v: number; terms: string[]; versions: (Omit<Version, "parts"
   parts: (number | [number, number])[];
 })[] };
 
-export function searchIndex(wire: Index | SearchWire): Index {
-  if (!("v" in wire)) return wire;
-  if (wire.v !== 2 || wire.versions.length !== 780) throw Error("Unknown search format");
+// Only the disposable pilot server identifies the uncompressed groups 01 and 22.
+const pilotStudies = [1, 2, 3, 4, 5, 106, 107, 108, 109, 110];
+
+export async function loadSearch(signal: AbortSignal): Promise<Index> {
+  const response = await fetch(data + "index.json", { cache: "reload", signal });
+  if (!response.ok) throw Error("Search unavailable");
+  const pilot = response.headers.get("X-Prototype-Pilot") === "01,22" &&
+    location.hostname === "127.0.0.1";
+  return searchIndex(await response.json(), pilot);
+}
+
+export function searchIndex(wire: Index | SearchWire, pilot = false): Index {
+  if (!Array.isArray(wire.versions) || wire.versions.length !== (pilot ? pilotStudies.length * 3 : 780) ||
+      (pilot ? "v" in wire : !("v" in wire) || wire.v !== 2) ||
+      !Array.isArray(wire.terms) || !wire.terms.length || !wire.terms.every(t => typeof t === "string" && t.length))
+    throw Error("Unknown search format");
   const versions: Version[] = [];
   const { terms } = wire;
   for (const [i, row] of wire.versions.entries()) {
-    const key = "P" + String(1 + Math.floor(i / 3)).padStart(3, "0") + "-" + ["Core", "A", "B"][i % 3];
-    if (key !== row.key) throw Error("Unexpected search key");
-    const core = i % 3 ? versions[i - i % 3].parts : [];
+    const position = Math.floor(i / 3);
+    const id = "P" + String(pilot ? pilotStudies[position] : position + 1).padStart(3, "0");
+    const key = id + "-" + ["Core", "A", "B"][i % 3];
+    if (key !== row.key || row.path !== base + id.toLowerCase() + "/" ||
+        ![row.name, row.family, row.patch, row.gesture, row.recommendation].every(s => typeof s === "string" && s) ||
+        typeof row.hold !== "string" || !Number.isInteger(row.fitted) || !Number.isInteger(row.open_lines) ||
+        !row.burden || typeof row.burden !== "object" || Array.isArray(row.burden) ||
+        !Array.isArray(row.delta?.add) || !Array.isArray(row.delta?.remove) ||
+        !layouts.includes(row.selected) || !layouts.every(l => row.panels[l]?.hp > 0 &&
+          row.panels[l].width_mm > 0 && row.panels[l].height_mm === 128.5) ||
+        !Array.isArray(row.parts) || !row.parts.length) throw Error("Unexpected search row");
+    const core = !pilot && i % 3 ? versions[i - i % 3].parts : [];
     const parts: number[] = [];
     for (const run of row.parts) {
+      if (Array.isArray(run) && (pilot || run.length !== 2)) throw Error("Invalid term run");
       const [start, length] = Array.isArray(run) ? run : [run, 1];
       if (!Number.isInteger(start) || !Number.isInteger(length) || start < 0 || length < 1 ||
           start + length > core.length + terms.length || parts.length + length > terms.length)

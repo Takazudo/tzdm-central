@@ -1,7 +1,7 @@
 "use client";
 
 import { getScope } from "@takazudo/zfb/zudo-react";
-import { base, data, layouts, get, searchIndex, family, choice, code, hp, label, readSet, study, variant, csv,
+import { base, data, layouts, loadSearch, family, choice, code, hp, label, readSet, study, variant, csv,
   type Choice, type Index, type Layout, type Version } from "./data";
 import { button, el, link, p, save, select, strip } from "./dom";
 import { candidates } from "./pcb";
@@ -328,23 +328,34 @@ export default function PrototypeViewer() {
   const root = { current: null as HTMLElement | null };
   getScope().onActivate(() => {
     const target = root.current!;
-    const loaded = get<Parameters<typeof searchIndex>[0]>(data + "index.json").then(searchIndex);
-    let disposed = false;
+    let request: AbortController | undefined;
     let stop: (() => void) | undefined;
-    const render = () => loaded.then(index => {
-      if (disposed) return;
-      stop?.();
-      stop = activate(target, index);
-    }).catch(() => {
-      target.replaceChildren(p("Viewer unavailable. Open the plain guide below for all links and downloads."));
-    });
+    const render = async () => {
+      request?.abort();
+      request = new AbortController();
+      const { signal } = request;
+      if (!stop) target.replaceChildren(p("Loading proposals…"));
+      try {
+        const index = await loadSearch(signal);
+        if (signal.aborted) return;
+        stop?.();
+        stop = undefined;
+        stop = activate(target, index);
+      } catch {
+        if (signal.aborted) return;
+        stop?.();
+        stop = undefined;
+        target.replaceChildren(p("Viewer unavailable. Open the plain guide below for all links and downloads."),
+          button("Retry loading proposals", () => void render()));
+      }
+    };
     void render();
     const restore = (event: PageTransitionEvent) => {
       if (event.persisted) void render();
     };
     window.addEventListener("pageshow", restore);
     return () => {
-      disposed = true;
+      request?.abort();
       stop?.();
       window.removeEventListener("pageshow", restore);
     };

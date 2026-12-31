@@ -8,8 +8,8 @@ import { parseArgs } from "node:util";
 import { regressions } from "../prototype/site/regressions.mjs";
 import { chromium } from "playwright";
 
-const { values: { pilots, dist, regressionsOnly } } = parseArgs({ options: {
-  pilots: { type: "boolean" }, dist: { type: "string" }, regressionsOnly: { type: "boolean" }
+const { values: { pilots, dist, regressionsOnly, searchOnly } } = parseArgs({ options: {
+  searchOnly: { type: "boolean" }, pilots: { type: "boolean" }, dist: { type: "string" }, regressionsOnly: { type: "boolean" }
 } });
 if (regressionsOnly) assert(dist, "Supply the built --dist for a focused rerun");
 if (pilots && !dist) {
@@ -24,6 +24,33 @@ if (captures) {
 }
 const index = JSON.parse(await readFile(directory + "/prototype-data/index.json"));
 assert.equal(index.versions.length, pilots ? 30 : 780);
+const saved = "P001-Core-Compact,P260-B-Play";
+const partial = { ...index, versions: index.versions.slice(0, -1) };
+
+async function checkSearch() {
+  const { searchIndex, readSet, code } = await import("../doc/src/components/prototype/data.ts");
+  const decoded = searchIndex(index, !!pilots);
+  const stale = { terms: decoded.terms, versions: decoded.versions.slice(0, 510) };
+  const value = pilots ? "P001-Core-Compact,P110-B-Play" : saved;
+  assert.equal([...readSet(decoded, value).values()].map(code).join(","), value);
+  assert.throws(() => searchIndex(index, !pilots));
+  for (const bad of [
+    partial, { ...index, v: 1 }, { ...index, versions: index.versions.toReversed() },
+    { ...index, versions: index.versions.with(-1, index.versions[0]) },
+    { ...index, versions: index.versions.with(-1, { ...index.versions.at(-1), parts: [] }) },
+    { ...index, versions: index.versions.with(-1, { ...index.versions.at(-1), family: undefined }) },
+    { ...index, terms: [] }
+  ]) assert.throws(() => searchIndex(bad, !!pilots));
+  if (!pilots) {
+    assert.throws(() => searchIndex(stale));
+    assert.throws(() => searchIndex(decoded));
+    assert.throws(() => searchIndex({ ...index, versions: index.versions.slice(0, 510) }));
+  }
+  console.log("Search format, order, completeness and selection passed", decoded.versions.length);
+  return stale;
+}
+const stale = await checkSearch();
+if (searchOnly) process.exit(0);
 const refs = JSON.parse(await readFile("doc/src/components/panels.json")).filter(p => p.units === 3);
 assert.equal(refs.length, 15);
 const mime = { ".html":"text/html", ".js":"text/javascript", ".mjs":"text/javascript", ".css":"text/css",
@@ -35,6 +62,7 @@ const server = createServer(async (request, response) => {
     const file = resolve(directory, "." + path + (path.endsWith("/") ? "index.html" : ""));
     assert(file.startsWith(directory + sep));
     const contents = await readFile(file);
+    if (pilots && path === "/prototype-data/index.json") response.setHeader("X-Prototype-Pilot", "01,22");
     response.writeHead(200, { "Content-Type": mime[extname(file)] || "application/octet-stream" });
     // Commit the real guide before its links arrive, without a timer or fixture HTML.
     if (guideTail && path === base + "p106/") {
@@ -379,6 +407,42 @@ async function plainGuide(delayed) {
   }
 }
 
+async function retrySearch() {
+  const page = await browser.newPage();
+  try {
+    await page.addInitScript(value => sessionStorage.setItem("prototype.selected", value), saved);
+    let attempts = 0;
+    await page.route("**/prototype-data/index.json", route => {
+      switch (++attempts) {
+        case 1: return route.fulfill({ json: stale });
+        case 2: return route.fulfill({ status: 503, body: "" });
+        case 3: return route.fulfill({ json: partial });
+        default: return route.continue();
+      }
+    });
+    const url = origin + base + "?set=" + encodeURIComponent(saved);
+    await page.goto(url);
+    const retry = page.getByRole("button", { name: "Retry loading proposals" });
+    for (let i = 1; i <= 3; i++) {
+      await retry.waitFor();
+      assert.equal(attempts, i);
+      assert.equal(page.url(), url);
+      assert.equal(await page.evaluate(() => sessionStorage.getItem("prototype.selected")), saved);
+      assert.equal(await page.evaluate(() => !!history.state?.prototypeVisited), false);
+      if (i === 2) {
+        await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      } else await retry.click();
+    }
+    await page.getByRole("button", { name: "Remove P260", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Remove P001", exact: true }).waitFor();
+    assert.equal(attempts, 4);
+    assert.equal(new URL(page.url()).searchParams.get("set"), saved);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem("prototype.selected")), saved);
+  } finally {
+    await page.close();
+  }
+}
+
 async function fallbacks() {
   await plainGuide(false);
   const mobile = await browser.newPage({ viewport:{width:390,height:844} });
@@ -417,6 +481,7 @@ try {
     await studies(231, 260, "#three-listening-questions-on-paper", [231, 260], false);
     await studies(141, 170, "#from-a-loose-voltage-to-a-chosen-note", [141, 151, 156, 161, 169], false);
   }
+  if (!pilots) await retrySearch();
   await plainGuide(true);
   await regressions(browser, origin, base, inspect);
   if (!regressionsOnly) {
