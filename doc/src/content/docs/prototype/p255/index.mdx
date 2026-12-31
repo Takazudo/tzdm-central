@@ -1,0 +1,312 @@
+---
+title: "P255 · Elastic Plot"
+description: "Can a drawn envelope keep its flat top as I pull its timing forward? Set LEN four, CURVE full and WARP one. Clock at 2 Hz and mark 0, 3, 3 and 1 V on successive ticks. Move WARP to three over the plateau."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P005 · Voltage Landmarks](/docs/prototype/p005/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P255-Core
+
+Can a drawn envelope keep its flat top as I pull its timing forward? Set LEN four, CURVE full and WARP one. Clock at 2 Hz and mark 0, 3, 3 and 1 V on successive ticks. Move WARP to three over the plateau. Blend the curve without disturbing the timing stroke.
+
+Choose Compact at 8 HP. It saves 3 HP. Keep WARP with CURVE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put WARP with CURVE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P255-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P255-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P255-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P255-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P255-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P255-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P255-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P255-Core-Play-print.svg)
+
+Preferred front · Compact. 156 proposed fitted parts. [Expanded CSV](/prototype-data/P255-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P255-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iIN Read landmark voltage · iMARK Commit current value · iCLK Advance unit interval · kLEN Set loop length · sWARP Redistribute time · kCURVE Blend toward cubic · oCV Interpolated trajectory · oEND End of pass
+- **Condition controls and convert active signals** · Prefer for drawn envelopes because the interpolant cannot overshoot flat neighbours.
+
+[Compare P255-Core with the other versions](/docs/prototype/p255/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Prefer for drawn envelopes because the interpolant cannot overshoot flat neighbours.
+
+**Risk** · A duplicate time creates division by zero.
+
+**Cable path** · Patch top to bottom at left. IN → MARK → CLK → CV → END. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, blend the curve without disturbing the timing stroke. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P255-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, LEN, WARP, CURVE<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MARKQ, CLKQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV, END<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP17 END<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.WARP | path.WARP | WARP | buffered analog |
+| hands.CURVE | path.CURVE | CURVE | buffered analog |
+| hands.MARKQ | clock.MARKQ | MARKQ | 3V2 contact or event |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| path.END | send.END | END | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+| clock.GP17 END | path.GP17 END | GP17 END | 3V2 GPIO |
+
+#### P255-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send END** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 4 = 80 µs. GP40 upward, discard and retain at fixed address for each of INbuf, LEN, WARP, CURVE
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 MARKQ, GP7 CLKQ
+- **Scheduling screen** · 12000 + 4 × (16 × 18 + 2400) = 22752 cycles/block. Against 40960 gross. 16 slope updates × 92 plus 928 search, warp and evaluation operations. clock estimator and gate timers. Slice at most 2400 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 4 = 12 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.056 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 6 + 2.056 + 2.31 + 1.2 + 30.4757 + 7 = 49.04166 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 46.95834 mA. 50 °C allocation. Excludes faults and startup.
+
+### P255-A
+
+Can a drawn envelope keep its flat top as I pull its timing forward? Set LEN four, CURVE full and WARP one. Clock at 2 Hz and mark 0, 3, 3 and 1 V on successive ticks. Reset during the flat top and check SLOPE. Blend the curve without disturbing the timing stroke.
+
+Choose Compact at 8 HP. It saves 7 HP. Keep WARP with CURVE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put WARP with CURVE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P255-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P255-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P255-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P255-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P255-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P255-A-Play-plugged.svg) · [Cutouts](/prototype-data/P255-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P255-A-Play-print.svg)
+
+Preferred front · Compact. 177 proposed fitted parts. [Expanded CSV](/prototype-data/P255-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P255-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iIN Read landmark voltage · iMARK Commit current value · iCLK Advance unit interval · kLEN Set loop length · sWARP Redistribute time · kCURVE Blend toward cubic · oCV Interpolated trajectory · oEND End of pass · iRST Home read phase · oSLOPE Signed rate
+- **Condition controls and convert active signals** · Choose for coordinated motion because a stationary point gives midscale.
+
+[Compare P255-A with the other versions](/docs/prototype/p255/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Choose for coordinated motion because a stationary point gives midscale.
+
+**Risk** · A reset creates a false END.
+
+**Cable path** · Patch top to bottom at left. IN → MARK → CLK → RST → CV → END → SLOPE. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, blend the curve without disturbing the timing stroke. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P255-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, LEN, WARP, CURVE<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MARKQ, CLKQ, RSTQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV, END, SLOPE<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV, GP18 SLOPE<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP17 END<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.WARP | path.WARP | WARP | buffered analog |
+| hands.CURVE | path.CURVE | CURVE | buffered analog |
+| hands.MARKQ | clock.MARKQ | MARKQ | 3V2 contact or event |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.RSTQ | clock.RSTQ | RSTQ | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| path.END | send.END | END | conditioned output |
+| path.SLOPE | send.SLOPE | SLOPE | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+| clock.GP17 END | path.GP17 END | GP17 END | 3V2 GPIO |
+| clock.GP18 SLOPE | path.GP18 SLOPE | GP18 SLOPE | 3V2 PWM |
+
+#### P255-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send END** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **DC send SLOPE** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP18 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **Direct scan** · 20 × 4 = 80 µs. GP40 upward, discard and retain at fixed address for each of INbuf, LEN, WARP, CURVE
+- **Logic inputs** · One GPIO per collector or switch = 3 pins. GP6 MARKQ, GP7 CLKQ, GP8 RSTQ
+- **Scheduling screen** · 12000 + 4 × (16 × 18 + 2400) = 22752 cycles/block. Against 40960 gross. 16 slope updates × 92 plus 928 search, warp and evaluation operations. clock estimator and gate timers. Slice at most 2400 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 4 = 12 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.056 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 8 + 2.056 + 2.31 + 1.2 + 30.4757 + 7 = 51.04166 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 8 + 8 = 16 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 44.95834 mA. 50 °C allocation. Excludes faults and startup.
+
+### P255-B
+
+Can a drawn envelope keep its flat top as I pull its timing forward? Set LEN four, CURVE full and WARP one. Clock at 2 Hz and mark 0, 3, 3 and 1 V on successive ticks. Choose REV and maximum BIAS. Blend the curve without disturbing the timing stroke.
+
+Choose Compact at 8 HP. It saves 3 HP. Keep WARP with CURVE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put WARP with CURVE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P255-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P255-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P255-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P255-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P255-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P255-B-Play-plugged.svg) · [Cutouts](/prototype-data/P255-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P255-B-Play-print.svg)
+
+Preferred front · Compact. 164 proposed fitted parts. [Expanded CSV](/prototype-data/P255-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P255-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iIN Read landmark voltage · iMARK Commit current value · iCLK Advance unit interval · kLEN Set loop length · sWARP Redistribute time · kCURVE Blend toward cubic · oCV Interpolated trajectory · oEND End of pass · kBIAS Move interior points · tREV Invert read direction
+- **Condition controls and convert active signals** · Reserve for alternate phrasings because timing reverses before curvature.
+
+[Compare P255-B with the other versions](/docs/prototype/p255/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Reserve for alternate phrasings because timing reverses before curvature.
+
+**Risk** · Time folds at an endpoint.
+
+**Cable path** · Patch top to bottom at left. IN → MARK → CLK → CV → END. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, blend the curve without disturbing the timing stroke. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P255-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, LEN, WARP, CURVE, BIAS<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MARKQ, CLKQ, REV<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV, END<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP17 END<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.WARP | path.WARP | WARP | buffered analog |
+| hands.CURVE | path.CURVE | CURVE | buffered analog |
+| hands.BIAS | path.BIAS | BIAS | buffered analog |
+| hands.MARKQ | clock.MARKQ | MARKQ | 3V2 contact or event |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.REV | clock.REV | REV | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| path.END | send.END | END | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+| clock.GP17 END | path.GP17 END | GP17 END | 3V2 GPIO |
+
+#### P255-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send END** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 5 = 100 µs. GP40 upward, discard and retain at fixed address for each of INbuf, LEN, WARP, CURVE, BIAS
+- **Logic inputs** · One GPIO per collector or switch = 3 pins. GP6 MARKQ, GP7 CLKQ, GP8 REV
+- **Scheduling screen** · 12000 + 4 × (16 × 18 + 2400) = 22752 cycles/block. Against 40960 gross. 16 slope updates × 92 plus 928 search, warp and evaluation operations. clock estimator and gate timers. Slice at most 2400 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 4 = 12 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.119 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 30.4757 + 7 = 49.10466 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 46.89534 mA. 50 °C allocation. Excludes faults and startup.

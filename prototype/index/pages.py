@@ -46,6 +46,14 @@ Start with [one fader]({BASE}p061/) or [compare three shortlists]({GUIDE}). Core
 
 <PrototypeViewer />
 
+## Three listening questions on paper
+
+These are proposals. Physical development is on hold. Bench and listening tests are NOT RUN.
+
+- **Resonance, P171–P200.** [P046]({BASE}p046/) moves the strike along a bar. On [Split Gong]({BASE}p171/?compare=variants), keep the strike fixed and count beats as Core separates two modes around one pitch. A lets a voltage change their separation and exposes one mode on EVEN. B tests whether a hand choke can end the tail without a click. Follow the gesture to [Latch Chime]({BASE}p200/).
+- **Effects, P201–P230.** [P091]({BASE}p091/) hands an echo between destinations. [Skip Stone]({BASE}p203/?compare=variants) leaves the feedback running while Core omits a return. A resets the pattern and sends TAP to a second channel. B fills the gap and tests whether a late reply still sounds like a missing beat. Compare [Corner Echo]({BASE}p201/) and [Return Ticket]({BASE}p230/).
+- **Digital instruments, P231–P260.** [P036]({BASE}p036/) separates harmonics. Feed [Missing Root]({BASE}p234/?compare=variants) three partials and remove one. Core can withhold the inferred bass, A holds it and reports lock, and B lets the player bias the octave at the risk of a wrong note. Compare [Peak Orchard]({BASE}p231/) and [Difference Atlas]({BASE}p260/).
+
 {quantizers.START}
 
 {drums.REHEARSAL}
@@ -153,6 +161,8 @@ def research(candidates):
     sections = [f"""[Prototype]({BASE}) · [Compare shortlists]({GUIDE}) · [Current module usage](/docs/project/catalog/)
 
 ## Follow a proposed part
+
+The 780 alternatives across 260 studies contain 118,240 grouped lines and 151,926 proposed instances. Of those instances, 150,287 have open fields. Select one version per instrument before counting a set. Compare [Split Gong A]({address('P171-A')}), [Corner Echo Core]({address('P201-Core')}) and [Peak Orchard B]({address('P231-B')}) to see how the input and output count changes.
 
 Open an example to see its grouped bill of materials filtered to one line. Expand that line to check instance IDs, tolerance, rating, assembly rationale, unresolved fields and dated evidence. Choose the MPN to search across versions. A search includes partial matches. Use the exact route and the quantity in its version column for accounting.
 

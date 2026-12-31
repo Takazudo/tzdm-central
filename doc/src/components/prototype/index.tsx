@@ -1,7 +1,7 @@
 "use client";
 
 import { getScope } from "@takazudo/zfb/zudo-react";
-import { base, data, layouts, get, family, choice, code, hp, label, readSet, study, variant, csv,
+import { base, data, layouts, get, searchIndex, family, choice, code, hp, label, readSet, study, variant, csv,
   type Choice, type Index, type Layout, type Version } from "./data";
 import { button, el, link, p, save, select, strip } from "./dom";
 import { candidates } from "./pcb";
@@ -328,7 +328,7 @@ export default function PrototypeViewer() {
   const root = { current: null as HTMLElement | null };
   getScope().onActivate(() => {
     const target = root.current!;
-    const loaded = get<Index>(data + "index.json");
+    const loaded = get<Parameters<typeof searchIndex>[0]>(data + "index.json").then(searchIndex);
     let disposed = false;
     let stop: (() => void) | undefined;
     const render = () => loaded.then(index => {

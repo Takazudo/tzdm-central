@@ -1,0 +1,321 @@
+---
+title: "P254 · Pendulum Vote"
+description: "How quickly will two clocks agree after one takes a quarter-cycle knock? Patch A and B to separate clocks and CV to a meter. Start RATE 2 Hz, SPREAD zero, DRAG zero and LINK six. Pulse TAP once. Kick once and raise LINK."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P012 · Clock Flywheel](/docs/prototype/p012/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P254-Core
+
+How quickly will two clocks agree after one takes a quarter-cycle knock? Patch A and B to separate clocks and CV to a meter. Start RATE 2 Hz, SPREAD zero, DRAG zero and LINK six. Pulse TAP once. Kick once and raise LINK. Push coupling while keeping the clock rate within reach.
+
+Choose Compact at 8 HP. It saves 3 HP. Keep LINK with RATE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put LINK with RATE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P254-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P254-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P254-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P254-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P254-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P254-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P254-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P254-Core-Play-print.svg)
+
+Preferred front · Compact. 162 proposed fitted parts. [Expanded CSV](/prototype-data/P254-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P254-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iTAP Advance node zero by a quarter · iRST Align all phases · kRATE Set natural frequency · sLINK Couple neighbours · kDRAG Set coupling smoothing · kSPREAD Detune nodes · oA Node zero wrap · oB Node two wrap · oCV Coherence
+- **Condition controls and convert active signals** · Prefer for observable convergence because coherence has a defined target.
+
+[Compare P254-Core with the other versions](/docs/prototype/p254/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Prefer for observable convergence because coherence has a defined target.
+
+**Risk** · Phase updates use newly written neighbours.
+
+**Cable path** · Patch top to bottom at left. TAP → RST → A → B → CV. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, push coupling while keeping the clock rate within reach. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P254-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, LINK, DRAG, SPREAD<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAPQ, RSTQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, CV<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 A, GP17 B<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP18 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.RATE | path.RATE | RATE | buffered analog |
+| hands.LINK | path.LINK | LINK | buffered analog |
+| hands.DRAG | path.DRAG | DRAG | buffered analog |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered analog |
+| hands.TAPQ | clock.TAPQ | TAPQ | 3V2 contact or event |
+| hands.RSTQ | clock.RSTQ | RSTQ | 3V2 contact or event |
+| path.A | send.A | A | conditioned output |
+| path.B | send.B | B | conditioned output |
+| path.CV | send.CV | CV | conditioned output |
+| clock.GP16 A | path.GP16 A | GP16 A | 3V2 GPIO |
+| clock.GP17 B | path.GP17 B | GP17 B | 3V2 GPIO |
+| clock.GP18 CV | path.GP18 CV | GP18 CV | 3V2 PWM |
+
+#### P254-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send A** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Logic high.
+- **DC send B** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP18 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **Direct scan** · 20 × 4 = 80 µs. GP40 upward, discard and retain at fixed address for each of RATE, LINK, DRAG, SPREAD
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 TAPQ, GP7 RSTQ
+- **Scheduling screen** · 12000 + 4 × (16 × 12 + 1300) = 17968 cycles/block. Against 40960 gross. four forward and conjugate products × 220 plus 420 for poles and wrap arbitration. event timestamp and GPIO holds. Slice at most 1300 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 4 = 12 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.119 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 7 + 2.119 + 2.31 + 1.2 + 30.4757 + 7 = 50.10466 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 7 + 8 = 15 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 45.89534 mA. 50 °C allocation. Excludes faults and startup.
+
+### P254-A
+
+How quickly will two clocks agree after one takes a quarter-cycle knock? Patch A and B to separate clocks and CV to a meter. Start RATE 2 Hz, SPREAD zero, DRAG zero and LINK six. Pulse TAP once. Apply 5 V PULL from LINK zero after TAP. Push coupling while keeping the clock rate within reach.
+
+Choose Compact at 8 HP. It saves 7 HP. Keep LINK with RATE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put LINK with RATE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P254-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P254-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P254-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P254-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P254-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P254-A-Play-plugged.svg) · [Cutouts](/prototype-data/P254-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P254-A-Play-print.svg)
+
+Preferred front · Compact. 178 proposed fitted parts. [Expanded CSV](/prototype-data/P254-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P254-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iTAP Advance node zero by a quarter · iRST Align all phases · kRATE Set natural frequency · sLINK Couple neighbours · kDRAG Set coupling smoothing · kSPREAD Detune nodes · oA Node zero wrap · oB Node two wrap · oCV Coherence · iPULL Increase coupling · oLOCK Report sustained coherence
+- **Condition controls and convert active signals** · Choose for remote relocking because LOCK includes dwell.
+
+[Compare P254-A with the other versions](/docs/prototype/p254/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Choose for remote relocking because LOCK includes dwell.
+
+**Risk** · A momentary coincidence qualifies.
+
+**Cable path** · Patch top to bottom at left. TAP → RST → PULL → A → B → CV → LOCK. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, push coupling while keeping the clock rate within reach. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P254-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, LINK, DRAG, SPREAD, PULLbuf<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAPQ, RSTQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, CV, LOCK<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 A, GP17 B, GP19 LOCK<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP18 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.RATE | path.RATE | RATE | buffered analog |
+| hands.LINK | path.LINK | LINK | buffered analog |
+| hands.DRAG | path.DRAG | DRAG | buffered analog |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered analog |
+| hands.PULLbuf | path.PULLbuf | PULLbuf | buffered analog |
+| hands.TAPQ | clock.TAPQ | TAPQ | 3V2 contact or event |
+| hands.RSTQ | clock.RSTQ | RSTQ | 3V2 contact or event |
+| path.A | send.A | A | conditioned output |
+| path.B | send.B | B | conditioned output |
+| path.CV | send.CV | CV | conditioned output |
+| path.LOCK | send.LOCK | LOCK | conditioned output |
+| clock.GP16 A | path.GP16 A | GP16 A | 3V2 GPIO |
+| clock.GP17 B | path.GP17 B | GP17 B | 3V2 GPIO |
+| clock.GP18 CV | path.GP18 CV | GP18 CV | 3V2 PWM |
+| clock.GP19 LOCK | path.GP19 LOCK | GP19 LOCK | 3V2 GPIO |
+
+#### P254-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send A** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Logic high.
+- **DC send B** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP18 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send LOCK** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP19 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 5 = 100 µs. GP40 upward, discard and retain at fixed address for each of RATE, LINK, DRAG, SPREAD, PULLbuf
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 TAPQ, GP7 RSTQ
+- **Scheduling screen** · 12000 + 4 × (16 × 12 + 1300) = 17968 cycles/block. Against 40960 gross. four forward and conjugate products × 220 plus 420 for poles and wrap arbitration. event timestamp and GPIO holds. Slice at most 1300 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 4 = 12 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.119 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 7 + 2.119 + 2.31 + 1.2 + 30.4757 + 7 = 50.10466 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 7 + 8 = 15 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 45.89534 mA. 50 °C allocation. Excludes faults and startup.
+
+### P254-B
+
+How quickly will two clocks agree after one takes a quarter-cycle knock? Patch A and B to separate clocks and CV to a meter. Start RATE 2 Hz, SPREAD zero, DRAG zero and LINK six. Pulse TAP once. Choose ODD at zero LINK with SPLIT half a hertz. Push coupling while keeping the clock rate within reach.
+
+Choose Compact at 8 HP. It saves 3 HP. Keep LINK with RATE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put LINK with RATE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P254-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P254-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P254-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P254-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P254-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P254-B-Play-plugged.svg) · [Cutouts](/prototype-data/P254-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P254-B-Play-print.svg)
+
+Preferred front · Compact. 170 proposed fitted parts. [Expanded CSV](/prototype-data/P254-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P254-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iTAP Advance node zero by a quarter · iRST Align all phases · kRATE Set natural frequency · sLINK Couple neighbours · kDRAG Set coupling smoothing · kSPREAD Detune nodes · oA Node zero wrap · oB Node two wrap · oCV Coherence · tODD Choose B source · kSPLIT Separate odd nodes
+- **Condition controls and convert active signals** · Reserve for drifting pairs because odd nodes run faster.
+
+[Compare P254-B with the other versions](/docs/prototype/p254/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Reserve for drifting pairs because odd nodes run faster.
+
+**Risk** · Changing the tap generates a wrap.
+
+**Cable path** · Patch top to bottom at left. TAP → RST → A → B → CV. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, push coupling while keeping the clock rate within reach. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P254-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, LINK, DRAG, SPREAD, SPLIT<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAPQ, RSTQ, ODD<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>A, B, CV<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 A, GP17 B<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP18 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.RATE | path.RATE | RATE | buffered analog |
+| hands.LINK | path.LINK | LINK | buffered analog |
+| hands.DRAG | path.DRAG | DRAG | buffered analog |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered analog |
+| hands.SPLIT | path.SPLIT | SPLIT | buffered analog |
+| hands.TAPQ | clock.TAPQ | TAPQ | 3V2 contact or event |
+| hands.RSTQ | clock.RSTQ | RSTQ | 3V2 contact or event |
+| hands.ODD | clock.ODD | ODD | 3V2 contact or event |
+| path.A | send.A | A | conditioned output |
+| path.B | send.B | B | conditioned output |
+| path.CV | send.CV | CV | conditioned output |
+| clock.GP16 A | path.GP16 A | GP16 A | 3V2 GPIO |
+| clock.GP17 B | path.GP17 B | GP17 B | 3V2 GPIO |
+| clock.GP18 CV | path.GP18 CV | GP18 CV | 3V2 PWM |
+
+#### P254-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send A** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Logic high.
+- **DC send B** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP18 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **Direct scan** · 20 × 5 = 100 µs. GP40 upward, discard and retain at fixed address for each of RATE, LINK, DRAG, SPREAD, SPLIT
+- **Logic inputs** · One GPIO per collector or switch = 3 pins. GP6 TAPQ, GP7 RSTQ, GP8 ODD
+- **Scheduling screen** · 12000 + 4 × (16 × 12 + 1300) = 17968 cycles/block. Against 40960 gross. four forward and conjugate products × 220 plus 420 for poles and wrap arbitration. event timestamp and GPIO holds. Slice at most 1300 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 4 = 12 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.182 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 7 + 2.182 + 2.31 + 1.2 + 30.4757 + 7 = 50.16766 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 7 + 8 = 15 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 45.83234 mA. 50 °C allocation. Excludes faults and startup.

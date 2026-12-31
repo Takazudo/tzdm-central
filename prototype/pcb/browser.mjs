@@ -25,7 +25,7 @@ for (const name of ["viewer.css","mount.js","LICENSE.zfb.txt"]) {
 assert.equal(options.length, 510);
 const first = options.filter(o=>o.artifact && !o.tiles), tiled = options.filter(o=>o.tiles);
 assert.deepEqual([first.length, tiled.length], [3, 90]);
-assert.deepEqual(options.map(o=>o.key), versions.map(o=>o.key));
+assert.deepEqual(options.map(o=>o.key), versions.slice(0,510).map(o=>o.key));
 for (const entry of options.filter(r=>r.artifact)) {
   const {frame,snapshot,sha256,revision} = entry.artifact;
   assert.equal(frame, prefix + hash(read(frame+"index.html")) + "/");
@@ -134,8 +134,14 @@ async function suite(browser) {
   await page.locator('[data-pcb="P001-A"]').filter({hasText:"Partial PCB"}).waitFor();
   const cards = await page.locator(".pt-option [data-pcb]").evaluateAll(nodes =>
     nodes.map(n=>[n.dataset.pcb,n.textContent, n.closest(".pt-option").querySelector("a").href]));
-  assert.equal(cards.length,510);
+  assert.equal(cards.length,780);
   for (const [i,[key,text,href]] of cards.entries()) {
+    if (i >= 510) {
+      assert.equal(key,versions[i].key);
+      assert.equal(text,"PCB · No evidence");
+      assert.equal(new URL(href).pathname,versions[i].path);
+      continue;
+    }
     const row=options[i];
     assert.equal(key,row.key);
     assert.equal(text,row.artifact ? "Partial PCB · "+row.modeled+" of "+row.fitted+" parts" : "PCB · Awaiting review");
@@ -143,7 +149,12 @@ async function suite(browser) {
     assert.equal(new URL(href).pathname,versions[i].path);
   }
   assert.deepEqual(requests,[prefix+"index.json"]);
-  console.log("510 options, initial PCB transfer",index.length,"uncompressed bytes");
+  for (const key of ["P171-A","P201-Core","P231-B","P260-B"]) {
+    await page.goto(route(key));
+    await page.locator(".pt-pcb").filter({hasText:"PCB · No evidence"}).waitFor();
+    assert.equal(await page.locator(".pt-pcb :is(iframe,a,button)").count(),0);
+  }
+  console.log("510 covered options, 270 without evidence, initial PCB transfer",index.length,"uncompressed bytes");
   for (const key of ["P121-A","P130-B","P131-Core","P139-A","P140-B"]) {
     await page.goto(route(key));
     await page.locator(".pt-pcb strong").filter({hasText:key+" · PCB · Awaiting review"}).waitFor();

@@ -1,4 +1,5 @@
 """Compile validated proposals into small search records and per-version assets."""
+from prototype.site.drawings import drawing
 from concurrent.futures import ProcessPoolExecutor
 from collections import Counter, defaultdict
 from html import escape
@@ -84,7 +85,7 @@ def project(entry, circuit, design, destination):
     circuit.pop("analysis")
     circuit["diagram"].pop("drawing")
     comparison = owned(ddir, design.pop("comparison"))
-    quantizer = entry["design_group"] in QUANTIZERS
+    quantizer = entry["design_group"] in QUANTIZERS or key >= "P171"
     notes = quantizer_notes(comparison, design, circuit["patch"]) if quantizer else guide(comparison)
     recommendation = next((p.removeprefix("Curation. ") for p in notes if p.startswith("Curation. ")),
                           notes[0] if notes else design["selection_reason"])
@@ -102,7 +103,7 @@ def project(entry, circuit, design, destination):
         panels[name] = {k: layout[k] for k in ("hp", "width_mm", "height_mm")}
         for view in VIEWS:
             path = owned(ddir, layout.pop(view))
-            shutil.copyfile(path, destination / f"{key}-{name}-{view}.svg")
+            (destination / f"{key}-{name}-{view}.svg").write_bytes(drawing(key, path.read_bytes()))
             if view == "plugged":
                 warning = ElementTree.parse(path).find(".//*[@id='cable-warning']")
                 require(warning is not None, f"{key}: missing cable diagnostics")
@@ -189,7 +190,7 @@ def compile_site(doc, *, pilots=False):
         for rows in pool.map(compile_group, groups, [assets] * len(groups)):
             for row in rows:
                 studies[row["key"][:4]].append(row)
-    require(len(studies) == (10 if pilots else 170), "incomplete collection")
+    require(len(studies) == (10 if pilots else 260), "incomplete collection")
     links, index, dictionary = [], [], {}
     for study, versions in studies.items():
         first = versions[0]

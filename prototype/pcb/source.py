@@ -5,11 +5,12 @@ from hashlib import sha256
 from pathlib import Path
 
 from prototype.curation.check import collect, VIEWS
-from prototype.shared.contract import catalog, decode, digest, require, unique, LOCK
+from prototype.shared.contract import catalog, decode, digest, require, unique, PREFIXES
 from prototype.shared.groups import owned
 from prototype.shared.designs import index_entry
 
 ROOT = Path(__file__).resolve().parents[1]
+REGISTER = PREFIXES[1][2]
 P001 = {"P001-Core": 172, "P001-A": 188, "P001-B": 196}
 TILED = [f"P{n}-{v}" for n in range(141, 171) for v in ("Core", "A", "B")]
 # C01/engineering.md, output bank. Pin order is our passive convention.
@@ -93,10 +94,13 @@ def tiles(key, entry, needs, lines):
 
 def inventory():
     names, identities = catalog()
-    require(LOCK == "3c0efae1ee552aff8ea634a2a980e4f740ad76315eee9cef9c5ead977c47618b", "register")
+    require(REGISTER == "3c0efae1ee552aff8ea634a2a980e4f740ad76315eee9cef9c5ead977c47618b", "register")
     files, routes, entries, candidates, tiled = set(), set(), [], {}, {}
     for choice, circuit, design in collect():
         key = choice["key"]
+        # The reviewed PCB manifest ends at P170. The rest have no board evidence.
+        if key >= "P171":
+            continue
         identity = identities[key]
         group = f"{1 + (int(key[1:4]) - 1) // 5:02}"
         require(identity["circuit_group"] == "C" + group and identity["design_group"] == "D" + group,
@@ -121,7 +125,7 @@ def inventory():
             excluded = Counter(n["kind"] for i, n in needs.items() if i not in included)
             candidates[key] = dict(**entries[-1], parts=parts, excluded=dict(sorted(excluded.items())),
                                    engineering=sha(owned(folder, "engineering.md").read_bytes()))
-    require([r["key"] for r in entries] == list(identities) and len(files) == 4080 and len(routes) == 170
+    require([r["key"] for r in entries] == list(identities)[:510] and len(files) == 4080 and len(routes) == 170
             and candidates.keys() == P001.keys() and list(tiled) == TILED, "collection coverage")
     return entries, candidates, tiled
 

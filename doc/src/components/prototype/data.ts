@@ -21,6 +21,32 @@ export interface Version {
   hold: string;
 }
 export type Index = { versions: Version[]; terms: string[] };
+type SearchWire = { v: number; terms: string[]; versions: (Omit<Version, "parts"> & {
+  parts: (number | [number, number])[];
+})[] };
+
+export function searchIndex(wire: Index | SearchWire): Index {
+  if (!("v" in wire)) return wire;
+  if (wire.v !== 2 || wire.versions.length !== 780) throw Error("Unknown search format");
+  const versions: Version[] = [];
+  const { terms } = wire;
+  for (const [i, row] of wire.versions.entries()) {
+    const key = "P" + String(1 + Math.floor(i / 3)).padStart(3, "0") + "-" + ["Core", "A", "B"][i % 3];
+    if (key !== row.key) throw Error("Unexpected search key");
+    const core = i % 3 ? versions[i - i % 3].parts : [];
+    const parts: number[] = [];
+    for (const run of row.parts) {
+      const [start, length] = Array.isArray(run) ? run : [run, 1];
+      if (!Number.isInteger(start) || !Number.isInteger(length) || start < 0 || length < 1 ||
+          start + length > core.length + terms.length || parts.length + length > terms.length)
+        throw Error("Invalid term range");
+      for (let j = start; j < start + length; j++) parts.push(j < core.length ? core[j] : j - core.length);
+    }
+    versions.push({ ...row, parts });
+  }
+  return { versions, terms };
+}
+
 type Gap = { field: string; consequence: string; resolve: string };
 export interface Line {
   id: string;

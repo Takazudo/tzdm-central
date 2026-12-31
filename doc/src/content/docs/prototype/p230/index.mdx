@@ -1,0 +1,343 @@
+---
+title: "P230 · Return Ticket"
+description: "Can I let an external effect answer in the next bar while returning to fresh dry sound? Feed IN, patch SEND through an external processor at unity to RET, clock TAKE at 150 BPM. DELAY zero, FADE 80 ms. Compare OUT through two bars. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P095 · Afterimage Reverb](/docs/prototype/p095/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P230-Core
+
+Can I let an external effect answer in the next bar while returning to fresh dry sound? Feed IN, patch SEND through an external processor at unity to RET, clock TAKE at 150 BPM. DELAY zero, FADE 80 ms. Compare OUT through two bars. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Watch the return lead while sweeping FADE from the delay grip toward dry. Trace the cable path first. Try FADE with DELAY, FADE with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kDELAY / sFADE · 0.25 / 0.1.
+
+Choose Compact at 8 HP. It saves 3 HP. Sweep FADE beside RET, above the send hand. Reach down the right column from DELAY to MIX. Play changes the grip sequence. Sweep FADE between DELAY at upper left and MIX at lower right. Patch the return below both.
+
+[Compact · 8 HP](/prototype-data/P230-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P230-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P230-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P230-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P230-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P230-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P230-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P230-Core-Play-print.svg)
+
+Preferred front · Compact. 187 proposed fitted parts. [Expanded CSV](/prototype-data/P230-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P230-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · INbus → ADC L → dry ──────────→ timed insert MIX → OUT DAC R → driver ·               ↳ ×.25 → SEND DAC L → driver · RETbus → ADC R → capture guard → 4 beats → release ×limit ↗ · Detector / event → TAKEQ · GP40 onward → DELAY, FADE, MIX → smoothed commands · No separate control output · Engine → Feed SEND from IN only at .25 before MIX. Capture qualified RET during four quarter intervals with OUT dry. In the next bar fade the insert toward a held return at .25 and back to live dry. Inhibit capture throughout release. Silence at capture end, a bad clock or overload cancels release.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert the live signal and scan controls** · Feed SEND from IN only at .25 before MIX. Capture qualified RET during four quarter intervals with OUT dry. In the next bar fade the insert toward a held return at .25 and back to live dry. Inhibit capture throughout release. Silence at capture end, a bad clock or overload cancels release.
+
+[Compare P230-Core with the other versions](/docs/prototype/p230/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · P095 stores ambience. P226 edits a loop. This alternates capture and release of an external return with no internal return-to-send path.
+
+**Risk** · An external positive loop can accumulate across bars.
+
+**Cable path** · Patch top to bottom at left. RET → IN → SEND → OUT → TAKE. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · Reject if either hand grazes a lead, masks the end scale or moves MIX unintentionally. Reject recapture during release, a send dependent on RET, a stale playback after disconnected capture or a release outside the next bar.
+
+#### P230-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbus, RETbus, DELAY, FADE, MIX<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAKEQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEND, OUT<small>audio or recovered CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbus | path.INbus | INbus | buffered analog |
+| hands.RETbus | path.RETbus | RETbus | buffered analog |
+| hands.DELAY | path.DELAY | DELAY | buffered analog |
+| hands.FADE | path.FADE | FADE | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.TAKEQ | clock.TAKEQ | TAKEQ | 3V2 contact or event |
+| path.SEND | send.SEND | SEND | audio or recovered CV |
+| path.OUT | send.OUT | OUT | audio or recovered CV |
+
+#### P230-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 3 = 5 pins. GPIO40 onward in order DELAY, FADE, MIX. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 TAKEQ
+- **History allocation** · 145000 × 2 = 290000 bytes. Signed 16-bit stores including retap guards.
+- **Free SRAM** · 520 × 1024 − 160 × 1024 − 290000 = 78640 bytes. Reserve hot code, queues, tables, DMA and stacks even during overlap.
+- **Frame scheduling reserve** · 120000000 / 46875 − 480 − 1480 = 600 cycles. Worst active target 1480 with both readers or transitions, plus 480 service and scan. Measure contention.
+- **Reference load** · 1.30 + .63 + .40 bias + .063 per pot + 1.3 per signed = 2.456 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.456 + 2.31 + 1.2 + 52.7544 + 7 = 71.72042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 + signed load = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.27958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P230-A
+
+Can I let an external effect answer in the next bar while returning to fresh dry sound? Feed IN, patch SEND through an external processor at unity to RET, clock TAKE at 150 BPM. DELAY zero, FADE 80 ms. Compare OUT through two bars. Pulse SWAP before the next downbeat and monitor GATE. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Watch the return lead while sweeping FADE from the delay grip toward dry. Trace the cable path first. Try FADE with DELAY, FADE with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kDELAY / sFADE · 0.25 / 0.1.
+
+Choose Compact at 8 HP. It saves 7 HP. Sweep FADE beside RET, above the send hand. Reach down the right column from DELAY to MIX. Play changes the grip sequence. Sweep FADE between DELAY at upper left and MIX at lower right. Patch the return below both.
+
+[Compact · 8 HP](/prototype-data/P230-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P230-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P230-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P230-A-Compact-print.svg)
+
+[Play · 15 HP](/prototype-data/P230-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P230-A-Play-plugged.svg) · [Cutouts](/prototype-data/P230-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P230-A-Play-print.svg)
+
+Preferred front · Compact. 206 proposed fitted parts. [Expanded CSV](/prototype-data/P230-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P230-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · INbus → ADC L → dry ──────────→ timed insert MIX → OUT DAC R → driver ·               ↳ ×.25 → SEND DAC L → driver · RETbus → ADC R → capture guard → 4 beats → release ×limit ↗ · Detector / event → TAKEQ, SWAPQ · GP40 onward → DELAY, FADE, MIX → smoothed commands · GP10 → two poles → GATE before MIX · Engine → Feed SEND from IN only at .25 before MIX. Capture qualified RET during four quarter intervals with OUT dry. In the next bar fade the insert toward a held return at .25 and back to live dry. Inhibit capture throughout release. Silence at capture end, a bad clock or overload cancels release. SWAP queues the second half of the held bar first. GATE marks the active release window before MIX.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert the live signal and scan controls** · Feed SEND from IN only at .25 before MIX. Capture qualified RET during four quarter intervals with OUT dry. In the next bar fade the insert toward a held return at .25 and back to live dry. Inhibit capture throughout release. Silence at capture end, a bad clock or overload cancels release. SWAP queues the second half of the held bar first. GATE marks the active release window before MIX.
+
+[Compare P230-A with the other versions](/docs/prototype/p230/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · The gate reveals which return belongs to the next downbeat.
+
+**Risk** · An external positive loop can accumulate across bars.
+
+**Cable path** · Patch top to bottom at left. SWAP → IN → RET → SEND → OUT → GATE → TAKE. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · Reject if either hand grazes a lead, masks the end scale or moves MIX unintentionally. Reject recapture during release, a send dependent on RET, a stale playback after disconnected capture or a release outside the next bar. Reject a change during the current read, a missed seam fade or GATE on an aborted bar.
+
+#### P230-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbus, RETbus, DELAY, FADE, MIX<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAKEQ, SWAPQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEND, OUT, GATE<small>audio or recovered CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP10 GATE<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbus | path.INbus | INbus | buffered analog |
+| hands.RETbus | path.RETbus | RETbus | buffered analog |
+| hands.DELAY | path.DELAY | DELAY | buffered analog |
+| hands.FADE | path.FADE | FADE | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.TAKEQ | clock.TAKEQ | TAKEQ | 3V2 contact or event |
+| hands.SWAPQ | clock.SWAPQ | SWAPQ | 3V2 contact or event |
+| path.SEND | send.SEND | SEND | audio or recovered CV |
+| path.OUT | send.OUT | OUT | audio or recovered CV |
+| path.GATE | send.GATE | GATE | audio or recovered CV |
+| clock.GP10 GATE | path.GP10 GATE | GP10 GATE | 3V2 PWM |
+
+#### P230-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 3 = 5 pins. GPIO40 onward in order DELAY, FADE, MIX. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 2 pins. GP6 TAKEQ, GP7 SWAPQ
+- **History allocation** · 145000 × 2 = 290000 bytes. Signed 16-bit stores including retap guards.
+- **Free SRAM** · 520 × 1024 − 160 × 1024 − 290000 = 78640 bytes. Reserve hot code, queues, tables, DMA and stacks even during overlap.
+- **Frame scheduling reserve** · 120000000 / 46875 − 480 − 1480 = 600 cycles. Worst active target 1480 with both readers or transitions, plus 480 service and scan. Measure contention.
+- **Reference load** · 1.30 + .63 + .40 bias + .063 per pot + 1.3 per signed = 2.456 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 7 + 2.456 + 2.31 + 1.2 + 52.7544 + 7 = 72.72042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 7 + 8 + signed load = 15.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 23.27958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P230-B
+
+Can I let an external effect answer in the next bar while returning to fresh dry sound? Feed IN, patch SEND through an external processor at unity to RET, clock TAKE at 150 BPM. DELAY zero, FADE 80 ms. Compare OUT through two bars. Select TRAIL and lower LIMIT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Watch the return lead while sweeping FADE from the delay grip toward dry. Trace the cable path first. Try FADE with DELAY, FADE with TRAIL, FADE with MIX, LIMIT with FADE. Release the grip to read the marks. Closest simultaneous clearance in mm is kDELAY / sFADE · 0.25 / 0.1.
+
+Choose Compact at 8 HP. It saves 3 HP. Run a finger up FADE beside the cable column. Pinch DELAY then TRAIL on the right and descend to MIX. Play changes the grip sequence. Straddle FADE with DELAY and TRAIL. Ride the stroke with a thumb and reach right for MIX above the leads.
+
+[Compact · 8 HP](/prototype-data/P230-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P230-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P230-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P230-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P230-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P230-B-Play-plugged.svg) · [Cutouts](/prototype-data/P230-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P230-B-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P230-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P230-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · INbus → ADC L → dry ──────────→ timed insert MIX → OUT DAC R → driver ·               ↳ ×.25 → SEND DAC L → driver · RETbus → ADC R → capture guard → 4 beats → release ×limit ↗ · Detector / event → TAKEQ, TRAIL · GP40 onward → DELAY, FADE, MIX, LIMIT → smoothed commands · No separate control output · Engine → Feed SEND from IN only at .25 before MIX. Capture qualified RET during four quarter intervals with OUT dry. In the next bar fade the insert toward a held return at .25 and back to live dry. Inhibit capture throughout release. Silence at capture end, a bad clock or overload cancels release. TRAIL reserves a longer fade at the end of the same bar. LIMIT lowers the return multiplier before blending.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert the live signal and scan controls** · Feed SEND from IN only at .25 before MIX. Capture qualified RET during four quarter intervals with OUT dry. In the next bar fade the insert toward a held return at .25 and back to live dry. Inhibit capture throughout release. Silence at capture end, a bad clock or overload cancels release. TRAIL reserves a longer fade at the end of the same bar. LIMIT lowers the return multiplier before blending.
+
+[Compare P230-B with the other versions](/docs/prototype/p230/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Test whether limiting a trailing return dulls its attack.
+
+**Risk** · An external positive loop can accumulate across bars.
+
+**Cable path** · Patch top to bottom at left. RET → IN → SEND → OUT → TAKE. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · Reject if either hand grazes a lead, masks the end scale or moves MIX unintentionally. Reject recapture during release, a send dependent on RET, a stale playback after disconnected capture or a release outside the next bar. Reject a tail crossing into capture or a multiplier beyond LIMIT.
+
+#### P230-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbus, RETbus, DELAY, FADE, MIX, LIMIT<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TAKEQ, TRAIL<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>SEND, OUT<small>audio or recovered CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbus | path.INbus | INbus | buffered analog |
+| hands.RETbus | path.RETbus | RETbus | buffered analog |
+| hands.DELAY | path.DELAY | DELAY | buffered analog |
+| hands.FADE | path.FADE | FADE | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.LIMIT | path.LIMIT | LIMIT | buffered analog |
+| hands.TAKEQ | clock.TAKEQ | TAKEQ | 3V2 contact or event |
+| hands.TRAIL | clock.TRAIL | TRAIL | 3V2 contact or event |
+| path.SEND | send.SEND | SEND | audio or recovered CV |
+| path.OUT | send.OUT | OUT | audio or recovered CV |
+
+#### P230-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 4 = 4 pins. GPIO40 onward in order DELAY, FADE, MIX, LIMIT. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 2 pins. GP6 TAKEQ, GP7 TRAIL
+- **History allocation** · 145000 × 2 = 290000 bytes. Signed 16-bit stores including retap guards.
+- **Free SRAM** · 520 × 1024 − 160 × 1024 − 290000 = 78640 bytes. Reserve hot code, queues, tables, DMA and stacks even during overlap.
+- **Frame scheduling reserve** · 120000000 / 46875 − 480 − 1480 = 600 cycles. Worst active target 1480 with both readers or transitions, plus 480 service and scan. Measure contention.
+- **Reference load** · 1.30 + .63 + .40 bias + .063 per pot + 1.3 per signed = 2.519 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.519 + 2.31 + 1.2 + 52.7544 + 7 = 71.78342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 + signed load = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.21658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

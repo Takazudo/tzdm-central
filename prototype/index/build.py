@@ -16,7 +16,7 @@ from prototype.shared.contract import catalog, decode, require
 from prototype.shared.designs import index_entry
 from prototype.shared.groups import owned
 from prototype.site.compiler import SOURCE, VIEWS, project, write_json
-from . import pages, fronts
+from . import pages, fronts, packing
 from .procedures import PROCEDURES
 
 DOCS = SOURCE.parent / "doc/src/content/docs"
@@ -37,7 +37,7 @@ def check_downloads(target, keys):
         allowed.update((key + ".json", key + ".csv"))
         allowed.update(f"{key}-{layout}-{view}.svg" for layout in ("Compact", "Play") for view in VIEWS)
     require({p.name for p in target.iterdir()} == allowed | {"fronts.json"}, "unexpected or missing downloads")
-    require(len(allowed) == 5105, "download count")
+    require(len(allowed) == 7805, "download count")
     hashes = []
     total = largest = 0
     for name in sorted(allowed):
@@ -106,9 +106,9 @@ def render(target):
         row["parts"] = [terms.setdefault(t, len(terms)) for t in row["parts"]]
         studies[key[:4]].append((row, choice, pages.engineering(circuit, choice)))
 
-    require(list(versions) == list(identities) and len(versions) == 510 and len(studies) == 170
-            and len({r["family"] for r in versions.values()}) == 27, "collection coverage")
-    require((controls, lines, fitted) == (5917, 78293, 102259), "proposal ledger changed")
+    require(list(versions) == list(identities) and len(versions) == 780 and len(studies) == 260
+            and len({r["family"] for r in versions.values()}) == 45, "collection coverage")
+    require((controls, lines, fitted) == (8185, 118240, 151926), "proposal ledger changed")
     sets = decode(owned(SOURCE / "curation", "sets.json").read_text())
     validate_sets(list(decisions.values()), sets)
     for group in sets:
@@ -126,8 +126,8 @@ def render(target):
     for study, group in studies.items():
         # static_version consumes the diagram blocks before serializing the small search index.
         content["prototype/" + study.lower()] = pages.detail(group, names)
-    write_json(target / "fronts.json", fronts.pack(panels))
-    write_json(target / "index.json", dict(versions=list(versions.values()), terms=list(terms)))
+    write_json(target / "fronts.json", packing.fronts(panels))
+    write_json(target / "index.json", packing.search(list(versions.values()), list(terms)))
     return content, check_downloads(target, versions)
 
 

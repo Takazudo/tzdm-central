@@ -1,0 +1,347 @@
+---
+title: "P234 · Missing Root"
+description: "Does the bass disappear at the right moment when the third harmonic drops out? Send 440, 660 and 880 Hz to IN. Hold GATE high, RANGE 110 Hz, VOTE three and SLEW 20 ms. Compare TONE to CV through a calibrated oscillator. Drop the 660 Hz component while leaving the gate high."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P036 · Harmonic Extractor](/docs/prototype/p036/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P234-Core
+
+Does the bass disappear at the right moment when the third harmonic drops out? Send 440, 660 and 880 Hz to IN. Hold GATE high, RANGE 110 Hz, VOTE three and SLEW 20 ms. Compare TONE to CV through a calibrated oscillator. Drop the 660 Hz component while leaving the gate high. Move the search floor and support threshold together during a dropout.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep VOTE with RANGE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put VOTE with RANGE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P234-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P234-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P234-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P234-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P234-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P234-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P234-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P234-Core-Play-print.svg)
+
+Preferred front · Compact. 180 proposed fitted parts. [Expanded CSV](/prototype-data/P234-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P234-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iIN Analysis audio · iGATE Enable root on high · kRANGE Raise lower search bound · sVOTE Set support requirement · kSLEW Glide accepted pitch · oTONE Resynthesized voice · oCV Calibrated root
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Prefer for bass reinforcement because the octave test can withhold a wrong note.
+
+[Compare P234-Core with the other versions](/docs/prototype/p234/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Prefer for bass reinforcement because the octave test can withhold a wrong note.
+
+**Risk** · An even subset forces a confident octave.
+
+**Cable path** · Patch top to bottom at left. GATE → IN → TONE → CV. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, move the search floor and support threshold together during a dropout. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P234-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, RANGE, VOTE, SLEW<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TONE, CV<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.RANGE | path.RANGE | RANGE | buffered analog |
+| hands.VOTE | path.VOTE | VOTE | buffered analog |
+| hands.SLEW | path.SLEW | SLEW | buffered analog |
+| hands.GATEQ | clock.GATEQ | GATEQ | 3V2 contact or event |
+| path.TONE | send.TONE | TONE | conditioned output |
+| path.CV | send.CV | CV | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+
+#### P234-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.48053 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **Direct scan** · 20 × 3 = 60 µs. GP40 upward, discard and retain at fixed address for each of RANGE, VOTE, SLEW
+- **Logic inputs** · One GPIO per collector or switch = 1 pins. GP6 GATEQ
+- **Scheduling screen** · 12000 + 4 × (16 × 90 + 2829) = 29076 cycles/block. Against 40960 gross. 24,576 butterflies × 12 plus 48 × 8 × 32 vote operations and ≤54,800 for peak search and window. two phase ramps × 30 plus 30 for CV and gates. Slice at most 2829 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (4096 + 2 × 2048)/46875 = 174.76267 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 96 + 56 = 152 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.056 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.056 + 2.31 + 1.2 + 52.7544 + 7 = 71.32042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.67958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P234-A
+
+Does the bass disappear at the right moment when the third harmonic drops out? Send 440, 660 and 880 Hz to IN. Hold GATE high, RANGE 110 Hz, VOTE three and SLEW 20 ms. Compare TONE to CV through a calibrated oscillator. Use HOLD across the dropout and take LOCK to a switch. Move the search floor and support threshold together during a dropout.
+
+Choose Compact at 9 HP. It saves 4 HP. Keep VOTE with RANGE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put VOTE with RANGE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 9 HP](/prototype-data/P234-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P234-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P234-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P234-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P234-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P234-A-Play-plugged.svg) · [Cutouts](/prototype-data/P234-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P234-A-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P234-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P234-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iIN Analysis audio · iGATE Enable root on high · kRANGE Raise lower search bound · sVOTE Set support requirement · kSLEW Glide accepted pitch · oTONE Resynthesized voice · oCV Calibrated root · iHOLD Retain last valid pair · oLOCK Indicate unique active root
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Choose for held bass because an operator can bridge weak evidence.
+
+[Compare P234-A with the other versions](/docs/prototype/p234/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Choose for held bass because an operator can bridge weak evidence.
+
+**Risk** · A held note defeats gate mute.
+
+**Cable path** · Patch top to bottom at left. IN → GATE → HOLD → TONE → CV → LOCK. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, move the search floor and support threshold together during a dropout. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P234-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, RANGE, VOTE, SLEW<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, HOLDQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TONE, CV, LOCK<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP17 LOCK<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.RANGE | path.RANGE | RANGE | buffered analog |
+| hands.VOTE | path.VOTE | VOTE | buffered analog |
+| hands.SLEW | path.SLEW | SLEW | buffered analog |
+| hands.GATEQ | clock.GATEQ | GATEQ | 3V2 contact or event |
+| hands.HOLDQ | clock.HOLDQ | HOLDQ | 3V2 contact or event |
+| path.TONE | send.TONE | TONE | conditioned output |
+| path.CV | send.CV | CV | conditioned output |
+| path.LOCK | send.LOCK | LOCK | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+| clock.GP17 LOCK | path.GP17 LOCK | GP17 LOCK | 3V2 GPIO |
+
+#### P234-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.48053 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send LOCK** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 3 = 60 µs. GP40 upward, discard and retain at fixed address for each of RANGE, VOTE, SLEW
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 GATEQ, GP7 HOLDQ
+- **Scheduling screen** · 12000 + 4 × (16 × 90 + 2829) = 29076 cycles/block. Against 40960 gross. 24,576 butterflies × 12 plus 48 × 8 × 32 vote operations and ≤54,800 for peak search and window. two phase ramps × 30 plus 30 for CV and gates. Slice at most 2829 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (4096 + 2 × 2048)/46875 = 174.76267 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 96 + 56 = 152 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.056 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 7 + 2.056 + 2.31 + 1.2 + 52.7544 + 7 = 72.32042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 7 + 8 = 15.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 23.67958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P234-B
+
+Does the bass disappear at the right moment when the third harmonic drops out? Send 440, 660 and 880 Hz to IN. Hold GATE high, RANGE 110 Hz, VOTE three and SLEW 20 ms. Compare TONE to CV through a calibrated oscillator. At VOTE two raise BIAS above half with OCT UP. Move the search floor and support threshold together during a dropout.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep VOTE with RANGE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put VOTE with RANGE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P234-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P234-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P234-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P234-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P234-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P234-B-Play-plugged.svg) · [Cutouts](/prototype-data/P234-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P234-B-Play-print.svg)
+
+Preferred front · Compact. 188 proposed fitted parts. [Expanded CSV](/prototype-data/P234-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P234-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iIN Analysis audio · iGATE Enable root on high · kRANGE Raise lower search bound · sVOTE Set support requirement · kSLEW Glide accepted pitch · oTONE Resynthesized voice · oCV Calibrated root · tOCT Transpose after inference · kBIAS Prefer lower candidate in audition
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Limit to deliberate audition because a guessed octave can disagree with the source.
+
+[Compare P234-B with the other versions](/docs/prototype/p234/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Limit to deliberate audition because a guessed octave can disagree with the source.
+
+**Risk** · Bias alters a clear three-part vote.
+
+**Cable path** · Patch top to bottom at left. GATE → IN → TONE → CV. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, move the search floor and support threshold together during a dropout. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P234-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, RANGE, VOTE, SLEW, BIAS<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, OCT<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>TONE, CV<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.RANGE | path.RANGE | RANGE | buffered analog |
+| hands.VOTE | path.VOTE | VOTE | buffered analog |
+| hands.SLEW | path.SLEW | SLEW | buffered analog |
+| hands.BIAS | path.BIAS | BIAS | buffered analog |
+| hands.GATEQ | clock.GATEQ | GATEQ | 3V2 contact or event |
+| hands.OCT | clock.OCT | OCT | 3V2 contact or event |
+| path.TONE | send.TONE | TONE | conditioned output |
+| path.CV | send.CV | CV | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+
+#### P234-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.48053 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **Direct scan** · 20 × 4 = 80 µs. GP40 upward, discard and retain at fixed address for each of RANGE, VOTE, SLEW, BIAS
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 GATEQ, GP7 OCT
+- **Scheduling screen** · 12000 + 4 × (16 × 90 + 2829) = 29076 cycles/block. Against 40960 gross. 24,576 butterflies × 12 plus 48 × 8 × 32 vote operations and ≤54,800 for peak search and window. two phase ramps × 30 plus 30 for CV and gates. Slice at most 2829 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (4096 + 2 × 2048)/46875 = 174.76267 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 96 + 56 = 152 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

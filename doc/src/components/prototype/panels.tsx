@@ -17,16 +17,47 @@ type Proposal = {
 };
 type Card = { row: Proposal; front: Front; id: string; focused: boolean; live: Signal<number[]> };
 const limit = 20;
-const studies = 170;
+const studies = 260;
 const versions = ["Core", "A", "B"];
 type Packed = Omit<Proposal, "controls"> & { controls: Record<string, [number, string, boolean]> };
 // fronts.json lists each part profile once and refers to it by position.
-function unpack({ profiles, proposals }: { profiles: Profile[]; proposals: Packed[] }): Proposal[] {
+function legacy({ profiles, proposals }: { profiles: Profile[]; proposals: Packed[] }): Proposal[] {
   return proposals.map(row => ({ ...row, controls: Object.fromEntries(
     Object.entries(row.controls).map(([ref, [profile, name, centred]]) => {
       if (!Object.hasOwn(profiles, profile)) throw Error("Unknown profile");
       return [ref, [profiles[profile], name, centred]];
     })) }));
+}
+type CompactFront = [Layout, number, [number, number][]];
+type CompactWire = {
+  v: number;
+  profiles: Profile[];
+  labels: [string, number, string, boolean][];
+  positions: [number, number, number][];
+  sizes: [number, number, number, number[][]][];
+  proposals: [string, string, string, Layout, number[], CompactFront[]][];
+};
+function at<T>(table: T[], index: number): T {
+  if (!Number.isInteger(index) || !Object.hasOwn(table, index)) throw Error("Unknown front reference");
+  return table[index];
+}
+function unpack(wire: CompactWire | Parameters<typeof legacy>[0]): Proposal[] {
+  if (!("v" in wire)) return legacy(wire);
+  if (wire.v !== 2) throw Error("Unknown front format");
+  return wire.proposals.map(([key, name, family, selected, ids, pair]) => {
+    const labels = ids.map(i => at(wire.labels, i));
+    const controls: Proposal["controls"] = {};
+    for (const [ref, profile, label, centre] of labels) {
+      if (Object.hasOwn(controls, ref)) throw Error("Duplicate control");
+      controls[ref] = [at(wire.profiles, profile), label, centre];
+    }
+    const layouts = pair.map(([layout, size, points]): Front => {
+      const [hp, w, h, screws] = at(wire.sizes, size);
+      return { layout, hp, w, h, screws, points: points.map(([i, p]) =>
+        [at(labels, i)[0], ...at(wire.positions, p)]) };
+    });
+    return { key, name, family, selected, controls, layouts };
+  });
 }
 function validate(rows: Proposal[]) {
   if (!Array.isArray(rows) || rows.length !== studies * versions.length) throw Error("Incomplete collection");

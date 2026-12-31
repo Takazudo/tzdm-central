@@ -7,6 +7,8 @@ from itertools import groupby
 from pathlib import Path
 from xml.etree import ElementTree
 
+from prototype.index.packing import expand
+from prototype.site.drawings import drawing as encode_drawing, restore
 from prototype.shared.contract import catalog, decode, require
 from prototype.shared.groups import owned, records
 
@@ -53,7 +55,7 @@ def advice(path, fallback):
     paragraphs = intro.strip().split("\n\n")[2:]
     if path.parents[1].name in ("D27", "D28"):
         return next(p.strip() for p in paragraphs if p.startswith("Choose "))
-    if "D29" <= path.parents[1].name <= "D34":
+    if "D29" <= path.parents[1].name <= "D52":
         return fallback
     for paragraph in paragraphs:
         if paragraph.startswith("**Curation.** "):
@@ -66,7 +68,7 @@ def check_outputs(dist: Path, keys):
     selected = set(policy["sourceIds"])
     linkable = set(policy["linkableSourceIds"])
     data = dist / "prototype-data"
-    index = decode((data / "index.json").read_text())
+    index = expand(decode((data / "index.json").read_text()))
     rows = index["versions"]
     require([r["key"] for r in rows] == keys, "incorrect version sequence")
     counts = Counter()
@@ -115,7 +117,8 @@ def check_outputs(dist: Path, keys):
                 file = data / f"{key}-{name}-{view}.svg"
                 require(f"/prototype-data/{file.name}" in page, f"{key}: missing static front")
                 drawing = file.read_bytes()
-                require(drawing == owned(directory, layout[view]).read_bytes(), f"{file.name}: changed drawing")
+                original = owned(directory, layout[view]).read_bytes()
+                require(drawing == encode_drawing(key, original) and restore(drawing) == original, f"{file.name}: changed drawing")
                 root = ElementTree.fromstring(drawing)
                 w, h = map(float, root.attrib["viewBox"].split()[2:])
                 expected_size = (max(60, size["width_mm"] + 10), 150) if view == "print" else (

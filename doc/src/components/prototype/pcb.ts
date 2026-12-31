@@ -26,9 +26,9 @@ async function verified(path: string, expected: string, signal: AbortSignal) {
 
 async function readManifest(rows: Version[], signal: AbortSignal) {
   const {version, options} = JSON.parse(await verified(base + "index.json", manifestHash, signal));
-  if (version !== 1 || options.length !== rows.length) throw Error();
+  if (version !== 1 || options.length !== 510 || rows.length !== 780) throw Error();
   const entries = new Map<string, Entry>();
-  for (const [i, row] of rows.entries()) {
+  for (const [i, row] of rows.slice(0, options.length).entries()) {
     const entry: Entry = options[i];
     if (entry.key !== row.key || entry.fitted !== row.fitted || entries.has(row.key)) throw Error();
     const asset = entry.artifact;
@@ -84,7 +84,7 @@ export function candidates(rows: Version[]) {
     refresh = () => {
       for (const node of root.querySelectorAll<HTMLElement>("[data-pcb]")) {
         const entry = entries?.get(node.dataset.pcb!);
-        node.textContent = entry ? label(entry) : failed ? "PCB · Coverage unavailable" : "Checking PCB coverage…";
+        node.textContent = entry ? label(entry) : entries ? "PCB · No evidence" : failed ? "PCB · Coverage unavailable" : "Checking PCB coverage…";
       }
     };
     refresh();
@@ -96,7 +96,7 @@ export function candidates(rows: Version[]) {
       const status = el("span", "pt-meta");
       status.setAttribute("role", "status");
       if (!entry) {
-        status.textContent = failed ? "PCB coverage unavailable" : "Checking PCB coverage…";
+        status.textContent = entries ? "PCB · No evidence" : failed ? "PCB coverage unavailable" : "Checking PCB coverage…";
         root.replaceChildren(status);
         if (failed) root.append(button("Retry coverage", load));
         return;

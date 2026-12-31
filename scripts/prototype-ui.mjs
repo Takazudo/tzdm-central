@@ -23,7 +23,7 @@ if (captures) {
   await mkdir(captures);
 }
 const index = JSON.parse(await readFile(directory + "/prototype-data/index.json"));
-assert.equal(index.versions.length, pilots ? 30 : 510);
+assert.equal(index.versions.length, pilots ? 30 : 780);
 const refs = JSON.parse(await readFile("doc/src/components/panels.json")).filter(p => p.units === 3);
 assert.equal(refs.length, 15);
 const mime = { ".html":"text/html", ".js":"text/javascript", ".mjs":"text/javascript", ".css":"text/css",
@@ -102,7 +102,7 @@ async function run(width, height, colorScheme) {
   await navigate(base);
   assert.deepEqual(await shot("index"), tokens);
   assert.deepEqual(downloads, ["index.json"]);
-  assert.equal(await pt.locator(".pt-study").count(), pilots ? 10 : 170);
+  assert.equal(await pt.locator(".pt-study").count(), pilots ? 10 : 260);
   const field = text => pt.getByRole(text.includes(" or ") ? "searchbox" : "combobox", {name:text, exact:true});
   const click = text => pt.getByRole("button", {name:text, exact:true}).click();
   const pick = id => pt.locator('[data-pick="' + id + '"]').click();
@@ -412,6 +412,9 @@ async function fallbacks() {
 try {
   if (!regressionsOnly && !pilots) {
     await studies(131, 140, "#from-a-dry-hit-to-a-delayed-swell", [131, 132, 139, 140], true);
+    await studies(171, 200, "#three-listening-questions-on-paper", [200], false);
+    await studies(201, 230, "#three-listening-questions-on-paper", [201, 230], false);
+    await studies(231, 260, "#three-listening-questions-on-paper", [231, 260], false);
     await studies(141, 170, "#from-a-loose-voltage-to-a-chosen-note", [141, 151, 156, 161, 169], false);
   }
   await plainGuide(true);

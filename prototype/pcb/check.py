@@ -8,9 +8,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from prototype.index.build import RECEIPT, FRONTS, render
-from prototype.shared.contract import decode, digest, require, LOCK
+from prototype.shared.contract import decode, digest, require
 from prototype.shared.groups import owned
-from .source import ROOT, P001, TILED, inventory, sha
+from .source import ROOT, P001, TILED, inventory, sha, REGISTER
 
 boards = import_module("prototype.board-tools.check")
 
@@ -208,7 +208,7 @@ def assemble(rows, candidates, tiled):
                     reasons=["passives-only", "active-boundary-omitted", "synthetic-placement", "unrouted"],
                     modes=list(MODES), coverage=coverage, excluded=source["excluded"],
                     artifact=dict(**config, frame=url, snapshot=url + "view.json"))
-    manifest = dict(version=1, upstream=PIN, pack=PACK, register=LOCK, collection=receipt["collection"],
+    manifest = dict(version=1, upstream=PIN, pack=PACK, register=REGISTER, collection=receipt["collection"],
                     provenance=dict(source="proposal", geometry="synthetic", native="unverified",
                                     validation="readProject/compileProject/toView/readView on admitted snapshots"),
                     options=options)
@@ -219,7 +219,7 @@ def assemble(rows, candidates, tiled):
 def bindings(files, rows, tiled):
     manifest = decode(files["index.json"].decode())
     require(manifest["version"] == 1 and manifest["pack"] == PACK and manifest["upstream"] == PIN
-            and manifest["register"] == LOCK and manifest["collection"] == digest(rows), "format or collection")
+            and manifest["register"] == REGISTER and manifest["collection"] == digest(rows), "format or collection")
     options = manifest["options"]
     require([r["key"] for r in options] == [r["key"] for r in rows] and
             [r["key"] for r in options if r["artifact"]] == [*P001, *TILED], "option inventory")
@@ -408,8 +408,13 @@ def main():
     action.add_argument("--all", action="store_true")
     action.add_argument("--output", type=Path)
     args = parser.parse_args()
-    require(sha(RECEIPT.read_bytes()) == "b21d7ac64d63195bb5c25e1fd00035b9244f3e4501a0c0ec6b1560a28e725f55"
-            and sha(FRONTS.read_bytes()) == "0159b691a99abb5d740a290bdbf61893e68a2016358b20177e4c01d40e1a27e7",
+    # Every original option asset remains byte-identical to the 170-study catalog.
+    original = [line for line in RECEIPT.read_bytes().splitlines(keepends=True)
+                if b"P001" <= line[66:70] <= b"P170"]
+    require(len(original) == 5100 and sha(b"".join(original)) ==
+            "9e0cd1faac892446f5ee77d564dc72a10cb5bca03459ad39e5836368b9f60560", "historical option downloads")
+    require(sha(RECEIPT.read_bytes()) == "1f4db5df42cce9f6c293d1a756dbd7f517d60bb7d0d2cb68c0cfd54bed8ab97f"
+            and sha(FRONTS.read_bytes()) == "97fbae31ff89f6e19e2f6e6bd09ce974b6aea727a2b952c1b60351aa32816974",
             "review original download changes")
     rows, candidates, tiled = inventory()
     require(digest({g: sha(owned(ROOT / g, "receipt.json").read_bytes()) for g in GROUPS}) == TILE_LOCK,
@@ -427,11 +432,11 @@ def main():
         with TemporaryDirectory() as folder:
             content, hashes = render(Path(folder))
             require(hashes == (RECEIPT.read_text(), FRONTS.read_text()) and
-                    all("prototype/p%03d" % i in content for i in range(1, 171)), "site inventory")
+                    all("prototype/p%03d" % i in content for i in range(1, 261)), "site inventory")
     else:
         publish(args.output, files)
     drawn = sum(parts for s in tiled.values() for _, parts, _ in s["tiles"])
-    print("170 studies, 27 families, 510 options, 5917 controls, 1020 fronts, 4080 drawings, 170 routes")
+    print("PCB evidence boundary · 170 studies, 27 families, 510 options, 5917 controls, 1020 fronts, 4080 drawings, 170 routes")
     print("P001 Core 9/172, A 9/188, B 12/196. Unrouted. 417 options pending. Hardware NOT RUN.")
     print(f"P141 to P170: {sum(len(s['tiles']) for s in tiled.values())} routed tiles, "
           f"{drawn}/{sum(s['fitted'] for s in tiled.values())} parts. Hardware NOT RUN.")

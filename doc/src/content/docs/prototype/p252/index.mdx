@@ -1,0 +1,299 @@
+---
+title: "P252 · Walk Ledger"
+description: "Can a short voltage walk keep recurring after the player stops teaching? Send a stepped 0…5 V sequence into IN and clock CLK at 4 Hz. Hold LEARN high for ten edges, BINS four, MEM eight and TEMP zero. Teach alternating low and high bins then lower MEM."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P008 · Fork Map](/docs/prototype/p008/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P252-Core
+
+Can a short voltage walk keep recurring after the player stops teaching? Send a stepped 0…5 V sequence into IN and clock CLK at 4 Hz. Hold LEARN high for ten edges, BINS four, MEM eight and TEMP zero. Teach alternating low and high bins then lower MEM. Adjust memory while flattening the transition weights.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep MEM with TEMP between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put MEM with TEMP across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P252-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P252-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P252-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P252-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P252-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P252-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P252-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P252-Core-Play-print.svg)
+
+Preferred front · Compact. 150 proposed fitted parts. [Expanded CSV](/prototype-data/P252-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P252-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iIN Quantize training level · iCLK Advance one state · iLEARN Write while high · kBINS Set state count · sMEM Set history length · kTEMP Flatten weights · oCV Selected bin centre
+- **Condition controls and convert active signals** · Prefer for finite recall because old edges truly disappear.
+
+[Compare P252-Core with the other versions](/docs/prototype/p252/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Prefer for finite recall because old edges truly disappear.
+
+**Risk** · A saturated count wraps to zero.
+
+**Cable path** · Patch top to bottom at left. IN → CLK → LEARN → CV. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, adjust memory while flattening the transition weights. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P252-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, BINS, MEM, TEMP<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, LEARNQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.BINS | path.BINS | BINS | buffered analog |
+| hands.MEM | path.MEM | MEM | buffered analog |
+| hands.TEMP | path.TEMP | TEMP | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.LEARNQ | clock.LEARNQ | LEARNQ | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+
+#### P252-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **Direct scan** · 20 × 4 = 80 µs. GP40 upward, discard and retain at fixed address for each of INbuf, BINS, MEM, TEMP
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 CLKQ, GP7 LEARNQ
+- **Scheduling screen** · 12000 + 4 × (16 × 12 + 2600) = 23168 cycles/block. Against 40960 gross. 64 evictions × 20 plus 16 weights × 60 and 360 latch operations. gate qualification and duty queue. Slice at most 2600 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 4 + 4 = 8 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.056 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 6 + 2.056 + 2.31 + 1.2 + 30.4757 + 7 = 49.04166 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 46.95834 mA. 50 °C allocation. Excludes faults and startup.
+
+### P252-A
+
+Can a short voltage walk keep recurring after the player stops teaching? Send a stepped 0…5 V sequence into IN and clock CLK at 4 Hz. Hold LEARN high for ten edges, BINS four, MEM eight and TEMP zero. Reset on a transition and read SEEN. Adjust memory while flattening the transition weights.
+
+Choose Compact at 8 HP. It saves 5 HP. Keep MEM with TEMP between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put MEM with TEMP across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P252-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P252-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P252-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P252-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P252-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P252-A-Play-plugged.svg) · [Cutouts](/prototype-data/P252-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P252-A-Play-print.svg)
+
+Preferred front · Compact. 164 proposed fitted parts. [Expanded CSV](/prototype-data/P252-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P252-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iIN Quantize training level · iCLK Advance one state · iLEARN Write while high · kBINS Set state count · sMEM Set history length · kTEMP Flatten weights · oCV Selected bin centre · iRESET Forget and home · oSEEN Report nonempty source row
+- **Condition controls and convert active signals** · Choose for exposing training coverage because SEEN falls on erased rows.
+
+[Compare P252-A with the other versions](/docs/prototype/p252/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Choose for exposing training coverage because SEEN falls on erased rows.
+
+**Risk** · Counter survives a reset.
+
+**Cable path** · Patch top to bottom at left. LEARN → CV → SEEN → CLK → IN → RESET. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, adjust memory while flattening the transition weights. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P252-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, BINS, MEM, TEMP<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, LEARNQ, RESETQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV, SEEN<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP17 SEEN<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.BINS | path.BINS | BINS | buffered analog |
+| hands.MEM | path.MEM | MEM | buffered analog |
+| hands.TEMP | path.TEMP | TEMP | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.LEARNQ | clock.LEARNQ | LEARNQ | 3V2 contact or event |
+| hands.RESETQ | clock.RESETQ | RESETQ | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| path.SEEN | send.SEEN | SEEN | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+| clock.GP17 SEEN | path.GP17 SEEN | GP17 SEEN | 3V2 GPIO |
+
+#### P252-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send SEEN** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 4 = 80 µs. GP40 upward, discard and retain at fixed address for each of INbuf, BINS, MEM, TEMP
+- **Logic inputs** · One GPIO per collector or switch = 3 pins. GP6 CLKQ, GP7 LEARNQ, GP8 RESETQ
+- **Scheduling screen** · 12000 + 4 × (16 × 12 + 2600) = 23168 cycles/block. Against 40960 gross. 64 evictions × 20 plus 16 weights × 60 and 360 latch operations. gate qualification and duty queue. Slice at most 2600 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 4 + 4 = 8 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.056 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 7 + 2.056 + 2.31 + 1.2 + 30.4757 + 7 = 50.04166 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 7 + 8 = 15 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 45.95834 mA. 50 °C allocation. Excludes faults and startup.
+
+### P252-B
+
+Can a short voltage walk keep recurring after the player stops teaching? Send a stepped 0…5 V sequence into IN and clock CLK at 4 Hz. Hold LEARN high for ten edges, BINS four, MEM eight and TEMP zero. Set HOLD during LEARN and reduce LEAP to zero. Adjust memory while flattening the transition weights.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep MEM with TEMP between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put MEM with TEMP across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P252-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P252-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P252-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P252-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P252-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P252-B-Play-plugged.svg) · [Cutouts](/prototype-data/P252-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P252-B-Play-print.svg)
+
+Preferred front · Compact. 158 proposed fitted parts. [Expanded CSV](/prototype-data/P252-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P252-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Timestamp and commit control events** · iIN Quantize training level · iCLK Advance one state · iLEARN Write while high · kBINS Set state count · sMEM Set history length · kTEMP Flatten weights · oCV Selected bin centre · tHOLD Freeze transition counts · kLEAP Cap jump
+- **Condition controls and convert active signals** · Reserve for fixed tonal centres because the allowed set shrinks.
+
+[Compare P252-B with the other versions](/docs/prototype/p252/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Reserve for fixed tonal centres because the allowed set shrinks.
+
+**Risk** · Sampling silently jumps outside the cap.
+
+**Cable path** · Patch top to bottom at left. IN → CLK → LEARN → CV. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, adjust memory while flattening the transition weights. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P252-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>GP40 upward<small>0…2.5 V DC</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, BINS, MEM, TEMP, LEAP<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, LEARNQ, HOLD<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.GP40 upward | clock.GP40 upward | GP40 upward | 0…2.5 V DC |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.BINS | path.BINS | BINS | buffered analog |
+| hands.MEM | path.MEM | MEM | buffered analog |
+| hands.TEMP | path.TEMP | TEMP | buffered analog |
+| hands.LEAP | path.LEAP | LEAP | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.LEARNQ | clock.LEARNQ | LEARNQ | 3V2 contact or event |
+| hands.HOLD | clock.HOLD | HOLD | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+
+#### P252-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **Direct scan** · 20 × 5 = 100 µs. GP40 upward, discard and retain at fixed address for each of INbuf, BINS, MEM, TEMP, LEAP
+- **Logic inputs** · One GPIO per collector or switch = 3 pins. GP6 CLKQ, GP7 LEARNQ, GP8 HOLD
+- **Scheduling screen** · 12000 + 4 × (16 × 12 + 2600) = 23168 cycles/block. Against 40960 gross. 64 evictions × 20 plus 16 weights × 60 and 360 latch operations. gate qualification and duty queue. Slice at most 2600 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 4 + 4 = 8 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.93 + .063 per knob = 2.119 mA. Includes threshold and divider allowance.
+- **Converted input** · 58 × 4.75 / (.8 × 11.3) = 30.47566 mA. Single digital feed.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 30.4757 + 7 = 49.10466 mA. Dual packages, REF load, lamp, reference IQ, converter and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14 mA. Dual packages plus sinking and bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 46.89534 mA. 50 °C allocation. Excludes faults and startup.
