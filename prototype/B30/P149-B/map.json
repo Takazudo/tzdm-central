@@ -1,0 +1,852 @@
+{
+ "key": "P149-B",
+ "circuit": "137ec8767ed4a56931cd40ee10a8a68d33319dd3fa19e7c1de4eea54c16fb798",
+ "csv": "3ab735d4da682899c2cea7eaedac1cabb19a06e0a9483f3ffab552861c4651ae",
+ "fitted": 190,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "Pitch input of the 16 bit converter",
+   "note": "0.1 % resistors move the pitch into 0 to 5 V. The last pair keeps the converter from kicking the amplifier.",
+   "size": [
+    21,
+    23.5
+   ],
+   "parts": [
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0065",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN",
+      "GND"
+     ]
+    },
+    {
+     "id": "inarm",
+     "instance": "INarm",
+     "line": "L0066",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN",
+      "INS"
+     ]
+    },
+    {
+     "id": "scale-arm",
+     "instance": "inArm",
+     "line": "L0117",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "INB",
+      "INX"
+     ]
+    },
+    {
+     "id": "inlift",
+     "instance": "inLift",
+     "line": "L0118",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "REF",
+      "INX"
+     ]
+    },
+    {
+     "id": "indown",
+     "instance": "inDown",
+     "line": "L0119",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "INX",
+      "GND"
+     ]
+    },
+    {
+     "id": "inkick",
+     "instance": "inKick",
+     "line": "L0120",
+     "mpn": "RC0603FR-07100RL",
+     "value": "100",
+     "nets": [
+      "INY",
+      "AIN"
+     ]
+    },
+    {
+     "id": "inpool",
+     "instance": "inPool",
+     "line": "L0121",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "AIN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "handsamp2",
+     "pin": "10",
+     "net": "INS"
+    },
+    {
+     "id": "tp-in-guard",
+     "instance": "INguard",
+     "pin": "3",
+     "net": "INS"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-inb",
+     "instance": "handsamp2",
+     "pin": "8",
+     "net": "INB"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-inx",
+     "instance": "pathamp1",
+     "pin": "12",
+     "net": "INX"
+    },
+    {
+     "id": "tp-iny",
+     "instance": "pathamp1",
+     "pin": "14",
+     "net": "INY"
+    },
+    {
+     "id": "tp-sar-ainp",
+     "instance": "sar",
+     "pin": "3",
+     "net": "AIN"
+    },
+    {
+     "id": "tp-sar-gnd",
+     "instance": "sar",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "INB",
+     "ends": [
+      "INb"
+     ],
+     "because": null
+    },
+    {
+     "name": "INX",
+     "ends": [
+      "INx"
+     ],
+     "because": null
+    },
+    {
+     "name": "INY",
+     "ends": [
+      "INy"
+     ],
+     "because": null
+    },
+    {
+     "name": "AIN",
+     "ends": [
+      "AIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "INS",
+     "ends": [
+      "INs"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "Converter, filter, scaling with 0.1 % resistors, and the driver that senses the plug.",
+   "size": [
+    25,
+    30.5
+   ],
+   "parts": [
+    {
+     "id": "noter",
+     "instance": "noteR",
+     "line": "L0093",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DA",
+      "DAF"
+     ]
+    },
+    {
+     "id": "notec",
+     "instance": "noteC",
+     "line": "L0094",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DAF",
+      "GND"
+     ]
+    },
+    {
+     "id": "noteup",
+     "instance": "noteUp",
+     "line": "L0095",
+     "mpn": "RT0603BRD073K01L",
+     "value": "3.01k",
+     "nets": [
+      "OUTV",
+      "OUTN"
+     ]
+    },
+    {
+     "id": "notelift",
+     "instance": "noteLift",
+     "line": "L0096",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "OUTN",
+      "REF"
+     ]
+    },
+    {
+     "id": "notelow1",
+     "instance": "noteLow1",
+     "line": "L0097",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTN",
+      "OUTZ"
+     ]
+    },
+    {
+     "id": "notelow2",
+     "instance": "noteLow2",
+     "line": "L0098",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTZ",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUTD",
+      "OUTT"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0071",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUTD",
+      "OUTM"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0070",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUTT",
+      "OUTM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-da",
+     "instance": "pair",
+     "pin": "2",
+     "net": "DA"
+    },
+    {
+     "id": "tp-outv-plus",
+     "instance": "pathamp1",
+     "pin": "5",
+     "net": "DAF"
+    },
+    {
+     "id": "tp-outv-out",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-outn",
+     "instance": "pathamp1",
+     "pin": "6",
+     "net": "OUTN"
+    },
+    {
+     "id": "tp-outd-plus",
+     "instance": "sendamp1",
+     "pin": "3",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-out-drive",
+     "instance": "sendamp1",
+     "pin": "1",
+     "net": "OUTD"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUTT"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "sendamp1",
+     "pin": "2",
+     "net": "OUTM"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTV",
+     "ends": [
+      "OUTv"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTN",
+     "ends": [
+      "OUTn"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTZ",
+     "ends": [
+      "OUTz"
+     ],
+     "because": null
+    },
+    {
+     "name": "DA",
+     "ends": [
+      "DA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DAF",
+     "ends": [
+      "DAf"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTD",
+     "ends": [
+      "OUTd"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTT",
+     "ends": [
+      "OUTt"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTM",
+     "ends": [
+      "OUTm"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "title": "MOVE output",
+   "note": "A pulse for every new note. The reference sets its height, not a logic pin.",
+   "size": [
+    17,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "movegoidle",
+     "instance": "MOVEgoidle",
+     "line": "L0136",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "MOVEGO",
+      "GND"
+     ]
+    },
+    {
+     "id": "moverest",
+     "instance": "MOVErest",
+     "line": "L0137",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MOVEV",
+      "GND"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0073",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVED",
+      "MOVET"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-move-sel",
+     "instance": "pathmux1",
+     "pin": "1",
+     "net": "MOVEGO"
+    },
+    {
+     "id": "tp-move-d",
+     "instance": "pathmux1",
+     "pin": "2",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "sendamp1",
+     "pin": "5",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-drive",
+     "instance": "sendamp1",
+     "pin": "7",
+     "net": "MOVED"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "partoMOVE",
+     "pin": "T",
+     "net": "MOVET"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "partoMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEGO",
+     "ends": [
+      "MOVEgo"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEV",
+     "ends": [
+      "MOVEv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED",
+     "ends": [
+      "MOVEd"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVET",
+     "ends": [
+      "MOVEt"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "HYST dial",
+   "note": "How far the pitch must pass the border before the note changes.",
+   "size": [
+    18,
+    6.8
+   ],
+   "parts": [
+    {
+     "id": "hystfeed",
+     "instance": "HYSTfeed",
+     "line": "L0134",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "HYSTB",
+      "AHYST"
+     ]
+    },
+    {
+     "id": "hysthold",
+     "instance": "HYSThold",
+     "line": "L0135",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "AHYST",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hyst-out",
+     "instance": "handsamp2",
+     "pin": "14",
+     "net": "HYSTB"
+    },
+    {
+     "id": "tp-dial-1",
+     "instance": "partkHYST",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "HYSTB",
+     "ends": [
+      "HYSTb"
+     ],
+     "because": null
+    },
+    {
+     "name": "AHYST",
+     "ends": [
+      "AHYST"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "NEAR output",
+   "note": "How close the input is to the middle of its note, 0 to 5 V.",
+   "size": [
+    21.5,
+    30.5
+   ],
+   "parts": [
+    {
+     "id": "nearr",
+     "instance": "NEARR",
+     "line": "L0099",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DB",
+      "DBF"
+     ]
+    },
+    {
+     "id": "nearc",
+     "instance": "NEARC",
+     "line": "L0100",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DBF",
+      "GND"
+     ]
+    },
+    {
+     "id": "nearup",
+     "instance": "NEARup",
+     "line": "L0101",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "NEARV",
+      "NEARN"
+     ]
+    },
+    {
+     "id": "nearlow",
+     "instance": "NEARlow",
+     "line": "L0102",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "NEARN",
+      "GND"
+     ]
+    },
+    {
+     "id": "nearlimit",
+     "instance": "NEARlimit",
+     "line": "L0076",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "NEARD",
+      "NEART"
+     ]
+    },
+    {
+     "id": "nearfast",
+     "instance": "NEARfast",
+     "line": "L0078",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "NEARD",
+      "NEARM"
+     ]
+    },
+    {
+     "id": "nearsense",
+     "instance": "NEARsense",
+     "line": "L0077",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "NEART",
+      "NEARM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-db",
+     "instance": "pair",
+     "pin": "9",
+     "net": "DB"
+    },
+    {
+     "id": "tp-nearv-plus",
+     "instance": "pathamp1",
+     "pin": "10",
+     "net": "DBF"
+    },
+    {
+     "id": "tp-nearv-out",
+     "instance": "pathamp1",
+     "pin": "8",
+     "net": "NEARV"
+    },
+    {
+     "id": "tp-neard-plus",
+     "instance": "sendamp1",
+     "pin": "10",
+     "net": "NEARV"
+    },
+    {
+     "id": "tp-near-drive",
+     "instance": "sendamp1",
+     "pin": "8",
+     "net": "NEARD"
+    },
+    {
+     "id": "tp-near-t",
+     "instance": "partoNEAR",
+     "pin": "T",
+     "net": "NEART"
+    },
+    {
+     "id": "tp-near-minus",
+     "instance": "sendamp1",
+     "pin": "9",
+     "net": "NEARM"
+    },
+    {
+     "id": "tp-near-s",
+     "instance": "partoNEAR",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-nearn",
+     "instance": "pathamp1",
+     "pin": "9",
+     "net": "NEARN"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "NEARV",
+     "ends": [
+      "NEARv"
+     ],
+     "because": null
+    },
+    {
+     "name": "NEARN",
+     "ends": [
+      "NEARn"
+     ],
+     "because": null
+    },
+    {
+     "name": "DB",
+     "ends": [
+      "DB"
+     ],
+     "because": null
+    },
+    {
+     "name": "DBF",
+     "ends": [
+      "DBf"
+     ],
+     "because": null
+    },
+    {
+     "name": "NEARD",
+     "ends": [
+      "NEARd"
+     ],
+     "because": null
+    },
+    {
+     "name": "NEART",
+     "ends": [
+      "NEARt"
+     ],
+     "because": null
+    },
+    {
+     "name": "NEARM",
+     "ends": [
+      "NEARm"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

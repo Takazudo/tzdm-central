@@ -1,0 +1,738 @@
+{
+ "key": "P158-A",
+ "circuit": "d89cef8c0a48f9c174f770b3d35fe922ef5702b0e971079d9735594b9b0d0e56",
+ "csv": "e2da7a8b0ad4ff082b610b2ecdedf5430fc01eb5268cd19591ac3169e6f0bd91",
+ "fitted": 154,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN and the reference copy",
+   "note": "Core's circuit. REV also turns the order in which stamped notes are stored.",
+   "size": [
+    34.9,
+    17.0
+   ],
+   "parts": [
+    {
+     "id": "inarm",
+     "instance": "INarm",
+     "line": "L0047",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0046",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "intop",
+     "instance": "INtop",
+     "line": "L0090",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_F",
+      "IN_A"
+     ]
+    },
+    {
+     "id": "infoot",
+     "instance": "INfoot",
+     "line": "L0091",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "instore",
+     "instance": "INstore",
+     "line": "L0092",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "IN_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "vrefiso",
+     "instance": "VREFiso",
+     "line": "L0100",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "VREF_W",
+      "VREF_A"
+     ]
+    },
+    {
+     "id": "vrefstore",
+     "instance": "VREFstore",
+     "line": "L0101",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "VREF_A",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "quad1",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "INsense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-in-buf",
+     "instance": "quad1",
+     "pin": "1",
+     "net": "IN_F"
+    },
+    {
+     "id": "tp-in-adc",
+     "instance": "INcatch",
+     "pin": "3",
+     "net": "IN_A"
+    },
+    {
+     "id": "tp-vref-in",
+     "instance": "mate21.socket",
+     "pin": "VREFfar",
+     "net": "VREF_W"
+    },
+    {
+     "id": "tp-vref-adc",
+     "instance": "cpu.processor",
+     "pin": "VREFadc",
+     "net": "VREF_A"
+    },
+    {
+     "id": "tp-vref-gnd",
+     "instance": "pitchDAC",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "INtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "INsense"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_F",
+     "ends": [
+      "INbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_A",
+     "ends": [
+      "INadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF_W",
+     "ends": [
+      "VREFfar"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF_A",
+     "ends": [
+      "VREFadc"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "Same circuit and copper as P158-Core.",
+   "size": [
+    34.9,
+    21.2
+   ],
+   "parts": [
+    {
+     "id": "feeddac",
+     "instance": "feedDAC",
+     "line": "L0073",
+     "mpn": "RC0603FR-0710RL",
+     "value": "10",
+     "nets": [
+      "V3",
+      "VDAC"
+     ]
+    },
+    {
+     "id": "holdsync",
+     "instance": "holdSYNC",
+     "line": "L0078",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SYNC"
+     ]
+    },
+    {
+     "id": "neardac",
+     "instance": "nearDAC",
+     "line": "L0074",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "VDAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "bulkdac",
+     "instance": "bulkDAC",
+     "line": "L0075",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VDAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "storeref",
+     "instance": "storeREF",
+     "line": "L0076",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VREF",
+      "GND"
+     ]
+    },
+    {
+     "id": "tapref",
+     "instance": "tapREF",
+     "line": "L0083",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "VREF",
+      "FAR"
+     ]
+    },
+    {
+     "id": "dacfoot",
+     "instance": "DACfoot",
+     "line": "L0079",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "DACA",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0082",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "DRIVE",
+      "TIP"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0081",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "DRIVE",
+      "MINUS"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3"
+    },
+    {
+     "id": "tp-dac-sync",
+     "instance": "pitchDAC",
+     "pin": "7",
+     "net": "SYNC"
+    },
+    {
+     "id": "tp-dac-vdd",
+     "instance": "pitchDAC",
+     "pin": "1",
+     "net": "VDAC"
+    },
+    {
+     "id": "tp-dac-vref",
+     "instance": "pitchDAC",
+     "pin": "10",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-ratio-4",
+     "instance": "ratio",
+     "pin": "4",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-dac-gnd",
+     "instance": "pitchDAC",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-dac-zero",
+     "instance": "pitchDAC",
+     "pin": "3",
+     "net": "GND"
+    },
+    {
+     "id": "tp-vref-far",
+     "instance": "mate21.socket",
+     "pin": "VREFfar",
+     "net": "FAR"
+    },
+    {
+     "id": "tp-dac-a",
+     "instance": "pitchDAC",
+     "pin": "2",
+     "net": "DACA"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "quad1",
+     "pin": "10",
+     "net": "DACA"
+    },
+    {
+     "id": "tp-out-drv",
+     "instance": "quad1",
+     "pin": "8",
+     "net": "DRIVE"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "TIP"
+    },
+    {
+     "id": "tp-ratio-1",
+     "instance": "ratio",
+     "pin": "1",
+     "net": "TIP"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "quad1",
+     "pin": "9",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-8",
+     "instance": "ratio",
+     "pin": "8",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-7",
+     "instance": "ratio",
+     "pin": "7",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-6",
+     "instance": "ratio",
+     "pin": "6",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-5",
+     "instance": "ratio",
+     "pin": "5",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "jackOUT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ratio-2",
+     "instance": "ratio",
+     "pin": "2",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ratio-3",
+     "instance": "ratio",
+     "pin": "3",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "VDAC",
+     "ends": [
+      "VDAC"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "VREF"
+     ],
+     "because": null
+    },
+    {
+     "name": "SYNC",
+     "ends": [
+      "SYNC"
+     ],
+     "because": null
+    },
+    {
+     "name": "DACA",
+     "ends": [
+      "DACA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DRIVE",
+     "ends": [
+      "OUTdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "MINUS"
+     ],
+     "because": null
+    },
+    {
+     "name": "TIP",
+     "ends": [
+      "OUTtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "FAR",
+     "ends": [
+      "VREFfar"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "hit",
+   "title": "HIT",
+   "note": "Same circuit and copper as P158-Core.",
+   "size": [
+    26.6,
+    8.5
+   ],
+   "parts": [
+    {
+     "id": "hittop",
+     "instance": "HITtop",
+     "line": "L0085",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "HIT",
+      "HIT_D"
+     ]
+    },
+    {
+     "id": "hitlimit",
+     "instance": "HITlimit",
+     "line": "L0089",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "HIT_O",
+      "HIT_T"
+     ]
+    },
+    {
+     "id": "hitfoot",
+     "instance": "HITfoot",
+     "line": "L0086",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "HIT_D",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitgain",
+     "instance": "HITgain",
+     "line": "L0087",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_O",
+      "HIT_F"
+     ]
+    },
+    {
+     "id": "hitbase",
+     "instance": "HITbase",
+     "line": "L0088",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_F",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hit-logic",
+     "instance": "cpu.processor",
+     "pin": "HIT",
+     "net": "HIT"
+    },
+    {
+     "id": "tp-hit-plus",
+     "instance": "quad1",
+     "pin": "12",
+     "net": "HIT_D"
+    },
+    {
+     "id": "tp-hit-drv",
+     "instance": "quad1",
+     "pin": "14",
+     "net": "HIT_O"
+    },
+    {
+     "id": "tp-hit-t",
+     "instance": "jackHIT",
+     "pin": "T",
+     "net": "HIT_T"
+    },
+    {
+     "id": "tp-hit-minus",
+     "instance": "quad1",
+     "pin": "13",
+     "net": "HIT_F"
+    },
+    {
+     "id": "tp-hit-s",
+     "instance": "jackHIT",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT",
+     "ends": [
+      "HIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_D",
+     "ends": [
+      "HITdiv"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_O",
+     "ends": [
+      "HITdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_F",
+     "ends": [
+      "HITfb"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_T",
+     "ends": [
+      "HITtip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "REV",
+   "note": "The only added parts: the pull-up and series resistor of the direction lever. Down connects the common pin to ground, up leaves it open.",
+   "size": [
+    18.5,
+    4
+   ],
+   "parts": [
+    {
+     "id": "leverrev-pull",
+     "instance": "leverREV.pull",
+     "line": "L0036",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SENSE"
+     ]
+    },
+    {
+     "id": "leverrev-series",
+     "instance": "leverREV.series",
+     "line": "L0037",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "SENSE",
+      "LOGIC"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3"
+    },
+    {
+     "id": "tp-rev-common",
+     "instance": "leverREV.panel",
+     "pin": "2",
+     "net": "SENSE"
+    },
+    {
+     "id": "tp-rev-pin",
+     "instance": "cpu.processor",
+     "pin": "IO",
+     "net": "LOGIC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "SENSE",
+     "ends": [
+      "leverREV/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOGIC",
+     "ends": [
+      "leverREV/GPIO"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+"""What each hand does on both fronts, and the quickest way to prove the arrangement wrong."""
+
+# study -> (why the Compact lane has this order, what Play does instead)
+GROUPS = {
+    "P161": ("DIV stands above PULL, because the grid is chosen once and the pull is ridden. One hand does both, one after the other.",
+             "DIV and PULL stand side by side at the same height, one for each hand. The grid can change while the pull is held."),
+    "P162": ("SWING is on top. DIV and WIDTH hang below it under the wrist, in the order in which a groove is set up.",
+             "SWING is in the middle with DIV on its left and WIDTH on its right. Each hand has a dial and either thumb can ride the fader."),
+    "P163": ("TIGHT is beside the four input leads, BARS below it beside the outputs. The lane reads feel first, form second.",
+             "TIGHT is alone at the left edge for the left hand. BARS stands clear at the right, so the next loop length can be set during the take."),
+    "P164": ("RATE is above CATCH. Find the speed, then slide the same hand down and close the catch.",
+             "CATCH sits low beside the bottom end of RATE. The left hand opens the catch while the right hand still sweeps the speed."),
+    "P165": ("MAX is on top, MIN at the bottom and ROUND between them, as a ceiling and a floor with the end of the note in the middle.",
+             "MIN stands low at the left, MAX high at the right and ROUND between them. The two limits form a staircase for two hands."),
+}
+# Only what the added control changes on the front.
+EXTRA = {
+    "P161-A": ("DROP is below PULL, where the thumb lands after a pull.", "DROP is below DIV, away from the fader hand."),
+    "P161-B": ("PITCH follows GATE and HELD stands just above OUT, so each pair of leads runs together.",
+               "PITCH is at the left end of the input row and HELD is between WAIT and OUT."),
+    "P162-A": ("S-CV stands between CLK and RESET at the height of the fader.", "S-CV is the third input, right below GRID."),
+    "P162-B": ("LATE is directly under SWING. MISS is the fourth jack, next to the switch that makes it work.",
+               "LATE is under DIV. MISS takes the upper place beside OUT and GRID moves to the end of the lower row."),
+    "P163-A": ("OVER is above TIGHT, so ADD is seen first and the fader keeps its full travel.", "OVER is above BARS, far from the hand on TIGHT."),
+    "P163-B": ("THIN stands beside TIGHT. Two fingers move both faders in one gesture.", "TIGHT and THIN take the two edges with BARS between them, one fader per hand."),
+    "P164-A": ("R-CV stands below RESET at the height of the fader it adds to.", "R-CV is the third jack of the lower row, before TRUE."),
+    "P164-B": ("TRIP is the last control below CATCH. RATIO stands above TRUE.", "TRIP is above CATCH at the upper end of the left hand. RATIO ends the lower row."),
+    "P165-A": ("TIE is between ROUND and MIN, under the fader it depends on.", "TIE is below ROUND in the centre, in reach of both thumbs."),
+    "P165-B": ("R-CV and SHORT stand beside ROUND, input above output.", "R-CV is in the input row. SHORT and EXTRA share the upper row as the two messages about a note."),
+}
+# version -> (the gesture, the attempt to reject the front)
+TASKS = {
+    "P161-Core": ("Hold a finger on PULL and play into GATE with the other hand. Lower the fader until OUT follows the finger, then raise it for the chorus.",
+                  "Turn DIV from 1/4 to 4 with all five leads in. Reject the front if the fader moves or the number 1/4 cannot be read."),
+    "P161-A": ("Leave PULL at the top and flip DROP down to KEEP one bar before the fill. Saved gates leave line by line after the flip.",
+               "Flip DROP ten times without looking while PULL stays at the top. Reject the front if the fader slips below full pull once."),
+    "P161-B": ("Ride PULL during a melody. HELD changes just before OUT, so no note slides.",
+               "Follow PITCH to HELD and GATE to OUT with a finger on the full patch. Reject the front if one lead is taken for its neighbour."),
+    "P162-Core": ("Sweep SWING over four bars and shorten WIDTH at the hard end, so the late steps stay short.",
+                  "Sweep SWING from end to end with one hand and turn DIV with the other. Reject the front if a knuckle turns the dial."),
+    "P162-A": ("Set the mean with SWING, then hold S-CV by hand to feel how far the voltage carries the groove.",
+               "With S-CV patched, pull SWING to the bottom. Reject the front if the lead of S-CV rubs the finger."),
+    "P162-B": ("Play early on purpose, then flip LATE down and listen for MISS when a hit comes too late.",
+               "Flip LATE between two beats at 120 BPM while SWING stays in place. Reject the front if the fader is touched."),
+    "P163-Core": ("Tap one bar, then raise TIGHT slowly and stop at the first point where it sounds stiff.",
+                  "Unplug and replug HIT while a loop plays. Reject the front if the hand catches CLEAR and the loop is lost."),
+    "P163-A": ("Flip OVER up to ADD for one pass, tap two ghost notes and flip down before the first line.",
+               "Flip OVER with the hand that taps HIT. Reject the front if ADD and PLAY cannot be told apart at a glance."),
+    "P163-B": ("Raise THIN with one finger and lower TIGHT with the next one. The loop gets loose while it gets empty.",
+               "Move THIN alone, then both faders in opposite directions. Reject the front if one finger drags both levers."),
+    "P164-Core": ("Close CATCH, sweep RATE until the two beats nearly agree, then open CATCH and let them fall together.",
+                  "Hold RATE still and turn CATCH through its whole range. Reject the front if the beat changes because the lever moved."),
+    "P164-A": ("Set RATE so that 0 V at R-CV gives 1/1. After that only the sequence moves the ratio.",
+               "Patch R-CV and reach for the bottom of RATE. Reject the front if the reading of the fader is hidden by the hand and the lead together."),
+    "P164-B": ("Stay down in EVEN for the verse and flip TRIP up to TRIPLE for one bar. RATIO moves the oscillator with the beat.",
+               "Flip TRIP and return to RATE without looking. Reject the front if CATCH is turned on the way."),
+    "P165-Core": ("Hold ROUND at the top for exact ends and pull it down for one loose bar. MIN keeps the short notes audible.",
+                  "Set MIN to 4 and MAX to 2 by the printed numbers alone. Reject the front if the two dials are mixed up."),
+    "P165-A": ("Flip TIE up for a legato phrase and down to CUT on the last note.",
+               "Flip TIE while holding ROUND at the top. Reject the front if the lever drops or MIN turns."),
+    "P165-B": ("Set the loosest feel with ROUND and let R-CV close it in the chorus.",
+               "Pull the lead of SHORT during a held note. Reject the front if EXTRA or R-CV comes out with it."),
+}

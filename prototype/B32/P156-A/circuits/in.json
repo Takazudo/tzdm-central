@@ -1,0 +1,282 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "inarm",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "inload",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "spantop",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "spanfoot",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "spanstore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "spanlift",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-in-t",
+   "ref": "TP1",
+   "value": "IN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-plus",
+   "ref": "TP2",
+   "value": "IN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-clamp",
+   "ref": "TP3",
+   "value": "IN.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-s",
+   "ref": "TP4",
+   "value": "IN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-span-buf",
+   "ref": "TP5",
+   "value": "SPAN.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-span-adc",
+   "ref": "TP6",
+   "value": "SPAN.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-span-3v2",
+   "ref": "TP7",
+   "value": "SPAN.3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "inload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-s",
+     "pin": "tip"
+    },
+    {
+     "component": "spanfoot",
+     "pin": "b"
+    },
+    {
+     "component": "spanstore",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "in-t",
+   "name": "IN_T",
+   "terminals": [
+    {
+     "component": "inarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in-t",
+     "pin": "tip"
+    },
+    {
+     "component": "inload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "in-s",
+   "name": "IN_S",
+   "terminals": [
+    {
+     "component": "inarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-in-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "span-f",
+   "name": "SPAN_F",
+   "terminals": [
+    {
+     "component": "spantop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-span-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "span-a",
+   "name": "SPAN_A",
+   "terminals": [
+    {
+     "component": "spantop",
+     "pin": "b"
+    },
+    {
+     "component": "spanfoot",
+     "pin": "a"
+    },
+    {
+     "component": "spanstore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-span-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "spanlift",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "spanlift",
+     "pin": "a"
+    },
+    {
+     "component": "tp-span-3v2",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

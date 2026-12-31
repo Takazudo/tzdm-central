@@ -1,0 +1,347 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "uplimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "uptop",
+   "ref": "R2",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "upfoot",
+   "ref": "R3",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "upoff",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "downlimit",
+   "ref": "R5",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "downtop",
+   "ref": "R6",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "downfoot",
+   "ref": "R7",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "downoff",
+   "ref": "R8",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-up-drv",
+   "ref": "TP1",
+   "value": "UP.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-up-t",
+   "ref": "TP2",
+   "value": "UP.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-up-minus",
+   "ref": "TP3",
+   "value": "UP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-up-plus",
+   "ref": "TP4",
+   "value": "UP.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-up-s",
+   "ref": "TP5",
+   "value": "UP.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-drv",
+   "ref": "TP6",
+   "value": "DOWN.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-t",
+   "ref": "TP7",
+   "value": "DOWN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-minus",
+   "ref": "TP8",
+   "value": "DOWN.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-plus",
+   "ref": "TP9",
+   "value": "DOWN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-s",
+   "ref": "TP10",
+   "value": "DOWN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "upfoot",
+     "pin": "b"
+    },
+    {
+     "component": "upoff",
+     "pin": "b"
+    },
+    {
+     "component": "tp-up-s",
+     "pin": "tip"
+    },
+    {
+     "component": "downfoot",
+     "pin": "b"
+    },
+    {
+     "component": "downoff",
+     "pin": "b"
+    },
+    {
+     "component": "tp-down-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g-up",
+   "name": "G_UP",
+   "terminals": [
+    {
+     "component": "tp-up-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "upoff",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "d-up",
+   "name": "D_UP",
+   "terminals": [
+    {
+     "component": "tp-up-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "uplimit",
+     "pin": "a"
+    },
+    {
+     "component": "uptop",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "f-up",
+   "name": "F_UP",
+   "terminals": [
+    {
+     "component": "uptop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-up-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "upfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "t-up",
+   "name": "T_UP",
+   "terminals": [
+    {
+     "component": "uplimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-up-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g-down",
+   "name": "G_DOWN",
+   "terminals": [
+    {
+     "component": "tp-down-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "downoff",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "d-down",
+   "name": "D_DOWN",
+   "terminals": [
+    {
+     "component": "tp-down-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "downlimit",
+     "pin": "a"
+    },
+    {
+     "component": "downtop",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "f-down",
+   "name": "F_DOWN",
+   "terminals": [
+    {
+     "component": "downtop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-down-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "downfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "t-down",
+   "name": "T_DOWN",
+   "terminals": [
+    {
+     "component": "downlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-down-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -1,0 +1,319 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "s-cvload",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "s-cvseries",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "s-cvfeed",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "s-cvfoot",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "s-cvbucket",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "s-cvlift",
+   "ref": "R5",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "s-cvguard",
+   "ref": "R6",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-s-cv-t",
+   "ref": "TP1",
+   "value": "S-CV.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-s-cv-plus",
+   "ref": "TP2",
+   "value": "S-CV.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-s-cv-clamp",
+   "ref": "TP3",
+   "value": "S-CV.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-s-cv-s",
+   "ref": "TP4",
+   "value": "S-CV.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-s-cv-out",
+   "ref": "TP5",
+   "value": "S-CV.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp42",
+   "ref": "TP6",
+   "value": "GP42",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-s-cv-lim",
+   "ref": "TP7",
+   "value": "S-CV.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-s-cv-gnd",
+   "ref": "TP8",
+   "value": "S-CV.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-s-cv-ref",
+   "ref": "TP9",
+   "value": "S-CV.ref",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "s-cvload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-s-cv-s",
+     "pin": "tip"
+    },
+    {
+     "component": "s-cvfoot",
+     "pin": "b"
+    },
+    {
+     "component": "s-cvbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-s-cv-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "s-cvlift",
+     "pin": "a"
+    },
+    {
+     "component": "s-cvguard",
+     "pin": "a"
+    },
+    {
+     "component": "tp-s-cv-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "scv-t",
+   "name": "SCV_T",
+   "terminals": [
+    {
+     "component": "tp-s-cv-t",
+     "pin": "tip"
+    },
+    {
+     "component": "s-cvload",
+     "pin": "a"
+    },
+    {
+     "component": "s-cvseries",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "scv-s",
+   "name": "SCV_S",
+   "terminals": [
+    {
+     "component": "s-cvseries",
+     "pin": "b"
+    },
+    {
+     "component": "tp-s-cv-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-s-cv-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "scv",
+   "name": "SCV",
+   "terminals": [
+    {
+     "component": "tp-s-cv-out",
+     "pin": "tip"
+    },
+    {
+     "component": "s-cvfeed",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp42",
+   "name": "GP42",
+   "terminals": [
+    {
+     "component": "s-cvfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp42",
+     "pin": "tip"
+    },
+    {
+     "component": "s-cvfoot",
+     "pin": "a"
+    },
+    {
+     "component": "s-cvbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-s-cv-lim",
+     "pin": "tip"
+    },
+    {
+     "component": "s-cvlift",
+     "pin": "b"
+    },
+    {
+     "component": "s-cvguard",
+     "pin": "b"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

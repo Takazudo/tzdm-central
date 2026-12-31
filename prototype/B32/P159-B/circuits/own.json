@@ -1,0 +1,382 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "swelliso",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "swellstore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "swellglow",
+   "ref": "R2",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "endtop",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "endlimit",
+   "ref": "R4",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "endfoot",
+   "ref": "R5",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "endgain",
+   "ref": "R6",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "endbase",
+   "ref": "R7",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-swell-in",
+   "ref": "TP1",
+   "value": "SWELL.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-swell-adc",
+   "ref": "TP2",
+   "value": "SWELL.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-swell-gnd",
+   "ref": "TP3",
+   "value": "SWELL.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-swell-e",
+   "ref": "TP4",
+   "value": "SWELL.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-swell-minus",
+   "ref": "TP5",
+   "value": "SWELL.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-end-logic",
+   "ref": "TP6",
+   "value": "END.logic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-end-plus",
+   "ref": "TP7",
+   "value": "END.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-end-drv",
+   "ref": "TP8",
+   "value": "END.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-end-t",
+   "ref": "TP9",
+   "value": "END.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-end-minus",
+   "ref": "TP10",
+   "value": "END.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-end-s",
+   "ref": "TP11",
+   "value": "END.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "swellstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-swell-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "swellglow",
+     "pin": "b"
+    },
+    {
+     "component": "endfoot",
+     "pin": "b"
+    },
+    {
+     "component": "endbase",
+     "pin": "b"
+    },
+    {
+     "component": "tp-end-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "swell-w",
+   "name": "SWELL_W",
+   "terminals": [
+    {
+     "component": "swelliso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-swell-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "swell-a",
+   "name": "SWELL_A",
+   "terminals": [
+    {
+     "component": "swelliso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-swell-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "swellstore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "swell-l",
+   "name": "SWELL_L",
+   "terminals": [
+    {
+     "component": "tp-swell-e",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-swell-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "swellglow",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "name": "END",
+   "terminals": [
+    {
+     "component": "endtop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-end-logic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "end-d",
+   "name": "END_D",
+   "terminals": [
+    {
+     "component": "endtop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-end-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "endfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "end-o",
+   "name": "END_O",
+   "terminals": [
+    {
+     "component": "endlimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-end-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "endgain",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "end-f",
+   "name": "END_F",
+   "terminals": [
+    {
+     "component": "endgain",
+     "pin": "b"
+    },
+    {
+     "component": "endbase",
+     "pin": "a"
+    },
+    {
+     "component": "tp-end-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "end-t",
+   "name": "END_T",
+   "terminals": [
+    {
+     "component": "endlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-end-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

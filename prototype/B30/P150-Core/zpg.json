@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "product": "p150-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "adc",
+   "file": "circuits/adc.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "move",
+   "file": "circuits/move.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  },
+  {
+   "id": "own2",
+   "file": "circuits/own2.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "adc",
+   "circuit": "adc",
+   "board": "adc"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "move",
+   "circuit": "move",
+   "board": "move"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  },
+  {
+   "id": "own2",
+   "circuit": "own2",
+   "board": "own2"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "Pitch input of the 16 bit converter",
+   "parts": [
+    "in:inload",
+    "in:inarm",
+    "in:scale-arm",
+    "in:inlift",
+    "in:indown",
+    "in:inkick",
+    "in:inpool",
+    "in:tp-in-t",
+    "in:tp-in-plus",
+    "in:tp-in-guard",
+    "in:tp-in-s",
+    "in:tp-inb",
+    "in:tp-ref",
+    "in:tp-inx",
+    "in:tp-iny",
+    "in:tp-sar-ainp",
+    "in:tp-sar-gnd"
+   ]
+  },
+  {
+   "id": "adc",
+   "title": "Reference and supply of the 16 bit converter",
+   "parts": [
+    "adc:sarfeed",
+    "adc:sarrefa",
+    "adc:sarrefb",
+    "adc:saravdd",
+    "adc:sardvdd",
+    "adc:tp-ref",
+    "adc:tp-sar-ref",
+    "adc:tp-3v2",
+    "adc:tp-sar-avdd",
+    "adc:tp-sar-gnd"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "parts": [
+    "out:noter",
+    "out:notec",
+    "out:noteup",
+    "out:notelift",
+    "out:notelow1",
+    "out:notelow2",
+    "out:outlimit",
+    "out:outfast",
+    "out:outsense",
+    "out:tp-da",
+    "out:tp-outv-plus",
+    "out:tp-outv-out",
+    "out:tp-ref",
+    "out:tp-outn",
+    "out:tp-outd-plus",
+    "out:tp-out-drive",
+    "out:tp-out-t",
+    "out:tp-out-minus",
+    "out:tp-out-s"
+   ]
+  },
+  {
+   "id": "move",
+   "title": "MOVE output",
+   "parts": [
+    "move:movegoidle",
+    "move:moverest",
+    "move:movelimit",
+    "move:tp-move-sel",
+    "move:tp-move-d",
+    "move:tp-move-plus",
+    "move:tp-move-drive",
+    "move:tp-move-t",
+    "move:tp-move-s"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "SPLIT and KEEP faders",
+   "parts": [
+    "own:splitfoot",
+    "own:splitfeed",
+    "own:splithold",
+    "own:keepfoot",
+    "own:keepfeed",
+    "own:keephold",
+    "own:tp-split-e",
+    "own:tp-keep-e",
+    "own:tp-split-1"
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "WARP output",
+   "parts": [
+    "own2:warpr",
+    "own2:warpc",
+    "own2:warpup",
+    "own2:warplow",
+    "own2:warplimit",
+    "own2:warpfast",
+    "own2:warpsense",
+    "own2:warplow2",
+    "own2:warplift",
+    "own2:tp-db",
+    "own2:tp-warpv-plus",
+    "own2:tp-warpv-out",
+    "own2:tp-warpd-plus",
+    "own2:tp-warp-drive",
+    "own2:tp-warp-t",
+    "own2:tp-warp-minus",
+    "own2:tp-warp-s",
+    "own2:tp-warpn",
+    "own2:tp-ref"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "adc",
+   "file": "boards/adc/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "move",
+   "file": "boards/move/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  },
+  {
+   "id": "own2",
+   "file": "boards/own2/board.json"
+  }
+ ]
+}

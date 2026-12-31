@@ -1,0 +1,842 @@
+{
+ "key": "P168-Core",
+ "circuit": "56f294ad9211d8fcafa52123c96617374a99e1ba1e0579a411b32a2773e53295",
+ "csv": "96dde6516377c7dde02f708105ef038a3a60813d9ff72ff0853e84c874ec6523",
+ "fitted": 121,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0023",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0024",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Six gate outputs",
+   "note": "Plain 1.5 kΩ behind each follower. A gate loses 13% into 10 kΩ.",
+   "size": [
+    20,
+    24.5
+   ],
+   "parts": [
+    {
+     "id": "og1-limit",
+     "instance": "frontoG1.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G1_D",
+      "G1_T"
+     ]
+    },
+    {
+     "id": "og2-limit",
+     "instance": "frontoG2.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G2_D",
+      "G2_T"
+     ]
+    },
+    {
+     "id": "og3-limit",
+     "instance": "frontoG3.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G3_D",
+      "G3_T"
+     ]
+    },
+    {
+     "id": "og4-limit",
+     "instance": "frontoG4.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G4_D",
+      "G4_T"
+     ]
+    },
+    {
+     "id": "og5-limit",
+     "instance": "frontoG5.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G5_D",
+      "G5_T"
+     ]
+    },
+    {
+     "id": "og6-limit",
+     "instance": "frontoG6.limit",
+     "line": "L0029",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "G6_D",
+      "G6_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-og1-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "G1_D"
+    },
+    {
+     "id": "tp-og1-t",
+     "instance": "frontoG1.panel",
+     "pin": "T",
+     "net": "G1_T"
+    },
+    {
+     "id": "tp-og2-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "G2_D"
+    },
+    {
+     "id": "tp-og2-t",
+     "instance": "frontoG2.panel",
+     "pin": "T",
+     "net": "G2_T"
+    },
+    {
+     "id": "tp-og3-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "G3_D"
+    },
+    {
+     "id": "tp-og3-t",
+     "instance": "frontoG3.panel",
+     "pin": "T",
+     "net": "G3_T"
+    },
+    {
+     "id": "tp-og4-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "14",
+     "net": "G4_D"
+    },
+    {
+     "id": "tp-og4-t",
+     "instance": "frontoG4.panel",
+     "pin": "T",
+     "net": "G4_T"
+    },
+    {
+     "id": "tp-og5-drv",
+     "instance": "pool.front.amp.3",
+     "pin": "1",
+     "net": "G5_D"
+    },
+    {
+     "id": "tp-og5-t",
+     "instance": "frontoG5.panel",
+     "pin": "T",
+     "net": "G5_T"
+    },
+    {
+     "id": "tp-og6-drv",
+     "instance": "pool.front.amp.3",
+     "pin": "7",
+     "net": "G6_D"
+    },
+    {
+     "id": "tp-og6-t",
+     "instance": "frontoG6.panel",
+     "pin": "T",
+     "net": "G6_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "G1_D",
+     "ends": [
+      "frontoG1/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G1_T",
+     "ends": [
+      "frontoG1/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G2_D",
+     "ends": [
+      "frontoG2/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G2_T",
+     "ends": [
+      "frontoG2/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G3_D",
+     "ends": [
+      "frontoG3/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G3_T",
+     "ends": [
+      "frontoG3/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G4_D",
+     "ends": [
+      "frontoG4/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G4_T",
+     "ends": [
+      "frontoG4/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G5_D",
+     "ends": [
+      "frontoG5/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G5_T",
+     "ends": [
+      "frontoG5/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "G6_D",
+     "ends": [
+      "frontoG6/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "G6_T",
+     "ends": [
+      "frontoG6/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "Six lines between TOP and BOTTOM",
+   "note": "One chain of five equal parts, so the lines cannot change places. The 1 MΩ pads load both levers like the feedback loads the input.",
+   "size": [
+    28,
+    28.5
+   ],
+   "parts": [
+    {
+     "id": "toparm",
+     "instance": "TOParm",
+     "line": "L0036",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "TOP",
+      "TOPTAP"
+     ]
+    },
+    {
+     "id": "toppad",
+     "instance": "TOPpad",
+     "line": "L0037",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "TOPTAP",
+      "GND"
+     ]
+    },
+    {
+     "id": "bottomarm",
+     "instance": "BOTTOMarm",
+     "line": "L0038",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "BOTTOM",
+      "BOTTAP"
+     ]
+    },
+    {
+     "id": "bottompad",
+     "instance": "BOTTOMpad",
+     "line": "L0039",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "BOTTAP",
+      "GND"
+     ]
+    },
+    {
+     "id": "rung1",
+     "instance": "rung1",
+     "line": "L0040",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "BOTTOMB",
+      "LINE2"
+     ]
+    },
+    {
+     "id": "rung2",
+     "instance": "rung2",
+     "line": "L0041",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "LINE2",
+      "LINE3"
+     ]
+    },
+    {
+     "id": "rung3",
+     "instance": "rung3",
+     "line": "L0042",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "LINE3",
+      "LINE4"
+     ]
+    },
+    {
+     "id": "rung4",
+     "instance": "rung4",
+     "line": "L0043",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "LINE4",
+      "LINE5"
+     ]
+    },
+    {
+     "id": "rung5",
+     "instance": "rung5",
+     "line": "L0044",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "LINE5",
+      "TOPB"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-top-e",
+     "instance": "pool.front.amp.1",
+     "pin": "2",
+     "net": "TOP"
+    },
+    {
+     "id": "tp-top-plus",
+     "instance": "pathamp1",
+     "pin": "5",
+     "net": "TOPTAP"
+    },
+    {
+     "id": "tp-bottom-e",
+     "instance": "pool.front.amp.1",
+     "pin": "6",
+     "net": "BOTTOM"
+    },
+    {
+     "id": "tp-bottom-plus",
+     "instance": "pathamp1",
+     "pin": "10",
+     "net": "BOTTAP"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-topb",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "TOPB"
+    },
+    {
+     "id": "tp-bottomb",
+     "instance": "pathamp1",
+     "pin": "8",
+     "net": "BOTTOMB"
+    },
+    {
+     "id": "tp-line2",
+     "instance": "pathcmp2",
+     "pin": "2",
+     "net": "LINE2"
+    },
+    {
+     "id": "tp-line3",
+     "instance": "pathcmp3",
+     "pin": "2",
+     "net": "LINE3"
+    },
+    {
+     "id": "tp-line4",
+     "instance": "pathcmp4",
+     "pin": "2",
+     "net": "LINE4"
+    },
+    {
+     "id": "tp-line5",
+     "instance": "pathcmp5",
+     "pin": "2",
+     "net": "LINE5"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOP",
+     "ends": [
+      "TOP"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOPTAP",
+     "ends": [
+      "TOPtap"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOPB",
+     "ends": [
+      "TOPB"
+     ],
+     "because": null
+    },
+    {
+     "name": "BOTTOM",
+     "ends": [
+      "BOTTOM"
+     ],
+     "because": null
+    },
+    {
+     "name": "BOTTAP",
+     "ends": [
+      "BOTTOMtap"
+     ],
+     "because": null
+    },
+    {
+     "name": "BOTTOMB",
+     "ends": [
+      "BOTTOMB"
+     ],
+     "because": null
+    },
+    {
+     "name": "LINE2",
+     "ends": [
+      "LINE2"
+     ],
+     "because": null
+    },
+    {
+     "name": "LINE3",
+     "ends": [
+      "LINE3"
+     ],
+     "because": null
+    },
+    {
+     "name": "LINE4",
+     "ends": [
+      "LINE4"
+     ],
+     "because": null
+    },
+    {
+     "name": "LINE5",
+     "ends": [
+      "LINE5"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "One lane and its band",
+   "note": "The first comparator switches the band onto its own input. The second reads the first, so gate and band agree. Five more lanes look the same.",
+   "size": [
+    26,
+    26.5
+   ],
+   "parts": [
+    {
+     "id": "hysttop",
+     "instance": "hystTop",
+     "line": "L0045",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "HYST",
+      "TAP"
+     ]
+    },
+    {
+     "id": "hystmin",
+     "instance": "hystMin",
+     "line": "L0047",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "REF",
+      "TAP"
+     ]
+    },
+    {
+     "id": "hystfoot",
+     "instance": "hystFoot",
+     "line": "L0046",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "TAP",
+      "GND"
+     ]
+    },
+    {
+     "id": "slicetop",
+     "instance": "sliceTop",
+     "line": "L0048",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "REF",
+      "SLICE"
+     ]
+    },
+    {
+     "id": "slicefoot",
+     "instance": "sliceFoot",
+     "line": "L0049",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "SLICE",
+      "GND"
+     ]
+    },
+    {
+     "id": "lane1in",
+     "instance": "lane1in",
+     "line": "L0050",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "INB",
+      "P1"
+     ]
+    },
+    {
+     "id": "lane1back",
+     "instance": "lane1back",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "H1",
+      "P1"
+     ]
+    },
+    {
+     "id": "lane1band",
+     "instance": "lane1band",
+     "line": "L0052",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "BAND",
+      "H1"
+     ]
+    },
+    {
+     "id": "lane1pull",
+     "instance": "lane1pull",
+     "line": "L0053",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V5",
+      "ON1"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hyst",
+     "instance": "pool.front.amp.1",
+     "pin": "8",
+     "net": "HYST"
+    },
+    {
+     "id": "tp-band-plus",
+     "instance": "pathamp1",
+     "pin": "12",
+     "net": "TAP"
+    },
+    {
+     "id": "tp-vref",
+     "instance": "reference.ic",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-slice",
+     "instance": "pathcmp1",
+     "pin": "6",
+     "net": "SLICE"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-inb",
+     "instance": "pathamp1",
+     "pin": "1",
+     "net": "INB"
+    },
+    {
+     "id": "tp-p1",
+     "instance": "pathcmp1",
+     "pin": "3",
+     "net": "P1"
+    },
+    {
+     "id": "tp-h1",
+     "instance": "pathcmp1",
+     "pin": "1",
+     "net": "H1"
+    },
+    {
+     "id": "tp-band-out",
+     "instance": "pathamp1",
+     "pin": "14",
+     "net": "BAND"
+    },
+    {
+     "id": "tp-v5",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    },
+    {
+     "id": "tp-on1",
+     "instance": "pathcmp1",
+     "pin": "7",
+     "net": "ON1"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "HYST",
+     "ends": [
+      "HYST"
+     ],
+     "because": null
+    },
+    {
+     "name": "TAP",
+     "ends": [
+      "hystTap"
+     ],
+     "because": null
+    },
+    {
+     "name": "SLICE",
+     "ends": [
+      "SLICE"
+     ],
+     "because": null
+    },
+    {
+     "name": "INB",
+     "ends": [
+      "INB"
+     ],
+     "because": null
+    },
+    {
+     "name": "P1",
+     "ends": [
+      "P1"
+     ],
+     "because": null
+    },
+    {
+     "name": "H1",
+     "ends": [
+      "H1"
+     ],
+     "because": null
+    },
+    {
+     "name": "BAND",
+     "ends": [
+      "BAND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "ON1",
+     "ends": [
+      "ON1"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

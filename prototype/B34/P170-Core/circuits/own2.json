@@ -1,0 +1,394 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "lossplus",
+   "ref": "R1",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lossground",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lossminus",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lossfeedback",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "floor1",
+   "ref": "R5",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "floor2",
+   "ref": "R6",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "floor3",
+   "ref": "R7",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "loop",
+   "ref": "R8",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hpfb",
+   "ref": "R9",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hppole",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-in",
+   "ref": "TP1",
+   "value": "IN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-loss-plus",
+   "ref": "TP2",
+   "value": "LOSS.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-bp",
+   "ref": "TP3",
+   "value": "BP",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-loss-minus",
+   "ref": "TP4",
+   "value": "LOSS.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-loss-out",
+   "ref": "TP5",
+   "value": "LOSS.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP6",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lp",
+   "ref": "TP7",
+   "value": "LP",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hp-minus",
+   "ref": "TP8",
+   "value": "HP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hp-out",
+   "ref": "TP9",
+   "value": "HP.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "lossground",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "floora",
+   "name": "FLOORA",
+   "terminals": [
+    {
+     "component": "floor1",
+     "pin": "b"
+    },
+    {
+     "component": "floor2",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "floorb",
+   "name": "FLOORB",
+   "terminals": [
+    {
+     "component": "floor2",
+     "pin": "b"
+    },
+    {
+     "component": "floor3",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "hpsum",
+   "name": "HPSUM",
+   "terminals": [
+    {
+     "component": "floor3",
+     "pin": "b"
+    },
+    {
+     "component": "loop",
+     "pin": "b"
+    },
+    {
+     "component": "hpfb",
+     "pin": "b"
+    },
+    {
+     "component": "hppole",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hp-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lp",
+   "name": "LP",
+   "terminals": [
+    {
+     "component": "loop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-lp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "hp",
+   "name": "HP",
+   "terminals": [
+    {
+     "component": "hpfb",
+     "pin": "a"
+    },
+    {
+     "component": "hppole",
+     "pin": "a"
+    },
+    {
+     "component": "tp-hp-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "subplus",
+   "name": "SUBPLUS",
+   "terminals": [
+    {
+     "component": "lossplus",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "subminus",
+   "name": "SUBMINUS",
+   "terminals": [
+    {
+     "component": "lossminus",
+     "pin": "a"
+    },
+    {
+     "component": "tp-bp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "subout",
+   "name": "SUBOUT",
+   "terminals": [
+    {
+     "component": "lossfeedback",
+     "pin": "a"
+    },
+    {
+     "component": "tp-loss-out",
+     "pin": "tip"
+    },
+    {
+     "component": "floor1",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "name": "HALF",
+   "terminals": [
+    {
+     "component": "lossplus",
+     "pin": "b"
+    },
+    {
+     "component": "lossground",
+     "pin": "a"
+    },
+    {
+     "component": "tp-loss-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sense",
+   "name": "SENSE",
+   "terminals": [
+    {
+     "component": "lossminus",
+     "pin": "b"
+    },
+    {
+     "component": "lossfeedback",
+     "pin": "b"
+    },
+    {
+     "component": "tp-loss-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

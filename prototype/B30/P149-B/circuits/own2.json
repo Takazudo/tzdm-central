@@ -1,0 +1,339 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "nearr",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "nearc",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "nearup",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "nearlow",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "nearlimit",
+   "ref": "R4",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "nearfast",
+   "ref": "C2",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "nearsense",
+   "ref": "R5",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-db",
+   "ref": "TP1",
+   "value": "DB",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-nearv-plus",
+   "ref": "TP2",
+   "value": "NEARv.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-nearv-out",
+   "ref": "TP3",
+   "value": "NEARv.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-neard-plus",
+   "ref": "TP4",
+   "value": "NEARd.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-near-drive",
+   "ref": "TP5",
+   "value": "NEAR.drive",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-near-t",
+   "ref": "TP6",
+   "value": "NEAR.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-near-minus",
+   "ref": "TP7",
+   "value": "NEAR.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-near-s",
+   "ref": "TP8",
+   "value": "NEAR.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-nearn",
+   "ref": "TP9",
+   "value": "NEARn",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "nearc",
+     "pin": "b"
+    },
+    {
+     "component": "nearlow",
+     "pin": "b"
+    },
+    {
+     "component": "tp-near-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "nearv",
+   "name": "NEARV",
+   "terminals": [
+    {
+     "component": "nearup",
+     "pin": "a"
+    },
+    {
+     "component": "tp-nearv-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-neard-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "nearn",
+   "name": "NEARN",
+   "terminals": [
+    {
+     "component": "nearup",
+     "pin": "b"
+    },
+    {
+     "component": "nearlow",
+     "pin": "a"
+    },
+    {
+     "component": "tp-nearn",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "name": "DB",
+   "terminals": [
+    {
+     "component": "nearr",
+     "pin": "a"
+    },
+    {
+     "component": "tp-db",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "dbf",
+   "name": "DBF",
+   "terminals": [
+    {
+     "component": "nearr",
+     "pin": "b"
+    },
+    {
+     "component": "nearc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-nearv-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "neard",
+   "name": "NEARD",
+   "terminals": [
+    {
+     "component": "nearlimit",
+     "pin": "a"
+    },
+    {
+     "component": "nearfast",
+     "pin": "a"
+    },
+    {
+     "component": "tp-near-drive",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "neart",
+   "name": "NEART",
+   "terminals": [
+    {
+     "component": "nearlimit",
+     "pin": "b"
+    },
+    {
+     "component": "nearsense",
+     "pin": "a"
+    },
+    {
+     "component": "tp-near-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "nearm",
+   "name": "NEARM",
+   "terminals": [
+    {
+     "component": "nearfast",
+     "pin": "b"
+    },
+    {
+     "component": "nearsense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-near-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

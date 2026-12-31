@@ -1,0 +1,346 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "levelrf",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "levelrfc",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "levelg1",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "levelg2",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "levelref",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "levelback",
+   "ref": "R5",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "armrest",
+   "ref": "R6",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "mute",
+   "ref": "R7",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-dac-a",
+   "ref": "TP1",
+   "value": "DAC.A",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-level-plus",
+   "ref": "TP2",
+   "value": "LEVEL.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-level-minus",
+   "ref": "TP3",
+   "value": "LEVEL.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-level-out",
+   "ref": "TP4",
+   "value": "LEVEL.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref",
+   "ref": "TP5",
+   "value": "VREF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP6",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-arm",
+   "ref": "TP7",
+   "value": "ARM",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-stair",
+   "ref": "TP8",
+   "value": "STAIR",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-outb-plus",
+   "ref": "TP9",
+   "value": "OUTB.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "levelrfc",
+     "pin": "b"
+    },
+    {
+     "component": "levelg1",
+     "pin": "a"
+    },
+    {
+     "component": "levelg2",
+     "pin": "a"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "armrest",
+     "pin": "b"
+    },
+    {
+     "component": "mute",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "levelref",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "da",
+   "name": "DA",
+   "terminals": [
+    {
+     "component": "levelrf",
+     "pin": "a"
+    },
+    {
+     "component": "tp-dac-a",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "plus",
+   "name": "PLUS",
+   "terminals": [
+    {
+     "component": "levelrf",
+     "pin": "b"
+    },
+    {
+     "component": "levelrfc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-level-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "name": "MINUS",
+   "terminals": [
+    {
+     "component": "levelg1",
+     "pin": "b"
+    },
+    {
+     "component": "levelg2",
+     "pin": "b"
+    },
+    {
+     "component": "levelref",
+     "pin": "b"
+    },
+    {
+     "component": "levelback",
+     "pin": "b"
+    },
+    {
+     "component": "tp-level-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "level",
+   "name": "LEVEL",
+   "terminals": [
+    {
+     "component": "levelback",
+     "pin": "a"
+    },
+    {
+     "component": "tp-level-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "ARM",
+   "terminals": [
+    {
+     "component": "armrest",
+     "pin": "a"
+    },
+    {
+     "component": "tp-arm",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "stair",
+   "name": "STAIR",
+   "terminals": [
+    {
+     "component": "mute",
+     "pin": "a"
+    },
+    {
+     "component": "tp-stair",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-outb-plus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

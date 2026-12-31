@@ -1,0 +1,390 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "killarm",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "killhyst",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "killpull",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "killload",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lasttop",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lastlimit",
+   "ref": "R6",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "lastfoot",
+   "ref": "R7",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lastgain",
+   "ref": "R8",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lastbase",
+   "ref": "R9",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-kill-t",
+   "ref": "TP1",
+   "value": "KILL.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-kill-plus",
+   "ref": "TP2",
+   "value": "KILL.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-kill-clamp",
+   "ref": "TP3",
+   "value": "KILL.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-kill-q",
+   "ref": "TP4",
+   "value": "KILL.Q",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP5",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-kill-s",
+   "ref": "TP6",
+   "value": "KILL.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-last-logic",
+   "ref": "TP7",
+   "value": "LAST.logic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-last-plus",
+   "ref": "TP8",
+   "value": "LAST.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-last-drv",
+   "ref": "TP9",
+   "value": "LAST.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-last-t",
+   "ref": "TP10",
+   "value": "LAST.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-last-minus",
+   "ref": "TP11",
+   "value": "LAST.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-last-s",
+   "ref": "TP12",
+   "value": "LAST.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "killload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-kill-s",
+     "pin": "tip"
+    },
+    {
+     "component": "lastfoot",
+     "pin": "b"
+    },
+    {
+     "component": "lastbase",
+     "pin": "b"
+    },
+    {
+     "component": "tp-last-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "killpull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "kill-t",
+   "name": "KILL_T",
+   "terminals": [
+    {
+     "component": "killarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-kill-t",
+     "pin": "tip"
+    },
+    {
+     "component": "killload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "kill-p",
+   "name": "KILL_P",
+   "terminals": [
+    {
+     "component": "killarm",
+     "pin": "b"
+    },
+    {
+     "component": "killhyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-kill-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-kill-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "kill-q",
+   "name": "KILL_Q",
+   "terminals": [
+    {
+     "component": "killhyst",
+     "pin": "a"
+    },
+    {
+     "component": "killpull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-kill-q",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "name": "LAST",
+   "terminals": [
+    {
+     "component": "lasttop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-last-logic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "last-d",
+   "name": "LAST_D",
+   "terminals": [
+    {
+     "component": "lasttop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-last-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "lastfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "last-o",
+   "name": "LAST_O",
+   "terminals": [
+    {
+     "component": "lastlimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-last-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "lastgain",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "last-f",
+   "name": "LAST_F",
+   "terminals": [
+    {
+     "component": "lastgain",
+     "pin": "b"
+    },
+    {
+     "component": "lastbase",
+     "pin": "a"
+    },
+    {
+     "component": "tp-last-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "last-t",
+   "name": "LAST_T",
+   "terminals": [
+    {
+     "component": "lastlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-last-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

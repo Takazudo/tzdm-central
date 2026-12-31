@@ -53,6 +53,8 @@ def advice(path, fallback):
     paragraphs = intro.strip().split("\n\n")[2:]
     if path.parents[1].name in ("D27", "D28"):
         return next(p.strip() for p in paragraphs if p.startswith("Choose "))
+    if "D29" <= path.parents[1].name <= "D34":
+        return fallback
     for paragraph in paragraphs:
         if paragraph.startswith("**Curation.** "):
             return paragraph[len("**Curation.** "):].strip().replace("**", "")
@@ -100,6 +102,8 @@ def check_outputs(dist: Path, keys):
         require(row["selected"] == d["selected"] == design["selected"], f"{key}: wrong selection")
         expected = advice(owned(directory, design["comparison"]), design["selection_reason"])
         require(expected == row["recommendation"] and expected in page, f"{key}: recommendation")
+        if key >= "P141":
+            require(not any("](" in note or note in (row["patch"], expected) for note in detail["notes"]), f"{key}: guide text")
         for suffix in ("csv", "json"):
             require(f"/prototype-data/{key}.{suffix}" in page, f"{key}: missing static download")
         require(set(row["panels"]) == {"Compact", "Play"}, f"{key}: missing front")

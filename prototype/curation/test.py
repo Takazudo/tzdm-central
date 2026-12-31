@@ -15,12 +15,15 @@ class Choices(unittest.TestCase):
         cls.data = projection()
 
     def test_studies(self):
-        self.assertEqual(len(self.data["decisions"]), 420)
+        self.assertEqual(len(self.data["decisions"]), 510)
+        at = {r["id"]: i for i, r in enumerate(self.rows)}
         for change in (
             lambda a: a.pop(),
-            lambda a: a[-1].update(compare="P095"),
-            lambda a: a[-6].update(compare="P137"),
-            lambda a: a[-3].update(compare="P136"),
+            lambda a: a[at["P140"]].update(compare="P095"),
+            lambda a: a[at["P135"]].update(compare="P137"),
+            lambda a: a[at["P138"]].update(compare="P136"),
+            lambda a: a[at["P151"]].update(compare="P152"),
+            lambda a: a[at["P169"]].update(compare="P167"),
             lambda a: a.append(a[0]),
             lambda a: a[0].update(compare="P000"),
             lambda a: a[1].update(compare="P002"),
@@ -38,6 +41,7 @@ class Choices(unittest.TestCase):
         reasons = {r["key"]: r["reason"] for r in self.data["decisions"]}
         # Pin the gesture and signal distinctions at the public export boundary.
         expected = {
+            "P141-Core": ("lever per semitone",),
             "P139-B": ("SEND", "TEXT", "self-ducking"),
             "P140-A": ("ENV", "RELCV", "direct CV"),
             "P140-B": ("SEND", "RET", "TRIM"),

@@ -1,0 +1,579 @@
+{
+ "key": "P154-A",
+ "circuit": "2cea71e0223a850f43de97300b7ddf2d73551cf7a2e3309d2a1d9b333d161fb7",
+ "csv": "3ac0447a8c11e313d002aba47b15e832193c35c74791f66dd198e6b358e774dd",
+ "fitted": 219,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN to the ADC",
+   "note": "One input drives four voices, so an error here moves the whole chord and stays inaudible inside it.",
+   "size": [
+    22,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "intop",
+     "instance": "INtop",
+     "line": "L0081",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN",
+      "IN_HALF"
+     ]
+    },
+    {
+     "id": "infoot",
+     "instance": "INfoot",
+     "line": "L0082",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "instop",
+     "instance": "INstop",
+     "line": "L0083",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "IN_BUF",
+      "IN_ADC"
+     ]
+    },
+    {
+     "id": "adc1store",
+     "instance": "ADC1store",
+     "line": "L0084",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "IN_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.2",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-in-front",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "IN"
+    },
+    {
+     "id": "tp-in-half",
+     "instance": "pathQuad1",
+     "pin": "5",
+     "net": "IN_HALF"
+    },
+    {
+     "id": "tp-in-buf",
+     "instance": "pathQuad1",
+     "pin": "7",
+     "net": "IN_BUF"
+    },
+    {
+     "id": "tp-adc1",
+     "instance": "cpu.processor",
+     "pin": "ADC1",
+     "net": "IN_ADC"
+    },
+    {
+     "id": "tp-adc1-clamp",
+     "instance": "ADC1clamp",
+     "pin": "3",
+     "net": "IN_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_HALF",
+     "ends": [
+      "INhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_BUF",
+     "ends": [
+      "INbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_ADC",
+     "ends": [
+      "ADC1"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "V1 from the DAC to the jack",
+   "note": "V1 to V3 leave on one LDAC edge in Core and A, on one register write in B. This is one of the equal rows.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "v1smooth",
+     "instance": "V1smooth",
+     "line": "L0122",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "V1_DAC",
+      "V1_REF"
+     ]
+    },
+    {
+     "id": "v1zero",
+     "instance": "V1zero",
+     "line": "L0121",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "V1_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "v1hush",
+     "instance": "V1hush",
+     "line": "L0123",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "V1_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "v1calm",
+     "instance": "V1calm",
+     "line": "L0125",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "V1",
+      "V1_SUM"
+     ]
+    },
+    {
+     "id": "ov1-limit",
+     "instance": "frontoV1.limit",
+     "line": "L0062",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "V1_D",
+      "V1_T"
+     ]
+    },
+    {
+     "id": "ov1-fast",
+     "instance": "frontoV1.fast",
+     "line": "L0064",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "V1_D",
+      "V1_M"
+     ]
+    },
+    {
+     "id": "ov1-sense",
+     "instance": "frontoV1.sense",
+     "line": "L0063",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "V1_T",
+      "V1_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-v1-dac",
+     "instance": "dac",
+     "pin": "3",
+     "net": "V1_DAC"
+    },
+    {
+     "id": "tp-v1-plus",
+     "instance": "pathQuad1",
+     "pin": "12",
+     "net": "V1_REF"
+    },
+    {
+     "id": "tp-v1-out",
+     "instance": "pathQuad1",
+     "pin": "14",
+     "net": "V1"
+    },
+    {
+     "id": "tp-v1-minus",
+     "instance": "pathQuad1",
+     "pin": "13",
+     "net": "V1_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "V1gain",
+     "pin": "4",
+     "net": "V1"
+    },
+    {
+     "id": "tp-v1-mate",
+     "instance": "mate17.socket",
+     "pin": "V1",
+     "net": "V1"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "V1gain",
+     "pin": "8",
+     "net": "V1_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "V1gain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ov1-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "V1_D"
+    },
+    {
+     "id": "tp-ov1-t",
+     "instance": "frontoV1.panel",
+     "pin": "T",
+     "net": "V1_T"
+    },
+    {
+     "id": "tp-ov1-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "9",
+     "net": "V1_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1",
+     "ends": [
+      "V1"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_DAC",
+     "ends": [
+      "V1dac"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_REF",
+     "ends": [
+      "V1ref"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_SUM",
+     "ends": [
+      "V1sum"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_D",
+     "ends": [
+      "frontoV1/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_T",
+     "ends": [
+      "frontoV1/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_M",
+     "ends": [
+      "frontoV1/minus"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "LATCH gate",
+   "note": "While LATCH is high the outputs keep their voltage and the faders are free to move.",
+   "size": [
+    27,
+    17
+   ],
+   "parts": [
+    {
+     "id": "ilatch-load",
+     "instance": "frontiLATCH.load",
+     "line": "L0065",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "LATCH_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "ilatch-series",
+     "instance": "frontiLATCH.series",
+     "line": "L0066",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "LATCH_T",
+      "LATCH_P"
+     ]
+    },
+    {
+     "id": "ilatch-hyst",
+     "instance": "frontiLATCH.hyst",
+     "line": "L0068",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "LATCH_Q",
+      "LATCH_P"
+     ]
+    },
+    {
+     "id": "ilatch-pull",
+     "instance": "frontiLATCH.pull",
+     "line": "L0069",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "V5",
+      "LATCH_Q"
+     ]
+    },
+    {
+     "id": "latchdrop",
+     "instance": "LATCHdrop",
+     "line": "L0102",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "LATCH",
+      "LATCH_IO"
+     ]
+    },
+    {
+     "id": "latchfoot",
+     "instance": "LATCHfoot",
+     "line": "L0103",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "LATCH_IO",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ilatch-t",
+     "instance": "frontiLATCH.panel",
+     "pin": "T",
+     "net": "LATCH_T"
+    },
+    {
+     "id": "tp-ilatch-plus",
+     "instance": "pool.front.cmp.1",
+     "pin": "3",
+     "net": "LATCH_P"
+    },
+    {
+     "id": "tp-ilatch-out",
+     "instance": "pool.front.cmp.1",
+     "pin": "1",
+     "net": "LATCH_Q"
+    },
+    {
+     "id": "tp-ilatch-s",
+     "instance": "frontiLATCH.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-v5-ic",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    },
+    {
+     "id": "tp-latch-mate",
+     "instance": "mate11.socket",
+     "pin": "LATCH",
+     "net": "LATCH"
+    },
+    {
+     "id": "tp-gp17",
+     "instance": "cpu.processor",
+     "pin": "GP17",
+     "net": "LATCH_IO"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "LATCH_T",
+     "ends": [
+      "frontiLATCH/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "LATCH_P",
+     "ends": [
+      "frontiLATCH/plus"
+     ],
+     "because": null
+    },
+    {
+     "name": "LATCH_Q",
+     "ends": [
+      "frontiLATCH/collector"
+     ],
+     "because": null
+    },
+    {
+     "name": "LATCH",
+     "ends": [
+      "LATCH"
+     ],
+     "because": null
+    },
+    {
+     "name": "LATCH_IO",
+     "ends": [
+      "GP17"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

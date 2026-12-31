@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "product": "p151-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN to the ADC",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:intop",
+    "in:infoot",
+    "in:instop",
+    "in:adc1store",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s",
+    "in:tp-in-front",
+    "in:tp-in-half",
+    "in:tp-in-buf",
+    "in:tp-adc1",
+    "in:tp-adc1-clamp"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "THREE from the DAC to the jack",
+   "parts": [
+    "out:threesmooth",
+    "out:threezero",
+    "out:threehush",
+    "out:threecalm",
+    "out:othree-limit",
+    "out:othree-fast",
+    "out:othree-sense",
+    "out:tp-three-dac",
+    "out:tp-three-plus",
+    "out:tp-three-out",
+    "out:tp-three-minus",
+    "out:tp-gain-4",
+    "out:tp-three-mate",
+    "out:tp-gain-8",
+    "out:tp-gain-1",
+    "out:tp-othree-drv",
+    "out:tp-othree-t",
+    "out:tp-othree-minus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "TRIG and its plug sense",
+   "parts": [
+    "own:itrig-load",
+    "own:itrig-series",
+    "own:itrig-hyst",
+    "own:itrig-pull",
+    "own:trigdrop",
+    "own:trigfoot",
+    "own:plugpull",
+    "own:plugtop",
+    "own:plugfoot",
+    "own:adc4store",
+    "own:tp-itrig-t",
+    "own:tp-itrig-plus",
+    "own:tp-itrig-out",
+    "own:tp-itrig-s",
+    "own:tp-v5-ic",
+    "own:tp-trig-mate",
+    "own:tp-gp16",
+    "own:tp-v33-ldo",
+    "own:tp-trig-tn",
+    "own:tp-plug-plus",
+    "own:tp-plug-buf",
+    "own:tp-adc4",
+    "own:tp-adc4-clamp"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

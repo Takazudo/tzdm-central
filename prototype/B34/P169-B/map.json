@@ -1,0 +1,447 @@
+{
+ "key": "P169-B",
+ "circuit": "915b7224ad82c37a6f6ace311ff760899b55a6ee5cee4ad564bebcfb4957b68b",
+ "csv": "dd4315dc07bc27e0452729f030fe26df39ee02f7f20e3ec74057fa65c7000a95",
+ "fitted": 193,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0052",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE outputs",
+   "note": "Audio needs no sense line. 1.5 kΩ limit a short to ground.",
+   "size": [
+    20,
+    8.5
+   ],
+   "parts": [
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0066",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "omove-limit",
+     "instance": "frontoMOVE.limit",
+     "line": "L0066",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVE_D",
+      "MOVE_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-omove-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "MOVE_D"
+    },
+    {
+     "id": "tp-omove-t",
+     "instance": "frontoMOVE.panel",
+     "pin": "T",
+     "net": "MOVE_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_D",
+     "ends": [
+      "frontoMOVE/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_T",
+     "ends": [
+      "frontoMOVE/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "CLK gate input",
+   "note": "Every rising edge lets the ladder go one rung.",
+   "size": [
+    28,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iclk-load",
+     "instance": "frontiCLK.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iclk-series",
+     "instance": "frontiCLK.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK_T",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "iclk-hyst",
+     "instance": "frontiCLK.hyst",
+     "line": "L0061",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "iclk-pull",
+     "instance": "frontiCLK.pull",
+     "line": "L0062",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "V5",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iclk-t",
+     "instance": "frontiCLK.panel",
+     "pin": "T",
+     "net": "CLK_T"
+    },
+    {
+     "id": "tp-iclk-plus",
+     "instance": "pool.front.cmp.1",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-iclk-out",
+     "instance": "pool.front.cmp.1",
+     "pin": "1",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-iclk-s",
+     "instance": "frontiCLK.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-v5",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_T",
+     "ends": [
+      "frontiCLK/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "frontiCLK/plus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "frontiCLK/collector"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "Cable test",
+   "note": "GP14 sends a random pattern to the switched contact of CLK. If it comes back at GP8 the jack is empty.",
+   "size": [
+    23,
+    15.5
+   ],
+   "parts": [
+    {
+     "id": "probefeed",
+     "instance": "probeFeed",
+     "line": "L0122",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP14",
+      "PROBE"
+     ]
+    },
+    {
+     "id": "proberest",
+     "instance": "probeRest",
+     "line": "L0123",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GP14",
+      "GND"
+     ]
+    },
+    {
+     "id": "clkdrop",
+     "instance": "CLKdrop",
+     "line": "L0124",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "LOGIC",
+      "GP8"
+     ]
+    },
+    {
+     "id": "clkfoot",
+     "instance": "CLKfoot",
+     "line": "L0125",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "GP8",
+      "LOW"
+     ]
+    },
+    {
+     "id": "clkfoot2",
+     "instance": "CLKfoot2",
+     "line": "L0126",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "LOW",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-gp14",
+     "instance": "cpu.processor",
+     "pin": "GP14",
+     "net": "GP14"
+    },
+    {
+     "id": "tp-clk-tn",
+     "instance": "frontiCLK.panel",
+     "pin": "TN",
+     "net": "PROBE"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "pool.front.cmp.1",
+     "pin": "1",
+     "net": "LOGIC"
+    },
+    {
+     "id": "tp-gp8",
+     "instance": "cpu.processor",
+     "pin": "GP8",
+     "net": "GP8"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP14",
+     "ends": [
+      "GP14"
+     ],
+     "because": null
+    },
+    {
+     "name": "PROBE",
+     "ends": [
+      "PROBE"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOGIC",
+     "ends": [
+      "CLK",
+      "frontiCLK/collector"
+     ],
+     "because": "The comparator on the front board drives CLK on the engine board."
+    },
+    {
+     "name": "GP8",
+     "ends": [
+      "GP8"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOW",
+     "ends": [
+      "CLKlow"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

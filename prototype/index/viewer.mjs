@@ -8,17 +8,33 @@ const dist = resolve("doc/dist");
 const origin = "http://prototype.test";
 const url = origin + "/docs/prototype/panels/";
 const captures = process.env.FRONT_CAPTURES;
-const rows = JSON.parse(await readFile(dist + "/prototype-data/fronts.json"));
+const unpack = ({ profiles, proposals }) => proposals.map(row => ({ ...row, controls: Object.fromEntries(
+  Object.entries(row.controls).map(([ref, [profile, ...rest]]) => [ref, [structuredClone(profiles[profile]), ...rest]])) }));
+function pack(proposals) {
+  const profiles = [];
+  return { proposals: proposals.map(row => ({ ...row, controls: Object.fromEntries(
+    Object.entries(row.controls).map(([ref, [profile, ...rest]]) => {
+      const wire = JSON.stringify(profile);
+      if (!profiles.includes(wire)) profiles.push(wire);
+      return [ref, [profiles.indexOf(wire), ...rest]];
+    })) })), profiles: profiles.map(p => JSON.parse(p)) };
+}
+const wire = JSON.parse(await readFile(dist + "/prototype-data/fronts.json"));
+const rows = unpack(wire);
+assert.deepEqual(pack(rows), wire);
 const catalog = JSON.parse(await readFile(dist + "/prototype-data/index.json"));
 assert.deepEqual(rows.map(r => r.key), catalog.versions.map(r => r.key));
 const cards = rows.flatMap(row => row.layouts.map(f => ({ ...f, row, id: row.key + "-" + f.layout })));
 const defaults = cards.filter(c => c.row.key.endsWith("-Core") && c.row.selected === c.layout);
 const studies = defaults.length;
-assert.equal(studies, 140);
-assert.equal(rows.length, 420);
-assert.equal(new Set(rows.map(r => r.family)).size, 22);
+assert.equal(studies, 170);
+assert.equal(rows.length, 510);
+assert.equal(new Set(rows.map(r => r.family)).size, 27);
 assert.equal(cards.filter(c => c.row.family === "drum-circuits").length, 48);
 assert.equal(cards.filter(c => c.row.family === "kick-rumble").length, 12);
+for (const [family, count] of [["scale-quantizers", 60], ["chord-quantizers", 30], ["quantized-melody", 30],
+  ["time-quantizers", 30], ["quantized-control", 30]])
+  assert.equal(cards.filter(c => c.row.family === family).length, count);
 assert.deepEqual(cards.map(c => c.id), Array.from({ length: studies }, (_, i) =>
   ["Core", "A", "B"].flatMap(v => ["Compact", "Play"].map(l =>
     "P" + String(i + 1).padStart(3, "0") + "-" + v + "-" + l))).flat());
@@ -97,7 +113,9 @@ async function compareStates(prefix, build) {
   return geometry;
 }
 
-async function deepLinkReturn(id, total, query) {
+async function deepLinkReturn(id, list, query) {
+  // The list grows in steps of 20 until it holds the linked front.
+  const total = Math.min(list.length, Math.ceil((list.findIndex(c => c.id === id) + 1) / 20) * 20);
   const link = url + "?page=7&" + query + "front=" + id + "&zoom=6.0";
   const button = pv.locator(`[data-front="${id}"] button:focus`);
   for (const width of [390, 1440]) {
@@ -518,7 +536,8 @@ async function edgeCases() {
     change(row);
     return [row, ...rows.slice(1)];
   }
-  for (const bad of [rows.slice(1), [...rows.slice(1), rows[1]],
+  for (const bad of [rows, { ...wire, profiles: wire.profiles.slice(0, 1) }, ...[
+    rows.slice(1), [...rows.slice(1), rows[1]],
     [{ ...rows[0], layouts: [rows[0].layouts[0], rows[0].layouts[0]] }, ...rows.slice(1)],
     [{ ...rows[0], controls: {} }, ...rows.slice(1)],
     rows.toReversed(),
@@ -528,7 +547,7 @@ async function edgeCases() {
     changedFirst(r => r.controls[r.layouts[0].points[0][0]][0][1] = -5),
     changedFirst(r => r.layouts[0].screws[0][0] = r.layouts[0].w),
     changedFirst(r => r.layouts[0].points[0][3] = 45),
-    changedFirst(r => r.layouts[0].w *= 2)]) {
+    changedFirst(r => r.layouts[0].w *= 2)].map(pack)]) {
     await page.route("**/fronts.json", route => route.fulfill({ json: bad }), { times: 1 });
     await page.goto(url);
     await byName("Retry").waitFor();
@@ -564,10 +583,11 @@ async function edgeCases() {
   await page.goBack();
   await figures.last().waitFor();
   assert.equal(await pv.count(), 1);
+  const tail = Math.floor((studies - 1) / 20) * 20;
   await page.goto(url + "?page=99999");
-  await figures.nth(120).locator("button:focus").waitFor();
+  await figures.nth(tail).locator("button:focus").waitFor();
   await ready();
-  const spot = figures.nth(120).locator("button");
+  const spot = figures.nth(tail).locator("button");
   const y = (await spot.boundingBox()).y;
   await page.keyboard.press("Enter");
   await byName("Return to results").first().waitFor();
@@ -575,7 +595,7 @@ async function edgeCases() {
   await spot.evaluate(b => b.getBoundingClientRect());
   await ready();
   assert(Math.abs((await spot.boundingBox()).y - y) < 1);
-  assert(await figures.nth(120).locator("button:focus").count());
+  assert(await figures.nth(tail).locator("button:focus").count());
   await page.goForward();
   await byName("Return to results").first().waitFor();
   await page.goBack();
@@ -631,8 +651,9 @@ async function edgeCases() {
 
 try {
   await linkProbeControls();
-  await deepLinkReturn("P130-Core-Compact", studies, "");
-  await deepLinkReturn("P140-B-Play", cards.length, "versions=All&layouts=Both&");
+  await deepLinkReturn("P130-Core-Compact", defaults, "");
+  await deepLinkReturn("P170-Core-Compact", defaults, "");
+  await deepLinkReturn("P170-B-Play", cards, "versions=All&layouts=Both&");
   await mobileDrawing();
   await artworkRecovery();
   await clippedRetry();
@@ -773,13 +794,13 @@ try {
       await page.keyboard.press("Enter");
       await byName("Return to results").last().waitFor();
       await ready();
-      assert.equal(new URL(page.url()).searchParams.get("front"), "P140-B-Play");
+      assert.equal(new URL(page.url()).searchParams.get("front"), "P170-B-Play");
       await figures.locator("a").first().click();
-      await page.waitForURL(/p140\/\?variant=B&layout=Play/);
+      await page.waitForURL(/p170\/\?variant=B&layout=Play/);
       await page.goBack();
       await figures.locator('a[data-control="details"]:focus').waitFor();
       await byName("Return to results").first().click();
-      await byName("Enlarge P140-B-Play").waitFor();
+      await byName("Enlarge P170-B-Play").waitFor();
       await ready();
       assert.equal(await figures.count(), collection.length);
       assert.equal(await last.locator("button:focus").count(), 1);
@@ -798,7 +819,8 @@ try {
   console.log("resources", await page.evaluate(() => ({
     nodes: document.querySelectorAll("*").length, heap: performance.memory?.usedJSHeapSize,
   })));
-  for (const id of ["P001", "P061", "P106", "P130", ...Array.from({ length: 10 }, (_, i) => "P" + (131 + i))]) {
+  for (const id of ["P001", "P061", "P106", "P130", ...Array.from({ length: 10 }, (_, i) => "P" + (131 + i)),
+    "P141", "P146", "P151", "P156", "P161", "P166", "P170"]) {
     await search.fill(id);
     assert.equal(await figures.count(), 6);
     await page.locator(".pv-stage").evaluate(s => s.scrollIntoView({block:"start"}));

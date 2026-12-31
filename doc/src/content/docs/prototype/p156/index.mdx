@@ -1,0 +1,283 @@
+---
+title: "P156 · Slope Runner"
+description: "Patch a slow triangle LFO to IN and HIT to an envelope. Raise SPAN until one swing covers two octaves, then lower SPEED until the runs start to lag behind the LFO."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P159 · Ornament](/docs/prototype/p159/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P156-Core
+
+Patch a slow triangle LFO to IN and HIT to an envelope. Raise SPAN until one swing covers two octaves, then lower SPEED until the runs start to lag behind the LFO.
+
+Pull SPAN down to nothing while SPEED stays fast: the run ends on one held note.
+
+Compact. Both faders belong to one gesture, wider and slower, and one hand can make it. It saves 3 HP. Take Play if two hands are free.
+
+[Compact · 7 HP](/prototype-data/P156-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P156-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P156-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P156-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P156-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P156-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P156-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P156-Core-Play-print.svg)
+
+Preferred front · Compact. 127 proposed fitted parts. [Expanded CSV](/prototype-data/P156-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P156-Core.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · Track the note under IN, keep every turning point, visit all scale notes between them at SPEED.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P156-Core with the other versions](/docs/prototype/p156/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Runs between far notes are melodic only while SPEED keeps up with the source.
+
+**Risk** · Catching up note by note may sound late instead of melodic when IN is faster than SPEED.
+
+**Cable path** · Jacks in the order IN TURN HIT OUT. Cables hang straight down and cover no control name. They cover 0% of the module name at the bottom.
+
+**Next rehearsal** · Close SPAN slowly with one finger on SPEED. Reject if SPEED moves by more than 2 mm.
+
+#### P156-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPEEDwip, SPANbuf, ROOTwip<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT, TURN<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>SPEEDadc SPANadc ROOTadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.SPEEDwip | scan.SPEEDwip | SPEEDwip | voltage |
+| hands.SPANbuf | scan.SPANbuf | SPANbuf | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| brain.TURN | send.TURN | TURN | 3.2 V event |
+| scan.SPEEDadc SPANadc ROOTadc | brain.SPEEDadc SPANadc ROOTadc | SPEEDadc SPANadc ROOTadc | 0…3.2 V |
+
+#### P156-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 5.1 V. Lowest −2 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.255 + 0.380 + 0.540 + 0.100 + 0.100 + 0.500 = 2.10388 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.104 mV × 1.2 = 2.52466 cent. Worst sum within ±10 °C of the calibration, −2…5.1 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Converter pins** · 8 − 3 = 5.0 spare. GP12 HIT, GP13 TURN, GP16 MINOR, GP40 SPEEDadc, GP41 SPANadc, GP42 ROOTadc
+- **Positive rail** · 12 + 3.73 + 27.89 + 0 + 6 = 49.62029 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 12 + 3 = 15.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 46.37971 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded
+
+### P156-A
+
+Feed the drum machine's sixteenth clock to CLK and an envelope to IN. The attack becomes a climb that is locked to the beat.
+
+Clock it, then touch only SPAN. SPEED has no effect until CLK is unplugged.
+
+Compact. Both faders belong to one gesture, wider and slower, and one hand can make it. It saves 5 HP. Take Play if two hands are free.
+
+[Compact · 7 HP](/prototype-data/P156-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P156-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P156-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P156-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P156-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P156-A-Play-plugged.svg) · [Cutouts](/prototype-data/P156-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P156-A-Play-print.svg)
+
+Preferred front · Compact. 140 proposed fitted parts. [Expanded CSV](/prototype-data/P156-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P156-A.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · As Core, but one waiting note leaves per CLK rise while CLK has a cable. SPEED is ignored then.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P156-A with the other versions](/docs/prototype/p156/?variant=A&compare=variants&view=plugged)
+
+**Advance** · A clock turns the lag into a climb on the beat, which removes the main doubt of Core.
+
+**Risk** · A clock slower than the melody fills the queue and detours disappear.
+
+**Cable path** · Jacks in the order IN CLK TURN HIT OUT. Cables hang straight down and cover no control name. They cover 0% of the module name at the bottom.
+
+**Next rehearsal** · Plug and unplug CLK while SPAN is held. Reject if the cable pushes the finger off SPAN.
+
+#### P156-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND, PROBE<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPEEDwip, SPANbuf, ROOTwip<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR, CLKQ<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT, TURN<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>SPEEDadc SPANadc ROOTadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.PROBE | hands.PROBE | PROBE | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.SPEEDwip | scan.SPEEDwip | SPEEDwip | voltage |
+| hands.SPANbuf | scan.SPANbuf | SPANbuf | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| hands.CLKQ | brain.CLKQ | CLKQ | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| brain.TURN | send.TURN | TURN | 3.2 V event |
+| scan.SPEEDadc SPANadc ROOTadc | brain.SPEEDadc SPANadc ROOTadc | SPEEDadc SPANadc ROOTadc | 0…3.2 V |
+
+#### P156-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 5.1 V. Lowest −2 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.255 + 0.380 + 0.540 + 0.100 + 0.100 + 0.500 = 2.10388 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.104 mV × 1.2 = 2.52466 cent. Worst sum within ±10 °C of the calibration, −2…5.1 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Event rise** · 1.604 × 1.1 = 1.7644 V. Tip voltage, collector low
+- **Event fall** · 1.604 × 1.099 − 3.208 × 0.099 = 1.44519 V. Collector pulled to 3V2 through 10 kΩ
+- **Event threshold shift** · 2 µA × 100 kΩ × 1010 kΩ / 1110 kΩ = 0.18198 V. Hot limit of the clamp leakage, lowers both levels. Low ≤0.8 V and high ≥2.2 V stay valid
+- **Converter pins** · 8 − 3 = 5.0 spare. GP12 HIT, GP13 TURN, GP16 MINOR, GP17 CLKQ, GP24 PROBE, GP40 SPEEDadc, GP41 SPANadc, GP42 ROOTadc
+- **Positive rail** · 12 + 3.73 + 27.89 + 1 + 6 = 50.62029 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 12 + 3 = 15.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 45.37971 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded
+
+### P156-B
+
+Patch HIT to a gate-sensitive envelope and IDLE to a second voice. GAP turns the run from legato into separate drops, IDLE lets the other voice answer when the run has landed.
+
+Turn GAP up until the run breaks into drops, then speed it up again.
+
+Compact. Both faders belong to one gesture, wider and slower, and one hand can make it. It saves 4 HP. Take Play if two hands are free.
+
+[Compact · 8 HP](/prototype-data/P156-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P156-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P156-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P156-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P156-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P156-B-Play-plugged.svg) · [Cutouts](/prototype-data/P156-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P156-B-Play-print.svg)
+
+Preferred front · Compact. 138 proposed fitted parts. [Expanded CSV](/prototype-data/P156-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P156-B.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · HIT becomes a gate for the whole slot. GAP appends silence to every note, IDLE rises after the last one.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P156-B with the other versions](/docs/prototype/p156/?variant=B&compare=variants&view=plugged)
+
+**Hold** · GAP slows the run as SPEED does, so two controls may do one audible job.
+
+**Risk** · GAP slows the run, so the ear may read it as a second SPEED control.
+
+**Cable path** · Jacks in the order IN IDLE TURN HIT OUT. Cables hang straight down and cover no control name. They cover 0% of the module name at the bottom.
+
+**Next rehearsal** · Turn GAP a quarter turn with OUT patched. Reject if the knuckle touches the OUT plug or the MINOR lever.
+
+#### P156-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SPEEDwip, SPANbuf, ROOTwip, GAPwip<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT, TURN, IDLE<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>SPEEDadc SPANadc ROOTadc GAPadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.SPEEDwip | scan.SPEEDwip | SPEEDwip | voltage |
+| hands.SPANbuf | scan.SPANbuf | SPANbuf | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.GAPwip | scan.GAPwip | GAPwip | voltage |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| brain.TURN | send.TURN | TURN | 3.2 V event |
+| brain.IDLE | send.IDLE | IDLE | 3.2 V event |
+| scan.SPEEDadc SPANadc ROOTadc GAPadc | brain.SPEEDadc SPANadc ROOTadc GAPadc | SPEEDadc SPANadc ROOTadc GAPadc | 0…3.2 V |
+
+#### P156-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 5.1 V. Lowest −2 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.255 + 0.380 + 0.540 + 0.100 + 0.100 + 0.500 = 2.10388 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.104 mV × 1.2 = 2.52466 cent. Worst sum within ±10 °C of the calibration, −2…5.1 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Converter pins** · 8 − 4 = 4.0 spare. GP12 HIT, GP13 TURN, GP14 IDLE, GP16 MINOR, GP40 SPEEDadc, GP41 SPANadc, GP42 ROOTadc, GP43 GAPadc
+- **Positive rail** · 12 + 3.73 + 27.89 + 0 + 6 = 49.62029 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 12 + 3 = 15.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 46.37971 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded

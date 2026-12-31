@@ -1,0 +1,288 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "dotpull",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "dotrc",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "dothold",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "dirin",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "dirback",
+   "ref": "R4",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "dirpull",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-v5",
+   "ref": "TP1",
+   "value": "V5",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dot-2",
+   "ref": "TP2",
+   "value": "DOT.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-nand-in",
+   "ref": "TP3",
+   "value": "NAND.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP4",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-topb",
+   "ref": "TP5",
+   "value": "TOPB",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dir-plus",
+   "ref": "TP6",
+   "value": "DIR.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dir",
+   "ref": "TP7",
+   "value": "DIR",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "dothold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v5",
+   "name": "V5",
+   "terminals": [
+    {
+     "component": "dotpull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v5",
+     "pin": "tip"
+    },
+    {
+     "component": "dirpull",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "dotc",
+   "name": "DOTC",
+   "terminals": [
+    {
+     "component": "dotpull",
+     "pin": "b"
+    },
+    {
+     "component": "dotrc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-dot-2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "dotin",
+   "name": "DOTIN",
+   "terminals": [
+    {
+     "component": "dotrc",
+     "pin": "b"
+    },
+    {
+     "component": "dothold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-nand-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "topb",
+   "name": "TOPB",
+   "terminals": [
+    {
+     "component": "dirin",
+     "pin": "a"
+    },
+    {
+     "component": "tp-topb",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "dirp",
+   "name": "DIRP",
+   "terminals": [
+    {
+     "component": "dirin",
+     "pin": "b"
+    },
+    {
+     "component": "dirback",
+     "pin": "b"
+    },
+    {
+     "component": "tp-dir-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "dir",
+   "name": "DIR",
+   "terminals": [
+    {
+     "component": "dirback",
+     "pin": "a"
+    },
+    {
+     "component": "dirpull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-dir",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

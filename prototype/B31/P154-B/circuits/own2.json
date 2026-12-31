@@ -1,0 +1,361 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "topsmooth",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "topzero",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tophush",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "topcalm",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "otop-limit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "otop-fast",
+   "ref": "C3",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "otop-sense",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-top-dac",
+   "ref": "TP1",
+   "value": "TOP.dac",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-top-plus",
+   "ref": "TP2",
+   "value": "TOP.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-top-out",
+   "ref": "TP3",
+   "value": "TOP.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-top-minus",
+   "ref": "TP4",
+   "value": "TOP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-4",
+   "ref": "TP5",
+   "value": "gain.4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-top-mate",
+   "ref": "TP6",
+   "value": "TOP.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-8",
+   "ref": "TP7",
+   "value": "gain.8",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-1",
+   "ref": "TP8",
+   "value": "gain.1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-otop-drv",
+   "ref": "TP9",
+   "value": "oTOP.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-otop-t",
+   "ref": "TP10",
+   "value": "oTOP.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-otop-minus",
+   "ref": "TP11",
+   "value": "oTOP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "topzero",
+     "pin": "b"
+    },
+    {
+     "component": "tophush",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gain-1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "top",
+   "name": "TOP",
+   "terminals": [
+    {
+     "component": "topcalm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-top-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-gain-4",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-top-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "top-dac",
+   "name": "TOP_DAC",
+   "terminals": [
+    {
+     "component": "topsmooth",
+     "pin": "a"
+    },
+    {
+     "component": "tp-top-dac",
+     "pin": "tip"
+    },
+    {
+     "component": "topzero",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "top-ref",
+   "name": "TOP_REF",
+   "terminals": [
+    {
+     "component": "topsmooth",
+     "pin": "b"
+    },
+    {
+     "component": "tp-top-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tophush",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "top-sum",
+   "name": "TOP_SUM",
+   "terminals": [
+    {
+     "component": "topcalm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-top-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-gain-8",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "top-d",
+   "name": "TOP_D",
+   "terminals": [
+    {
+     "component": "tp-otop-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "otop-limit",
+     "pin": "a"
+    },
+    {
+     "component": "otop-fast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "top-t",
+   "name": "TOP_T",
+   "terminals": [
+    {
+     "component": "otop-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-otop-t",
+     "pin": "tip"
+    },
+    {
+     "component": "otop-sense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "top-m",
+   "name": "TOP_M",
+   "terminals": [
+    {
+     "component": "otop-fast",
+     "pin": "b"
+    },
+    {
+     "component": "otop-sense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-otop-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

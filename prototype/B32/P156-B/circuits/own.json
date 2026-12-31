@@ -1,0 +1,339 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "gapiso",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gapstore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "idletop",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "idlelimit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "idlefoot",
+   "ref": "R4",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "idlegain",
+   "ref": "R5",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "idlebase",
+   "ref": "R6",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-gap-in",
+   "ref": "TP1",
+   "value": "GAP.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gap-adc",
+   "ref": "TP2",
+   "value": "GAP.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gap-gnd",
+   "ref": "TP3",
+   "value": "GAP.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-idle-logic",
+   "ref": "TP4",
+   "value": "IDLE.logic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-idle-plus",
+   "ref": "TP5",
+   "value": "IDLE.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-idle-drv",
+   "ref": "TP6",
+   "value": "IDLE.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-idle-t",
+   "ref": "TP7",
+   "value": "IDLE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-idle-minus",
+   "ref": "TP8",
+   "value": "IDLE.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-idle-s",
+   "ref": "TP9",
+   "value": "IDLE.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "gapstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gap-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "idlefoot",
+     "pin": "b"
+    },
+    {
+     "component": "idlebase",
+     "pin": "b"
+    },
+    {
+     "component": "tp-idle-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "gap-w",
+   "name": "GAP_W",
+   "terminals": [
+    {
+     "component": "gapiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-gap-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "gap-a",
+   "name": "GAP_A",
+   "terminals": [
+    {
+     "component": "gapiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gap-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "gapstore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "idle",
+   "name": "IDLE",
+   "terminals": [
+    {
+     "component": "idletop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-idle-logic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "idle-d",
+   "name": "IDLE_D",
+   "terminals": [
+    {
+     "component": "idletop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-idle-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "idlefoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "idle-o",
+   "name": "IDLE_O",
+   "terminals": [
+    {
+     "component": "idlelimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-idle-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "idlegain",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "idle-f",
+   "name": "IDLE_F",
+   "terminals": [
+    {
+     "component": "idlegain",
+     "pin": "b"
+    },
+    {
+     "component": "idlebase",
+     "pin": "a"
+    },
+    {
+     "component": "tp-idle-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "idle-t",
+   "name": "IDLE_T",
+   "terminals": [
+    {
+     "component": "idlelimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-idle-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

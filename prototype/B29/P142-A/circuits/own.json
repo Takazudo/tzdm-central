@@ -1,0 +1,136 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "tminor-pull",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tminor-series",
+   "ref": "R2",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-minor-2",
+   "ref": "TP1",
+   "value": "MINOR.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-minor",
+   "ref": "TP2",
+   "value": "MINOR",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP3",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "p3v3",
+   "name": "P3V3",
+   "terminals": [
+    {
+     "component": "tminor-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "minor-sw",
+   "name": "MINOR_SW",
+   "terminals": [
+    {
+     "component": "tminor-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-minor-2",
+     "pin": "tip"
+    },
+    {
+     "component": "tminor-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "minor",
+   "name": "MINOR",
+   "terminals": [
+    {
+     "component": "tminor-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-minor",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

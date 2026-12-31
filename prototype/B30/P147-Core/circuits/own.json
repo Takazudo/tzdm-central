@@ -1,0 +1,251 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "notegoarm",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "notegoidle",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "passgoarm",
+   "ref": "R3",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "passgoidle",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-outr",
+   "ref": "TP1",
+   "value": "OUTr",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-note-s",
+   "ref": "TP2",
+   "value": "NOTE.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-note-sel",
+   "ref": "TP3",
+   "value": "NOTE.sel",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP4",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-inb",
+   "ref": "TP5",
+   "value": "INb",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pass-s",
+   "ref": "TP6",
+   "value": "PASS.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pass-sel",
+   "ref": "TP7",
+   "value": "PASS.sel",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mux-gnd",
+   "ref": "TP8",
+   "value": "mux.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "passgoidle",
+     "pin": "b"
+    },
+    {
+     "component": "tp-mux-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3v2",
+   "name": "V3V2",
+   "terminals": [
+    {
+     "component": "notegoidle",
+     "pin": "b"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "outr",
+   "name": "OUTR",
+   "terminals": [
+    {
+     "component": "notegoarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-outr",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "notex",
+   "name": "NOTEX",
+   "terminals": [
+    {
+     "component": "notegoarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-note-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "notego",
+   "name": "NOTEGO",
+   "terminals": [
+    {
+     "component": "notegoidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-note-sel",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "inb",
+   "name": "INB",
+   "terminals": [
+    {
+     "component": "passgoarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-inb",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "passx",
+   "name": "PASSX",
+   "terminals": [
+    {
+     "component": "passgoarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-pass-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "passgo",
+   "name": "PASSGO",
+   "terminals": [
+    {
+     "component": "passgoidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pass-sel",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -1,0 +1,438 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "itrig-load",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "itrig-series",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "itrig-hyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "itrig-pull",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "trigdrop",
+   "ref": "R5",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "trigfoot",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "plugpull",
+   "ref": "R7",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "plugtop",
+   "ref": "R8",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "plugfoot",
+   "ref": "R9",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc4store",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-itrig-t",
+   "ref": "TP1",
+   "value": "iTRIG.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-itrig-plus",
+   "ref": "TP2",
+   "value": "iTRIG.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-itrig-out",
+   "ref": "TP3",
+   "value": "iTRIG.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-itrig-s",
+   "ref": "TP4",
+   "value": "iTRIG.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-v5-ic",
+   "ref": "TP5",
+   "value": "V5.ic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trig-mate",
+   "ref": "TP6",
+   "value": "TRIG.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp16",
+   "ref": "TP7",
+   "value": "GP16",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-v33-ldo",
+   "ref": "TP8",
+   "value": "V33.ldo",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trig-tn",
+   "ref": "TP9",
+   "value": "TRIG.TN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-plug-plus",
+   "ref": "TP10",
+   "value": "PLUG.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-plug-buf",
+   "ref": "TP11",
+   "value": "PLUG.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc4",
+   "ref": "TP12",
+   "value": "ADC4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc4-clamp",
+   "ref": "TP13",
+   "value": "ADC4.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "itrig-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-itrig-s",
+     "pin": "tip"
+    },
+    {
+     "component": "trigfoot",
+     "pin": "b"
+    },
+    {
+     "component": "plugfoot",
+     "pin": "b"
+    },
+    {
+     "component": "adc4store",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "v5",
+   "name": "V5",
+   "terminals": [
+    {
+     "component": "itrig-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v5-ic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trig-t",
+   "name": "TRIG_T",
+   "terminals": [
+    {
+     "component": "tp-itrig-t",
+     "pin": "tip"
+    },
+    {
+     "component": "itrig-load",
+     "pin": "a"
+    },
+    {
+     "component": "itrig-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "trig-p",
+   "name": "TRIG_P",
+   "terminals": [
+    {
+     "component": "itrig-series",
+     "pin": "b"
+    },
+    {
+     "component": "itrig-hyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-itrig-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trig-q",
+   "name": "TRIG_Q",
+   "terminals": [
+    {
+     "component": "itrig-hyst",
+     "pin": "a"
+    },
+    {
+     "component": "itrig-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-itrig-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trig",
+   "name": "TRIG",
+   "terminals": [
+    {
+     "component": "trigdrop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-trig-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trig-io",
+   "name": "TRIG_IO",
+   "terminals": [
+    {
+     "component": "trigdrop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp16",
+     "pin": "tip"
+    },
+    {
+     "component": "trigfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "v33",
+   "name": "V33",
+   "terminals": [
+    {
+     "component": "plugpull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v33-ldo",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "plug-tn",
+   "name": "PLUG_TN",
+   "terminals": [
+    {
+     "component": "plugpull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-trig-tn",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-plug-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "plug",
+   "name": "PLUG",
+   "terminals": [
+    {
+     "component": "plugtop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-plug-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "plug-adc",
+   "name": "PLUG_ADC",
+   "terminals": [
+    {
+     "component": "plugtop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc4",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc4-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "plugfoot",
+     "pin": "a"
+    },
+    {
+     "component": "adc4store",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

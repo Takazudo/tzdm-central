@@ -16,12 +16,21 @@ ROOT = HERE.parents[1]
 # The original sweep covers every external BOM citation. Owner follow-ups
 # concern specific applications and do not redate that sweep or its claims.
 CHECKED = "2026-12-28"
-LATEST_RECEIPT = "2026-12-29"
+OWNER_RECEIPT = "2026-12-29"
+# C29–C34 cite pages that the original sweep never opened and read two of its
+# pages again. Their receipts stay in a file of their own.
+QUANTIZER_RECEIPT = "2026-12-31"
+LATEST_RECEIPT = QUANTIZER_RECEIPT
 RECEIPTS = {
     "parts/access.csv": "4faf078b66aee6e454359b15c353b36f8d70fb1338362366a54cdb508b8ac4a8",
+    "parts/quantizer-access.csv": "45517ddee9c634095a66287dc7eb2d6a7fef8a245d3019fccea49fc4ad61108a",
     "C27/access.csv": "43e721159d0b1a48dc3c68ffe579d0cf9707d2eed9ad4b43a53826a09803d1e1",
     "C28/receipts.json": "a100cd0c3e626f6a5ef2f1c9345cc80c5cfd66895336c1d70e833503097db5ad",
 }
+CLAIMS = (
+    (range(1, 27), "3c4686c01141d74c65f75eb6c10fa0718bf300f257460d39d437b31dff145bd8"),
+    (range(29, 35), "ade5dede328edd2674ff17750e67e2cc9768afaa63561647aa838b30d1e08f15"),
+)
 IDENTITY_GAPS = {"order_code", "brand", "suffix", "supplier suffix", "programmed device identity",
                  "manufacturer evidence", "pinout", "model", "tube qualification",
                  "current supply route", "supplier refresh", "current supplier evidence", *PART_FIELDS}
@@ -29,7 +38,9 @@ IDENTITY_GAPS = {"order_code", "brand", "suffix", "supplier suffix", "programmed
 # Exact ordering strings only. No case folding, punctuation stripping or family matches.
 # Each set describes labels to compare for research, never an alternate order.
 LABELS = {
+    "ACASA1003U1003P1AT": {"ACAS 0612 AT", "ACAS 0612"},
     "AD633ARZ": {"8-SOIC", "SOIC_N R-8"},
+    "ADS8866IDGSR": {"VSSOP-10 (DGS)", "VSSOP-10 DGS"},
     "AS3340AD": {"SOIC-16", "SOIC-16, 150 mil"},
     "CD4017BM96": {"SOIC-16", "SOIC-16 (D)"},
     "DAC80502DRXT": {"WSON-10 (DRX)", "WSON-10 DRX"},
@@ -77,14 +88,18 @@ def receipt_map(rows, expected):
 
 
 def provider_checks():
-    return receipt_map(receipt_rows("parts/access.csv"), CHECKED)
+    first = receipt_map(receipt_rows("parts/access.csv"), CHECKED)
+    second = receipt_map(receipt_rows("parts/quantizer-access.csv"), QUANTIZER_RECEIPT)
+    for url in first.keys() & second.keys():
+        require(first[url]["http"] == second[url]["http"], "conflicting provider receipts for " + url)
+    return first | second
 
 
 def owner_receipts():
     # Independent observations may share URL and day. Never silently
     # overwrite one owner with the other or resolve conflicting statuses.
-    reports = {"C27": receipt_map(receipt_rows("C27/access.csv"), LATEST_RECEIPT),
-               "C28": receipt_map(receipt_rows("C28/receipts.json"), LATEST_RECEIPT)}
+    reports = {"C27": receipt_map(receipt_rows("C27/access.csv"), OWNER_RECEIPT),
+               "C28": receipt_map(receipt_rows("C28/receipts.json"), OWNER_RECEIPT)}
     for url in reports["C27"].keys() & reports["C28"].keys():
         require(reports["C27"][url]["http"] == str(reports["C28"][url]["http"]),
                 "conflicting owner receipts for " + url)
@@ -93,31 +108,34 @@ def owner_receipts():
 
 @lru_cache(maxsize=1)
 def reviewed_claims():
-    """Exact C01–C26 source records, including URL, authority, verdict and locator.
+    """Exact C01–C26 and C29–C34 source records, including URL, authority, verdict and locator.
 
-    C27 and C28 reuse a subset. Lock the set independently of generated tables
+    C27 and C28 reuse a subset. Lock each set independently of generated tables
     so editing a circuit or refreshing the register cannot admit a new claim.
     """
     claims = set()
-    for number in range(1, 27):
-        rows = read(owned(HERE.parent, f"C{number:02d}/records.json"))
-        claims.update(digest(s) for row in rows for s in row["sources"])
-    require(digest(sorted(claims)) == "3c4686c01141d74c65f75eb6c10fa0718bf300f257460d39d437b31dff145bd8",
-            "review changed historical source claims")
+    for numbers, lock in CLAIMS:
+        found = set()
+        for number in numbers:
+            rows = read(owned(HERE.parent, f"C{number:02d}/records.json"))
+            found.update(digest(s) for row in rows for s in row["sources"])
+        require(digest(sorted(found - claims)) == lock,
+                f"review changed source claims in C{numbers[0]:02d}–C{numbers[-1]:02d}")
+        claims |= found
     return frozenset(claims)
 
 
 def check_source(source, access):
     url = source["url"]
     date = source["date"]
-    require(datetime.date.fromisoformat(date).isoformat() == date <= CHECKED, "source date")
+    require(datetime.date.fromisoformat(date).isoformat() == date <= LATEST_RECEIPT, "source date")
     if url.startswith("https://github.com/"):
         require(source.get("authority") == "project"
                 and source.get("verdict") in {"NEEDS BENCH", "UNSOURCED"}
                 and digest(source) in reviewed_claims(), "unreviewed project reference " + url)
         return None
     require(url in access and access[url]["url"] == url, "no dated provider receipt for " + url)
-    require(date <= access[url]["checked_utc"] <= CHECKED, "stale provider receipt for " + url)
+    require(date <= access[url]["checked_utc"] <= LATEST_RECEIPT, "stale provider receipt for " + url)
     require(digest(source) in reviewed_claims(), "unreviewed provider claim " + url)
     return url
 

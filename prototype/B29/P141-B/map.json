@@ -1,0 +1,758 @@
+{
+ "key": "P141-B",
+ "circuit": "99191d2de6d32e54393f62f6db304b127f7e942621518b0cc7eb077f5ed12de6",
+ "csv": "12fca9ecbfeead41a5c06f2933ae45ab8213c2b43d92c447fb062b6da78fd090",
+ "fitted": 195,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "note": "The load, the series resistor and the clamp stand in front of the follower. A matched array, which is not drawn, makes the mean of IN and the reference. The last resistor and 1 nF feed the converter.",
+   "size": [
+    21,
+    20
+   ],
+   "parts": [
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0043",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "inseries",
+     "instance": "INseries",
+     "line": "L0044",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "meanpole",
+     "instance": "meanPole",
+     "line": "L0069",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "MEAN",
+      "GND"
+     ]
+    },
+    {
+     "id": "adcseries",
+     "instance": "adcSeries",
+     "line": "L0070",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "ADC_D",
+      "ADC_IN"
+     ]
+    },
+    {
+     "id": "adcbucket",
+     "instance": "adcBucket",
+     "line": "L0071",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "ADC_IN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "handsamp1",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-array-8",
+     "instance": "inArray",
+     "pin": "8",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-mean-plus",
+     "instance": "pitchamp1",
+     "pin": "5",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-adc-drv",
+     "instance": "pitchamp1",
+     "pin": "7",
+     "net": "ADC_D"
+    },
+    {
+     "id": "tp-adc-in",
+     "instance": "adc",
+     "pin": "3",
+     "net": "ADC_IN"
+    },
+    {
+     "id": "tp-adc-gnd",
+     "instance": "adc",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "tipIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "senseIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "MEAN",
+     "ends": [
+      "mean"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_D",
+     "ends": [
+      "adcDrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_IN",
+     "ends": [
+      "adcIn"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE",
+   "note": "OUT senses the tip behind the 1.5 kΩ limit, so the limit costs no pitch. 1 nF goes straight across the amplifier. MOVE gains 3.2 V up to 5 V. Its 4.7 kΩ resistor keeps the pulse low while the processor starts.",
+   "size": [
+    20,
+    19.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0047",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0049",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0048",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0054",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_MOVE",
+      "T_MOVE"
+     ]
+    },
+    {
+     "id": "movetop",
+     "instance": "MOVEtop",
+     "line": "L0052",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_MOVE",
+      "F_MOVE"
+     ]
+    },
+    {
+     "id": "movefoot",
+     "instance": "MOVEfoot",
+     "line": "L0053",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_MOVE",
+      "GND"
+     ]
+    },
+    {
+     "id": "moveoff",
+     "instance": "MOVEoff",
+     "line": "L0051",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_MOVE",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "handsamp1",
+     "pin": "7",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "handsamp1",
+     "pin": "6",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-move-drv",
+     "instance": "handsamp1",
+     "pin": "8",
+     "net": "D_MOVE"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "jackMOVE",
+     "pin": "T",
+     "net": "T_MOVE"
+    },
+    {
+     "id": "tp-move-minus",
+     "instance": "handsamp1",
+     "pin": "9",
+     "net": "F_MOVE"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "handsamp1",
+     "pin": "10",
+     "net": "G_MOVE"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "jackMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "driveOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "tipOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "minusOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_MOVE",
+     "ends": [
+      "gMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_MOVE",
+     "ends": [
+      "driveMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_MOVE",
+     "ends": [
+      "gainMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_MOVE",
+     "ends": [
+      "tipMOVE"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "ROOT from the jack to the processor",
+   "note": "ROOT moves the chosen note in whole semitones. Two more resistors to +REF lift ±5 V into the 0 to 3.2 V of the processor.",
+   "size": [
+    20,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "rootload",
+     "instance": "ROOTload",
+     "line": "L0056",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "ROOT_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "rootseries",
+     "instance": "ROOTseries",
+     "line": "L0057",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "ROOT_T",
+      "ROOT_S"
+     ]
+    },
+    {
+     "id": "rootfeed",
+     "instance": "ROOTfeed",
+     "line": "L0095",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "ROOT",
+      "GP40"
+     ]
+    },
+    {
+     "id": "rootfoot",
+     "instance": "ROOTfoot",
+     "line": "L0098",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "rootbucket",
+     "instance": "ROOTbucket",
+     "line": "L0099",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "rootlift",
+     "instance": "ROOTlift",
+     "line": "L0096",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "GP40"
+     ]
+    },
+    {
+     "id": "rootguard",
+     "instance": "ROOTguard",
+     "line": "L0097",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VREF",
+      "GP40"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-root-t",
+     "instance": "jackROOT",
+     "pin": "T",
+     "net": "ROOT_T"
+    },
+    {
+     "id": "tp-root-plus",
+     "instance": "handsamp1",
+     "pin": "12",
+     "net": "ROOT_S"
+    },
+    {
+     "id": "tp-root-clamp",
+     "instance": "ROOTclamp",
+     "pin": "3",
+     "net": "ROOT_S"
+    },
+    {
+     "id": "tp-root-s",
+     "instance": "jackROOT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-root-out",
+     "instance": "handsamp1",
+     "pin": "14",
+     "net": "ROOT"
+    },
+    {
+     "id": "tp-gp40",
+     "instance": "cpu.processor",
+     "pin": "GP40",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-root-lim",
+     "instance": "ROOTlimit",
+     "pin": "3",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-root-gnd",
+     "instance": "ROOTlimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-root-ref",
+     "instance": "mate3.plug",
+     "pin": "+REF",
+     "net": "VREF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROOT_T",
+     "ends": [
+      "tipROOT"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROOT_S",
+     "ends": [
+      "senseROOT"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROOT",
+     "ends": [
+      "ROOT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP40",
+     "ends": [
+      "GP40"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "ownshift",
+   "title": "SHIFT and its negative reference",
+   "note": "Two equal resistors make −5 V, so the centre click of SHIFT is 0 V. Two more resistors to +REF lift ±5 V into the 0 to 3.2 V of the processor.",
+   "size": [
+    20,
+    18
+   ],
+   "parts": [
+    {
+     "id": "negarm",
+     "instance": "negArm",
+     "line": "L0065",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "VREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "negback",
+     "instance": "negBack",
+     "line": "L0066",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "NREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "negpole",
+     "instance": "negPole",
+     "line": "L0067",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "NREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "shiftfeed",
+     "instance": "SHIFTfeed",
+     "line": "L0101",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "SHIFT",
+      "GP41"
+     ]
+    },
+    {
+     "id": "shiftfoot",
+     "instance": "SHIFTfoot",
+     "line": "L0104",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    },
+    {
+     "id": "shiftbucket",
+     "instance": "SHIFTbucket",
+     "line": "L0105",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    },
+    {
+     "id": "shiftlift",
+     "instance": "SHIFTlift",
+     "line": "L0102",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "GP41"
+     ]
+    },
+    {
+     "id": "shiftguard",
+     "instance": "SHIFTguard",
+     "line": "L0103",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VREF",
+      "GP41"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-zero",
+     "instance": "pitchamp1",
+     "pin": "2",
+     "net": "ZERO"
+    },
+    {
+     "id": "tp-nref-out",
+     "instance": "pitchamp1",
+     "pin": "1",
+     "net": "NREF"
+    },
+    {
+     "id": "tp-shift-1",
+     "instance": "dialSHIFT",
+     "pin": "1",
+     "net": "NREF"
+    },
+    {
+     "id": "tp-shift-out",
+     "instance": "handsamp2",
+     "pin": "1",
+     "net": "SHIFT"
+    },
+    {
+     "id": "tp-gp41",
+     "instance": "cpu.processor",
+     "pin": "GP41",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-shift-lim",
+     "instance": "SHIFTlimit",
+     "pin": "3",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-shift-gnd",
+     "instance": "SHIFTlimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-shift-ref",
+     "instance": "mate3.plug",
+     "pin": "+REF",
+     "net": "VREF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "NREF",
+     "ends": [
+      "-REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "ZERO",
+     "ends": [
+      "zero"
+     ],
+     "because": null
+    },
+    {
+     "name": "SHIFT",
+     "ends": [
+      "SHIFT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP41",
+     "ends": [
+      "GP41"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

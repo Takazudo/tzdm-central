@@ -16,6 +16,7 @@ SOURCE = Path(__file__).resolve().parents[1]
 BASE = "/docs/prototype/"
 DATA = "/prototype-data/"
 PILOTS = ("01", "22")
+QUANTIZERS = ("D29", "D30", "D31", "D32", "D33", "D34")
 VIEWS = ("visual_evidence", "plugged", "cut", "print")
 
 
@@ -28,6 +29,15 @@ def guide(path):
     intro = re.split(r"^## (?:Compare |Image assessment$|Try to reject the choice$)", path.read_text(encoding="utf-8"), 1, flags=re.M)[0]
     return [p.replace("**", "").strip() for p in intro.strip().split("\n\n")[2:]
             if not p.startswith(("#", "|"))]
+
+
+def quantizer_notes(path, design, patch):
+    """These guides go straight on with positions and links, so only their opening is prose for a player."""
+    opening = path.read_text(encoding="utf-8").partition("\n## ")[0]
+    prose = (p.replace("**", "").strip() for p in opening.strip().split("\n\n")[1:])
+    shown = (patch, design["gesture"], design["selection_reason"])
+    return [p for p in prose if p not in shown and "](" not in p and "NOT RUN" not in p
+            and not p.startswith(("On hold. ", "Try to reject", "Reject it"))]
 
 
 def expanded_csv(path, key, population):
@@ -73,9 +83,13 @@ def project(entry, circuit, design, destination):
     # Only wire data intended for readers. Local evidence paths do not resolve on the site.
     circuit.pop("analysis")
     circuit["diagram"].pop("drawing")
-    notes = guide(owned(ddir, design.pop("comparison")))
+    comparison = owned(ddir, design.pop("comparison"))
+    quantizer = entry["design_group"] in QUANTIZERS
+    notes = quantizer_notes(comparison, design, circuit["patch"]) if quantizer else guide(comparison)
     recommendation = next((p.removeprefix("Curation. ") for p in notes if p.startswith("Curation. ")),
                           notes[0] if notes else design["selection_reason"])
+    if quantizer:
+        recommendation = design["selection_reason"]
     if entry["design_group"] in ("D27", "D28"):
         # In these guides the opening restates the patch. The second paragraph
         # gives the actual trade-off between Compact and Play.
@@ -136,8 +150,9 @@ hide_toc: true
 def static_version(row):
     key = row["key"]
     body = [f"### {key}", text(row["patch"]), text(row["gesture"]), text(row["recommendation"]), text(row["hold"])]
-    if row["family"] in ("drum-circuits", "kick-rumble"):
-        require(row["gesture"].startswith(row["patch"]), key + " patch missing from gesture")
+    drum = row["family"] in ("drum-circuits", "kick-rumble")
+    require(not drum or row["gesture"].startswith(row["patch"]), key + " patch missing from gesture")
+    if drum or key >= "P141" and row["gesture"].startswith(row["patch"]):
         body = [body[0], text(row["gesture"]), text(row["recommendation"])]
     for name, size in row["panels"].items():
         root = f"{DATA}{key}-{name}"
@@ -174,7 +189,7 @@ def compile_site(doc, *, pilots=False):
         for rows in pool.map(compile_group, groups, [assets] * len(groups)):
             for row in rows:
                 studies[row["key"][:4]].append(row)
-    require(len(studies) == (10 if pilots else 140), "incomplete collection")
+    require(len(studies) == (10 if pilots else 170), "incomplete collection")
     links, index, dictionary = [], [], {}
     for study, versions in studies.items():
         first = versions[0]

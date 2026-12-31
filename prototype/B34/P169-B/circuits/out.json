@@ -1,0 +1,153 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "oout-limit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "omove-limit",
+   "ref": "R2",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "tp-oout-drv",
+   "ref": "TP1",
+   "value": "oOUT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oout-t",
+   "ref": "TP2",
+   "value": "oOUT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-omove-drv",
+   "ref": "TP3",
+   "value": "oMOVE.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-omove-t",
+   "ref": "TP4",
+   "value": "oMOVE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "out-d",
+   "name": "OUT_D",
+   "terminals": [
+    {
+     "component": "tp-oout-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "oout-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-t",
+   "name": "OUT_T",
+   "terminals": [
+    {
+     "component": "oout-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oout-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "move-d",
+   "name": "MOVE_D",
+   "terminals": [
+    {
+     "component": "tp-omove-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "omove-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "move-t",
+   "name": "MOVE_T",
+   "terminals": [
+    {
+     "component": "omove-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-omove-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -147,7 +147,7 @@ async function examples(page) {
   })));
   const routes = await readFile(resolve(directory, "prototype-data/candidates.csv"), "utf8");
   const count = routes.trimEnd().split(/\r?\n/).length - 1;
-  assert.equal(count, 150);
+  assert.equal(count, 162);
   assert.equal(rows.length, count);
   for (const [code, key, line] of [
     ["C2861168", "P117-Core", "L0106"], ["296-DAC80502DRXTTR-ND", "P069-Core", "L0089"],

@@ -1,0 +1,303 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "freezeload",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "freezearm",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "freezehyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "freezeup",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "triphi",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "triplo",
+   "ref": "R6",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripcalm",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-freeze-t",
+   "ref": "TP1",
+   "value": "FREEZE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-freeze-plus",
+   "ref": "TP2",
+   "value": "FREEZE.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-freeze-out",
+   "ref": "TP3",
+   "value": "FREEZE.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP4",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-freeze-s",
+   "ref": "TP5",
+   "value": "FREEZE.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-track",
+   "ref": "TP6",
+   "value": "TRACK",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-freeze-minus",
+   "ref": "TP7",
+   "value": "FREEZE.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "freezeload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-freeze-s",
+     "pin": "tip"
+    },
+    {
+     "component": "triplo",
+     "pin": "b"
+    },
+    {
+     "component": "tripcalm",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "name": "FREEZE",
+   "terminals": [
+    {
+     "component": "tp-freeze-t",
+     "pin": "tip"
+    },
+    {
+     "component": "freezeload",
+     "pin": "a"
+    },
+    {
+     "component": "freezearm",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "freezep",
+   "name": "FREEZEP",
+   "terminals": [
+    {
+     "component": "freezearm",
+     "pin": "b"
+    },
+    {
+     "component": "freezehyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-freeze-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "freezeq",
+   "name": "FREEZEQ",
+   "terminals": [
+    {
+     "component": "freezehyst",
+     "pin": "a"
+    },
+    {
+     "component": "freezeup",
+     "pin": "b"
+    },
+    {
+     "component": "tp-freeze-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3v2",
+   "name": "V3V2",
+   "terminals": [
+    {
+     "component": "freezeup",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "name": "TRACK",
+   "terminals": [
+    {
+     "component": "triphi",
+     "pin": "a"
+    },
+    {
+     "component": "tp-track",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "TRIP",
+   "terminals": [
+    {
+     "component": "triphi",
+     "pin": "b"
+    },
+    {
+     "component": "triplo",
+     "pin": "a"
+    },
+    {
+     "component": "tripcalm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-freeze-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

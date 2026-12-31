@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "product": "p152-b",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "CHORD to the ADC",
+   "parts": [
+    "in:ichord-load",
+    "in:ichord-series",
+    "in:chordtop",
+    "in:chordfoot",
+    "in:chordstop",
+    "in:adc2store",
+    "in:tp-ichord-t",
+    "in:tp-ichord-amp",
+    "in:tp-ichord-clamp",
+    "in:tp-ichord-s",
+    "in:tp-chord-front",
+    "in:tp-chord-half",
+    "in:tp-chord-buf",
+    "in:tp-adc2",
+    "in:tp-adc2-clamp"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT from the DAC to the jack",
+   "parts": [
+    "out:outsmooth",
+    "out:outzero",
+    "out:outhush",
+    "out:outcalm",
+    "out:oout-limit",
+    "out:oout-fast",
+    "out:oout-sense",
+    "out:tp-out-dac",
+    "out:tp-out-plus",
+    "out:tp-out-out",
+    "out:tp-out-minus",
+    "out:tp-gain-4",
+    "out:tp-out-mate",
+    "out:tp-gain-8",
+    "out:tp-gain-1",
+    "out:tp-oout-drv",
+    "out:tp-oout-t",
+    "out:tp-oout-minus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "THIRD output",
+   "parts": [
+    "own:thirdsmooth",
+    "own:thirdzero",
+    "own:thirdhush",
+    "own:thirdcalm",
+    "own:othird-limit",
+    "own:othird-fast",
+    "own:othird-sense",
+    "own:tp-third-dac",
+    "own:tp-third-plus",
+    "own:tp-third-out",
+    "own:tp-third-minus",
+    "own:tp-gain-4",
+    "own:tp-third-mate",
+    "own:tp-gain-8",
+    "own:tp-gain-1",
+    "own:tp-othird-drv",
+    "own:tp-othird-t",
+    "own:tp-othird-minus"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

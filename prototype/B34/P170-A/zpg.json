@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "product": "p170-a",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own1",
+   "file": "circuits/own1.json"
+  },
+  {
+   "id": "own2",
+   "file": "circuits/own2.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own1",
+   "circuit": "own1",
+   "board": "own1"
+  },
+  {
+   "id": "own2",
+   "circuit": "own2",
+   "board": "own2"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "PITCH and OUT outputs",
+   "parts": [
+    "out:opitch-limit",
+    "out:opitch-fast",
+    "out:opitch-sense",
+    "out:oout-limit",
+    "out:tp-opitch-drv",
+    "out:tp-opitch-t",
+    "out:tp-opitch-minus",
+    "out:tp-oout-drv",
+    "out:tp-oout-t"
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "HIT gate input",
+   "parts": [
+    "own1:ihit-load",
+    "own1:ihit-series",
+    "own1:ihit-hyst",
+    "own1:ihit-pull",
+    "own1:tp-ihit-t",
+    "own1:tp-ihit-plus",
+    "own1:tp-ihit-out",
+    "own1:tp-ihit-s",
+    "own1:tp-v5"
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "HIT to the processor and back to the filter",
+   "parts": [
+    "own2:hitdrop",
+    "own2:hitfoot",
+    "own2:hitfoot2",
+    "own2:edgeping",
+    "own2:pingrest",
+    "own2:strike",
+    "own2:tp-hit-out",
+    "own2:tp-gp8",
+    "own2:tp-gnd",
+    "own2:tp-gp15",
+    "own2:tp-ping",
+    "own2:tp-vref",
+    "own2:tp-strike"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own1",
+   "file": "boards/own1/board.json"
+  },
+  {
+   "id": "own2",
+   "file": "boards/own2/board.json"
+  }
+ ]
+}

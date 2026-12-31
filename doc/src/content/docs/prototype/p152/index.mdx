@@ -1,0 +1,285 @@
+---
+title: "P152 · Chord Magnet"
+description: "Patch a random voltage to NOTE and a four-chord bass to CHORD. Send OUT to a lead voice, BASS to a bass and MOVE to the lead envelope. Raise STRICT towards the end of each phrase."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P155 · Sweet Second](/docs/prototype/p155/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P152-Core
+
+Patch a random voltage to NOTE and a four-chord bass to CHORD. Send OUT to a lead voice, BASS to a bass and MOVE to the lead envelope. Raise STRICT towards the end of each phrase. Ride STRICT like a volume fader while the melody runs. Bottom is the scale, the middle keeps the ninth, the top is the chord.
+
+Compact is selected because it saves 4 HP. Play is the better choice when STRICT is played all the time.
+
+[Compact · 6 HP](/prototype-data/P152-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P152-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P152-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P152-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P152-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P152-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P152-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P152-Core-Play-print.svg)
+
+Preferred front · Compact. 177 proposed fitted parts. [Expanded CSV](/prototype-data/P152-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P152-Core.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Pull a melody towards the present chord** · Every scale note has a price in semitones that is added to its distance. Chord notes are free. STRICT raises the price of the other notes, then of the ninth. The cheapest note wins, and a note that sounds keeps 0.1 semitone of credit on each side. At the bottom OUT is a plain scale quantizer. At half it plays chord notes and the ninth, at the top chord notes only.
+
+[Compare P152-Core with the other versions](/docs/prototype/p152/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · STRICT sets how much a free melody has to bend to the bass under it.
+
+**Risk** · Two notes can cost nearly the same, and noise could make MOVE chatter.
+
+**Cable path** · Jacks from top to bottom: NOTE, CHORD, OUT, MOVE, BASS. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Sweep STRICT in one bar with all five cables patched. Reject if the thumb reaches a cable before the end of the track.
+
+#### P152-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE, CHORD<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRICT, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, BASS<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVE<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.NOTE | path.NOTE | NOTE | pitch or CV |
+| hands.CHORD | path.CHORD | CHORD | pitch or CV |
+| hands.STRICT | path.STRICT | STRICT | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.OUT | send.OUT | OUT | pitch |
+| path.BASS | send.BASS | BASS | pitch |
+| path.MOVE | send.MOVE | MOVE | gate |
+
+#### P152-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 63 / 12 = 5.25 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1150 + 1000) / 833.3 = 2.58016 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 888 / 833.3 = 2.13032 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Full price of a note** · 2.5 against 2 = 2.5 semitone. A scale note lies at most 2 semitones from a chord note, so the chord note then always wins
+- **Travel between free and full price** · (0.46 − 0.04) × 30 = 12.6 mm. Other scale notes over the lower half, the ninth over the upper half
+- **Difference between rising and falling border** · 2 × 0.1 / 12 = 16.66667 mV. Credit of the held note, enough for the reading error above
+- **NOTE step to MOVE** · 1 + 2 + 2 = 5 ms. Frame phase, two equal frames, settling wait
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 0.00 + 25.40 + 0 + 8 = 69.09844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 69.10 = 26.90156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included
+
+### P152-A
+
+Leave STRICT low for a free melody. Patch an accent gate to LAND: the accented notes fall on the chord, and the melody walks on from there. The accents do the pulling, so one hand is free to turn ROOT between two phrases.
+
+Compact is selected because it saves 4 HP. Play is the better choice when STRICT is played all the time.
+
+[Compact · 6 HP](/prototype-data/P152-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P152-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P152-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P152-A-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P152-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P152-A-Play-plugged.svg) · [Cutouts](/prototype-data/P152-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P152-A-Play-print.svg)
+
+Preferred front · Compact. 198 proposed fitted parts. [Expanded CSV](/prototype-data/P152-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P152-A.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Pull a melody towards the present chord** · Every scale note has a price in semitones that is added to its distance. Chord notes are free. STRICT raises the price of the other notes, then of the ninth. The cheapest note wins, and a note that sounds keeps 0.1 semitone of credit on each side. High LAND applies the full price at once. When it falls, the landed note stays until NOTE has moved by half a semitone or the chord changes.
+
+[Compare P152-A with the other versions](/docs/prototype/p152/?variant=A&compare=variants&view=plugged)
+
+**Advance** · LAND puts only the accented notes on the chord and leaves the walk between them.
+
+**Risk** · The melody could jump back to its free note at the end of the accent.
+
+**Cable path** · Jacks from top to bottom: NOTE, CHORD, LAND, OUT, MOVE, BASS. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Find the LAND jack by its name in the dark plugged view. Reject if it is taken for CHORD in two of ten tries.
+
+#### P152-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE, CHORD<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>LAND<small>gate</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRICT, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, BASS<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVE<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.NOTE | path.NOTE | NOTE | pitch or CV |
+| hands.CHORD | path.CHORD | CHORD | pitch or CV |
+| hands.LAND | path.LAND | LAND | gate |
+| hands.STRICT | path.STRICT | STRICT | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.OUT | send.OUT | OUT | pitch |
+| path.BASS | send.BASS | BASS | pitch |
+| path.MOVE | send.MOVE | MOVE | gate |
+
+#### P152-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 63 / 12 = 5.25 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1150 + 1000) / 833.3 = 2.58016 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 888 / 833.3 = 2.13032 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Full price of a note** · 2.5 against 2 = 2.5 semitone. A scale note lies at most 2 semitones from a chord note, so the chord note then always wins
+- **Travel between free and full price** · (0.46 − 0.04) × 30 = 12.6 mm. Other scale notes over the lower half, the ninth over the upper half
+- **Difference between rising and falling border** · 2 × 0.1 / 12 = 16.66667 mV. Credit of the held note, enough for the reading error above
+- **NOTE step to MOVE** · 1 + 2 + 2 = 5 ms. Frame phase, two equal frames, settling wait
+- **Distance that releases a landed note** · 0.5 / 12 = 41.66667 mV. Counted from NOTE at the fall of LAND
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **5 V feed** · 9 + 1.13 × 1 = 10.13 mA. Regulator, threshold divider and one collector per gate
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 10.13 + 25.40 + 1 + 8 = 80.22844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 80.23 = 15.77156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included
+
+### P152-B
+
+Patch BASS and THIRD to two pad oscillators and OUT to the lead. Now the chord is audible as major or minor, and the lead can be heard bending towards it. Ride STRICT to decide how hard the pair pulls the lead.
+
+Compact is selected because it saves 4 HP. Play is the better choice when STRICT is played all the time.
+
+[Compact · 6 HP](/prototype-data/P152-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P152-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P152-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P152-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P152-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P152-B-Play-plugged.svg) · [Cutouts](/prototype-data/P152-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P152-B-Play-print.svg)
+
+Preferred front · Compact. 186 proposed fitted parts. [Expanded CSV](/prototype-data/P152-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P152-B.json)
+
+- **Protect the rails and make 5 V references** · Separate feeds for precision parts, lamps and the digital supply
+- **Take the patch and the hand movements** · Every tip is loaded, limited and clamped before a follower
+- **Drive one cable per output** · The tip is sensed, so the 1.5 kΩ limit costs no pitch
+- **Pull a melody towards the present chord** · Every scale note has a price in semitones that is added to its distance. Chord notes are free. STRICT raises the price of the other notes, then of the ninth. The cheapest note wins, and a note that sounds keeps 0.1 semitone of credit on each side. THIRD is two scale steps above BASS, so it is a minor third on four degrees of the scale and a major third on three.
+
+[Compare P152-B with the other versions](/docs/prototype/p152/?variant=B&compare=variants&view=plugged)
+
+**Combine** · THIRD makes the chord audible, so compare it with two voices of P151 before adding a socket.
+
+**Risk** · THIRD and OUT can meet on the same note and beat slowly.
+
+**Cable path** · Jacks from top to bottom: NOTE, CHORD, OUT, MOVE, THIRD, BASS. No cable hangs over a control name. Cables hide 0% of the module name at the bottom edge.
+
+**Next rehearsal** · Swap the THIRD and OUT cables while all others stay in. Reject if a third cable must be moved.
+
+#### P152-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>3V2<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>NOTE, CHORD<small>pitch or CV</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STRICT, ROOT<small>buffered track</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>contact</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, BASS, THIRD<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>MOVE<small>gate</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| path.3V2 | hands.3V2 | 3V2 | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| hands.NOTE | path.NOTE | NOTE | pitch or CV |
+| hands.CHORD | path.CHORD | CHORD | pitch or CV |
+| hands.STRICT | path.STRICT | STRICT | buffered track |
+| hands.ROOT | path.ROOT | ROOT | buffered track |
+| hands.MINOR | path.MINOR | MINOR | contact |
+| path.OUT | send.OUT | OUT | pitch |
+| path.BASS | send.BASS | BASS | pitch |
+| path.THIRD | send.THIRD | THIRD | pitch |
+| path.MOVE | send.MOVE | MOVE | gate |
+
+#### P152-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Highest note** · 65 / 12 = 5.41667 V. Largest output over all 24 keys, inputs and positions of the note model
+- **Pitch error at the highest note, ±10 K** · (1171 + 1000) / 833.3 = 2.60516 cent. Linear sum: converter, array, amplifiers, 5 ppm/K reference, and 1 mV left by a warm calibration. Array ageing excluded
+- **Two outputs against each other, ±10 K** · 2 × 900 / 833.3 = 2.16032 cent. The reference moves both and drops out. Both outputs calibrated to the same meter reading
+- **Converter step at the tip** · 4 × 2.5 / 65536 = 152.58789 µV. 0…10 V range, 16 bits
+- **Input reading error against half a semitone** · (2 × 1.8 + 5) / 41.67 = 0.20638 of the way. 9.0 bit ENOB as 1.8 mV RMS at the pin, plus 5 mV allowed for ADC linearity, which its maker does not specify yet
+- **Tip settling to 0.2 mV** · 0.1 ms × ln(1 V / 0.2 mV) = 0.85172 ms. 100 kΩ and 1 nF at the cable driver, 1 V step. The 2 ms wait before a pulse covers 10 V steps as well
+- **Full price of a note** · 2.5 against 2 = 2.5 semitone. A scale note lies at most 2 semitones from a chord note, so the chord note then always wins
+- **Travel between free and full price** · (0.46 − 0.04) × 30 = 12.6 mm. Other scale notes over the lower half, the ninth over the upper half
+- **Difference between rising and falling border** · 2 × 0.1 / 12 = 16.66667 mV. Credit of the held note, enough for the reading error above
+- **NOTE step to MOVE** · 1 + 2 + 2 = 5 ms. Frame phase, two equal frames, settling wait
+- **Minor thirds in a major key** · count of 3 in 4, 3, 3, 4, 4, 3, 3 = 4 of 7 degrees. THIRD minus BASS in semitones
+- **Quad amplifiers** · 5 × 6 + 1 × 1 = 31 mA. 1.3 mA and 0.25 mA maximum per channel, rounded up per package, both rails
+- **Lamps, tracks and reference** · 2.31 + 2.39 = 4.698 mA. 5 V over 2178 Ω per lamp, 8 kΩ worst track, inverter, ADC networks and chip
+- **Processor and converter feed** · 4.5 × 45 / (11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at 4.5 V in total: up to 3.6 mA for the pitch converter, the rest allowed for the processor. 80% efficiency assumed
+- **Positive rail** · 31 + 2.31 + 2.39 + 0.00 + 25.40 + 0 + 8 = 69.09844 mA. Sum of the lines above, comparators and 8 mA for output loads
+- **Negative rail** · 31 + 10 = 41 mA. Quads and output loads
+- **Hot margin** · 96 − 69.10 = 26.90156 mA. Rail fuse hold current at 50 °C with 20% reserve. Inrush not included

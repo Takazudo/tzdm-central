@@ -1,0 +1,347 @@
+{
+ "key": "P170-B",
+ "circuit": "ae828a04b82dc198ea39e17a60358865849512f8f50ed35f81ae61d72978abd5",
+ "csv": "f882a84aff460e4df4aa118c7687580f942a2c22b3092d5e1f632f77db007a70",
+ "fitted": 223,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "PITCH and OUT outputs",
+   "note": "PITCH senses its tip, because an oscillator listens to every cent.",
+   "size": [
+    20,
+    16.5
+   ],
+   "parts": [
+    {
+     "id": "opitch-limit",
+     "instance": "frontoPITCH.limit",
+     "line": "L0064",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "PITCH_D",
+      "PITCH_T"
+     ]
+    },
+    {
+     "id": "opitch-fast",
+     "instance": "frontoPITCH.fast",
+     "line": "L0066",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "PITCH_D",
+      "PITCH_M"
+     ]
+    },
+    {
+     "id": "opitch-sense",
+     "instance": "frontoPITCH.sense",
+     "line": "L0065",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "PITCH_T",
+      "PITCH_M"
+     ]
+    },
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0064",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-opitch-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "PITCH_D"
+    },
+    {
+     "id": "tp-opitch-t",
+     "instance": "frontoPITCH.panel",
+     "pin": "T",
+     "net": "PITCH_T"
+    },
+    {
+     "id": "tp-opitch-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "9",
+     "net": "PITCH_M"
+    },
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "14",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "PITCH_D",
+     "ends": [
+      "frontoPITCH/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "PITCH_T",
+     "ends": [
+      "frontoPITCH/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "PITCH_M",
+     "ends": [
+      "frontoPITCH/minus"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "MOVE gate",
+   "note": "10 kΩ to ground keeps MOVE low until the processor drives GP12. The comparator turns 3 V logic into 5 V.",
+   "size": [
+    20,
+    14.5
+   ],
+   "parts": [
+    {
+     "id": "omove-limit",
+     "instance": "frontoMOVE.limit",
+     "line": "L0064",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVE_D",
+      "MOVE_T"
+     ]
+    },
+    {
+     "id": "movepull",
+     "instance": "MOVEpull",
+     "line": "L0147",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V5",
+      "MOVEC"
+     ]
+    },
+    {
+     "id": "moverest",
+     "instance": "MOVErest",
+     "line": "L0146",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP12",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-omove-drv",
+     "instance": "pool.front.amp.3",
+     "pin": "1",
+     "net": "MOVE_D"
+    },
+    {
+     "id": "tp-omove-t",
+     "instance": "frontoMOVE.panel",
+     "pin": "T",
+     "net": "MOVE_T"
+    },
+    {
+     "id": "tp-v5",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    },
+    {
+     "id": "tp-move-out",
+     "instance": "braincmp1",
+     "pin": "1",
+     "net": "MOVEC"
+    },
+    {
+     "id": "tp-send-plus",
+     "instance": "pool.front.amp.3",
+     "pin": "3",
+     "net": "MOVEC"
+    },
+    {
+     "id": "tp-gp12",
+     "instance": "braincmp1",
+     "pin": "3",
+     "net": "GP12"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP12",
+     "ends": [
+      "GP12"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEC",
+     "ends": [
+      "MOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_D",
+     "ends": [
+      "frontoMOVE/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_T",
+     "ends": [
+      "frontoMOVE/tip"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

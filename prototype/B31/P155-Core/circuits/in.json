@@ -1,0 +1,535 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "ilead-load",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ilead-series",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "leadtop",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "leadfoot",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "leadstop",
+   "ref": "R5",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc1store",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "imate-load",
+   "ref": "R6",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "imate-series",
+   "ref": "R7",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "matetop",
+   "ref": "R8",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "matefoot",
+   "ref": "R9",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "matestop",
+   "ref": "R10",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc2store",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-ilead-t",
+   "ref": "TP1",
+   "value": "iLEAD.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ilead-amp",
+   "ref": "TP2",
+   "value": "iLEAD.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ilead-clamp",
+   "ref": "TP3",
+   "value": "iLEAD.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ilead-s",
+   "ref": "TP4",
+   "value": "iLEAD.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lead-front",
+   "ref": "TP5",
+   "value": "LEAD.front",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lead-half",
+   "ref": "TP6",
+   "value": "LEAD.half",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lead-buf",
+   "ref": "TP7",
+   "value": "LEAD.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc1",
+   "ref": "TP8",
+   "value": "ADC1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc1-clamp",
+   "ref": "TP9",
+   "value": "ADC1.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-imate-t",
+   "ref": "TP10",
+   "value": "iMATE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-imate-amp",
+   "ref": "TP11",
+   "value": "iMATE.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-imate-clamp",
+   "ref": "TP12",
+   "value": "iMATE.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-imate-s",
+   "ref": "TP13",
+   "value": "iMATE.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mate-front",
+   "ref": "TP14",
+   "value": "MATE.front",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mate-half",
+   "ref": "TP15",
+   "value": "MATE.half",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mate-buf",
+   "ref": "TP16",
+   "value": "MATE.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc2",
+   "ref": "TP17",
+   "value": "ADC2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc2-clamp",
+   "ref": "TP18",
+   "value": "ADC2.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "ilead-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ilead-s",
+     "pin": "tip"
+    },
+    {
+     "component": "leadfoot",
+     "pin": "b"
+    },
+    {
+     "component": "adc1store",
+     "pin": "b"
+    },
+    {
+     "component": "imate-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-imate-s",
+     "pin": "tip"
+    },
+    {
+     "component": "matefoot",
+     "pin": "b"
+    },
+    {
+     "component": "adc2store",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "lead-t",
+   "name": "LEAD_T",
+   "terminals": [
+    {
+     "component": "tp-ilead-t",
+     "pin": "tip"
+    },
+    {
+     "component": "ilead-load",
+     "pin": "a"
+    },
+    {
+     "component": "ilead-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "lead-s",
+   "name": "LEAD_S",
+   "terminals": [
+    {
+     "component": "ilead-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ilead-amp",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ilead-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "name": "LEAD",
+   "terminals": [
+    {
+     "component": "leadtop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-lead-front",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lead-half",
+   "name": "LEAD_HALF",
+   "terminals": [
+    {
+     "component": "leadtop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-lead-half",
+     "pin": "tip"
+    },
+    {
+     "component": "leadfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "lead-buf",
+   "name": "LEAD_BUF",
+   "terminals": [
+    {
+     "component": "leadstop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-lead-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lead-adc",
+   "name": "LEAD_ADC",
+   "terminals": [
+    {
+     "component": "leadstop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc1",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc1-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "adc1store",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "mate-t",
+   "name": "MATE_T",
+   "terminals": [
+    {
+     "component": "tp-imate-t",
+     "pin": "tip"
+    },
+    {
+     "component": "imate-load",
+     "pin": "a"
+    },
+    {
+     "component": "imate-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "mate-s",
+   "name": "MATE_S",
+   "terminals": [
+    {
+     "component": "imate-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-imate-amp",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-imate-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mate",
+   "name": "MATE",
+   "terminals": [
+    {
+     "component": "matetop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-mate-front",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mate-half",
+   "name": "MATE_HALF",
+   "terminals": [
+    {
+     "component": "matetop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-mate-half",
+     "pin": "tip"
+    },
+    {
+     "component": "matefoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "mate-buf",
+   "name": "MATE_BUF",
+   "terminals": [
+    {
+     "component": "matestop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-mate-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mate-adc",
+   "name": "MATE_ADC",
+   "terminals": [
+    {
+     "component": "matestop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc2",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc2-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "adc2store",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

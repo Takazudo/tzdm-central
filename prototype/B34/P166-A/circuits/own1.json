@@ -1,0 +1,200 @@
+{
+ "version": "1",
+ "project": "own1",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "iclk-load",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "iclk-series",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "iclk-hyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "iclk-pull",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-iclk-t",
+   "ref": "TP1",
+   "value": "iCLK.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iclk-plus",
+   "ref": "TP2",
+   "value": "iCLK.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iclk-out",
+   "ref": "TP3",
+   "value": "iCLK.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iclk-s",
+   "ref": "TP4",
+   "value": "iCLK.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-v5",
+   "ref": "TP5",
+   "value": "V5",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "iclk-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iclk-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v5",
+   "name": "V5",
+   "terminals": [
+    {
+     "component": "iclk-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v5",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "clk-t",
+   "name": "CLK_T",
+   "terminals": [
+    {
+     "component": "tp-iclk-t",
+     "pin": "tip"
+    },
+    {
+     "component": "iclk-load",
+     "pin": "a"
+    },
+    {
+     "component": "iclk-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "clk-p",
+   "name": "CLK_P",
+   "terminals": [
+    {
+     "component": "iclk-series",
+     "pin": "b"
+    },
+    {
+     "component": "iclk-hyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iclk-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "clk-q",
+   "name": "CLK_Q",
+   "terminals": [
+    {
+     "component": "iclk-hyst",
+     "pin": "a"
+    },
+    {
+     "component": "iclk-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iclk-out",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

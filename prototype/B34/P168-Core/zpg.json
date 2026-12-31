@@ -1,0 +1,152 @@
+{
+ "version": 1,
+ "product": "p168-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own1",
+   "file": "circuits/own1.json"
+  },
+  {
+   "id": "own2",
+   "file": "circuits/own2.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own1",
+   "circuit": "own1",
+   "board": "own1"
+  },
+  {
+   "id": "own2",
+   "circuit": "own2",
+   "board": "own2"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Six gate outputs",
+   "parts": [
+    "out:og1-limit",
+    "out:og2-limit",
+    "out:og3-limit",
+    "out:og4-limit",
+    "out:og5-limit",
+    "out:og6-limit",
+    "out:tp-og1-drv",
+    "out:tp-og1-t",
+    "out:tp-og2-drv",
+    "out:tp-og2-t",
+    "out:tp-og3-drv",
+    "out:tp-og3-t",
+    "out:tp-og4-drv",
+    "out:tp-og4-t",
+    "out:tp-og5-drv",
+    "out:tp-og5-t",
+    "out:tp-og6-drv",
+    "out:tp-og6-t"
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "Six lines between TOP and BOTTOM",
+   "parts": [
+    "own1:toparm",
+    "own1:toppad",
+    "own1:bottomarm",
+    "own1:bottompad",
+    "own1:rung1",
+    "own1:rung2",
+    "own1:rung3",
+    "own1:rung4",
+    "own1:rung5",
+    "own1:tp-top-e",
+    "own1:tp-top-plus",
+    "own1:tp-bottom-e",
+    "own1:tp-bottom-plus",
+    "own1:tp-gnd",
+    "own1:tp-topb",
+    "own1:tp-bottomb",
+    "own1:tp-line2",
+    "own1:tp-line3",
+    "own1:tp-line4",
+    "own1:tp-line5"
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "One lane and its band",
+   "parts": [
+    "own2:hysttop",
+    "own2:hystmin",
+    "own2:hystfoot",
+    "own2:slicetop",
+    "own2:slicefoot",
+    "own2:lane1in",
+    "own2:lane1back",
+    "own2:lane1band",
+    "own2:lane1pull",
+    "own2:tp-hyst",
+    "own2:tp-band-plus",
+    "own2:tp-vref",
+    "own2:tp-slice",
+    "own2:tp-gnd",
+    "own2:tp-inb",
+    "own2:tp-p1",
+    "own2:tp-h1",
+    "own2:tp-band-out",
+    "own2:tp-v5",
+    "own2:tp-on1"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own1",
+   "file": "boards/own1/board.json"
+  },
+  {
+   "id": "own2",
+   "file": "boards/own2/board.json"
+  }
+ ]
+}

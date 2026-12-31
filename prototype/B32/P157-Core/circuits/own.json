@@ -1,0 +1,321 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "leapiso",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "leapstore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "leapglow",
+   "ref": "R2",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "homeiso",
+   "ref": "R3",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "homestore",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "homeglow",
+   "ref": "R4",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-leap-in",
+   "ref": "TP1",
+   "value": "LEAP.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-leap-adc",
+   "ref": "TP2",
+   "value": "LEAP.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-leap-gnd",
+   "ref": "TP3",
+   "value": "LEAP.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-leap-e",
+   "ref": "TP4",
+   "value": "LEAP.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-leap-minus",
+   "ref": "TP5",
+   "value": "LEAP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-home-in",
+   "ref": "TP6",
+   "value": "HOME.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-home-adc",
+   "ref": "TP7",
+   "value": "HOME.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-home-gnd",
+   "ref": "TP8",
+   "value": "HOME.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-home-e",
+   "ref": "TP9",
+   "value": "HOME.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-home-minus",
+   "ref": "TP10",
+   "value": "HOME.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "leapstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-leap-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "leapglow",
+     "pin": "b"
+    },
+    {
+     "component": "homestore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-home-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "homeglow",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "leap-w",
+   "name": "LEAP_W",
+   "terminals": [
+    {
+     "component": "leapiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-leap-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "leap-a",
+   "name": "LEAP_A",
+   "terminals": [
+    {
+     "component": "leapiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-leap-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "leapstore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "leap-l",
+   "name": "LEAP_L",
+   "terminals": [
+    {
+     "component": "tp-leap-e",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-leap-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "leapglow",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "home-w",
+   "name": "HOME_W",
+   "terminals": [
+    {
+     "component": "homeiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-home-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "home-a",
+   "name": "HOME_A",
+   "terminals": [
+    {
+     "component": "homeiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-home-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "homestore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "home-l",
+   "name": "HOME_L",
+   "terminals": [
+    {
+     "component": "tp-home-e",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-home-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "homeglow",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
