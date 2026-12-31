@@ -251,7 +251,11 @@ export async function pickerFocus(browser, url) {
 }
 
 export async function pageZoom(browser, url, capture) {
-  for (const [width, height] of [[720, 495], [390, 844], [320, 640], [844, 390]]) {
+  // Page scale halves the visible CSS dimensions, independently of DPR.
+  const sizes = [[320, 510], [680, 390], [640, 320], [720, 495], [390, 844], [320, 640], [844, 390],
+    [618, 510], [620, 510], [710, 390], [712, 390], [320, 620], [320, 622],
+    [640, 400], [640, 402], [320, 480], [320, 482]]
+  for (const [width, height] of sizes) {
     const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true })
     try {
       p.setDefaultTimeout(6000)
@@ -270,13 +274,18 @@ export async function pageZoom(browser, url, capture) {
               !el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
           }).map(el => el.id || el.tagName)
         })
-        assert.deepEqual(blocked, [], width + 'px at 200% · clipped or obstructed controls')
+        assert.deepEqual(blocked, [], width + '×' + height + ' at 200% · clipped or obstructed controls')
       }
       await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 })
       await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       assert.equal(await p.evaluate(() => visualViewport.scale), 2)
-      await capture(p, 'PLAY-zoom-' + width)
+      await capture(p, 'PLAY-zoom-' + width + 'x' + height)
       await visible('#begin, #try, #panic, #menu')
+      const tools = await p.locator('#tools').boundingBox()
+      for (const id of ['#begin', '#try']) {
+        const rect = await p.locator(id).boundingBox()
+        assert(rect.y + rect.height <= tools.y || rect.x + rect.width <= tools.x, id + ' overlaps camera tools')
+      }
       await p.click('#menu')
       await visible('#panic, #close, #items :focus')
       await p.keyboard.press('Escape')
@@ -285,6 +294,16 @@ export async function pageZoom(browser, url, capture) {
       await visible('#panic, #close, #items input')
       await p.keyboard.press('Escape')
       assert(await p.locator('#begin:focus').count())
+      // Tap the actual center without a locator scrolling the target into view.
+      const { x, y } = await centre(p.locator('#try'))
+      await p.touchscreen.tap(x, y)
+      await p.locator('#empty').waitFor({ state: 'hidden' })
+      assert.match(await p.title(), /^01/)
+      assert.deepEqual(await p.locator('.face').evaluateAll(nodes => nodes.map(n => n.dataset.instance)),
+        initial.sound.modules.map(m => m.id))
+      assert.equal(await p.locator('[data-cable]').count(), initial.sound.cables.length)
+      assert.equal(await p.textContent('#monitor'), initial.sound.monitor)
+      assert.equal(await p.innerText('#power'), 'Start')
       await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 })
       await p.waitForFunction(() => document.querySelector('#stage').clientWidth === innerWidth)
       assert.deepEqual(await p.evaluate(() => [writes, scrollX, scrollY]), [0, 0, 0])
