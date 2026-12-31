@@ -286,8 +286,8 @@ function activate(root: HTMLElement, index: Index) {
       }
     }
     const inspector = el("div", "pt-pcb");
-    output.replaceChildren(inspector, el("div", "pt-split", drawings, report));
     pcb.detail(inspector, row);
+    output.replaceChildren(inspector, el("div", "pt-split", drawings, report));
     // Only move the horizontal rail. Keep the page and its controls in place.
     const active = rail.children[items.findIndex(i => code(i) === code(item))];
     active.querySelector("a")!.setAttribute("aria-current", "true");

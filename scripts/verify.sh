@@ -24,6 +24,8 @@ pnpm check:site
 python3 -B -m prototype.index.build --check doc/dist
 node prototype/index/navigation.mjs
 node prototype/index/viewer.mjs
+python3 -B -m prototype.pcb.check --all
+node prototype/pcb/browser.mjs --dist doc/dist
 node scripts/publication.mjs
 node scripts/rack-checks.mjs
 git diff --exit-code

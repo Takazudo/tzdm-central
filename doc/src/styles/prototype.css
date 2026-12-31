@@ -161,6 +161,10 @@
 .proto-view .pt-pcb iframe {
   display: block;
   width: 100%;
-  height: clamp(36rem, 78dvh, 54rem);
+  height: clamp(40rem, 78dvh, 54rem);
   border: 0;
+}
+/* Keep room for the drawing below wrapped 44px touch controls. */
+@media (pointer: coarse) {
+  .proto-view .pt-pcb iframe { min-height: 50rem; }
 }
