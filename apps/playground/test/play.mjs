@@ -250,10 +250,53 @@ export async function pickerFocus(browser, url) {
   } finally { await p.close() }
 }
 
+export async function pageZoom(browser, url, capture) {
+  for (const [width, height] of [[720, 495], [390, 844], [320, 640], [844, 390]]) {
+    const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true })
+    try {
+      p.setDefaultTimeout(6000)
+      await p.addInitScript(observe)
+      await p.goto(url)
+      const cdp = await p.context().newCDPSession(p)
+      const visible = async selector => {
+        const targets = p.locator(selector)
+        assert.equal(await targets.count(), selector.split(',').length)
+        const blocked = await targets.evaluateAll(elements => {
+          const { offsetLeft: x, offsetTop: y, width, height } = visualViewport
+          return elements.filter(el => {
+            const r = el.getBoundingClientRect()
+            return r.width < 44 || r.height < 44 || r.left < x || r.top < y ||
+              r.right > x + width || r.bottom > y + height ||
+              !el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+          }).map(el => el.id || el.tagName)
+        })
+        assert.deepEqual(blocked, [], width + 'px at 200% · clipped or obstructed controls')
+      }
+      await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 })
+      await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.equal(await p.evaluate(() => visualViewport.scale), 2)
+      await capture(p, 'PLAY-zoom-' + width)
+      await visible('#begin, #try, #panic, #menu')
+      await p.click('#menu')
+      await visible('#panic, #close, #items :focus')
+      await p.keyboard.press('Escape')
+      await p.tap('#begin')
+      assert(await p.getByRole('searchbox').evaluate(el => document.activeElement === el))
+      await visible('#panic, #close, #items input')
+      await p.keyboard.press('Escape')
+      assert(await p.locator('#begin:focus').count())
+      await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 })
+      await p.waitForFunction(() => document.querySelector('#stage').clientWidth === innerWidth)
+      assert.deepEqual(await p.evaluate(() => [writes, scrollX, scrollY]), [0, 0, 0])
+    } finally { await p.close() }
+  }
+}
+
 export async function playTests(browser, url, wasm, capture) {
   await backToGuest(browser, url, '{')
   await backToGuest(browser, url, JSON.stringify(voiceLesson.patch))
   await pickerFocus(browser, url)
+  await pageZoom(browser, url, capture)
   await cancelAndRecover(browser, url, capture)
   const errors = []
   for (const mode of ['mouse', 'keyboard', 'touch']) {

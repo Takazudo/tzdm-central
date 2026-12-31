@@ -377,11 +377,12 @@ function projection(session, index, name, world) {
   }
   function viewport() {
     const w = stage.clientWidth, h = stage.clientHeight
-    const side = matchMedia('(max-height: 510px)').matches
-    const narrow = matchMedia('(max-width: 980px)').matches
-    const top = side ? 10 : narrow ? 126 : 74
-    const bottom = side && innerHeight > 360 ? 12 : 74
-    const left = side ? 100 : 12, right = side ? 90 : 12
+    const height = document.body.clientHeight
+    const side = height <= 510, compact = w <= 309
+    const top = side ? 10 : w <= 980 ? 126 : 74
+    const bottom = side && height > 360 && !compact ? 12 : 74
+    const left = side ? (compact ? 62 : 100) : 12
+    const right = side && !compact ? 90 : 12
     return { cx: (w + left - right) / 2, cy: (h + top - bottom) / 2,
       width: w - left - right, height: h - top - bottom }
   }

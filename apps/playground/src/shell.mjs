@@ -12,6 +12,24 @@ import { moduleMenu } from './modules.mjs'
 import { gestures } from './gestures.mjs'
 import { notes } from './notes.mjs'
 
+// The rack handles its own touch drags. Keep the shell inside the browser's
+// visible area so a page zoom never requires panning through the rack.
+function sizePage() {
+  const { scale, offsetLeft, offsetTop, width, height } = visualViewport
+  const { body } = document
+  body.classList.toggle('page-zoom', scale > 1)
+  if (scale <= 1) return
+  body.style.setProperty('--page-x', offsetLeft + 'px')
+  body.style.setProperty('--page-y', offsetTop + 'px')
+  body.style.setProperty('--page-width', width + 'px')
+  body.style.setProperty('--page-height', height + 'px')
+}
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', sizePage)
+  visualViewport.addEventListener('scroll', sizePage)
+  sizePage()
+}
+
 const route = launch(location.search)
 const provenance = new WeakMap()
 const storage = {
