@@ -79,7 +79,7 @@ def cable(t, n, row):
     t.foot(y, 5, s+".S", "jack"+n, "S")
 
 
-def scale(t, n, row, own_ground=False):
+def scale(t, n, row):
     """Follower to converter pin. Two arms halve a pitch, a third arm to 3V2 lifts a voltage that can be negative."""
     y, s = STRIP*row+2, stem(n)
     signed = n+"lift" in t.pop

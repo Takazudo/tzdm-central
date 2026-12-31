@@ -27,11 +27,13 @@ Compact keeps all cables in a column at the left, and the main controls of a stu
 - The upper throw is what the switch is named after: MINOR, ABOVE and REV are on when the lever is up. MINOR had to be on top anyway, because the J of MAJOR would touch the lever there.
 - ROOT carries the same twelve marks everywhere. LEAP, MOVE, LENGTH, TURNS and REPEAT print their numbers, DELAY of P160-A its eight clock ratios. The marks show nominal positions, the real travel is not measured.
 - No cable covers a control name. Cables of Play cover part of the module name at the bottom, with the share given on each page.
-- 7, 9 and 13 HP are widths calculated as 5.08 × HP − 0.40 mm. Try them on a real strip first.
+- 7 and 13 HP are widths calculated as 5.08 × HP − 0.40 mm. Try them on a real strip first.
 
 ## Widths come from failed trials
 
-One size below each Compact front was placed again by hand, with jacks at the edge and controls pushed as far right as they can go. All fifteen fail, and the measured clash is on each page. Three early sketches went the other way: P160-A was tried at 7 HP and failed there, because the ratio marks ran into the REPEAT fader. Play fronts are not narrowed: their pages list only the same front with less room, and a tighter Play is possible. P156-B and P159-B began at 10 HP and became 8 HP when their lower corner was used.
+One size below each Compact front was placed again by hand, with jacks at the edge and controls pushed as far right as they can go. All fifteen fail, and the measured clash is on each page. P160-A was also tried at 7 HP and failed there, because the ratio marks ran into the REPEAT fader. P156-B and P159-B began at 10 HP and became 8 HP when their lower corner was used.
+
+Play fronts are not narrowed. They are as wide as two hands ask for, their pages list only the same front with less room, and a tighter Play is possible.
 
 ## Files and checks
 
