@@ -1,0 +1,91 @@
+"""Patch, gesture, decision and technical limits for each alternative."""
+from prototype.C47.studies import options, study
+
+STUDIES = {
+246: study("IN||ARM RST|CLK BAR",
+"iARM:Enable prediction:0…5 V;kLOW:Reject small rises:0…0.4 FS;sTRUST:Set minimum support:0.2…0.9;kRANGE:Set slow edge:55…100 bpm to twice setting;oCLK:Forecast beat:6.4 V for 2 ms;oCONF:Current support fraction:0…5 V DC;iRST:Clear history:0…5 V;oBAR:Every fourth accepted beat:6.4 V for 2 ms;tHALF:Retain alternate beats:FULL/HALF;kSWING:Delay odd retained beats:0…30%",
+"Can a missing kick leave a clock running without a single ghost doubling the tempo?",
+"Use a two hertz kick at IN, ARM high, LOW 0.08, TRUST 0.55 and RANGE 75 bpm. Patch CLK to a sequencer.",
+"Take positive mean-absolute-level rises per hop above LOW. Histogram pair differences of the latest 16 rises rounded to hops inside RANGE. Prefer most votes then longer lags. Acquire after three votes. Forecast on last strong-hit grid. Keep until a rival exceeds votes by two. CONF = fraction of last four predicted slots hit within one hop. Coast below TRUST for at most one slot, then drop and clear. HALF first keeps even predictions then SWING delays odd retained predictions by fraction of retained interval.",
+"P012 follows patched clocks and P250 memorizes residuals. This infers an unheard future edge from audio alone.",
+"ARM low clears votes and outputs",
+options(
+    Core="ARM low clears pending CLK before a coincident forecast.",
+    A="RST dominates ARM and cancels an imminent BAR and CLK.",
+    B="ARM low cancels any pending CLK. Select HALF before delaying the retained odd beats by SWING."),
+[("Remove a kick and add one halfway ghost.", "Prefer for missing downbeats because votes survive an isolated subdivision.", "A ghost doubles tempo.", "Use eight regular hits and one extra halfway.", "Stay at original lag ±1 hop with support 0.75 after a miss."),
+ ("Reset at the fourth forecast and monitor BAR.", "Choose for phrase resets because phase and confidence clear together.", "A stray BAR escapes.", "Repeat reset on a forecast.", "No pulse until fresh acquisition and four accepted slots."),
+ ("Select HALF and apply maximum SWING.", "Reserve for lazy clocks because a skipped beat changes parity.", "Delayed pulses collide.", "Measure two successive intervals at maximum delay.", "Lengths 2.6 and 1.4 base periods within one hop.")],
+(256, 256, 11000, 24, "120 differences × 40 plus 6200 for confidence and scheduling", "absolute envelope and edge latches"), (12, 8)),
+
+247: study("IN||CLK CLEAR|ACC LAP",
+"iCLK:Index accent steps:0…5 V;kSTEPS:Set length:2…16;sLEARN:Weight new strengths:0…100%;kFORGET:Decay on absence:0…100%;oCV:Stored strength:0…5 V DC;oACC:Strong step:6.4 V for 2 ms;iCLEAR:Erase pattern:0…5 V;oLAP:First step:6.4 V for 2 ms;tHOLD:Freeze learning:RUN/HOLD;kSWING:Delay odd read:0…40%",
+"Can one rest soften just one accent on the next pass?",
+"Send percussion to IN and matching eighth notes to CLK. Set STEPS four, LEARN half and FORGET quarter. Monitor CV and ACC.",
+"On CLK commit the maximum absolute onset in the preceding 512 frames, scaled and clamped to one. Use positive increase over prior absolute level. If ≥0.05 set a[j] += LEARN × (x−a[j]), otherwise multiply only a[j] by (1−FORGET). Read after update, ACC at ≥0.6, then increment j modulo STEPS. HOLD blocks writes. SWING schedules odd reads using last clock interval capped at one second, cancel pending read at next edge.",
+"P089 splits energy bands and P246 predicts pulses. This measures strengths only on an external grid.",
+"zero contour until first edge, held CV on missing edge",
+options(
+    Core="A STEPS change erases and homes the contour before CLK.",
+    A="CLEAR cancels CLK and LAP. Changing count restarts at index zero with empty memory.",
+    B="HOLD blocks a coincident write. CLK cancels an outstanding delayed read before the next SWING calculation."),
+[("Drop only the second hit of a repeated bar.", "Prefer for gradual shading because adjacent slots have independent decay.", "One rest wipes the row.", "Apply one silent update to slot one of a unit row.", "Only slot one falls to 0.75."),
+ ("Pulse CLEAR with CLK and route LAP to a counter.", "Choose for live replacement because the restart is visible.", "A stale first beat is counted.", "Repeat CLEAR then resume.", "Exactly one LAP in the next four clocks."),
+ ("Raise SWING in HOLD then shorten the clock period abruptly.", "Reserve for offbeat automation because the stored row stays aligned.", "Late read overwrites the following step.", "Shorten period to a quarter after scheduling at 40%.", "No delayed duplicate and unchanged row.")],
+(512, 16, 2500, 28, "512 peak comparisons × 4 plus 452 slot operations", "onset difference and pending read"), (8, 8)),
+
+248: study("IN REF||HOLD|LOCK SIGN",
+"kSPAN:Select bipolar range:100…2400 cents;sSMOOTH:Average signed cents:0…500 ms;kTHR:Require correlation:0.5…0.98;oCENTS:Signed deviation:0…5 V DC centred 2.5 V;oLOCK:Two reliable periods:0 or 6.4 V gate;iHOLD:Latch result:0…5 V;oSIGN:Positive error:0 or 6.4 V gate;kROOT:Set target offset:0…1200 cents;tOCT:Fold around target:WIDE/FOLD",
+"Can the sign and size of an octave error survive swapping a live pair?",
+"Patch 440 Hz to IN and 220 Hz to REF. Start SPAN 1500 cents, THR 0.9 and SMOOTH zero. Read CENTS only when LOCK is high.",
+"Decimate both by four with a symmetric 63-tap FIR. Remove means. Over 512 points find first positive local maximum after a negative lobe of normalized correlation at lags 10…107 above THR. Reject RMS <0.01 and missing peaks. Interpolate lag with three-point parabola. Error = 1200 log2(lagREF/lagIN) − ROOT. FOLD maps to [−600,600). Smooth by a single pole then output 2.5 + 2.5 × clamp(error/SPAN,−1,1). Without lock use centre and low SIGN. HOLD latches all three outputs.",
+"P090 extracts a cycle and P234 generates a missing note. This compares independently measured periods, preserving octave errors.",
+options(
+    Core="centred after initialization, LOCK low until both periods qualify",
+    A="centred after initialization, lock and sign low until both estimates qualify",
+    B="centred with LOCK low until both estimates qualify"),
+options(
+    Core="Validate both estimates before calculating CENTS. Loss returns to centre without smoothing.",
+    A="HOLD precedes new analysis. Release discards stale smoothing on loss.",
+    B="Reject a missing period before subtracting ROOT or applying OCT. Loss immediately centres CENTS."),
+[("Swap the two inputs then mute one.", "Prefer for octave checks because a signed full octave fits the selected span.", "The detector selects a later peak.", "Compare both signs at 1500 cents span.", "±1200 within 2 cents and command 4.5 or 0.5 V within 4 mV before conversion."),
+ ("Hold a positive octave then mute REF.", "Choose for intermittent tones because SIGN preserves polarity.", "Loss corrupts the latch.", "Compare held and released results.", "Hold positive and locked then centre and both gates low."),
+ ("Select FOLD and ROOT 600 cents.", "Reserve for interval comparison because half-octave ties are directional.", "Tie alternates octaves.", "Feed an exact 1200-cent command into the mapper.", "Result −600 cents and finite.")],
+(2048, 2048, 805000, 56, "2 × 107 × 512 × 7 plus 38024 for normalization and interpolation", "two symmetric filters × (31 sums + 32 products + 31 additions) per four frames plus 9 counters and stores per frame"), (32, 24)),
+
+249: study("IN||SYNC RST|AIR BODY HIT",
+"iSYNC:Sample latest decision:0…5 V;kRATE:Set free interval:1…16 hops;sEDGE:Set flux threshold:0.1…0.9;kHYST:Set switching margin:0…0.09;oAIR:Bright window:0 or 6.4 V gate;oBODY:Sustained window:0 or 6.4 V gate;oHIT:Rising window:0 or 6.4 V gate;iRST:Clear previous spectrum:0…5 V;oCONF:Distance from decision:0…5 V DC;kHOLD:Stretch gate:0…200 ms;tSTACK:Allow overlap:SOLO/STACK",
+"Can one transient interrupt a bright sustained gate without threshold chatter?",
+"Alternate 500 Hz and 6 kHz bursts at IN. Set RATE one, EDGE 0.45 and HYST 0.05. Patch the three gates to separate envelopes.",
+"Compute Hann magnitude centroid normalized to 10 kHz and positive bin differences summed over total magnitude. Clamp both to unity. For flux threshold EDGE and brightness 0.4 enter at threshold plus HYST, leave strictly below threshold minus HYST. Update the two latches independently, even when HIT masks brightness. Reset or RMS below 0.01 clears both. HIT precedes AIR then BODY for active windows. CONF scales twice distance to nearest active boundary. STACK permits HIT with brightness or body and retains gates for HOLD. SOLO cancels losers immediately. SYNC samples instead of free updates until two seconds without edges.",
+"P044 applies envelope bands and P233 regenerates noise. This routes categorical events without an audio return.",
+options(
+    Core="all gates low on silence",
+    A="all gates and CONF low on silence",
+    B="all gates low on silence after any stretch"),
+options(
+    Core="SYNC takes precedence over a free decision. HIT wins simultaneous threshold crossings.",
+    A="RST clears hysteresis before SYNC. An external edge cancels a free tick.",
+    B="SYNC takes precedence over free updates. Apply STACK before stretching by HOLD. SOLO cancels losing gates."),
+[("Move EDGE over a bright attack.", "Prefer for exclusive routing because flux wins exact ties.", "Jitter retriggers HIT.", "Oscillate flux inside the dead band after entry.", "One rising edge total and one high output per active decision."),
+ ("Reset across a sustained tone and inspect CONF.", "Choose for teaching thresholds because uncertainty has its own output.", "Old flux survives reset.", "Reset twice at a decision.", "All gates and confidence initially zero."),
+ ("Enable STACK for a bright onset with 100 ms HOLD.", "Reserve for layered envelopes because old gates may persist.", "Timers never release.", "Follow a bright attack by silence.", "HIT and AIR coincide then all clear within 100 ms plus one decision.")],
+(512, 512, 48000, 24, "2304 butterflies × 12 plus 20352 bin and latch operations", "sample collection and three hold timers"), (16, 16)),
+
+250: study("IN||CLK REC CLR|GATE LAP",
+"iCLK:Define beat:0…5 V;iREC:Capture one loop:0…5 V;kDIV:Divide beat:1…4;sFIT:Tighten residuals:0…100%;kLOOP:Set step count:2…16;oGATE:Timed replay:6.4 V for 2 ms;oTIME:Signed residual:0…5 V DC centred 2.5 V;iCLR:Erase recording:0…5 V;oLAP:Loop start:6.4 V for 2 ms;tPUSH:Select bias:EARLY/LATE;kAMT:Apply bias:0…20%",
+"Will a hit just before the downbeat retain its push when a loop repeats?",
+"Feed taps into IN, beat pulses at 2 Hz into CLK, DIV two and LOOP eight. Raise REC for one turn. Monitor GATE at zero FIT.",
+"After two valid beats 0.1…2 s apart, freeze beat length during capture. Detect absolute rises >0.15 with 10 ms refractory interval. For position p in step units use j=floor(p+0.5), r=p−j. Store strongest onset per j modulo LOOP, earlier wins ties. Schedule once per loop at (j + clamp((1−FIT)r ± AMT,−0.49,0.49)) modulo LOOP. TIME is 2.5 + 5 × adjusted residual. Latch edits at wrap. Coalesce pulses closer than 3 ms including across wrap. Stop after two missing beats.",
+"P012 predicts edges and P247 remembers amplitude. This preserves off-grid times through wrap.",
+"no playback before a complete recording",
+options(
+    Core="Length changes invalidate the take. Latch CLK phase before REC and rearm only after low.",
+    A="CLR precedes REC and CLK. Rearm REC only after low. Length edits invalidate the take.",
+    B="Length changes invalidate the take. Capture CLK phase before REC. Apply PUSH and AMT at wrap."),
+[("Move FIT from zero to full while replaying a late pickup.", "Prefer for timing study because the residual is directly measurable.", "A negative pickup plays twice.", "Place one hit 0.1 steps before wrap.", "Exactly one event per loop moving from 7.9 to 0."),
+ ("Clear on a loop boundary and check LAP.", "Choose for replacing patterns because clearing stops both pulses.", "An orphaned LAP clocks a sequencer.", "Assert CLR on two wraps.", "No LAP or GATE until a fresh take."),
+ ("Switch EARLY to LATE at full AMT.", "Reserve for forced swing because large residuals saturate.", "A hit changes slot on clipping.", "Add 0.2 to a residual of 0.45.", "Cap at 0.49 with one pulse.")],
+(16, 16, 1600, 46, "16 scheduled slots × 80 plus 320 wrap operations", "rise latch, phase and output timers"), (8, 8)),
+
+}

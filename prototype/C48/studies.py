@@ -1,0 +1,88 @@
+"""Patch, gesture, decision and technical limits for each alternative."""
+from prototype.C47.studies import options, study
+
+STUDIES = {
+236: study("IN|OUT|REC TRIG|HIT",
+"iREC:Enable capture:0…5 V;iTRIG:Choose a grain:0…5 V;kDUR:Extend capture:128…2048 samples;sROUGH:Select crossing bin:0…7;kRATE:Playback increment:0.5…1.5×;iRANGE:Move target upward:0…5 V DC adds 0…3 bins;oHIT:Exact match pulse:6.4 V for 2 ms;tINVERT:Reverse bin order:DIR/INV;kEDGE:Increase end fade:4…25% of length",
+"Can a quiet scratch answer a louder sustained note?",
+"Feed alternating textures into IN with REC high. Start at 512 samples, bin 1 and unity speed.",
+"Store sixteen cuts in 64 KiB. Count sign changes with zero retaining the previous sign. Bin = min(7,floor(8 changes/(N−1))). On TRIG select minimum absolute bin distance then lower bin then newest. Clamp RANGE before inversion. Apply cosine edge fades (10% default).",
+"P007 holds a peak voltage and P238 addresses a region. This sorts complete cuts by roughness independent of gain.",
+"silent without a valid triggered cut",
+options(
+    Core="Commit completed cut before TRIG. An incomplete cut stays private.",
+    A="Commit the completed cut and sample RANGE before TRIG. HIT requires an exact bin.",
+    B="Latch INVERT and EDGE before selecting the newest matching cut on TRIG."),
+[("Sweep ROUGH on repeated TRIG.", "Prefer for separating consonants because magnitude drops out.", "An empty bin selects stale memory.", "Request bin 3 from bins 2 and 4.", "Return bin 2 every time."),
+ ("Patch RANGE to 5 V and HIT to an accent input.", "Choose for exact-match accents because fallback stays unmarked.", "A miss raises HIT.", "Request beyond bin 7.", "Clamp to 7 and pulse only on equality."),
+ ("Select INV with EDGE at 25%.", "Reserve for reversing a gesture because taper shortens sustain.", "The last fade overruns the next cut.", "Start on bin zero at minimum length.", "Select bin 7 and leave both endpoints zero.")],
+(2048, 64, 640, 112, "16 distance comparisons × 16 plus 384 latch operations", "two readers × 48 plus 16 for running signs"), (16, 64)),
+
+237: study("A B|OUT|STEP RST|BSEL",
+"iSTEP:Advance mask:0…5 V;kLEN:Slice length:16…512 samples;sWEAVE:Set B quota:0…13 per cycle;kSEAM:Crossfade at switch:2…16 samples;iRST:Home both cursors:0…5 V;oBSEL:Indicate B selected:0 or 6.4 V;tREV:Reverse B reads:FWD/REV;kSLIP:Offset B start:0…127 samples",
+"Can two drifting loops meet for exactly five steps in thirteen?",
+"Feed unlike attacks to A and B. Set LEN 64, WEAVE five and SEAM eight. Pulse STEP.",
+"Use two signed 16-bit rolling memories of lengths 32749 and 32719. Step j chooses B when floor((j+1)q/13) exceeds floor(jq/13). Latch q at zero. Advance only the chosen cursor by LEN modulo its own ring. For reverse B negate stride, apply SLIP once at launch. Crossfade for min(SEAM,LEN/2) samples.",
+"P002 divides event sentences and P239 learns phrases. This interlaces independent live audio with an exact periodic quota.",
+"silent until STEP with both rings primed",
+options(
+    Core="Latch WEAVE at step zero before choosing the next slice.",
+    A="RST consumes a coincident STEP. Reset addresses relative to latest complete slices.",
+    B="Latch REV and SLIP before stepping the chosen cursor. Apply SLIP only on launching B."),
+[("Raise WEAVE one position after a complete cycle.", "Prefer for counted alternation because quotas survive irregular stepping.", "A quota edit changes the current cycle.", "Change on step 12.", "Count five B choices then six."),
+ ("Drive RST at the phrase head and read BSEL.", "Choose when an external drum must follow B because the decision is exported.", "Reset advances twice.", "Repeat RST with STEP held.", "No selection until the next fresh step."),
+ ("Set REV and SLIP 127.", "Reserve for backward stutters because A timing stays intact.", "Reverse borrows the A modulus.", "Read across B index zero.", "Wrap to 32718 and leave A unchanged.")],
+(512, 16, 250, 105, "two modular positions, quota, seam and reset bounded by 250", "two readers × 44 plus 17 for writers"), (12, 128)),
+
+238: study("IN|L R|MARK|",
+"iMARK:Centre on latest valid write:0…5 V;kSIZE:Set reader length:128…2048 samples;sPULL:Contract address offsets:0…100%;kDENSE:Select concurrent readers:1…6;iPULLCV:Add attraction:0…5 V DC adds 0…50%;oAGE:Age since mark:0…5 V DC over one ring;tREPEL:Expand instead of pull:IN/OUT;kWIDE:Scale stereo spread:0…100%",
+"Can a cloud sharpen around one strike without getting louder?",
+"Feed scattered clicks, mark one and use six 1024-sample readers at zero PULL. Monitor L and R separately.",
+"Snapshot a 32768-word ring on MARK while a second fills continuously. For N heads use u=2j/(N−1)−1, j=0…N−1, or zero for one head. Clamp summed pull to [0,1]. Start at (mark + round(6825u(1−pull))) modulo 32768, replacing 1−pull by 1+pull for repel. At full repel six heads leave five gaps of 5460 and one of 5468 words around the ring. Measure spread by signed shortest displacements from the mark after wrapping. Stagger Hann windows uniformly. Pan with gains (1±u·WIDE)/2, default 50%. Divide by active count.",
+"P214 creates delay modulation. P236 bins cuts. The frozen centre moves independent grain addresses without changing density.",
+"zero until first primed mark",
+options(
+    Core="MARK swaps only a primed bank and suppresses relaunch during a 32-frame fade.",
+    A="A valid MARK resets AGE before launch. Sum PULLCV with PULL before assigning positions.",
+    B="Commit a primed MARK before relaunch. Latch REPEL and WIDE for the entire new grain."),
+[("Raise PULL toward unity.", "Prefer to reveal one attack because positions converge without new readers.", "Density changes with spread.", "Measure start deviation at 0 and 75%.", "Six readers remain and deviation falls to a quarter within one sample."),
+ ("Apply 5 V to PULLCV and route AGE to a decay input.", "Choose for decay patches because age survives contraction.", "Age wraps and suggests a new mark.", "Wait longer than one ring.", "Age saturates at 5 V without a second mark."),
+ ("Choose OUT and raise WIDE from zero.", "Reserve for dispersal because wide pan separates only the outer heads.", "Repel collapses the image.", "Compare wrapped addresses at zero and full repel with six heads near the ring seam and mono width.", "Six unique starts, nearest cyclic gap ≥5460 words at full repel, signed span 13650 → 27300 words and equal mono gains.")],
+(32768, 32, 640, 288, "6 starts × 80 plus 160 pointer updates", "six heads × 44 plus 24 stereo operations"), (16, 128)),
+
+239: study("IN|OUT|REC CLK RST|CUT",
+"iREC:Learn phrases:0…5 V;iCLK:Choose next phrase:0…5 V;kGAP:Minimum silence:4…64 blocks;sORDER:Use learned transition:0…100%;kSEED:Initialize walk:1…255;iRST:Restart walk:0…5 V;oCUT:Pulse at valid boundary:6.4 V for 2 ms;tONCE:Stop at terminal:LOOP/ONCE;kCHANCE:Skip probability:0…100%",
+"Can one spoken rhythm become a repeatable new sentence?",
+"Patch short separated sounds into IN. Record at GAP eight, seed 7 and ORDER 75%. Release REC and clock.",
+"Mark runs above 0.02 peak in 64-frame blocks, close after GAP low blocks or REC fall. Store up to 16 cuts in a 65536-word bank, stopping at capacity. Label by four duration classes of four blocks each, saturating at 3. Count adjacent classes, draw successor by row weights with ORDER probability, else uniformly among captured classes. Play next stored example of that class cyclically. Empty row restarts first or stops under ONCE. CHANCE skips before transition.",
+"P019 inserts rests and P252 models voltage. This stores actual syllables and learns duration-conditioned playback order.",
+options(
+    Core="zero with no captured phrase",
+    A="zero with no phrase, CUT low outside a completed boundary",
+    B="zero with no captured phrase or after ONCE terminates"),
+options(
+    Core="Close the recording before CLK and sample SEED at the start of a new walk.",
+    A="RST restores the sampled seed and counters without recapture. Close recording before CLK.",
+    B="Close recording before CLK. Apply CHANCE before advancing and ONCE only at an empty row."),
+[("Repeat the recording and seed twice.", "Prefer for rhythmic recall because duration classes permit alternative successors.", "A continuous input never commits.", "End REC without a gap.", "One cut closes and equal seeds give identical walks."),
+ ("Patch RST on the first beat and CUT to an envelope.", "Choose for phrasing because CUT separates actual ends from walks.", "Short silences double count.", "Insert GAP−1 silent blocks then reset twice.", "A short gap emits no CUT and both restarts agree."),
+ ("Set ONCE and then sweep CHANCE to full.", "Reserve for sparse endings because the terminal row can stop playback.", "An empty row loops forever.", "Clock an isolated phrase, then test all skips.", "Terminal stops and full skip never advances.")],
+(64, 64, 1200, 105, "16 classes or indices × 60 plus 240 boundary operations", "two fading cuts × 40 plus 25 peak and RNG operations"), (16, 128)),
+
+240: study("IN|OUT|DRAW HOME|LAP",
+"iDRAW:Write one sector:0…5 V;iVOCT:Transpose oscillator:0…5 V DC at 1 V/oct;kTUNE:Set base frequency:55…220 Hz;sARC:Extend angular span:16…256 indices;kEDGE:Set taper:2…8 indices;iHOME:Reset phase:0…5 V;oLAP:Pulse at natural wrap:6.4 V for 2 ms;tUNDO:Recall previous image:NOW/UNDO;kBLEED:Retain old values:0…100%",
+"Can I replace the attack of a cycle without altering its tail?",
+"Feed alternating ramps into IN, ground VOCT and set TUNE 110 Hz, ARC 64, EDGE four. Listen after two DRAW pulses.",
+"Capture successive samples into sector j=0…ARC−1 from the phase at DRAW. Blend new values by (1−BLEED) min(1,j/E,(ARC−1−j)/E) at (start+j) mod 256. Keep original and previous tables intact, commit a staging copy at wrap. Use a 256-point transform to zero harmonics above 16 kHz for playback only. Rebuild on octave boundary using the upper rate in that band.",
+"P028 sets a drawn waveform and P259 recalls whole cycles. This keeps byte-identical unpainted sectors across live writes.",
+"silent until first committed write",
+options(
+    Core="Commit any completed write on wrap before accepting DRAW.",
+    A="HOME precedes DRAW and cancels LAP on that edge.",
+    B="UNDO inhibits DRAW. Select the saved table before applying BLEED to the next accepted write."),
+[("Write the same arc twice at opposite polarity.", "Prefer for partial replacement because the tail is retained exactly.", "Filtering edits the source table.", "Compare all indices after a wrapping write.", "Outside sector and both ends are bit-identical."),
+ ("Trigger HOME with DRAW, monitor LAP.", "Choose for aligned attacks because phase origin is reproducible.", "A home command sounds like a lap.", "Repeat HOME before a full turn.", "Zero LAP until the first natural wrap."),
+ ("Raise BLEED then select UNDO.", "Reserve for risky edits because only one previous image survives.", "Undo also changes the reference.", "Write at full retention, then recall.", "Full retention is identity and recall restores previous bytes.")],
+(256, 256, 30000, 100, "two 1024-butterfly transforms × 12 plus 5424 staging operations", "two table interpolators × 40 plus 20 phase and gain operations"), (32, 16)),
+
+}
