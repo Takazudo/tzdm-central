@@ -169,7 +169,7 @@ CASES = {
         "Report the smallest span that still keeps the order. After crossing the order is G6…G1 and no gate is stuck.",
     ),
     "P168-A": (
-        "Slow LFO into IN with DOT up: one gate walks over the six outputs, a sequencer drawn by a voltage.",
+        "Slow LFO into IN and the switch at DOT: one gate walks over the six outputs, a sequencer drawn by a voltage.",
         "DOT hides every lit rung whose two neighbours are lit too. Three small logic chips.",
         "During a change two outputs or none could be lit long enough to fire an envelope.",
         "Ramp IN through all lines in DOT, both ways, with TOP above and below BOTTOM. Catch the sum of all gates with a scope.",
@@ -192,7 +192,7 @@ CASES = {
         "The bottom is at least 90 dB below 0 dB.",
     ),
     "P169-A": (
-        "Bass note into IN, FADE at 0, ZERO up. The level still jumps, but the jump lands where the wave crosses 0 V.",
+        "Bass note into IN, FADE at 0 and the switch at ZERO. The level still jumps, but the jump lands where the wave crosses 0 V.",
         "A comparator watches IN. Each step waits for the next crossing, 25 ms at most.",
         "The step comes about 22 µs after the crossing. High notes have moved on by then.",
         "Steps of 12 dB on sines of 50 Hz, 1 kHz and 5 kHz, ZERO against NOW, 100 random moments each. Then 1 V DC.",
