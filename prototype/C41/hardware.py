@@ -8,10 +8,22 @@ from .front import surface, AUDIO, CV_OUT, event_input
 def conversion(b):
     audio = [c[1:]+"bus" for c in b.ident["controls"] if c[0]=="i" and c[1:] in AUDIO]
     returns = [c[1:] for c in b.ident["controls"] if c[0]=="o" and c[1:] not in CV_OUT]
-    assert 1 <= len(audio) <= 2 and 1 <= len(returns) <= 2
+    assert 1 <= len(audio) <= 2 and 1 <= len(returns) <= 3
     adc = audio + [None]*(2-len(audio))
-    dac = returns + [None]*(2-len(returns))
-    b.audio, b.returns = audio, returns
+    dac = returns[:2] + [None]*(2-len(returns))
+    b.audio, b.returns = audio, returns[:2]
+    b.auxiliary = returns[2:]
+    for name in b.auxiliary:
+        # The stereo slave has no third DAC. A separate, AC-coupled monitor.
+        b.edge("clock","path","GP12 "+name,"375 kHz PWM")
+        b.resistor("monitorIdle",100,"GP12","GND",4)
+        feed="GP12"
+        for j in range(3):
+            feed=b.lowpass("monitor"+str(j),feed,4,"C1")
+        b.raw("monitorLink","C13585",feed+" to auxiliaryAC",6)
+        b.invert(name,[("auxiliaryAC","R10")],"R22")
+        b.number("Monitor duty swing","3 / (2.2 × 3.208)",3/(2.2*3.208),"fraction",
+                 "Subtract from .5 to compensate inversion. Verify independent timing and ripple.")
     entries = [(pin, label or parked) for pin,label,parked in zip(
         ("25","26","20","18"),adc+dac,["AC ground"]*2+["Zero word, open"]*2)]
     b.chip("pair","codec",

@@ -40,6 +40,8 @@ def record(i, source):
         "GP40 onward → "+", ".join(b.scan)+" → smoothed commands",
         ("GP10 → two poles → "+"/".join(direct)+" before MIX" if direct else "No separate control output"),
         "Engine → "+path])
+    if b.auxiliary:
+        flow += "\nGP12 → 3 poles → AC recovery → "+b.auxiliary[0]+" before MIX"
     blocks["clock"]["behavior"] = flow.replace("\n"," · ")
     data = API["expand"](b.plan,{a["id"]:a["board"] for a in b.blocks},k+".csv")
     pop = data["population"]

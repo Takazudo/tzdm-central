@@ -87,7 +87,13 @@ def numeric():
         expiry_ms=expiry(3,0,120)
         earliest=expiry_ms if tail else 100+40
         assert (earliest==440)==tail
-        assert all((t<earliest)==(t<=earliest-1) for t in range(500))
+        events=[0,100,200,450]
+        accepted=[t for t in events if t>=earliest]
+        assert accepted[0]==(450 if tail else 200)
+        def train(t):
+            return sum(.7**n * (1 if t-n*120<75 else (1+cos(pi*(t-n*120-75)/5))/2)
+                       for n in range(1,4) if 0<=t-n*120<80)
+        assert train(439)>0 and max(train(t) for t in range(440,1000))==0
     print("P203 at 150 BPM, ½ beat, 200/400/600 ms",r)
 
 
