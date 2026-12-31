@@ -4,6 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 
+from .check import require_manifests
 from .circuits import check_circuit
 from .contract import GROUPS, ROLES, decode, digest, expand, parse_register, require
 from .designs import MINIMUM, check_design
@@ -315,6 +316,7 @@ def self_test(data):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         populate(root, identities)
+        require_manifests(root)
         reject("wrong record scope", lambda: load_all(root, data))
         collection_mutations(root, data)
         index, rows = load_all(root, data, fixtures=True)
@@ -330,6 +332,7 @@ def self_test(data):
             last = root / group / "records.json"
             saved = last.read_bytes()
             last.unlink()
+            reject(f"{group}/records.json", lambda: require_manifests(root))
             reject(f"{group}/records.json", lambda: load_all(root, data, fixtures=True))
             last.write_bytes(saved)
         load_group(root, data, "C01", fixtures=True)
