@@ -1,6 +1,7 @@
 """Printed names and electrical contract of every control, per study."""
 
-CONTACTS = {"MINOR": ["MAJOR", "MINOR"], "ABOVE": ["BELOW", "ABOVE"], "REV": ["FWD", "REV"]}
+# Upper throw first, open contact. Up is what the switch is named after.
+CONTACTS = {"MINOR": ["MINOR", "MAJOR"], "ABOVE": ["ABOVE", "BELOW"], "REV": ["REV", "FWD"]}
 LEGEND = {}
 
 GATE = "100 kΩ to ground, 100 kΩ to the comparator"
@@ -14,7 +15,7 @@ LOW = "Low, TN open"
 
 def key(note):
     return {"ROOT": ("Root note, twelve zones from C to B clockwise. "+note, "12 zones, C…B", "Where it was left", HAND, "secondary"),
-            "MINOR": ("Third, sixth and seventh of the scale", "major or natural minor", "Lever position",
+            "MINOR": ("Third, sixth and seventh of the scale", "natural minor or major", "Lever position",
                       "10 kΩ pull-up, open then grounded", "setup")}
 
 
@@ -37,7 +38,7 @@ FACE = {
     },
     "P157": {
         **key("Heard on the next clock"), **pitch("0…4.92 V", "The present degree, 1 V per octave, root C at 2 V"),
-        "LEAP": ("Largest step in scale degrees, up is wilder", "0…7 degrees, eight zones", "Up increases", LAMP, "live"),
+        "LEAP": ("Largest step in scale degrees, up is wilder", "0…7 degrees, 8 zones", "Up increases", LAMP, "live"),
         "HOME": ("Pull towards the root, up is stronger", "0…100%", "Up increases", LAMP, "live"),
         "CLK": ("Take one step", "0…5 V, rise at 1.8 V", "0 V", GATE, "patch"),
         "RESET": ("Make the next clock play the root", "0…5 V, rise at 1.8 V", "0 V", GATE, "patch"),
@@ -52,10 +53,10 @@ FACE = {
         "CLK": ("Next slot", "0…5 V, rise at 1.8 V", "0 V", GATE, "patch"),
         "WRITE": ("High stores IN in the slot that this clock reaches", "0…5 V, high above 1.8 V", "0 V", GATE, "patch"),
         "RESET": ("Make the next clock play the first slot", "0…5 V, rise at 1.8 V", "0 V", GATE, "patch"),
-        "LENGTH": ("Slots in the loop", "1…8, eight zones", "Clockwise increases", HAND, "secondary"),
-        "MOVE": ("Lift the phrase by scale degrees", "0…7 degrees, eight zones", "Up increases", LAMP, "live"),
+        "LENGTH": ("Slots in the loop", "1…8, 8 zones", "Clockwise increases", HAND, "secondary"),
+        "MOVE": ("Lift the phrase by scale degrees", "0…7 degrees, 8 zones", "Up increases", LAMP, "live"),
         "HIT": ("One pulse per filled slot", "0/5 V, 5 ms", LOW, JACK, "patch"),
-        "REV": ("Reading direction, also while writing", "forward or backward", "Lever position",
+        "REV": ("Reading direction, also while writing", "backward or forward", "Lever position",
                 "10 kΩ pull-up, open then grounded", "live"),
         "M-CV": ("Add to MOVE", "±5 V for ±7 degrees", "0 V", CV, "patch"),
         "WRAP": ("Pulse when the first slot is reached", "0/5 V, 5 ms", LOW, JACK, "patch"),
@@ -65,8 +66,8 @@ FACE = {
         "IN": ("Note to decorate", "0…5 V, clipped outside", "0 V", CV, "patch"),
         "TRIG": ("Start an ornament. Without a cable every new note starts one", "0…5 V, rise at 1.8 V", "PROBE", GATE, "patch"),
         "RATE": ("Speed inside the ornament, up is faster", "3…30 notes/s", "Up increases", LAMP, "live"),
-        "TURNS": ("How often the neighbour is touched", "0…8, nine zones", "Clockwise increases", HAND, "live"),
-        "ABOVE": ("Side of the neighbour", "one scale step down or up", "Lever position",
+        "TURNS": ("How often the neighbour is touched", "0…8, 9 zones", "Clockwise increases", HAND, "live"),
+        "ABOVE": ("Side of the neighbour", "one scale step up or down", "Lever position",
                   "10 kΩ pull-up, open then grounded", "live"),
         "HIT": ("One pulse per note, main note included", "0/5 V, up to 5 ms", LOW, JACK, "patch"),
         "R-CV": ("Bend RATE while the ornament runs", "±5 V for ±1.66 octaves of speed", "0 V", CV, "patch"),
@@ -78,7 +79,7 @@ FACE = {
         "IN": ("Note to repeat", "0…5 V, clipped outside", "0 V", CV, "patch"),
         "TRIG": ("Play IN and start a new tail. Without a cable every new note does", "0…5 V, rise at 1.8 V", "PROBE", GATE, "patch"),
         "DELAY": ("Time between repeats, up is longer", "40…1500 ms", "Up increases", LAMP, "live"),
-        "REPEAT": ("How many repeats follow", "0…8, nine zones", "Up increases", LAMP, "live"),
+        "REPEAT": ("How many repeats follow", "0…8, 9 zones", "Up increases", LAMP, "live"),
         "STEP": ("Scale degrees added on every repeat", "−4…+4, zero at the click", "Middle click repeats the same note",
                  HAND, "live"),
         "HIT": ("One pulse per note and per repeat", "0/5 V, 5 ms", LOW, JACK, "patch"),
@@ -89,4 +90,4 @@ FACE = {
 }
 
 # Only where a version changes what a shared control reaches.
-WIDER = {("P158-B", "OUT"): "−1…+7.1 V"}
+WIDER = {("P158-B", "OUT"): "−1…+7.1 V", ("P160-A", "DELAY"): "40…1500 ms, with a clock 8 zones ¼…2"}
