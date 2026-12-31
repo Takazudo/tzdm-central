@@ -113,7 +113,9 @@ async function compareStates(prefix, build) {
   return geometry;
 }
 
-async function deepLinkReturn(id, total, query) {
+async function deepLinkReturn(id, list, query) {
+  // The list grows in steps of 20 until it holds the linked front.
+  const total = Math.min(list.length, Math.ceil((list.findIndex(c => c.id === id) + 1) / 20) * 20);
   const link = url + "?page=7&" + query + "front=" + id + "&zoom=6.0";
   const button = pv.locator(`[data-front="${id}"] button:focus`);
   for (const width of [390, 1440]) {
@@ -648,8 +650,9 @@ async function edgeCases() {
 
 try {
   await linkProbeControls();
-  await deepLinkReturn("P130-Core-Compact", studies, "");
-  await deepLinkReturn("P140-B-Play", cards.length, "versions=All&layouts=Both&");
+  await deepLinkReturn("P130-Core-Compact", defaults, "");
+  await deepLinkReturn("P170-Core-Compact", defaults, "");
+  await deepLinkReturn("P170-B-Play", cards, "versions=All&layouts=Both&");
   await mobileDrawing();
   await artworkRecovery();
   await clippedRetry();
@@ -790,13 +793,13 @@ try {
       await page.keyboard.press("Enter");
       await byName("Return to results").last().waitFor();
       await ready();
-      assert.equal(new URL(page.url()).searchParams.get("front"), "P140-B-Play");
+      assert.equal(new URL(page.url()).searchParams.get("front"), "P170-B-Play");
       await figures.locator("a").first().click();
-      await page.waitForURL(/p140\/\?variant=B&layout=Play/);
+      await page.waitForURL(/p170\/\?variant=B&layout=Play/);
       await page.goBack();
       await figures.locator('a[data-control="details"]:focus').waitFor();
       await byName("Return to results").first().click();
-      await byName("Enlarge P140-B-Play").waitFor();
+      await byName("Enlarge P170-B-Play").waitFor();
       await ready();
       assert.equal(await figures.count(), collection.length);
       assert.equal(await last.locator("button:focus").count(), 1);
@@ -815,7 +818,8 @@ try {
   console.log("resources", await page.evaluate(() => ({
     nodes: document.querySelectorAll("*").length, heap: performance.memory?.usedJSHeapSize,
   })));
-  for (const id of ["P001", "P061", "P106", "P130", ...Array.from({ length: 10 }, (_, i) => "P" + (131 + i))]) {
+  for (const id of ["P001", "P061", "P106", "P130", ...Array.from({ length: 10 }, (_, i) => "P" + (131 + i)),
+    "P141", "P146", "P151", "P156", "P161", "P166", "P170"]) {
     await search.fill(id);
     assert.equal(await figures.count(), 6);
     await page.locator(".pv-stage").evaluate(s => s.scrollIntoView({block:"start"}));
