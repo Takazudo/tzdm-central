@@ -47,3 +47,13 @@ Updated by `/dev-bump-zudo-deps` on every sync — keep `pinned:` accurate.
   each published at 15.0.1. Runtime peers are ^15.0.1 / ^8.1.2; integration requires strict packed-consumer
   registration, unchanged LED publication scans and browser checks. Node 24 LTS
   (>=24 <25) is required by zudo-doc 7; keep pnpm 11.5.2; the doc host pins TypeScript ^7.0.2 as create-zudo-doc 15 generates.
+
+## @takazudo/zudo-pcb-viewer (private 0.0.0, local staging only)
+
+- repo: Takazudo/zudo-pcb-gen
+- pinned: 50c0b4ade712a6cbda04be6f52edb3fbbc8f4893
+- source: tools/pack-viewer.mjs, Linux x86-64, Node 24.22.3, npm 11.19.1
+- inventory: prototype/pcb/viewer/assets.json SHA-256 `9263dd0e6eb6f611cb715e826babf851a2cbdcc8acb4ffef477005791bc1dffb`
+- metadata: prototype/pcb/viewer/package.json SHA-256 `5818bf5c7017eed7729250990e7b7dd8b38a323f3063406bb76af95ac192ce68`
+- files: mount.js and viewer.css with LICENSE.zfb.txt (MIT, Copyright (c) 2026 Takeshi Takatsudo). Retain this notice alongside the browser files. The inventory and metadata stay outside the site.
+- sync: in a clean disposable checkout at the pin run `npm ci --ignore-scripts`. From central run `node prototype/pcb/replay.mjs --zpg /absolute/path/to/checkout`. This packs twice, compares all seven files and validates the three committed views against independent compilations. See [review steps](prototype/pcb/README.md). No registry release or runtime source checkout.

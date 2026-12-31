@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@KEY@ · Unverified output passives</title>
+<style>
+  :root { color-scheme:light dark; font: 14px/1.4 system-ui,sans-serif }
+  body { margin:0; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) }
+  p { margin:0; padding:.5rem .875rem }
+  #viewer { min-width:0; visibility:hidden }
+</style>
+</head>
+<body>
+<p><strong>@KEY@ · @COUNT@ output passives</strong> · Unrouted candidate. Synthetic pads and placement. Active drivers, jacks and controls omitted. No physical checks.</p>
+<div id="viewer"></div>
+<script type="module">
+const config = @CONFIG@;
+const root = document.getElementById("viewer");
+const request = new AbortController();
+let viewer;
+function notify(state) {
+  if (parent !== window) parent.postMessage({state, key:config.key, hash:config.sha256}, window.origin);
+}
+function dispose() {
+  request.abort();
+  viewer?.dispose();
+}
+window.addEventListener("pagehide", event => {
+  if (!event.persisted) dispose();
+});
+window.disposeCandidate = dispose;
+
+async function verified(path, expected) {
+  const response = await fetch(new URL(path, document.baseURI), {signal:request.signal, redirect:"error"});
+  if (!response.ok) throw Error();
+  const bytes = await response.arrayBuffer();
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  if (Array.from(digest, n => n.toString(16).padStart(2,"0")).join("") !== expected) throw Error();
+  return bytes;
+}
+function checkMount() {
+  const host = root.querySelector(".zpg-viewer");
+  const tabs = [...host.querySelectorAll("nav [data-view]")];
+  const minHeight = matchMedia("(pointer:coarse)").matches ? 44 : 24;
+  if (host.dataset.view !== "pcb" || host.dataset.selected !== config.selected ||
+      host.dataset.revision !== config.revision.manifest || host.dataset.scope !== config.board ||
+      host.querySelector('[aria-label="Sheet"]').value !== config.sheet ||
+      !host.querySelector(".zpg-stage svg") || getComputedStyle(host).display !== "grid" ||
+      tabs.length !== config.modes.length || !config.modes.every(mode => tabs.some(tab =>
+        tab.dataset.view === mode && !tab.disabled && !tab.hidden && tab.getBoundingClientRect().height >= minHeight)))
+    throw Error();
+}
+try {
+  const decoder = new TextDecoder("utf-8", {fatal:true});
+  // The catalog supplies a checked srcdoc. A direct visit must check the served page too.
+  if (location.href !== "about:srcdoc") {
+    const html = await verified(location.href, location.pathname.split("/").at(-2));
+    const parsed = new DOMParser().parseFromString(decoder.decode(html), "text/html");
+    if (!document.documentElement.isEqualNode(parsed.documentElement)) throw Error();
+  }
+  const [bytes, css, js] = await Promise.all([
+    verified("./view.json", config.sha256),
+    verified("../@PACK@/viewer.css", "@CSS@"),
+    verified("../@PACK@/mount.js", "@JS@"),
+  ]);
+  const data = JSON.parse(decoder.decode(bytes));
+  if (data.version !== config.version || !Object.entries(config.revision).every(([k,v]) => data.revision[k] === v))
+    throw Error();
+  request.signal.throwIfAborted();
+  const style = document.createElement("style");
+  style.textContent = decoder.decode(css);
+  document.head.append(style);
+  const url = URL.createObjectURL(new Blob([js], {type:"text/javascript"}));
+  let mount;
+  try { ({mount} = await import(url)); } finally { URL.revokeObjectURL(url); }
+  request.signal.throwIfAborted();
+  viewer = mount(root, {data, board:config.board, sheet:config.sheet, selected:config.selected,
+    allowedViews:config.modes, view:"pcb", theme:"auto", height:"100%"});
+  checkMount();
+  root.style.visibility = "visible";
+  notify("ready");
+} catch {
+  if (!request.signal.aborted) {
+    dispose();
+    root.textContent = "Candidate unavailable. Reload to retry.";
+    root.style.visibility = "visible";
+    notify("error");
+  }
+}
+</script>
+</body>
+</html>
