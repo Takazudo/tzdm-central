@@ -259,7 +259,15 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
       // A direct URL has no list entry. Keep enough slots to centre its card.
       if (!history.state?.panels) history.replaceState({ ...history.state,
         panels: { count, id, active: id, pans: {} } }, "");
-      return change({ front: "" });
+      const values: Record<string, string> = { front: "" };
+      // A direct link can imply a version or front absent from the default list.
+      // Keep those filters when the user returns to the card.
+      const params = new URLSearchParams(location.search);
+      for (const name of ["versions", "layouts"]) {
+        const menu = menus.get(name)!;
+        if (!params.has(name) && menu.selectedIndex > 0) values[name] = menu.value;
+      }
+      return change(values);
     }
     const listSize = Number(size.value);
     const zoom = Number(new URLSearchParams(location.search).get("zoom") ?? 6);
@@ -332,6 +340,12 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
     frame = 0;
     clearTimeout(timer);
     const params = new URLSearchParams(location.search);
+    const linked = cards.find(card => card.id === params.get("front"));
+    if (linked) {
+      if (!params.has("versions")) params.set("versions", linked.row.key.slice(5));
+      if (!params.has("layouts") && linked.front.layout !== linked.row.selected)
+        params.set("layouts", linked.front.layout);
+    }
     function read(key: string) {
       const menu = menus.get(key)!;
       menu.value = params.get(key) ?? "";

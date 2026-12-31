@@ -662,6 +662,18 @@ async function edgeCases() {
 try {
   await linkProbeControls();
   await deepLinkReturn("P130-Core-Compact", defaults, "");
+  await page.goto(url + "?front=P260-B-Play");
+  await byName("Return to results").first().waitFor();
+  await page.reload();
+  await figures.locator("button:focus").waitFor();
+  assert.equal(await figures.first().getAttribute("data-front"), "P260-B-Play");
+  await page.keyboard.press("Enter");
+  await byName("Enlarge P260-B-Play").waitFor();
+  assert.equal(await figures.count(), studies);
+  await page.goBack();
+  await byName("Return to results").first().waitFor();
+  await page.goForward();
+  await byName("Enlarge P260-B-Play").waitFor();
   await deepLinkReturn("P260-Core-Compact", defaults, "");
   await deepLinkReturn("P260-B-Play", cards, "versions=All&layouts=Both&");
   await deepLinkReturn("P170-Core-Compact", defaults, "");
