@@ -252,7 +252,43 @@ export async function pickerFocus(browser, url) {
 
 export async function pageZoom(browser, url, capture) {
   // Page scale halves the visible CSS dimensions, independently of DPR.
-  const sizes = [[320, 510], [680, 390], [640, 320], [720, 495], [390, 844], [320, 640], [844, 390],
+  // Tab through each compact header layout before opening the picker and starter.
+  for (const width of [320, 428, 510]) {
+    const page = await browser.newPage({ viewport: { width, height: 320 }, deviceScaleFactor: 2, colorScheme: 'dark' })
+    try {
+      page.setDefaultTimeout(6000)
+      await page.addInitScript(observe)
+      await page.goto(url)
+      const cdp = await page.context().newCDPSession(page)
+      await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 })
+      await page.waitForFunction(() => visualViewport.scale === 2 && document.body.clientHeight === 160)
+      const press = key => page.keyboard.press(key)
+      for (const id of ['power', 'panic', 'rack', 'diagram', 'menu', 'stage', 'begin']) {
+        await press('Tab')
+        assert(await page.locator('#' + id + ':focus').count())
+        if (id !== 'stage') {
+          const button = page.locator('#' + id)
+          assert(await button.evaluate(el => {
+            const r = el.getBoundingClientRect()
+            return [r.left + 1, r.right - 1].every(x => el.contains(document.elementFromPoint(x, r.top + r.height / 2)))
+          }), id + ' obscured on keyboard focus at ' + width)
+        }
+      }
+      await press('Enter')
+      assert(await page.getByRole('searchbox').evaluate(el => el === document.activeElement))
+      await press('Escape')
+      assert(await page.locator('#begin:focus').count())
+      await press('Tab')
+      assert(await page.locator('#try:focus').count())
+      await press('Enter')
+      await page.locator('#empty').waitFor({ state: 'hidden' })
+      assert.match(await page.title(), /^01/)
+      assert.deepEqual(await page.evaluate(() => [writes, scrollX, scrollY]), [0, 0, 0])
+    } finally { await page.close() }
+  }
+  const sizes = [[510, 320], [510, 388], [510, 390], [618, 320], [620, 320], [320, 320],
+    [426, 320], [428, 320], [502, 320], [504, 320],
+    [320, 510], [680, 390], [640, 320], [720, 495], [390, 844], [320, 640], [844, 390],
     [618, 510], [620, 510], [710, 390], [712, 390], [320, 620], [320, 622],
     [640, 400], [640, 402], [320, 480], [320, 482]]
   for (const [width, height] of sizes) {

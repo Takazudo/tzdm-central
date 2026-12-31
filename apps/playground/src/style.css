@@ -300,6 +300,26 @@ input { width: 100%; font-size: 16px; }
   #monitor { display: none; }
   #empty { left: 62px; right: 4px; top: 4px; transform: none; width: auto; }
 }
+/* The two-row header needs 99px above 44px actions and 52px tools.
+   Below that sum keep Panic and More (including Lessons) in reach. */
+@container (max-width: 309px) and (height < 195px) {
+  header { display: flex; }
+  #lessons { display: none; }
+  #views { flex: auto; }
+  #views button { flex: 1 0 auto; }
+}
+@container (width < 252px) and (height < 195px) {
+  header { margin-inline: 54px 46px; padding-inline: 0; overflow-x: auto; scroll-snap-type: x mandatory; }
+  #panic { position: absolute; left: 2px; padding-inline: 0; }
+  #menu { position: absolute; right: 2px; }
+  #power { flex: 0 0 calc(50% - 2px); }
+  #views { flex: 0 0 100%; min-width: 0; }
+  #views button { flex: 0 0 50%; }
+  #power, #views button { scroll-snap-align: start; }
+}
+@container (width < 214px) and (height < 195px) {
+  #power, #views button { flex-basis: 100%; }
+}
 /* Reserve a separate row for the camera controls on a short empty stage.
    The rack itself keeps its full absolute viewport behind both rows. */
 @container (max-height: 310px) {
