@@ -1,0 +1,264 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "ireset-load",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ireset-series",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ireset-hyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ireset-pull",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "resetdrop",
+   "ref": "R5",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "resetfoot",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-ireset-t",
+   "ref": "TP1",
+   "value": "iRESET.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ireset-plus",
+   "ref": "TP2",
+   "value": "iRESET.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ireset-out",
+   "ref": "TP3",
+   "value": "iRESET.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ireset-s",
+   "ref": "TP4",
+   "value": "iRESET.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-v5-ic",
+   "ref": "TP5",
+   "value": "V5.ic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-reset-mate",
+   "ref": "TP6",
+   "value": "RESET.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp17",
+   "ref": "TP7",
+   "value": "GP17",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "ireset-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ireset-s",
+     "pin": "tip"
+    },
+    {
+     "component": "resetfoot",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "v5",
+   "name": "V5",
+   "terminals": [
+    {
+     "component": "ireset-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v5-ic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "reset-t",
+   "name": "RESET_T",
+   "terminals": [
+    {
+     "component": "tp-ireset-t",
+     "pin": "tip"
+    },
+    {
+     "component": "ireset-load",
+     "pin": "a"
+    },
+    {
+     "component": "ireset-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "reset-p",
+   "name": "RESET_P",
+   "terminals": [
+    {
+     "component": "ireset-series",
+     "pin": "b"
+    },
+    {
+     "component": "ireset-hyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ireset-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "reset-q",
+   "name": "RESET_Q",
+   "terminals": [
+    {
+     "component": "ireset-hyst",
+     "pin": "a"
+    },
+    {
+     "component": "ireset-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ireset-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "reset",
+   "name": "RESET",
+   "terminals": [
+    {
+     "component": "resetdrop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-reset-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "reset-io",
+   "name": "RESET_IO",
+   "terminals": [
+    {
+     "component": "resetdrop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp17",
+     "pin": "tip"
+    },
+    {
+     "component": "resetfoot",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

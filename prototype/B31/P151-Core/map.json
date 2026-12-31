@@ -1,0 +1,687 @@
+{
+ "key": "P151-Core",
+ "circuit": "bad6ae660059eb4cf34519f6113f79133f5a96a868d2e35f73b85ef2c0512aa1",
+ "csv": "62e1ad0049344eab145d181fc9f36e9becc218485d1a80b3e7e1ce08b6c122d3",
+ "fitted": 194,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN to the ADC",
+   "note": "A wrong semitone starts here: half a cent of error is 0.4 mV at the jack. Two equal 0.1% resistors halve IN.",
+   "size": [
+    22,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "intop",
+     "instance": "INtop",
+     "line": "L0082",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN",
+      "IN_HALF"
+     ]
+    },
+    {
+     "id": "infoot",
+     "instance": "INfoot",
+     "line": "L0083",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "instop",
+     "instance": "INstop",
+     "line": "L0084",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "IN_BUF",
+      "IN_ADC"
+     ]
+    },
+    {
+     "id": "adc1store",
+     "instance": "ADC1store",
+     "line": "L0085",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "IN_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "10",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-in-front",
+     "instance": "pool.front.amp.1",
+     "pin": "8",
+     "net": "IN"
+    },
+    {
+     "id": "tp-in-half",
+     "instance": "pathQuad1",
+     "pin": "5",
+     "net": "IN_HALF"
+    },
+    {
+     "id": "tp-in-buf",
+     "instance": "pathQuad1",
+     "pin": "7",
+     "net": "IN_BUF"
+    },
+    {
+     "id": "tp-adc1",
+     "instance": "cpu.processor",
+     "pin": "ADC1",
+     "net": "IN_ADC"
+    },
+    {
+     "id": "tp-adc1-clamp",
+     "instance": "ADC1clamp",
+     "pin": "3",
+     "net": "IN_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_HALF",
+     "ends": [
+      "INhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_BUF",
+     "ends": [
+      "INbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_ADC",
+     "ends": [
+      "ADC1"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "THREE from the DAC to the jack",
+   "note": "THREE is the first voice that jumps when SPREAD rises. The step is an exact octave, 1.0000 V, or it beats.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "threesmooth",
+     "instance": "THREEsmooth",
+     "line": "L0119",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "THREE_DAC",
+      "THREE_REF"
+     ]
+    },
+    {
+     "id": "threezero",
+     "instance": "THREEzero",
+     "line": "L0118",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "THREE_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "threehush",
+     "instance": "THREEhush",
+     "line": "L0120",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "THREE_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "threecalm",
+     "instance": "THREEcalm",
+     "line": "L0122",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "THREE",
+      "THREE_SUM"
+     ]
+    },
+    {
+     "id": "othree-limit",
+     "instance": "frontoTHREE.limit",
+     "line": "L0067",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "THREE_D",
+      "THREE_T"
+     ]
+    },
+    {
+     "id": "othree-fast",
+     "instance": "frontoTHREE.fast",
+     "line": "L0069",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "THREE_D",
+      "THREE_M"
+     ]
+    },
+    {
+     "id": "othree-sense",
+     "instance": "frontoTHREE.sense",
+     "line": "L0068",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "THREE_T",
+      "THREE_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-three-dac",
+     "instance": "dac",
+     "pin": "3",
+     "net": "THREE_DAC"
+    },
+    {
+     "id": "tp-three-plus",
+     "instance": "pathQuad1",
+     "pin": "12",
+     "net": "THREE_REF"
+    },
+    {
+     "id": "tp-three-out",
+     "instance": "pathQuad1",
+     "pin": "14",
+     "net": "THREE"
+    },
+    {
+     "id": "tp-three-minus",
+     "instance": "pathQuad1",
+     "pin": "13",
+     "net": "THREE_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "THREEgain",
+     "pin": "4",
+     "net": "THREE"
+    },
+    {
+     "id": "tp-three-mate",
+     "instance": "mate16.socket",
+     "pin": "THREE",
+     "net": "THREE"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "THREEgain",
+     "pin": "8",
+     "net": "THREE_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "THREEgain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-othree-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "THREE_D"
+    },
+    {
+     "id": "tp-othree-t",
+     "instance": "frontoTHREE.panel",
+     "pin": "T",
+     "net": "THREE_T"
+    },
+    {
+     "id": "tp-othree-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "2",
+     "net": "THREE_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE",
+     "ends": [
+      "THREE"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_DAC",
+     "ends": [
+      "THREEdac"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_REF",
+     "ends": [
+      "THREEref"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_SUM",
+     "ends": [
+      "THREEsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_D",
+     "ends": [
+      "frontoTHREE/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_T",
+     "ends": [
+      "frontoTHREE/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_M",
+     "ends": [
+      "frontoTHREE/minus"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "TRIG and its plug sense",
+   "note": "With no cable the jack grounds a 1 MΩ line and the chord follows IN freely. With a cable it waits for TRIG.",
+   "size": [
+    27,
+    31
+   ],
+   "parts": [
+    {
+     "id": "itrig-load",
+     "instance": "frontiTRIG.load",
+     "line": "L0061",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "TRIG_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "itrig-series",
+     "instance": "frontiTRIG.series",
+     "line": "L0062",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "TRIG_T",
+      "TRIG_P"
+     ]
+    },
+    {
+     "id": "itrig-hyst",
+     "instance": "frontiTRIG.hyst",
+     "line": "L0064",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "TRIG_Q",
+      "TRIG_P"
+     ]
+    },
+    {
+     "id": "itrig-pull",
+     "instance": "frontiTRIG.pull",
+     "line": "L0065",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "V5",
+      "TRIG_Q"
+     ]
+    },
+    {
+     "id": "trigdrop",
+     "instance": "TRIGdrop",
+     "line": "L0099",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "TRIG",
+      "TRIG_IO"
+     ]
+    },
+    {
+     "id": "trigfoot",
+     "instance": "TRIGfoot",
+     "line": "L0100",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "TRIG_IO",
+      "GND"
+     ]
+    },
+    {
+     "id": "plugpull",
+     "instance": "PLUGpull",
+     "line": "L0076",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "V33",
+      "PLUG_TN"
+     ]
+    },
+    {
+     "id": "plugtop",
+     "instance": "PLUGtop",
+     "line": "L0095",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "PLUG",
+      "PLUG_ADC"
+     ]
+    },
+    {
+     "id": "plugfoot",
+     "instance": "PLUGfoot",
+     "line": "L0096",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "PLUG_ADC",
+      "GND"
+     ]
+    },
+    {
+     "id": "adc4store",
+     "instance": "ADC4store",
+     "line": "L0097",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "PLUG_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-itrig-t",
+     "instance": "frontiTRIG.panel",
+     "pin": "T",
+     "net": "TRIG_T"
+    },
+    {
+     "id": "tp-itrig-plus",
+     "instance": "pool.front.cmp.1",
+     "pin": "3",
+     "net": "TRIG_P"
+    },
+    {
+     "id": "tp-itrig-out",
+     "instance": "pool.front.cmp.1",
+     "pin": "1",
+     "net": "TRIG_Q"
+    },
+    {
+     "id": "tp-itrig-s",
+     "instance": "frontiTRIG.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-v5-ic",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    },
+    {
+     "id": "tp-trig-mate",
+     "instance": "mate11.socket",
+     "pin": "TRIG",
+     "net": "TRIG"
+    },
+    {
+     "id": "tp-gp16",
+     "instance": "cpu.processor",
+     "pin": "GP16",
+     "net": "TRIG_IO"
+    },
+    {
+     "id": "tp-v33-ldo",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V33"
+    },
+    {
+     "id": "tp-trig-tn",
+     "instance": "frontiTRIG.panel",
+     "pin": "TN",
+     "net": "PLUG_TN"
+    },
+    {
+     "id": "tp-plug-plus",
+     "instance": "handsQuad1",
+     "pin": "5",
+     "net": "PLUG_TN"
+    },
+    {
+     "id": "tp-plug-buf",
+     "instance": "handsQuad1",
+     "pin": "7",
+     "net": "PLUG"
+    },
+    {
+     "id": "tp-adc4",
+     "instance": "cpu.processor",
+     "pin": "ADC4",
+     "net": "PLUG_ADC"
+    },
+    {
+     "id": "tp-adc4-clamp",
+     "instance": "ADC4clamp",
+     "pin": "3",
+     "net": "PLUG_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIG_T",
+     "ends": [
+      "frontiTRIG/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIG_P",
+     "ends": [
+      "frontiTRIG/plus"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIG_Q",
+     "ends": [
+      "frontiTRIG/collector"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIG",
+     "ends": [
+      "TRIG"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIG_IO",
+     "ends": [
+      "GP16"
+     ],
+     "because": null
+    },
+    {
+     "name": "V33",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLUG_TN",
+     "ends": [
+      "PLUGtn"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLUG",
+     "ends": [
+      "PLUG"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLUG_ADC",
+     "ends": [
+      "ADC4"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "add1top",
+   "ref": "R1",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "add1foot",
+   "ref": "R2",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc2store",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "add2top",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "add2foot",
+   "ref": "R4",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc3store",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "add3top",
+   "ref": "R5",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "add3foot",
+   "ref": "R6",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc4store",
+   "ref": "C3",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-add1-buf",
+   "ref": "TP1",
+   "value": "ADD1.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc2",
+   "ref": "TP2",
+   "value": "ADC2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc2-clamp",
+   "ref": "TP3",
+   "value": "ADC2.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-add2-buf",
+   "ref": "TP4",
+   "value": "ADD2.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc3",
+   "ref": "TP5",
+   "value": "ADC3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc3-clamp",
+   "ref": "TP6",
+   "value": "ADC3.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-add3-buf",
+   "ref": "TP7",
+   "value": "ADD3.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc4",
+   "ref": "TP8",
+   "value": "ADC4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc4-clamp",
+   "ref": "TP9",
+   "value": "ADC4.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "add1foot",
+     "pin": "b"
+    },
+    {
+     "component": "adc2store",
+     "pin": "b"
+    },
+    {
+     "component": "add2foot",
+     "pin": "b"
+    },
+    {
+     "component": "adc3store",
+     "pin": "b"
+    },
+    {
+     "component": "add3foot",
+     "pin": "b"
+    },
+    {
+     "component": "adc4store",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "add1",
+   "name": "ADD1",
+   "terminals": [
+    {
+     "component": "add1top",
+     "pin": "a"
+    },
+    {
+     "component": "tp-add1-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "add1-adc",
+   "name": "ADD1_ADC",
+   "terminals": [
+    {
+     "component": "add1top",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc2",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc2-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "add1foot",
+     "pin": "a"
+    },
+    {
+     "component": "adc2store",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "add2",
+   "name": "ADD2",
+   "terminals": [
+    {
+     "component": "add2top",
+     "pin": "a"
+    },
+    {
+     "component": "tp-add2-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "add2-adc",
+   "name": "ADD2_ADC",
+   "terminals": [
+    {
+     "component": "add2top",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc3",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc3-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "add2foot",
+     "pin": "a"
+    },
+    {
+     "component": "adc3store",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "add3",
+   "name": "ADD3",
+   "terminals": [
+    {
+     "component": "add3top",
+     "pin": "a"
+    },
+    {
+     "component": "tp-add3-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "add3-adc",
+   "name": "ADD3_ADC",
+   "terminals": [
+    {
+     "component": "add3top",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc4",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc4-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "add3foot",
+     "pin": "a"
+    },
+    {
+     "component": "adc4store",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

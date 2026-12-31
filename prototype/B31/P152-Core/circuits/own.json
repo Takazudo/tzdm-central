@@ -1,0 +1,307 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "moveidle",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "moverise",
+   "ref": "R2",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "movefoot",
+   "ref": "R3",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "omove-limit",
+   "ref": "R4",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "omove-fast",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "omove-sense",
+   "ref": "R5",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-gp18",
+   "ref": "TP1",
+   "value": "GP18",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-plus",
+   "ref": "TP2",
+   "value": "MOVE.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-out",
+   "ref": "TP3",
+   "value": "MOVE.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-mate",
+   "ref": "TP4",
+   "value": "MOVE.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-minus",
+   "ref": "TP5",
+   "value": "MOVE.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-omove-drv",
+   "ref": "TP6",
+   "value": "oMOVE.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-omove-t",
+   "ref": "TP7",
+   "value": "oMOVE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-omove-minus",
+   "ref": "TP8",
+   "value": "oMOVE.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "moveidle",
+     "pin": "b"
+    },
+    {
+     "component": "movefoot",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "name": "MOVE",
+   "terminals": [
+    {
+     "component": "moverise",
+     "pin": "a"
+    },
+    {
+     "component": "tp-move-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-move-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "move-io",
+   "name": "MOVE_IO",
+   "terminals": [
+    {
+     "component": "tp-gp18",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-move-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "moveidle",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "move-sum",
+   "name": "MOVE_SUM",
+   "terminals": [
+    {
+     "component": "moverise",
+     "pin": "b"
+    },
+    {
+     "component": "tp-move-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "movefoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "move-d",
+   "name": "MOVE_D",
+   "terminals": [
+    {
+     "component": "tp-omove-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "omove-limit",
+     "pin": "a"
+    },
+    {
+     "component": "omove-fast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "move-t",
+   "name": "MOVE_T",
+   "terminals": [
+    {
+     "component": "omove-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-omove-t",
+     "pin": "tip"
+    },
+    {
+     "component": "omove-sense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "move-m",
+   "name": "MOVE_M",
+   "terminals": [
+    {
+     "component": "omove-fast",
+     "pin": "b"
+    },
+    {
+     "component": "omove-sense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-omove-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

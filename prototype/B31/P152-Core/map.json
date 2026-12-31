@@ -1,0 +1,585 @@
+{
+ "key": "P152-Core",
+ "circuit": "ec429b81193fa5e0450e14dcb97f783afa374f72ff7be811a73c3373dc69cf42",
+ "csv": "e665a7ca5fe2b61833b12b6373a8e6de4fb1ff7e14325f6496c1f85774160a7c",
+ "fitted": 177,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "CHORD to the ADC",
+   "note": "CHORD must read as exactly as NOTE, because the weight of a note depends on both. NOTE has the same path.",
+   "size": [
+    22,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "ichord-load",
+     "instance": "frontiCHORD.load",
+     "line": "L0052",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CHORD_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "ichord-series",
+     "instance": "frontiCHORD.series",
+     "line": "L0053",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "CHORD_T",
+      "CHORD_S"
+     ]
+    },
+    {
+     "id": "chordtop",
+     "instance": "CHORDtop",
+     "line": "L0074",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "CHORD",
+      "CHORD_HALF"
+     ]
+    },
+    {
+     "id": "chordfoot",
+     "instance": "CHORDfoot",
+     "line": "L0075",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "CHORD_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "chordstop",
+     "instance": "CHORDstop",
+     "line": "L0076",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "CHORD_BUF",
+      "CHORD_ADC"
+     ]
+    },
+    {
+     "id": "adc2store",
+     "instance": "ADC2store",
+     "line": "L0077",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "CHORD_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ichord-t",
+     "instance": "frontiCHORD.panel",
+     "pin": "T",
+     "net": "CHORD_T"
+    },
+    {
+     "id": "tp-ichord-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "CHORD_S"
+    },
+    {
+     "id": "tp-ichord-clamp",
+     "instance": "frontiCHORD.clamp",
+     "pin": "sense",
+     "net": "CHORD_S"
+    },
+    {
+     "id": "tp-ichord-s",
+     "instance": "frontiCHORD.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-chord-front",
+     "instance": "pool.front.amp.1",
+     "pin": "14",
+     "net": "CHORD"
+    },
+    {
+     "id": "tp-chord-half",
+     "instance": "pathQuad1",
+     "pin": "10",
+     "net": "CHORD_HALF"
+    },
+    {
+     "id": "tp-chord-buf",
+     "instance": "pathQuad1",
+     "pin": "8",
+     "net": "CHORD_BUF"
+    },
+    {
+     "id": "tp-adc2",
+     "instance": "cpu.processor",
+     "pin": "ADC2",
+     "net": "CHORD_ADC"
+    },
+    {
+     "id": "tp-adc2-clamp",
+     "instance": "ADC2clamp",
+     "pin": "3",
+     "net": "CHORD_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_T",
+     "ends": [
+      "frontiCHORD/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_S",
+     "ends": [
+      "frontiCHORD/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD",
+     "ends": [
+      "CHORD"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_HALF",
+     "ends": [
+      "CHORDhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_BUF",
+     "ends": [
+      "CHORDbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_ADC",
+     "ends": [
+      "ADC2"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT from the DAC to the jack",
+   "note": "OUT changes note at any time, so the 10 nF filter and the 22 pF set how clean the step sounds.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "outsmooth",
+     "instance": "OUTsmooth",
+     "line": "L0100",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUT_DAC",
+      "OUT_REF"
+     ]
+    },
+    {
+     "id": "outzero",
+     "instance": "OUTzero",
+     "line": "L0099",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "outhush",
+     "instance": "OUThush",
+     "line": "L0101",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "OUT_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "outcalm",
+     "instance": "OUTcalm",
+     "line": "L0103",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "OUT",
+      "OUT_SUM"
+     ]
+    },
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0056",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "oout-fast",
+     "instance": "frontoOUT.fast",
+     "line": "L0058",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "oout-sense",
+     "instance": "frontoOUT.sense",
+     "line": "L0057",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-dac",
+     "instance": "dac",
+     "pin": "2",
+     "net": "OUT_DAC"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "pathQuad1",
+     "pin": "12",
+     "net": "OUT_REF"
+    },
+    {
+     "id": "tp-out-out",
+     "instance": "pathQuad1",
+     "pin": "14",
+     "net": "OUT"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "pathQuad1",
+     "pin": "13",
+     "net": "OUT_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "OUTgain",
+     "pin": "4",
+     "net": "OUT"
+    },
+    {
+     "id": "tp-out-mate",
+     "instance": "mate13.socket",
+     "pin": "OUT",
+     "net": "OUT"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "OUTgain",
+     "pin": "8",
+     "net": "OUT_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "OUTgain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-oout-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "2",
+     "net": "OUT_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT",
+     "ends": [
+      "OUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_DAC",
+     "ends": [
+      "OUTdac"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_REF",
+     "ends": [
+      "OUTref"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_SUM",
+     "ends": [
+      "OUTsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "frontoOUT/minus"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "MOVE pulse",
+   "note": "5 ms whenever OUT has changed to another note. A melody note that lands on the old pitch stays silent here.",
+   "size": [
+    19,
+    29
+   ],
+   "parts": [
+    {
+     "id": "moveidle",
+     "instance": "MOVEidle",
+     "line": "L0109",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MOVE_IO",
+      "GND"
+     ]
+    },
+    {
+     "id": "moverise",
+     "instance": "MOVErise",
+     "line": "L0110",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "MOVE",
+      "MOVE_SUM"
+     ]
+    },
+    {
+     "id": "movefoot",
+     "instance": "MOVEfoot",
+     "line": "L0111",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "MOVE_SUM",
+      "GND"
+     ]
+    },
+    {
+     "id": "omove-limit",
+     "instance": "frontoMOVE.limit",
+     "line": "L0056",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVE_D",
+      "MOVE_T"
+     ]
+    },
+    {
+     "id": "omove-fast",
+     "instance": "frontoMOVE.fast",
+     "line": "L0058",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "MOVE_D",
+      "MOVE_M"
+     ]
+    },
+    {
+     "id": "omove-sense",
+     "instance": "frontoMOVE.sense",
+     "line": "L0057",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "MOVE_T",
+      "MOVE_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-gp18",
+     "instance": "cpu.processor",
+     "pin": "GP18",
+     "net": "MOVE_IO"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "pathQuad2",
+     "pin": "5",
+     "net": "MOVE_IO"
+    },
+    {
+     "id": "tp-move-out",
+     "instance": "pathQuad2",
+     "pin": "7",
+     "net": "MOVE"
+    },
+    {
+     "id": "tp-move-mate",
+     "instance": "mate15.socket",
+     "pin": "MOVE",
+     "net": "MOVE"
+    },
+    {
+     "id": "tp-move-minus",
+     "instance": "pathQuad2",
+     "pin": "6",
+     "net": "MOVE_SUM"
+    },
+    {
+     "id": "tp-omove-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "MOVE_D"
+    },
+    {
+     "id": "tp-omove-t",
+     "instance": "frontoMOVE.panel",
+     "pin": "T",
+     "net": "MOVE_T"
+    },
+    {
+     "id": "tp-omove-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "9",
+     "net": "MOVE_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE",
+     "ends": [
+      "MOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_IO",
+     "ends": [
+      "GP18"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_SUM",
+     "ends": [
+      "MOVEsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_D",
+     "ends": [
+      "frontoMOVE/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_T",
+     "ends": [
+      "frontoMOVE/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_M",
+     "ends": [
+      "frontoMOVE/minus"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}
