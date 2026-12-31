@@ -112,7 +112,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oEDGE",
@@ -129,7 +129,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendEDGE.panel"
+    "instance": "frontoEDGE.panel"
    }
   ],
   "supplemental": [],
@@ -216,13 +216,13 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
-      "sendOUT.sense",
-      "sendOUT.fast",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
+      "frontoOUT.sense",
+      "frontoOUT.fast",
       "mate16.socket",
-      "sendEDGE.panel",
-      "sendEDGE.limit",
+      "frontoEDGE.panel",
+      "frontoEDGE.limit",
       "mate17.socket"
      ]
     },
@@ -1342,28 +1342,28 @@
      "terminals": "IN / S-CV / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendOUT.sense",
+     "id": "frontoOUT.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendOUT.fast",
+     "id": "frontoOUT.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -1384,14 +1384,14 @@
      "terminals": "OUTB / NC / NC"
     },
     {
-     "id": "sendEDGE.panel",
+     "id": "frontoEDGE.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendEDGE.limit",
+     "id": "frontoEDGE.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -2044,11 +2044,11 @@
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendOUT plus CV, split feedback at tip and driver"
+       "function": "send/frontoOUT plus CV, split feedback at tip and driver"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendEDGE plus audio, unity feedback before limit"
+       "function": "send/frontoEDGE plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -4315,8 +4315,8 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendEDGE.panel"
+      "frontoOUT.panel",
+      "frontoEDGE.panel"
      ],
      "controls": [
       "oOUT",
@@ -4363,8 +4363,8 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendEDGE.limit"
+      "frontoOUT.limit",
+      "frontoEDGE.limit"
      ],
      "controls": [],
      "qty": 2,
@@ -4397,7 +4397,7 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendOUT.sense"
+      "frontoOUT.sense"
      ],
      "controls": [],
      "qty": 1,
@@ -4430,7 +4430,7 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendOUT.fast"
+      "frontoOUT.fast"
      ],
      "controls": [],
      "qty": 1,
@@ -8349,7 +8349,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oEDGE",
@@ -8366,7 +8366,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendEDGE.panel"
+    "instance": "frontoEDGE.panel"
    },
    {
     "id": "iCLK",
@@ -8482,13 +8482,13 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
-      "sendOUT.sense",
-      "sendOUT.fast",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
+      "frontoOUT.sense",
+      "frontoOUT.fast",
       "mate20.socket",
-      "sendEDGE.panel",
-      "sendEDGE.limit",
+      "frontoEDGE.panel",
+      "frontoEDGE.limit",
       "mate21.socket"
      ]
     },
@@ -9744,28 +9744,28 @@
      "terminals": "CLK / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendOUT.sense",
+     "id": "frontoOUT.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendOUT.fast",
+     "id": "frontoOUT.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -9786,14 +9786,14 @@
      "terminals": "OUTB / NC / NC"
     },
     {
-     "id": "sendEDGE.panel",
+     "id": "frontoEDGE.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendEDGE.limit",
+     "id": "frontoEDGE.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -10509,11 +10509,11 @@
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendOUT plus CV, split feedback at tip and driver"
+       "function": "send/frontoOUT plus CV, split feedback at tip and driver"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendEDGE plus audio, unity feedback before limit"
+       "function": "send/frontoEDGE plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -13003,8 +13003,8 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendEDGE.panel"
+      "frontoOUT.panel",
+      "frontoEDGE.panel"
      ],
      "controls": [
       "oOUT",
@@ -13051,8 +13051,8 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendEDGE.limit"
+      "frontoOUT.limit",
+      "frontoEDGE.limit"
      ],
      "controls": [],
      "qty": 2,
@@ -13085,7 +13085,7 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendOUT.sense"
+      "frontoOUT.sense"
      ],
      "controls": [],
      "qty": 1,
@@ -13118,7 +13118,7 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendOUT.fast"
+      "frontoOUT.fast"
      ],
      "controls": [],
      "qty": 1,
@@ -17238,7 +17238,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oEDGE",
@@ -17255,7 +17255,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendEDGE.panel"
+    "instance": "frontoEDGE.panel"
    },
    {
     "id": "oREST",
@@ -17272,7 +17272,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendREST.panel"
+    "instance": "frontoREST.panel"
    }
   ],
   "supplemental": [],
@@ -17359,18 +17359,18 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
-      "sendOUT.sense",
-      "sendOUT.fast",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
+      "frontoOUT.sense",
+      "frontoOUT.fast",
       "mate17.socket",
-      "sendEDGE.panel",
-      "sendEDGE.limit",
+      "frontoEDGE.panel",
+      "frontoEDGE.limit",
       "mate18.socket",
-      "sendREST.panel",
-      "sendREST.limit",
-      "sendREST.sense",
-      "sendREST.fast",
+      "frontoREST.panel",
+      "frontoREST.limit",
+      "frontoREST.sense",
+      "frontoREST.fast",
       "mate19.socket"
      ]
     },
@@ -18520,28 +18520,28 @@
      "terminals": "IN / S-CV / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendOUT.sense",
+     "id": "frontoOUT.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendOUT.fast",
+     "id": "frontoOUT.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -18562,14 +18562,14 @@
      "terminals": "OUTB / NC / NC"
     },
     {
-     "id": "sendEDGE.panel",
+     "id": "frontoEDGE.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendEDGE.limit",
+     "id": "frontoEDGE.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -18590,28 +18590,28 @@
      "terminals": "EDGE / NC / NC"
     },
     {
-     "id": "sendREST.panel",
+     "id": "frontoREST.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendREST.limit",
+     "id": "frontoREST.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendREST.sense",
+     "id": "frontoREST.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendREST.fast",
+     "id": "frontoREST.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -19292,15 +19292,15 @@
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendOUT plus CV, split feedback at tip and driver"
+       "function": "send/frontoOUT plus CV, split feedback at tip and driver"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendEDGE plus audio, unity feedback before limit"
+       "function": "send/frontoEDGE plus audio, unity feedback before limit"
       },
       {
        "slot": "14/13/12",
-       "function": "send/sendREST plus CV, split feedback at tip and driver"
+       "function": "send/frontoREST plus CV, split feedback at tip and driver"
       }
      ],
      "unused": [],
@@ -21572,9 +21572,9 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendEDGE.panel",
-      "sendREST.panel"
+      "frontoOUT.panel",
+      "frontoEDGE.panel",
+      "frontoREST.panel"
      ],
      "controls": [
       "oOUT",
@@ -21622,9 +21622,9 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendEDGE.limit",
-      "sendREST.limit"
+      "frontoOUT.limit",
+      "frontoEDGE.limit",
+      "frontoREST.limit"
      ],
      "controls": [],
      "qty": 3,
@@ -21657,8 +21657,8 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendOUT.sense",
-      "sendREST.sense"
+      "frontoOUT.sense",
+      "frontoREST.sense"
      ],
      "controls": [],
      "qty": 2,
@@ -21691,8 +21691,8 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendOUT.fast",
-      "sendREST.fast"
+      "frontoOUT.fast",
+      "frontoREST.fast"
      ],
      "controls": [],
      "qty": 2,
@@ -25746,7 +25746,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oUPPER",
@@ -25763,7 +25763,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendUPPER.panel"
+    "instance": "frontoUPPER.panel"
    },
    {
     "id": "oLOWER",
@@ -25780,7 +25780,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendLOWER.panel"
+    "instance": "frontoLOWER.panel"
    }
   ],
   "supplemental": [],
@@ -25874,16 +25874,16 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
-      "sendOUT.sense",
-      "sendOUT.fast",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
+      "frontoOUT.sense",
+      "frontoOUT.fast",
       "mate20.socket",
-      "sendUPPER.panel",
-      "sendUPPER.limit",
+      "frontoUPPER.panel",
+      "frontoUPPER.limit",
       "mate21.socket",
-      "sendLOWER.panel",
-      "sendLOWER.limit",
+      "frontoLOWER.panel",
+      "frontoLOWER.limit",
       "mate22.socket",
       "pool.front.amp.2",
       "pool.front.amp.2.VCC",
@@ -27194,28 +27194,28 @@
      "terminals": "TRIG / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendOUT.sense",
+     "id": "frontoOUT.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendOUT.fast",
+     "id": "frontoOUT.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -27236,14 +27236,14 @@
      "terminals": "PITCHLEVEL / NC / NC"
     },
     {
-     "id": "sendUPPER.panel",
+     "id": "frontoUPPER.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendUPPER.limit",
+     "id": "frontoUPPER.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -27264,14 +27264,14 @@
      "terminals": "UPPER / NC / NC"
     },
     {
-     "id": "sendLOWER.panel",
+     "id": "frontoLOWER.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendLOWER.limit",
+     "id": "frontoLOWER.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -28003,7 +28003,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "send/sendOUT plus CV, split feedback at tip and driver"
+       "function": "send/frontoOUT plus CV, split feedback at tip and driver"
       }
      ],
      "unused": [],
@@ -28018,11 +28018,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendUPPER plus audio, unity feedback before limit"
+       "function": "send/frontoUPPER plus audio, unity feedback before limit"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendLOWER plus audio, unity feedback before limit"
+       "function": "send/frontoLOWER plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -30636,9 +30636,9 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendUPPER.panel",
-      "sendLOWER.panel"
+      "frontoOUT.panel",
+      "frontoUPPER.panel",
+      "frontoLOWER.panel"
      ],
      "controls": [
       "oOUT",
@@ -30686,9 +30686,9 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendUPPER.limit",
-      "sendLOWER.limit"
+      "frontoOUT.limit",
+      "frontoUPPER.limit",
+      "frontoLOWER.limit"
      ],
      "controls": [],
      "qty": 3,
@@ -30721,7 +30721,7 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendOUT.sense"
+      "frontoOUT.sense"
      ],
      "controls": [],
      "qty": 1,
@@ -30754,7 +30754,7 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendOUT.fast"
+      "frontoOUT.fast"
      ],
      "controls": [],
      "qty": 1,
@@ -35109,7 +35109,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oUPPER",
@@ -35126,7 +35126,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendUPPER.panel"
+    "instance": "frontoUPPER.panel"
    },
    {
     "id": "oLOWER",
@@ -35143,7 +35143,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendLOWER.panel"
+    "instance": "frontoLOWER.panel"
    },
    {
     "id": "iF-CV",
@@ -35258,16 +35258,16 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
-      "sendOUT.sense",
-      "sendOUT.fast",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
+      "frontoOUT.sense",
+      "frontoOUT.fast",
       "mate21.socket",
-      "sendUPPER.panel",
-      "sendUPPER.limit",
+      "frontoUPPER.panel",
+      "frontoUPPER.limit",
       "mate22.socket",
-      "sendLOWER.panel",
-      "sendLOWER.limit",
+      "frontoLOWER.panel",
+      "frontoLOWER.limit",
       "mate23.socket",
       "pool.front.amp.2",
       "pool.front.amp.2.VCC",
@@ -36621,28 +36621,28 @@
      "terminals": "TRIG / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendOUT.sense",
+     "id": "frontoOUT.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendOUT.fast",
+     "id": "frontoOUT.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -36663,14 +36663,14 @@
      "terminals": "PITCHLEVEL / NC / NC"
     },
     {
-     "id": "sendUPPER.panel",
+     "id": "frontoUPPER.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendUPPER.limit",
+     "id": "frontoUPPER.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -36691,14 +36691,14 @@
      "terminals": "UPPER / NC / NC"
     },
     {
-     "id": "sendLOWER.panel",
+     "id": "frontoLOWER.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendLOWER.limit",
+     "id": "frontoLOWER.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -37487,15 +37487,15 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendOUT plus CV, split feedback at tip and driver"
+       "function": "send/frontoOUT plus CV, split feedback at tip and driver"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendUPPER plus audio, unity feedback before limit"
+       "function": "send/frontoUPPER plus audio, unity feedback before limit"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendLOWER plus audio, unity feedback before limit"
+       "function": "send/frontoLOWER plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -40111,9 +40111,9 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendUPPER.panel",
-      "sendLOWER.panel"
+      "frontoOUT.panel",
+      "frontoUPPER.panel",
+      "frontoLOWER.panel"
      ],
      "controls": [
       "oOUT",
@@ -40161,9 +40161,9 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendUPPER.limit",
-      "sendLOWER.limit"
+      "frontoOUT.limit",
+      "frontoUPPER.limit",
+      "frontoLOWER.limit"
      ],
      "controls": [],
      "qty": 3,
@@ -40196,7 +40196,7 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendOUT.sense"
+      "frontoOUT.sense"
      ],
      "controls": [],
      "qty": 1,
@@ -40229,7 +40229,7 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendOUT.fast"
+      "frontoOUT.fast"
      ],
      "controls": [],
      "qty": 1,
@@ -44789,7 +44789,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oUPPER",
@@ -44806,7 +44806,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendUPPER.panel"
+    "instance": "frontoUPPER.panel"
    },
    {
     "id": "oLOWER",
@@ -44823,7 +44823,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendLOWER.panel"
+    "instance": "frontoLOWER.panel"
    },
    {
     "id": "tFAIR",
@@ -44940,16 +44940,16 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
-      "sendOUT.sense",
-      "sendOUT.fast",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
+      "frontoOUT.sense",
+      "frontoOUT.fast",
       "mate21.socket",
-      "sendUPPER.panel",
-      "sendUPPER.limit",
+      "frontoUPPER.panel",
+      "frontoUPPER.limit",
       "mate22.socket",
-      "sendLOWER.panel",
-      "sendLOWER.limit",
+      "frontoLOWER.panel",
+      "frontoLOWER.limit",
       "mate23.socket",
       "pool.front.amp.2",
       "pool.front.amp.2.VCC",
@@ -46290,28 +46290,28 @@
      "terminals": "TRIG / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendOUT.sense",
+     "id": "frontoOUT.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendOUT.fast",
+     "id": "frontoOUT.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -46332,14 +46332,14 @@
      "terminals": "PITCHLEVEL / NC / NC"
     },
     {
-     "id": "sendUPPER.panel",
+     "id": "frontoUPPER.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendUPPER.limit",
+     "id": "frontoUPPER.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -46360,14 +46360,14 @@
      "terminals": "UPPER / NC / NC"
     },
     {
-     "id": "sendLOWER.panel",
+     "id": "frontoLOWER.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendLOWER.limit",
+     "id": "frontoLOWER.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -47099,7 +47099,7 @@
       },
       {
        "slot": "14/13/12",
-       "function": "send/sendOUT plus CV, split feedback at tip and driver"
+       "function": "send/frontoOUT plus CV, split feedback at tip and driver"
       }
      ],
      "unused": [],
@@ -47114,11 +47114,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendUPPER plus audio, unity feedback before limit"
+       "function": "send/frontoUPPER plus audio, unity feedback before limit"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendLOWER plus audio, unity feedback before limit"
+       "function": "send/frontoLOWER plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -49737,9 +49737,9 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendUPPER.panel",
-      "sendLOWER.panel"
+      "frontoOUT.panel",
+      "frontoUPPER.panel",
+      "frontoLOWER.panel"
      ],
      "controls": [
       "oOUT",
@@ -49787,9 +49787,9 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendUPPER.limit",
-      "sendLOWER.limit"
+      "frontoOUT.limit",
+      "frontoUPPER.limit",
+      "frontoLOWER.limit"
      ],
      "controls": [],
      "qty": 3,
@@ -49822,7 +49822,7 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendOUT.sense"
+      "frontoOUT.sense"
      ],
      "controls": [],
      "qty": 1,
@@ -49855,7 +49855,7 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendOUT.fast"
+      "frontoOUT.fast"
      ],
      "controls": [],
      "qty": 1,
@@ -54191,7 +54191,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG1.panel"
+    "instance": "frontoG1.panel"
    },
    {
     "id": "oG2",
@@ -54208,7 +54208,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG2.panel"
+    "instance": "frontoG2.panel"
    },
    {
     "id": "oG3",
@@ -54225,7 +54225,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG3.panel"
+    "instance": "frontoG3.panel"
    },
    {
     "id": "oG4",
@@ -54242,7 +54242,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG4.panel"
+    "instance": "frontoG4.panel"
    },
    {
     "id": "oG5",
@@ -54259,7 +54259,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG5.panel"
+    "instance": "frontoG5.panel"
    },
    {
     "id": "oG6",
@@ -54276,7 +54276,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG6.panel"
+    "instance": "frontoG6.panel"
    }
   ],
   "supplemental": [],
@@ -54353,18 +54353,18 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendG1.panel",
-      "sendG1.limit",
-      "sendG2.panel",
-      "sendG2.limit",
-      "sendG3.panel",
-      "sendG3.limit",
-      "sendG4.panel",
-      "sendG4.limit",
-      "sendG5.panel",
-      "sendG5.limit",
-      "sendG6.panel",
-      "sendG6.limit",
+      "frontoG1.panel",
+      "frontoG1.limit",
+      "frontoG2.panel",
+      "frontoG2.limit",
+      "frontoG3.panel",
+      "frontoG3.limit",
+      "frontoG4.panel",
+      "frontoG4.limit",
+      "frontoG5.panel",
+      "frontoG5.limit",
+      "frontoG6.panel",
+      "frontoG6.limit",
       "mate11.socket",
       "mate14.socket",
       "pool.front.amp.2",
@@ -54974,84 +54974,84 @@
      "terminals": "IN / NC / NC"
     },
     {
-     "id": "sendG1.panel",
+     "id": "frontoG1.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG1.limit",
+     "id": "frontoG1.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG2.panel",
+     "id": "frontoG2.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG2.limit",
+     "id": "frontoG2.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG3.panel",
+     "id": "frontoG3.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG3.limit",
+     "id": "frontoG3.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG4.panel",
+     "id": "frontoG4.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG4.limit",
+     "id": "frontoG4.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG5.panel",
+     "id": "frontoG5.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG5.limit",
+     "id": "frontoG5.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG6.panel",
+     "id": "frontoG6.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG6.limit",
+     "id": "frontoG6.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -55646,19 +55646,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendG1 plus audio, unity feedback before limit"
+       "function": "send/frontoG1 plus audio, unity feedback before limit"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendG2 plus audio, unity feedback before limit"
+       "function": "send/frontoG2 plus audio, unity feedback before limit"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendG3 plus audio, unity feedback before limit"
+       "function": "send/frontoG3 plus audio, unity feedback before limit"
       },
       {
        "slot": "14/13/12",
-       "function": "send/sendG4 plus audio, unity feedback before limit"
+       "function": "send/frontoG4 plus audio, unity feedback before limit"
       }
      ],
      "unused": [],
@@ -55673,11 +55673,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendG5 plus audio, unity feedback before limit"
+       "function": "send/frontoG5 plus audio, unity feedback before limit"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendG6 plus audio, unity feedback before limit"
+       "function": "send/frontoG6 plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -56872,12 +56872,12 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendG1.panel",
-      "sendG2.panel",
-      "sendG3.panel",
-      "sendG4.panel",
-      "sendG5.panel",
-      "sendG6.panel"
+      "frontoG1.panel",
+      "frontoG2.panel",
+      "frontoG3.panel",
+      "frontoG4.panel",
+      "frontoG5.panel",
+      "frontoG6.panel"
      ],
      "controls": [
       "oG1",
@@ -56928,12 +56928,12 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendG1.limit",
-      "sendG2.limit",
-      "sendG3.limit",
-      "sendG4.limit",
-      "sendG5.limit",
-      "sendG6.limit"
+      "frontoG1.limit",
+      "frontoG2.limit",
+      "frontoG3.limit",
+      "frontoG4.limit",
+      "frontoG5.limit",
+      "frontoG6.limit"
      ],
      "controls": [],
      "qty": 6,
@@ -60011,7 +60011,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG1.panel"
+    "instance": "frontoG1.panel"
    },
    {
     "id": "oG2",
@@ -60028,7 +60028,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG2.panel"
+    "instance": "frontoG2.panel"
    },
    {
     "id": "oG3",
@@ -60045,7 +60045,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG3.panel"
+    "instance": "frontoG3.panel"
    },
    {
     "id": "oG4",
@@ -60062,7 +60062,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG4.panel"
+    "instance": "frontoG4.panel"
    },
    {
     "id": "oG5",
@@ -60079,7 +60079,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG5.panel"
+    "instance": "frontoG5.panel"
    },
    {
     "id": "oG6",
@@ -60096,7 +60096,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG6.panel"
+    "instance": "frontoG6.panel"
    },
    {
     "id": "tDOT",
@@ -60200,18 +60200,18 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendG1.panel",
-      "sendG1.limit",
-      "sendG2.panel",
-      "sendG2.limit",
-      "sendG3.panel",
-      "sendG3.limit",
-      "sendG4.panel",
-      "sendG4.limit",
-      "sendG5.panel",
-      "sendG5.limit",
-      "sendG6.panel",
-      "sendG6.limit",
+      "frontoG1.panel",
+      "frontoG1.limit",
+      "frontoG2.panel",
+      "frontoG2.limit",
+      "frontoG3.panel",
+      "frontoG3.limit",
+      "frontoG4.panel",
+      "frontoG4.limit",
+      "frontoG5.panel",
+      "frontoG5.limit",
+      "frontoG6.panel",
+      "frontoG6.limit",
       "mate14.socket",
       "mate17.socket",
       "pool.front.amp.2",
@@ -60927,84 +60927,84 @@
      "terminals": "DOTRC / NC / NC"
     },
     {
-     "id": "sendG1.panel",
+     "id": "frontoG1.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG1.limit",
+     "id": "frontoG1.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG2.panel",
+     "id": "frontoG2.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG2.limit",
+     "id": "frontoG2.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG3.panel",
+     "id": "frontoG3.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG3.limit",
+     "id": "frontoG3.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG4.panel",
+     "id": "frontoG4.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG4.limit",
+     "id": "frontoG4.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG5.panel",
+     "id": "frontoG5.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG5.limit",
+     "id": "frontoG5.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG6.panel",
+     "id": "frontoG6.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG6.limit",
+     "id": "frontoG6.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -61732,19 +61732,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendG1 plus audio, unity feedback before limit"
+       "function": "send/frontoG1 plus audio, unity feedback before limit"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendG2 plus audio, unity feedback before limit"
+       "function": "send/frontoG2 plus audio, unity feedback before limit"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendG3 plus audio, unity feedback before limit"
+       "function": "send/frontoG3 plus audio, unity feedback before limit"
       },
       {
        "slot": "14/13/12",
-       "function": "send/sendG4 plus audio, unity feedback before limit"
+       "function": "send/frontoG4 plus audio, unity feedback before limit"
       }
      ],
      "unused": [],
@@ -61759,11 +61759,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendG5 plus audio, unity feedback before limit"
+       "function": "send/frontoG5 plus audio, unity feedback before limit"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendG6 plus audio, unity feedback before limit"
+       "function": "send/frontoG6 plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -63128,12 +63128,12 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendG1.panel",
-      "sendG2.panel",
-      "sendG3.panel",
-      "sendG4.panel",
-      "sendG5.panel",
-      "sendG6.panel"
+      "frontoG1.panel",
+      "frontoG2.panel",
+      "frontoG3.panel",
+      "frontoG4.panel",
+      "frontoG5.panel",
+      "frontoG6.panel"
      ],
      "controls": [
       "oG1",
@@ -63184,12 +63184,12 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendG1.limit",
-      "sendG2.limit",
-      "sendG3.limit",
-      "sendG4.limit",
-      "sendG5.limit",
-      "sendG6.limit"
+      "frontoG1.limit",
+      "frontoG2.limit",
+      "frontoG3.limit",
+      "frontoG4.limit",
+      "frontoG5.limit",
+      "frontoG6.limit"
      ],
      "controls": [],
      "qty": 6,
@@ -67020,7 +67020,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG1.panel"
+    "instance": "frontoG1.panel"
    },
    {
     "id": "oG2",
@@ -67037,7 +67037,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG2.panel"
+    "instance": "frontoG2.panel"
    },
    {
     "id": "oG3",
@@ -67054,7 +67054,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG3.panel"
+    "instance": "frontoG3.panel"
    },
    {
     "id": "oG4",
@@ -67071,7 +67071,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG4.panel"
+    "instance": "frontoG4.panel"
    },
    {
     "id": "oG5",
@@ -67088,7 +67088,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG5.panel"
+    "instance": "frontoG5.panel"
    },
    {
     "id": "oG6",
@@ -67105,7 +67105,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendG6.panel"
+    "instance": "frontoG6.panel"
    },
    {
     "id": "iLATCH",
@@ -67213,18 +67213,18 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendG1.panel",
-      "sendG1.limit",
-      "sendG2.panel",
-      "sendG2.limit",
-      "sendG3.panel",
-      "sendG3.limit",
-      "sendG4.panel",
-      "sendG4.limit",
-      "sendG5.panel",
-      "sendG5.limit",
-      "sendG6.panel",
-      "sendG6.limit",
+      "frontoG1.panel",
+      "frontoG1.limit",
+      "frontoG2.panel",
+      "frontoG2.limit",
+      "frontoG3.panel",
+      "frontoG3.limit",
+      "frontoG4.panel",
+      "frontoG4.limit",
+      "frontoG5.panel",
+      "frontoG5.limit",
+      "frontoG6.panel",
+      "frontoG6.limit",
       "mate15.socket",
       "mate18.socket",
       "pool.front.amp.2",
@@ -68001,84 +68001,84 @@
      "terminals": "LATCH / NC / NC"
     },
     {
-     "id": "sendG1.panel",
+     "id": "frontoG1.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG1.limit",
+     "id": "frontoG1.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG2.panel",
+     "id": "frontoG2.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG2.limit",
+     "id": "frontoG2.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG3.panel",
+     "id": "frontoG3.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG3.limit",
+     "id": "frontoG3.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG4.panel",
+     "id": "frontoG4.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG4.limit",
+     "id": "frontoG4.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG5.panel",
+     "id": "frontoG5.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG5.limit",
+     "id": "frontoG5.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendG6.panel",
+     "id": "frontoG6.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendG6.limit",
+     "id": "frontoG6.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -68715,19 +68715,19 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendG1 plus audio, unity feedback before limit"
+       "function": "send/frontoG1 plus audio, unity feedback before limit"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendG2 plus audio, unity feedback before limit"
+       "function": "send/frontoG2 plus audio, unity feedback before limit"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendG3 plus audio, unity feedback before limit"
+       "function": "send/frontoG3 plus audio, unity feedback before limit"
       },
       {
        "slot": "14/13/12",
-       "function": "send/sendG4 plus audio, unity feedback before limit"
+       "function": "send/frontoG4 plus audio, unity feedback before limit"
       }
      ],
      "unused": [],
@@ -68742,11 +68742,11 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendG5 plus audio, unity feedback before limit"
+       "function": "send/frontoG5 plus audio, unity feedback before limit"
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendG6 plus audio, unity feedback before limit"
+       "function": "send/frontoG6 plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -70323,12 +70323,12 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendG1.panel",
-      "sendG2.panel",
-      "sendG3.panel",
-      "sendG4.panel",
-      "sendG5.panel",
-      "sendG6.panel"
+      "frontoG1.panel",
+      "frontoG2.panel",
+      "frontoG3.panel",
+      "frontoG4.panel",
+      "frontoG5.panel",
+      "frontoG6.panel"
      ],
      "controls": [
       "oG1",
@@ -70379,12 +70379,12 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendG1.limit",
-      "sendG2.limit",
-      "sendG3.limit",
-      "sendG4.limit",
-      "sendG5.limit",
-      "sendG6.limit"
+      "frontoG1.limit",
+      "frontoG2.limit",
+      "frontoG3.limit",
+      "frontoG4.limit",
+      "frontoG5.limit",
+      "frontoG6.limit"
      ],
      "controls": [],
      "qty": 6,
@@ -73743,7 +73743,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oMOVE",
@@ -73760,7 +73760,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendMOVE.panel"
+    "instance": "frontoMOVE.panel"
    }
   ],
   "supplemental": [],
@@ -73847,11 +73847,11 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
       "mate14.socket",
-      "sendMOVE.panel",
-      "sendMOVE.limit",
+      "frontoMOVE.panel",
+      "frontoMOVE.limit",
       "mate15.socket"
      ]
     },
@@ -74953,14 +74953,14 @@
      "terminals": "IN / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -74981,14 +74981,14 @@
      "terminals": "OUTB / NC / NC"
     },
     {
-     "id": "sendMOVE.panel",
+     "id": "frontoMOVE.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendMOVE.limit",
+     "id": "frontoMOVE.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -75641,11 +75641,11 @@
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendOUT plus audio, unity feedback before limit"
+       "function": "send/frontoOUT plus audio, unity feedback before limit"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendMOVE plus audio, unity feedback before limit"
+       "function": "send/frontoMOVE plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -77918,8 +77918,8 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendMOVE.panel"
+      "frontoOUT.panel",
+      "frontoMOVE.panel"
      ],
      "controls": [
       "oOUT",
@@ -77966,8 +77966,8 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendMOVE.limit"
+      "frontoOUT.limit",
+      "frontoMOVE.limit"
      ],
      "controls": [],
      "qty": 2,
@@ -81895,7 +81895,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oMOVE",
@@ -81912,7 +81912,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendMOVE.panel"
+    "instance": "frontoMOVE.panel"
    },
    {
     "id": "tZERO",
@@ -82024,11 +82024,11 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
       "mate17.socket",
-      "sendMOVE.panel",
-      "sendMOVE.limit",
+      "frontoMOVE.panel",
+      "frontoMOVE.limit",
       "mate18.socket"
      ]
     },
@@ -83256,14 +83256,14 @@
      "terminals": "ZERO / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -83284,14 +83284,14 @@
      "terminals": "OUTB / NC / NC"
     },
     {
-     "id": "sendMOVE.panel",
+     "id": "frontoMOVE.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendMOVE.limit",
+     "id": "frontoMOVE.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -84021,11 +84021,11 @@
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendOUT plus audio, unity feedback before limit"
+       "function": "send/frontoOUT plus audio, unity feedback before limit"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendMOVE plus audio, unity feedback before limit"
+       "function": "send/frontoMOVE plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -86451,8 +86451,8 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendMOVE.panel"
+      "frontoOUT.panel",
+      "frontoMOVE.panel"
      ],
      "controls": [
       "oOUT",
@@ -86499,8 +86499,8 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendMOVE.limit"
+      "frontoOUT.limit",
+      "frontoMOVE.limit"
      ],
      "controls": [],
      "qty": 2,
@@ -90873,7 +90873,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oMOVE",
@@ -90890,7 +90890,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendMOVE.panel"
+    "instance": "frontoMOVE.panel"
    },
    {
     "id": "iCLK",
@@ -91006,11 +91006,11 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendOUT.panel",
-      "sendOUT.limit",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
       "mate18.socket",
-      "sendMOVE.panel",
-      "sendMOVE.limit",
+      "frontoMOVE.panel",
+      "frontoMOVE.limit",
       "mate19.socket"
      ]
     },
@@ -92248,14 +92248,14 @@
      "terminals": "CLK / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -92276,14 +92276,14 @@
      "terminals": "OUTB / NC / NC"
     },
     {
-     "id": "sendMOVE.panel",
+     "id": "frontoMOVE.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendMOVE.limit",
+     "id": "frontoMOVE.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -92999,11 +92999,11 @@
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendOUT plus audio, unity feedback before limit"
+       "function": "send/frontoOUT plus audio, unity feedback before limit"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendMOVE plus audio, unity feedback before limit"
+       "function": "send/frontoMOVE plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -95499,8 +95499,8 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendOUT.panel",
-      "sendMOVE.panel"
+      "frontoOUT.panel",
+      "frontoMOVE.panel"
      ],
      "controls": [
       "oOUT",
@@ -95547,8 +95547,8 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendOUT.limit",
-      "sendMOVE.limit"
+      "frontoOUT.limit",
+      "frontoMOVE.limit"
      ],
      "controls": [],
      "qty": 2,
@@ -99695,7 +99695,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oPITCH",
@@ -99712,7 +99712,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendPITCH.panel"
+    "instance": "frontoPITCH.panel"
    }
   ],
   "supplemental": [],
@@ -99798,13 +99798,13 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendPITCH.panel",
-      "sendPITCH.limit",
-      "sendPITCH.sense",
-      "sendPITCH.fast",
+      "frontoPITCH.panel",
+      "frontoPITCH.limit",
+      "frontoPITCH.sense",
+      "frontoPITCH.fast",
       "mate17.socket",
-      "sendOUT.panel",
-      "sendOUT.limit",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
       "mate18.socket"
      ]
     },
@@ -101019,28 +101019,28 @@
      "terminals": "MINOR / NC / NC"
     },
     {
-     "id": "sendPITCH.panel",
+     "id": "frontoPITCH.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendPITCH.limit",
+     "id": "frontoPITCH.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendPITCH.sense",
+     "id": "frontoPITCH.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendPITCH.fast",
+     "id": "frontoPITCH.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -101061,14 +101061,14 @@
      "terminals": "PITCHLEVEL / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -101860,11 +101860,11 @@
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendPITCH plus CV, split feedback at tip and driver"
+       "function": "send/frontoPITCH plus CV, split feedback at tip and driver"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendOUT plus audio, unity feedback before limit"
+       "function": "send/frontoOUT plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -104071,8 +104071,8 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendPITCH.panel",
-      "sendOUT.panel"
+      "frontoPITCH.panel",
+      "frontoOUT.panel"
      ],
      "controls": [
       "oPITCH",
@@ -104119,8 +104119,8 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendPITCH.limit",
-      "sendOUT.limit"
+      "frontoPITCH.limit",
+      "frontoOUT.limit"
      ],
      "controls": [],
      "qty": 2,
@@ -104153,7 +104153,7 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendPITCH.sense"
+      "frontoPITCH.sense"
      ],
      "controls": [],
      "qty": 1,
@@ -104186,7 +104186,7 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendPITCH.fast"
+      "frontoPITCH.fast"
      ],
      "controls": [],
      "qty": 1,
@@ -108910,7 +108910,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oPITCH",
@@ -108927,7 +108927,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendPITCH.panel"
+    "instance": "frontoPITCH.panel"
    },
    {
     "id": "iHIT",
@@ -109048,13 +109048,13 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendPITCH.panel",
-      "sendPITCH.limit",
-      "sendPITCH.sense",
-      "sendPITCH.fast",
+      "frontoPITCH.panel",
+      "frontoPITCH.limit",
+      "frontoPITCH.sense",
+      "frontoPITCH.fast",
       "mate21.socket",
-      "sendOUT.panel",
-      "sendOUT.limit",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
       "mate22.socket"
      ]
     },
@@ -110471,28 +110471,28 @@
      "terminals": "HIT / NC / NC"
     },
     {
-     "id": "sendPITCH.panel",
+     "id": "frontoPITCH.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendPITCH.limit",
+     "id": "frontoPITCH.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendPITCH.sense",
+     "id": "frontoPITCH.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendPITCH.fast",
+     "id": "frontoPITCH.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -110513,14 +110513,14 @@
      "terminals": "PITCHLEVEL / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -111404,11 +111404,11 @@
       },
       {
        "slot": "7/6/5",
-       "function": "send/sendPITCH plus CV, split feedback at tip and driver"
+       "function": "send/frontoPITCH plus CV, split feedback at tip and driver"
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendOUT plus audio, unity feedback before limit"
+       "function": "send/frontoOUT plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -114055,8 +114055,8 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendPITCH.panel",
-      "sendOUT.panel"
+      "frontoPITCH.panel",
+      "frontoOUT.panel"
      ],
      "controls": [
       "oPITCH",
@@ -114103,8 +114103,8 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendPITCH.limit",
-      "sendOUT.limit"
+      "frontoPITCH.limit",
+      "frontoOUT.limit"
      ],
      "controls": [],
      "qty": 2,
@@ -114137,7 +114137,7 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendPITCH.sense"
+      "frontoPITCH.sense"
      ],
      "controls": [],
      "qty": 1,
@@ -114170,7 +114170,7 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendPITCH.fast"
+      "frontoPITCH.fast"
      ],
      "controls": [],
      "qty": 1,
@@ -119337,7 +119337,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendOUT.panel"
+    "instance": "frontoOUT.panel"
    },
    {
     "id": "oPITCH",
@@ -119354,7 +119354,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendPITCH.panel"
+    "instance": "frontoPITCH.panel"
    },
    {
     "id": "kGLIDE",
@@ -119388,7 +119388,7 @@
     "lamp": null,
     "centre_zero": false,
     "block": "send",
-    "instance": "sendMOVE.panel"
+    "instance": "frontoMOVE.panel"
    }
   ],
   "supplemental": [],
@@ -119483,16 +119483,16 @@
      "behavior": "Every output has its own driver behind 1.5 kΩ",
      "topology": "Pitch and level outputs sense the tip, gate outputs do not",
      "instances": [
-      "sendPITCH.panel",
-      "sendPITCH.limit",
-      "sendPITCH.sense",
-      "sendPITCH.fast",
+      "frontoPITCH.panel",
+      "frontoPITCH.limit",
+      "frontoPITCH.sense",
+      "frontoPITCH.fast",
       "mate18.socket",
-      "sendOUT.panel",
-      "sendOUT.limit",
+      "frontoOUT.panel",
+      "frontoOUT.limit",
       "mate19.socket",
-      "sendMOVE.panel",
-      "sendMOVE.limit",
+      "frontoMOVE.panel",
+      "frontoMOVE.limit",
       "mate20.socket",
       "pool.front.amp.3",
       "pool.front.amp.3.VCC",
@@ -120815,28 +120815,28 @@
      "terminals": "MINOR / NC / NC"
     },
     {
-     "id": "sendPITCH.panel",
+     "id": "frontoPITCH.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendPITCH.limit",
+     "id": "frontoPITCH.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
      "terminals": "driver to tip · screened at 24 V, 0.387879 W at Rmin"
     },
     {
-     "id": "sendPITCH.sense",
+     "id": "frontoPITCH.sense",
      "block": "send",
      "kind": "passive",
      "role": "remote feedback",
      "terminals": "tip to minus · screened at 24 V, 0.00576577 W at Rmin"
     },
     {
-     "id": "sendPITCH.fast",
+     "id": "frontoPITCH.fast",
      "block": "send",
      "kind": "passive",
      "role": "local compensation",
@@ -120857,14 +120857,14 @@
      "terminals": "PITCHLEVEL / NC / NC"
     },
     {
-     "id": "sendOUT.panel",
+     "id": "frontoOUT.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendOUT.limit",
+     "id": "frontoOUT.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -120885,14 +120885,14 @@
      "terminals": "BP / NC / NC"
     },
     {
-     "id": "sendMOVE.panel",
+     "id": "frontoMOVE.panel",
      "block": "send",
      "kind": "front",
      "role": "output",
      "terminals": "T output, S ground, TN isolated"
     },
     {
-     "id": "sendMOVE.limit",
+     "id": "frontoMOVE.limit",
      "block": "send",
      "kind": "passive",
      "role": "output limit",
@@ -121780,11 +121780,11 @@
       },
       {
        "slot": "8/9/10",
-       "function": "send/sendPITCH plus CV, split feedback at tip and driver"
+       "function": "send/frontoPITCH plus CV, split feedback at tip and driver"
       },
       {
        "slot": "14/13/12",
-       "function": "send/sendOUT plus audio, unity feedback before limit"
+       "function": "send/frontoOUT plus audio, unity feedback before limit"
       }
      ],
      "unused": [],
@@ -121799,7 +121799,7 @@
      "used": [
       {
        "slot": "1/2/3",
-       "function": "send/sendMOVE plus audio, unity feedback before limit"
+       "function": "send/frontoMOVE plus audio, unity feedback before limit"
       }
      ],
      "unused": [
@@ -124254,9 +124254,9 @@
      "board_role": "front",
      "description": "output",
      "instances": [
-      "sendPITCH.panel",
-      "sendOUT.panel",
-      "sendMOVE.panel"
+      "frontoPITCH.panel",
+      "frontoOUT.panel",
+      "frontoMOVE.panel"
      ],
      "controls": [
       "oPITCH",
@@ -124304,9 +124304,9 @@
      "board_role": "front",
      "description": "output limit",
      "instances": [
-      "sendPITCH.limit",
-      "sendOUT.limit",
-      "sendMOVE.limit"
+      "frontoPITCH.limit",
+      "frontoOUT.limit",
+      "frontoMOVE.limit"
      ],
      "controls": [],
      "qty": 3,
@@ -124339,7 +124339,7 @@
      "board_role": "front",
      "description": "remote feedback",
      "instances": [
-      "sendPITCH.sense"
+      "frontoPITCH.sense"
      ],
      "controls": [],
      "qty": 1,
@@ -124372,7 +124372,7 @@
      "board_role": "front",
      "description": "local compensation",
      "instances": [
-      "sendPITCH.fast"
+      "frontoPITCH.fast"
      ],
      "controls": [],
      "qty": 1,

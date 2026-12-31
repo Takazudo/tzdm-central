@@ -57,14 +57,14 @@ def stairs(b):
     b.mux("LEVEL", "ARM", "STAIR")
     b.resistor("mute", "1M", "STAIR", "GND", 10)
     b.amp("OUTB", "STAIR")
-    b.call("cv", "send", "sendOUT", control="oOUT")
+    b.call("cv", "send", "frontoOUT", control="oOUT")
     b.cross("path", "send", "stairs", ["OUTB"])
     b.gate_out("EDGE", 12)
     if b.v == "A":
         b.probe("CLK", 8, 14)
     if b.v == "B":
         b.diff("RESTB", "IN", "OUTB")
-        b.call("cv", "send", "sendREST", control="oREST")
+        b.call("cv", "send", "frontoREST", control="oREST")
         b.cross("path", "send", "remainder", ["RESTB"])
         b.number("Remainder error", "4 × 0.1% / 2 × 5 V", 10.0, "mV",
                  "Four 51 kΩ arms at opposite limits, IN and OUT at the same end of the range. Trim is not fitted")
@@ -149,7 +149,7 @@ def rungs(b):
         b.number("Latch set-up", "0.075 + 0.15", 0.225, "µs",
                  "10 kΩ into 15 pF of latch input plus the gate. A gate that changes in this window may land on either side")
     for k in lanes:
-        b.call("audio", "send", f"sendG{k}", control=f"oG{k}")
+        b.call("audio", "send", f"frontoG{k}", control=f"oG{k}")
     where = "time" if b.v != "Core" else "path"
     b.cross(where, "send", "0/5 V gate", out)
     full, low = band(5), band(0)
@@ -209,7 +209,7 @@ def decibels(b):
     b.cell("gain", "IN", "VC", "turnsum")
     b.transimpedance("turn")
     b.invert("OUTB", [("turn", "R51")], "R51")
-    b.call("audio", "send", "sendOUT", control="oOUT")
+    b.call("audio", "send", "frontoOUT", control="oOUT")
     b.cross("path", "send", "stepped audio", ["OUTB"])
     b.gate_out("MOVE", 12)
     if b.v == "A":
@@ -275,7 +275,7 @@ def sweep(b):
         b.resistor(out + "advance", 1, out + "lead", out, 1)
         b.rc(out + "fast", "C22p", out + "sum to " + out, 12)
         b.amp(out, "GND", out + "sum")
-    b.call("audio", "send", "sendOUT", control="oOUT")
+    b.call("audio", "send", "frontoOUT", control="oOUT")
     b.cross("path", "send", "filtered audio", ["BP"])
     if b.v == "A":
         b.gate_to_cpu("HIT", 8)

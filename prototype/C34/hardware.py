@@ -227,7 +227,7 @@ class Study(Circuit):
         self.resistor(name + "rest", 10, f"GP{gpio}", "GND", 4, "brain")
         self.job("cmp", f"{name} open collector, + GP{gpio} and − CREF", "brain")
         self.resistor(name + "pull", 10, "5V", name, 6, "brain")
-        self.call("audio", "send", "send" + name, control="o" + name)
+        self.call("audio", "send", "fronto" + name, control="o" + name)
         self.cross("brain", "send", "0/5 V event", [name])
 
     def gate_to_cpu(self, name, gpio, src=None):
@@ -258,7 +258,7 @@ class Study(Circuit):
         self.resistor("pedestal1", "1M", "+REF", "pedestalTap", 6)
         self.resistor("pedestal2", "1M", "pedestalTap", "pitchMinus", 6)
         self.amp(live, "pitchPlus", "pitchMinus")
-        self.call("cv", "send", "send" + name, control="o" + name)
+        self.call("cv", "send", "fronto" + name, control="o" + name)
         self.cross("path", "send", "pitch", [live])
         pitch_budget(self)
 
