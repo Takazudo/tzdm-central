@@ -61,3 +61,7 @@ Compact SLOPE is just below WARP and easy to confuse by touch. Play gives the de
 ## P255-B
 
 FWD above REV fits by the lower end of travel. Play lifts REV to the top opposite CURVE, away from the clock.
+
+## Revised pairing check
+
+Compared bare and plugged pairs again after moving RULE on P251-A, TEMP on all P252 and SCALE on P253 Core and A. The live hands can now start nearer the sliding grip. RST on P251-A stays identifiable beside the stroke. P252-B has the least room between TEMP and BINS. P253-A still exposes the GAP hand even with all seven plugs. Prefer the smaller width for fixed patches, retaining Play when changing cables on the fly.

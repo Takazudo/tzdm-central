@@ -46,7 +46,7 @@ Parsed circuit digest `ebd0d3e1e9e11b2cf8483e7e0cdceec332d00b9c088c4a75d08242ffb
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Analysis audio | 5.45, 19.0 | 5.55, 107 |
 | iREF | tipREF | REF | Analysis audio | 5.45, 49.0 | 18.683, 107 |
-| kSPAN | partkSPAN | SPAN | Select bipolar range | 31.05, 32 | 41.3, 27 |
+| kSPAN | partkSPAN | SPAN | Select bipolar range | 31.05, 42 | 41.3, 27 |
 | sSMOOTH | partsSMOOTH | SMOOTH | Average signed cents | 16.25, 49 | 25.25, 54 |
 | kTHR | partkTHR | THR | Require correlation | 31.05, 88 | 9.2, 59 |
 | oCENTS | partoCENTS | CENTS | Signed deviation | 5.45, 79.0 | 31.817, 107 |
@@ -65,12 +65,12 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sSMOOTH SMOOTH / oCENTS CENTS · 0.6332 / 0.05 | oLOCK LOCK / oCENTS CENTS · 5.3246 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kSPAN / sSMOOTH · 5.553104 / 0.1 | kTHR / sSMOOTH · 6.7 / 0.1 |
+| motion | kSPAN / sSMOOTH · 5.45 / 0.1 | kTHR / sSMOOTH · 6.7 / 0.1 |
 | plug | iREF / sSMOOTH · 2.45 / 0.1 | iIN / iREF · 3.133 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iREF / sSMOOTH · 0.3 / 0.1 | kTHR / sSMOOTH · 1.55 / 0.1 |
 | screw | oLOCK / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
-| span | sSMOOTH / kSPAN · 69.516166 / 0 | sSMOOTH / kSPAN · 59.804148 / 0 |
+| span | sSMOOTH / kSPAN · 78.277304 / 0 | sSMOOTH / kSPAN · 59.804148 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.4 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
@@ -81,10 +81,10 @@ The optimistic rear-area bound is 3 HP. Both arrangements were compressed separa
 
 | HP | Width and source | Compact | Play |
 | --- | --- | --- | --- |
-| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kSPAN / sSMOOTH · -8.755073 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
-| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kSPAN / sSMOOTH · -6.9495 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
-| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kSPAN / sSMOOTH · -5.153507 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
-| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kSPAN / sSMOOTH · -3.34458 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
-| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kSPAN / sSMOOTH · -1.469552 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
+| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kSPAN / sSMOOTH · -9.0281 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
+| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kSPAN / sSMOOTH · -7.1551 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
+| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kSPAN / sSMOOTH · -5.3188 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
+| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kSPAN / sSMOOTH · -3.4827 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
+| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kSPAN / sSMOOTH · -1.5876 / 0.1 | column · iIN / iREF · 0.0 / 13.68 |
 | 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | reach · kTHR / sSMOOTH · -1.6918 / 0.1 |
 | 9 | 45.32 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | See chosen front above | adjacent · kSPAN / neighbour · -0.7437 / 0.05 |

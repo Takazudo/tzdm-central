@@ -66,6 +66,8 @@ def predict(x,order=8,hold=None):
 
 
 def impulse_guard(a,x):
+    if not np.isfinite(a).all() or any(abs(p)>=1 for p in np.roots(a)):
+        raise ValueError("unstable prediction")
     v = np.zeros(len(a)-1)
     y = []
     for f in x:
@@ -169,6 +171,12 @@ def run():
         assert np.isfinite(impulse_guard(a,np.r_[1.,zero])).all()
     old = predict(first)
     assert predict(zero,hold=old) is old and not np.convolve(old[0],zero).any()
+    try:
+        impulse_guard(np.array([1.,-1.01]),[1.,0.])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("accepted positive feedback outside unit circle")
     assert impulse_guard(old[0],[1.,0])[0]==1 and not impulse_guard(old[0],[9.,0]).any()
     ola = 0.
     for v in (x,first,zero,np.linspace(-1,1,1024),np.sin(2e5*t*t),np.sign(first),np.r_[1.,zero,1.]):
@@ -187,11 +195,20 @@ def run():
     assert select([v,v],v)==(0,0.) and select([v,v],None)==(None,0.)
     assert select([-v,v],v,clear=True)==(None,0.)
     assert replace([1],0) is None and replace([0,2,1],0)==2
-    assert [(j+1)%3 for j in range(3)]==[1,2,0]
+    occupied=[0,2,5]
+    assert [occupied[(occupied.index(j)+1)%len(occupied)] for j in occupied]==[2,5,0]
+    for lag in (1,100):
+        fade=np.linspace(0,1,round(46875*lag/1000))
+        old_copy=v.copy()
+        transition=np.outer(1-fade,v)+np.outer(fade,-v)
+        assert np.array_equal(old_copy,v) and np.allclose(transition[[0,-1]],[v,-v])
     test = rng.uniform(-.6,.6,4104)
     raw = .83*np.roll(test,3)+.012
     d,g,bias = calibrate(test,raw)
     assert d==3 and abs(g-1/.83)<1e-12
+    # Validate on another probe, with a fresh alignment region at either end.
+    test = rng.uniform(-.6,.6,4104)
+    raw = .83*np.roll(test,3)+.012
     u = test[4:-4]
     w = g*raw[4+d:len(raw)-4+d]+bias
     weights,cv = atlas(u,w)

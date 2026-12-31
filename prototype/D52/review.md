@@ -61,3 +61,7 @@ HOLD is next to the upper Compact stop. Play puts all seven plugs below DIFF inc
 ## P260-B
 
 POS above NEG stays clear of FLOOR on Compact. Play moves FLOOR over SPAN for comparing thresholds against the sign switch.
+
+## Revised pairing check
+
+Reinspected matched bare and plugged views for P256, P257, P259 and P260. With the live controls lowered, TAPER is nearer the MORPH stop on P256 Core. P256-B still separates TAPER and LEN. P257-A holds ORDER opposite the top of BREATH. P259 Core and A place SIZE by MATCH without overlapping DET and P259-B keeps the STEP throw away from that grip. P260-A brings SMOOTH level with HOLD, clear of its lead path. Keep Compact for width, Play for moving cables during a gesture.

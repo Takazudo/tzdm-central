@@ -48,7 +48,7 @@ Parsed circuit digest `8e183acb320467efa2b20c9965d5844a42797ffb53be9875ab12cadbb
 | iCLK | tipCLK | CLK | Index accent steps | 5.45, 49.0 | 18.683, 107 |
 | kSTEPS | partkSTEPS | STEPS | Set length | 31.05, 47 | 41.3, 59 |
 | sLEARN | partsLEARN | LEARN | Weight new strengths | 16.25, 67 | 25.25, 46 |
-| kFORGET | partkFORGET | FORGET | Decay on absence | 31.05, 21 | 9.2, 30 |
+| kFORGET | partkFORGET | FORGET | Decay on absence | 31.05, 25 | 9.2, 30 |
 | oCV | partoCV | CV | Stored strength | 5.45, 79.0 | 31.817, 107 |
 | oACC | partoACC | ACC | Strong step | 5.45, 109.0 | 44.95, 107 |
 | tHOLD | swHOLD.panel | HOLD · RUN · HOLD | Freeze learning | 31.05, 73 | 9.2, 78 |
@@ -71,8 +71,8 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | plug | oCV / sLEARN · 2.45 / 0.1 | iCLK / iIN · 3.133 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | oCV / sLEARN · 0.3 / 0.1 | kSTEPS / sLEARN · 1.55 / 0.1 |
-| screw | kFORGET / M3-1 · 6.0 / 0.05 | kSWING / M3-1 · 9.0 / 0.05 |
-| span | sLEARN / kFORGET · 41.987283 / 0 | sLEARN / kFORGET · 69.869315 / 0 |
+| screw | oACC / M3-2 · 8.5 / 0.05 | kSWING / M3-1 · 9.0 / 0.05 |
+| span | sLEARN / kFORGET · 45.867923 / 0 | sLEARN / kFORGET · 69.869315 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.4 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

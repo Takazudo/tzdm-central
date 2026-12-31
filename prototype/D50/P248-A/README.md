@@ -46,7 +46,7 @@ Parsed circuit digest `fab32dd760dc1b75d7bd2b79cfe9c64daab6e09bbe36139118a8f256a
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Analysis audio | 5.45, 109.0 | 5.55, 107 |
 | iREF | tipREF | REF | Analysis audio | 5.45, 91.0 | 16.458, 107 |
-| kSPAN | partkSPAN | SPAN | Select bipolar range | 31.05, 32 | 56.44, 27 |
+| kSPAN | partkSPAN | SPAN | Select bipolar range | 31.05, 42 | 56.44, 27 |
 | sSMOOTH | partsSMOOTH | SMOOTH | Average signed cents | 16.25, 73 | 32.82, 54 |
 | kTHR | partkTHR | THR | Require correlation | 31.05, 88 | 9.2, 59 |
 | oCENTS | partoCENTS | CENTS | Signed deviation | 5.45, 37.0 | 38.274, 107 |
@@ -72,7 +72,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | kTHR / sSMOOTH · 0.3 / 0.1 | iHOLD / iREF · 0.908 / 0.1 |
 | screw | iIN / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
-| span | sSMOOTH / kSPAN · 46.835556 / 0 | sSMOOTH / kSPAN · 56.595797 / 0 |
+| span | sSMOOTH / kSPAN · 56.439702 / 0 | sSMOOTH / kSPAN · 56.595797 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 54.54 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

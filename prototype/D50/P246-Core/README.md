@@ -48,7 +48,7 @@ Parsed circuit digest `652daedd9a7b05d380a113a0d8a4ae81b84a4c78f983f4026cb990ab6
 | iARM | tipARM | ARM | Enable prediction | 5.45, 49.0 | 18.683, 107 |
 | kLOW | partkLOW | LOW | Reject small rises | 31.05, 88 | 9.2, 59 |
 | sTRUST | partsTRUST | TRUST | Set minimum support | 16.25, 43 | 25.25, 42 |
-| kRANGE | partkRANGE | RANGE | Set slow edge | 31.05, 32 | 41.3, 33 |
+| kRANGE | partkRANGE | RANGE | Set slow edge | 31.05, 42 | 41.3, 33 |
 | oCLK | partoCLK | CLK | Forecast beat | 5.45, 79.0 | 31.817, 107 |
 | oCONF | partoCONF | CONF | Current support fraction | 5.45, 109.0 | 44.95, 107 |
 
@@ -70,7 +70,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iARM / sTRUST · 0.3 / 0.1 | kRANGE / sTRUST · 1.55 / 0.1 |
 | screw | oCONF / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
-| span | sTRUST / kRANGE · 74.865261 / 0 | sTRUST / kRANGE · 75.91968 / 0 |
+| span | sTRUST / kRANGE · 83.020407 / 0 | sTRUST / kRANGE · 75.91968 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.4 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

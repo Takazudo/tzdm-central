@@ -63,3 +63,7 @@ CLR text is near the edge of the slider reach. Play leaves a clean gap to GATE a
 EARLY above LATE fits below LOOP. Play keeps AMT at upper left and allows sweeping FIT between both hands.
 
 Reviewed P247-A and P249-A again after correcting the LAP and CONF signal sources. New line paths leave the lower caption and all seven jack labels accessible.
+
+## Revised pairing check
+
+Recaptured the two widths bare and plugged for P246–P249 after lowering the Compact live grips. On P246 all options keep RANGE clockwise travel clear of TRUST, with LOW the closer constraint for B. P247 keeps FORGET clear of the CLEAR column. P248 Core and A now put SPAN nearer the top half of SMOOTH without intruding on the REF lead. On P249 Core the raised end of EDGE remains reachable from HYST. Markings checked with hands released. The narrower arrangement remains the width choice. The Play recommendations above apply when changing patch leads during a performance.

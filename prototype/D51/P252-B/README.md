@@ -49,7 +49,7 @@ Parsed circuit digest `b4f9b9177e9e69c0303557bd7b0bea35e7b5f432399a002f87fa4ac64
 | iLEARN | tipLEARN | LEARN | Write while high | 5.45, 79.0 | 31.817, 107 |
 | kBINS | partkBINS | BINS | Set state count | 31.05, 47 | 9.2, 59 |
 | sMEM | partsMEM | MEM | Set history length | 16.25, 49 | 25.25, 58 |
-| kTEMP | partkTEMP | TEMP | Flatten weights | 31.05, 21 | 41.3, 31 |
+| kTEMP | partkTEMP | TEMP | Flatten weights | 31.05, 26 | 41.3, 31 |
 | oCV | partoCV | CV | Selected bin centre | 5.45, 109.0 | 44.95, 107 |
 | tHOLD | swHOLD.panel | HOLD · RUN · HOLD | Freeze transition counts | 31.05, 73 | 41.3, 78 |
 | kLEAP | partkLEAP | LEAP | Cap jump | 31.05, 99 | 9.2, 24 |
@@ -71,8 +71,8 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | plug | iCLK / sMEM · 2.45 / 0.1 | iCLK / iIN · 3.133 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iCLK / sMEM · 0.3 / 0.1 | kBINS / sMEM · 1.55 / 0.1 |
-| screw | kTEMP / M3-1 · 6.0 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
-| span | sMEM / kTEMP · 59.28783 / 0 | sMEM / kTEMP · 59.804148 / 0 |
+| screw | oCV / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
+| span | sMEM / kTEMP · 63.986557 / 0 | sMEM / kTEMP · 59.804148 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.4 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

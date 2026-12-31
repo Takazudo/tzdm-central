@@ -75,6 +75,13 @@ def run():
     assert beat(ghost)==p and beat(grid[:-1])==p and beat([]) is None
     conf = np.mean([t in grid[:-1] for t in grid[-4:]])
     assert conf==.75
+    # Slot confidence must fall even when there is no new onset to histogram.
+    history = [True]*4
+    drop = []
+    for hit in (False,False,False):
+        history=history[1:]+[hit]
+        drop.append(sum(history)/4)
+    assert drop==[.75,.5,.25] and sum(q<.55 for q in drop)==2
     def bars(ticks):
         count = 0
         for reset in ticks:
@@ -88,8 +95,15 @@ def run():
     assert not cleared[0].any() and not cleared[1]
     assert sum(accent(row,j,1)[1] for j in range(4))==1
     assert np.array_equal(accent(row,1,0,hold=True)[0],row)
-    pending = [t for t in [.4] if t<.25]
-    assert not pending
+    def delayed_events(clocks,delay):
+        events=[]
+        for j,start in enumerate(clocks):
+            due=start+(delay*(start-clocks[j-1]) if j%2 else 0)
+            if j+1==len(clocks) or due<clocks[j+1]:
+                events.append(due)
+        return events
+    assert delayed_events([0,1,1.25],.4)==[0,1.25]
+    assert delayed_events([0,1,2],.4)==[0,1.4,2]
     t = np.arange(2110)/FS
     lag = [pitch(.4*np.sin(2*np.pi*f*t)) for f in (440,220)]
     cents = 1200*np.log2(lag[1]/lag[0])
@@ -115,6 +129,13 @@ def run():
     assert slot(7.9)==[7.9] and slot(7.9,1)==[0.]
     assert not slot(8,clear=True) and not slot(16,clear=True)
     assert np.isclose(slot(.45,bias=.2),.49).all()
+    def replay(phase,fit):
+        local=slot(phase,fit)[0]
+        return [j*8+local for j in range(3)]
+    for fit in [0.,.5,1.]:
+        times=replay(7.9,fit)
+        assert len(set(times))==3 and np.allclose(np.diff(times),8.)
+    assert slot(7.9,bias=-.2)[0]<slot(7.9)[0]
     return [p,float(conf),float(cents),a[0],b[0],slot(7.9)[0]]
 
 

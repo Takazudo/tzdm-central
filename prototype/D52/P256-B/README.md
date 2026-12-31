@@ -49,7 +49,7 @@ Parsed circuit digest `4075ea9c6b9c645540a5a2a6b189863b538ec0a11b0987676f390dd91
 | iTAKE | tipTAKE | TAKE | Start one kernel | 5.45, 79.0 | 31.817, 107 |
 | kLEN | partkLEN | LEN | Set kernel length | 31.05, 47 | 9.2, 59 |
 | sMORPH | partsMORPH | MORPH | Blend A toward B | 16.25, 43 | 25.25, 44 |
-| kTAPER | partkTAPER | TAPER | Cosine fade on tail | 31.05, 21 | 41.3, 35 |
+| kTAPER | partkTAPER | TAPER | Cosine fade on tail | 31.05, 27 | 41.3, 35 |
 | oOUT | partoOUT | OUT | Resynthesized voice | 5.45, 109.0 | 44.95, 107 |
 | tNORM | swNORM.panel | NORM · RAW · NORM | Control kernel gain | 31.05, 73 | 41.3, 78 |
 | kCUT | partkCUT | CUT | Remove weak taps | 31.05, 99 | 9.2, 24 |
@@ -71,8 +71,8 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | plug | iIR / sMORPH · 2.45 / 0.1 | iIN / iIR · 3.133 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iIR / sMORPH · 0.3 / 0.1 | kLEN / sMORPH · 1.55 / 0.1 |
-| screw | kTAPER / M3-1 · 6.0 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
-| span | sMORPH / kTAPER · 64.917554 / 0 | sMORPH / kTAPER · 75.91968 / 0 |
+| screw | oOUT / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
+| span | sMORPH / kTAPER · 70.422515 / 0 | sMORPH / kTAPER · 75.91968 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.4 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

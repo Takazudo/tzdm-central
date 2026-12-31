@@ -46,7 +46,7 @@ Parsed circuit digest `26f5b4793618edb271f53301dd3b7a35fb2807d65ae51274d0fc76bc0
 | --- | --- | --- | --- | --- | --- |
 | iIN | tipIN | IN | Analysis audio | 5.45, 19.0 | 5.55, 107 |
 | iVOCT | tipVOCT | VOCT | Tune excitation | 5.45, 41.5 | 16.645, 107 |
-| kORDER | partkORDER | ORDER | Choose predictor length | 31.05, 32 | 9.2, 35 |
+| kORDER | partkORDER | ORDER | Choose predictor length | 31.05, 53 | 9.2, 35 |
 | sBREATH | partsBREATH | BREATH | Replace pitch with noise | 16.25, 79 | 27.74, 42 |
 | kROOT | partkROOT | ROOT | Set pulse frequency | 31.05, 88 | 46.28, 59 |
 | oOUT | partoOUT | OUT | Resynthesized voice | 5.45, 86.5 | 38.835, 107 |
@@ -71,7 +71,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iHOLD / sBREATH · 0.3 / 0.1 | iHOLD / iVOCT · 1.095 / 0.1 |
 | screw | oERR / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
-| span | sBREATH / kORDER · 41.014826 / 0 | sBREATH / kORDER · 76.038058 / 0 |
+| span | sBREATH / kORDER · 61.175321 / 0 | sBREATH / kORDER · 76.038058 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.38 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

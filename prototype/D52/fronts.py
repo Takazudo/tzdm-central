@@ -44,6 +44,18 @@ TAPS = {
  "oCV": "iA iB iTAKE iHOLD kSPAN kFLOOR"
 }
 
+# Bring the live grip closer to the thumb while keeping the setup grip clear.
+LIVE_HEIGHT = {
+ "P256-A": 53,
+ "P256-B": 27,
+ "P256-Core": 53,
+ "P257-A": 53,
+ "P259-A": 53,
+ "P259-B": 27,
+ "P259-Core": 53,
+ "P260-A": 53
+}
+
 # HP, fader height, order of jacks in the left bank.
 CHOICES = {
  "P256-Core": [
@@ -166,5 +178,7 @@ def plan(c, play, trial=None):
         put(stroke,{8:16.25,9:20.4,10:24.5}[hp],centre,"Thumb")
         for j,ref in enumerate(grip):
             y={2:[32,88],3:[24,60,96],4:[21,47,73,99],5:[19,39,60,81,102]}[len(grip)][j]
+            if not j:
+                y=LIVE_HEIGHT.get(key,y)
             put(ref,w-9.25,y,"Live pair" if not j else "Setup and variation")
     return hp,points,dict(signal=signal,pairs=[[stroke,principal]],offsets=offsets,faders=adapter.tracks(points))

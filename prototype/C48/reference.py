@@ -1,6 +1,6 @@
 """Deterministic checks on addresses and synthetic arrays only."""
 import numpy as np
-from random import Random
+from prototype.C47.reference import word
 
 
 def band(x):
@@ -24,19 +24,28 @@ def step(j,quota):
     return ((j+1)*quota)//13-(j*quota)//13
 
 
-def walk(data,seed,once=False,skip=0):
+def walk(data,seed,once=False,skip=0,order=.75):
     rows={x:[] for x in data}
     for a,b in zip(data,data[1:]):
         rows[a].append(b)
-    rng=Random(seed)
+    def uniform():
+        nonlocal seed
+        seed=word(seed)
+        return seed/2**32
+    if not data:
+        return []
     seq=[data[0]]
     for _ in range(16):
-        if rng.random()<skip:
+        if uniform()<skip:
             continue
         successors=rows[seq[-1]]
         if not successors and once:
             break
-        seq.append(rng.choice(successors) if successors else data[0])
+        if not successors:
+            seq.append(data[0])
+            continue
+        options=successors if uniform()<order else sorted(rows)
+        seq.append(options[int(uniform()*len(options))])
     return seq
 
 
@@ -99,6 +108,9 @@ def run():
     assert cuts([1]+[0]*8+[1],8)==[(0,0),(9,9)]
     path=walk([0,1,0,2,0],7)
     assert path==walk([0,1,0,2,0],7)==walk([0,1,0,2,0],7)
+    assert walk([],7)==[] and path!=walk([0,1,0,2,0],7,order=0)
+    order_only=walk([0,1,0,2,0],7,order=1)
+    assert all((a==0)!=(b==0) for a,b in zip(order_only,order_only[1:]))
     assert walk([0],7,True)==[0] and walk([0,1],7,skip=1)==[0]
     ramp=np.linspace(-1,1,256)
     original=paint(np.zeros(256),224,64,4,ramp)
@@ -113,6 +125,11 @@ def run():
         wrap=not home and phase+1>=256
         phase=0 if home else (phase+1)%256
         assert not wrap
+    # Natural wrap and HOME at the last word have different pulse decisions.
+    def lap(phase,home):
+        return (0,False) if home else ((phase+1)%256,phase==255)
+    assert lap(255,True)==(0,False) and lap(255,False)==(0,True)
+    assert np.array_equal(paint(original,224,64,4,-ramp,.5),(original+second)/2)
     for signal in [np.zeros(256),np.ones(256),np.eye(1,256)[0],ramp,np.sin(150*ramp**2),
                    np.random.default_rng(48).normal(size=256),np.sign(ramp)]:
         assert 0<=band(signal)<=7 and np.isfinite(paint(original,251,256,8,signal)).all()

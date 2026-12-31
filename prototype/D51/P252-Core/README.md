@@ -49,7 +49,7 @@ Parsed circuit digest `0bf090b048658f161f4e4393e9ba761787deb4ce95fa6f96e90ff63b4
 | iLEARN | tipLEARN | LEARN | Write while high | 5.45, 79.0 | 31.817, 107 |
 | kBINS | partkBINS | BINS | Set state count | 31.05, 88 | 9.2, 59 |
 | sMEM | partsMEM | MEM | Set history length | 16.25, 49 | 25.25, 58 |
-| kTEMP | partkTEMP | TEMP | Flatten weights | 31.05, 32 | 41.3, 31 |
+| kTEMP | partkTEMP | TEMP | Flatten weights | 31.05, 48 | 41.3, 31 |
 | oCV | partoCV | CV | Selected bin centre | 5.45, 109.0 | 44.95, 107 |
 
 ## Limiting distances
@@ -65,12 +65,12 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sMEM MEM / iLEARN LEARN · 0.6644 / 0.05 | iLEARN LEARN / iCLK CLK · 6.3072 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | oCV CV / oCV · 0.6044 / 0.05 |
-| motion | kTEMP / sMEM · 5.553104 / 0.1 | kBINS / sMEM · 6.7 / 0.1 |
+| motion | kTEMP / sMEM · 5.45 / 0.1 | kBINS / sMEM · 6.7 / 0.1 |
 | plug | iCLK / sMEM · 2.45 / 0.1 | iCLK / iIN · 3.133 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iCLK / sMEM · 0.3 / 0.1 | kBINS / sMEM · 1.55 / 0.1 |
 | screw | oCV / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
-| span | sMEM / kTEMP · 69.516166 / 0 | sMEM / kTEMP · 59.804148 / 0 |
+| span | sMEM / kTEMP · 83.020407 / 0 | sMEM / kTEMP · 59.804148 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.4 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
@@ -81,10 +81,10 @@ The optimistic rear-area bound is 3 HP. Both arrangements were compressed separa
 
 | HP | Width and source | Compact | Play |
 | --- | --- | --- | --- |
-| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kTEMP / sMEM · -8.755073 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
-| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kTEMP / sMEM · -6.9495 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
-| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kTEMP / sMEM · -5.153507 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
-| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kTEMP / sMEM · -3.34458 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
-| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kTEMP / sMEM · -1.469552 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
+| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kTEMP / sMEM · -9.0281 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
+| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kTEMP / sMEM · -7.1551 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
+| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kTEMP / sMEM · -5.3188 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
+| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kTEMP / sMEM · -3.4827 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
+| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kTEMP / sMEM · -1.5876 / 0.1 | column · iCLK / iIN · 0.0 / 13.68 |
 | 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | reach · kBINS / sMEM · -1.6918 / 0.1 |
 | 9 | 45.32 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | See chosen front above | adjacent · kBINS / neighbour · -0.7437 / 0.05 |

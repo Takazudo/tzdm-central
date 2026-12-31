@@ -91,7 +91,10 @@ def vote(tones, minimum=3, bias=0, octave=False, gate=True, held=None):
         return 0,False
     # For pairs, prefer the lower member of an octave with the smallest harmonic numbers.
     if not unique:
-        q=max((f for f in winners if any(abs(2*f-r)<=4 for r in winners)),default=q)
+        pairs=[f for f in winners if any(abs(2*f-r)<=4 for r in winners)]
+        if not pairs or minimum!=2:
+            return 0,False
+        q=max(pairs)
     return min(1760,q*(1+octave)),unique
 
 
@@ -118,12 +121,31 @@ def run():
     four=wave(2048,300,800,1300,1900)
     assert pick([four]*3,6,True)==pick([four]*3,6)[::2]
     assert 0<(1-exp(-2048/FS/.1))<1
+    # Carry the old accumulator during a one-bin retune. A phase restart would click.
+    inc=lambda f: round(f*2**32/FS)
+    phase=(1024*inc(track[0]))%2**32
+    target=track[0]+FS/2048
+    moved=track[0]+(target-track[0])*(1-exp(-1024/FS/.1))
+    assert track[0]<moved<target and phase and (phase+inc(moved))%2**32!=inc(moved)
     vowel=wave(2048,500,1700)
     targets,conf=formants(vowel)
     assert conf>.95 and np.max(abs(np.array(targets)-[500,1700]))<12
     for x in (rng.uniform(-1,1,2048),rng.uniform(-1,1,2048)):
         stable,bad=formants(x,targets)
         assert stable==targets and bad<.55
+    good=bad_count=0
+    latched=None
+    frozen=False
+    statuses=[]
+    for sample in (vowel,vowel,x,x,vowel,vowel):
+        est,level=formants(sample,latched)
+        good,bad_count=(good+1,0) if level>=.55 else (0,bad_count+1)
+        if bad_count>=2:
+            frozen=True
+        if good>=2:
+            latched,frozen=est,False
+        statuses.append((latched is not None,frozen))
+    assert statuses==[(False,False),(True,False),(True,False),(True,True),(True,True),(True,False)]
     assert formants(np.zeros(2048),targets,True)==(targets,0)
     assert min(1,.75+.5*5/5)==1 and .8+.2<=1
     tone,noise=wave(1024,440),rng.uniform(-1,1,1024)
@@ -152,6 +174,9 @@ def run():
     doubled,ok=vote(pair,2,1,True)
     assert not ok and abs(doubled-440)<2
     assert vote(all3,2,1)==(f,True)
+    assert vote([550,660],2,1)==(0,False)  # no supported upper octave
+    for _ in range(2):
+        assert not pick([],1) and vote([],2,1)==(0,False) and not cast([],clear=True)
     row=[wave(4096,220,275,330)]*8
     shape=cast(row)
     assert shape==[0,4,7] and shape==cast([wave(4096,880,1100,1320)]*8)

@@ -46,7 +46,7 @@ Parsed circuit digest `5a9b9053363707ba9dd8d3ff0cf5006da161dba563dc3cd9550aa8b32
 | --- | --- | --- | --- | --- | --- |
 | iSEED | tipSEED | SEED | Sample initial word on first edge | 5.45, 19.0 | 5.55, 107 |
 | iCLK | tipCLK | CLK | Advance generation | 5.45, 37.0 | 16.458, 107 |
-| kRULE | partkRULE | RULE | Select Wolfram number | 31.05, 32 | 9.2, 30 |
+| kRULE | partkRULE | RULE | Select Wolfram number | 31.05, 48 | 9.2, 30 |
 | sGROW | partsGROW | GROW | Enable updates from left | 16.25, 40 | 32.82, 59 |
 | kLENGTH | partkLENGTH | LENGTH | Set row size | 31.05, 88 | 56.44, 59 |
 | oCV | partoCV | CV | Population fraction | 5.45, 73.0 | 38.274, 107 |

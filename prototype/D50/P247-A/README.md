@@ -48,7 +48,7 @@ Parsed circuit digest `b0d0917aaa1cee79603b300fef50998b1a867c6506f257cb02cfb790b
 | iCLK | tipCLK | CLK | Index accent steps | 5.45, 37.0 | 16.458, 107 |
 | kSTEPS | partkSTEPS | STEPS | Set length | 31.05, 88 | 56.44, 59 |
 | sLEARN | partsLEARN | LEARN | Weight new strengths | 16.25, 70 | 32.82, 46 |
-| kFORGET | partkFORGET | FORGET | Decay on absence | 31.05, 32 | 9.2, 30 |
+| kFORGET | partkFORGET | FORGET | Decay on absence | 31.05, 42 | 9.2, 30 |
 | oCV | partoCV | CV | Stored strength | 5.45, 73.0 | 38.274, 107 |
 | oACC | partoACC | ACC | Strong step | 5.45, 91.0 | 49.182, 107 |
 | iCLEAR | tipCLEAR | CLEAR | Erase pattern | 5.45, 55.0 | 27.366, 107 |
@@ -72,7 +72,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iCLEAR / sLEARN · 0.3 / 0.1 | iCLEAR / iCLK · 0.908 / 0.1 |
 | screw | oLAP / M3-2 · 8.5 / 0.05 | iIN / M3-2 · 10.5 / 0.05 |
-| span | sLEARN / kFORGET · 49.731542 / 0 | sLEARN / kFORGET · 65.827728 / 0 |
+| span | sLEARN / kFORGET · 59.28783 / 0 | sLEARN / kFORGET · 65.827728 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 54.54 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

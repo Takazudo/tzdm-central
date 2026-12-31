@@ -47,7 +47,7 @@ Parsed circuit digest `bab186650c633e02f2604cdf818b556693513259ff8c700144c29d420
 | iCV | tipCV | CV | Sample stroke level | 5.45, 19.0 | 5.55, 107 |
 | iREC | tipREC | REC | Record a template | 5.45, 41.5 | 16.645, 107 |
 | iCLK | tipCLK | CLK | Sample or end stroke | 5.45, 64.0 | 27.74, 107 |
-| kSCALE | partkSCALE | SCALE | Set dead band | 31.05, 32 | 9.2, 35 |
+| kSCALE | partkSCALE | SCALE | Set dead band | 31.05, 48 | 9.2, 35 |
 | sMATCH | partsMATCH | MATCH | Require similarity | 16.25, 55 | 27.74, 51 |
 | kGAP | partkGAP | GAP | Finish after quiet | 31.05, 88 | 46.28, 59 |
 | oCODE | partoCODE | CODE | Last direction | 5.45, 86.5 | 38.835, 107 |
@@ -66,12 +66,12 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
 | label | sMATCH MATCH / oCODE CODE · 2.1932 / 0.05 | oCODE CODE / iCLK CLK · 4.831 / 0.05 |
 | legend | iCV CV / iCV · 0.6044 / 0.05 | iCV CV / iCV · 0.6044 / 0.05 |
-| motion | kSCALE / sMATCH · 7.356361 / 0.1 | kGAP / sMATCH · 9.19 / 0.1 |
+| motion | kSCALE / sMATCH · 5.45 / 0.1 | kGAP / sMATCH · 9.19 / 0.1 |
 | plug | iCLK / sMATCH · 2.45 / 0.1 | iCLK / iREC · 1.095 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iCLK / sMATCH · 0.3 / 0.1 | iCLK / iREC · 1.095 / 0.1 |
 | screw | oHIT / M3-2 · 8.5 / 0.05 | iCV / M3-2 · 10.5 / 0.05 |
-| span | sMATCH / kSCALE · 63.986557 / 0 | sMATCH / kSCALE · 68.664149 / 0 |
+| span | sMATCH / kSCALE · 78.277304 / 0 | sMATCH / kSCALE · 68.664149 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 44.38 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
@@ -82,11 +82,11 @@ The optimistic rear-area bound is 3 HP. Both arrangements were compressed separa
 
 | HP | Width and source | Compact | Play |
 | --- | --- | --- | --- |
-| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · iCLK / sMATCH · -6.5069 / 0.1 | column · iCLK / iCV · 0.0 / 13.68 |
-| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · iCLK / sMATCH · -5.1402 / 0.1 | column · iCLK / iCV · 0.0 / 13.68 |
-| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · iCLK / sMATCH · -3.8003 / 0.1 | column · iCLK / iREC · 0.0 / 13.68 |
-| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · iCLK / sMATCH · -2.4603 / 0.1 | column · iCLK / iREC · 0.0 / 13.68 |
-| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · iCLK / sMATCH · -1.0775 / 0.1 | column · iCLK / iREC · 0.0 / 13.68 |
+| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kSCALE / sMATCH · -9.0281 / 0.1 | column · iCLK / iCV · 0.0 / 13.68 |
+| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kSCALE / sMATCH · -7.1551 / 0.1 | column · iCLK / iCV · 0.0 / 13.68 |
+| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kSCALE / sMATCH · -5.3188 / 0.1 | column · iCLK / iREC · 0.0 / 13.68 |
+| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kSCALE / sMATCH · -3.4827 / 0.1 | column · iCLK / iREC · 0.0 / 13.68 |
+| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kSCALE / sMATCH · -1.5876 / 0.1 | column · iCLK / iREC · 0.0 / 13.68 |
 | 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | See chosen front above | column · iCLK / iREC · 0.0 / 13.68 |
 | 9 | 45.32 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | See chosen front above | column · iCLK / iREC · 0.0 / 13.68 |
 | 10 | 50.5 mm · architecture/dimensions.mdx · project panel table | See chosen front above | adjacent · kGAP / neighbour · -0.6258 / 0.05 |

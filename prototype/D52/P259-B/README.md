@@ -47,7 +47,7 @@ Parsed circuit digest `3c49fa4b125b38a9ab2b1dd195e5564d88cb03563a219367ffa01265c
 | iIN | tipIN | IN | Analysis audio | 5.45, 19.0 | 5.55, 107 |
 | iREC | tipREC | REC | Arm cycle training | 5.45, 49.0 | 18.683, 107 |
 | iNOTE | tipNOTE | NOTE | Recall nearest shape | 5.45, 79.0 | 31.817, 107 |
-| kSIZE | partkSIZE | SIZE | Limit dictionary | 31.05, 21 | 9.2, 35 |
+| kSIZE | partkSIZE | SIZE | Limit dictionary | 31.05, 27 | 9.2, 35 |
 | sMATCH | partsMATCH | MATCH | Require shape similarity | 16.25, 49 | 25.25, 53 |
 | kDET | partkDET | DET | Set recall deviation | 31.05, 47 | 41.3, 59 |
 | oOUT | partoOUT | OUT | Resynthesized voice | 5.45, 109.0 | 44.95, 107 |
@@ -71,8 +71,8 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | plug | iREC / sMATCH · 2.45 / 0.1 | iIN / iREC · 3.133 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iREC / sMATCH · 0.3 / 0.1 | kDET / sMATCH · 1.55 / 0.1 |
-| screw | kSIZE / M3-1 · 6.0 / 0.05 | kLAG / M3-1 · 9.0 / 0.05 |
-| span | sMATCH / kSIZE · 59.28783 / 0 | sMATCH / kSIZE · 68.078936 / 0 |
+| screw | oOUT / M3-2 · 8.5 / 0.05 | kLAG / M3-1 · 9.0 / 0.05 |
+| span | sMATCH / kSIZE · 64.917554 / 0 | sMATCH / kSIZE · 68.078936 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.525 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 39.4 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

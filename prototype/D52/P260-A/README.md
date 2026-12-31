@@ -49,7 +49,7 @@ Parsed circuit digest `4a9ee9b6f6a06722f65568a3c16aacce3c3bbd9febf2c071df6f4a4bb
 | iTAKE | tipTAKE | TAKE | Learn aligned difference | 5.45, 49.0 | 27.117, 107 |
 | kSPAN | partkSPAN | SPAN | Average learning frames | 31.05, 88 | 9.2, 59 |
 | sDIFF | partsDIFF | DIFF | Raise mismatch gain | 16.25, 79 | 37.9, 49 |
-| kSMOOTH | partkSMOOTH | SMOOTH | Ease target levels | 31.05, 32 | 66.6, 33 |
+| kSMOOTH | partkSMOOTH | SMOOTH | Ease target levels | 31.05, 53 | 66.6, 33 |
 | oOUT | partoOUT | OUT | Resynthesized voice | 5.45, 79.0 | 48.683, 107 |
 | oCV | partoCV | CV | Stored normalized distance | 5.45, 94.0 | 59.467, 107 |
 | iHOLD | tipHOLD | HOLD | Inhibit recapture | 5.45, 64.0 | 37.9, 107 |
@@ -73,7 +73,7 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iHOLD / sDIFF · 0.3 / 0.1 | iA / iB · 0.783 / 0.1 |
 | screw | oREADY / M3-2 · 8.5 / 0.05 | iA / M3-2 · 10.5 / 0.05 |
-| span | sDIFF / kSMOOTH · 41.014826 / 0 | sDIFF / kSMOOTH · 62.570617 / 0 |
+| span | sDIFF / kSMOOTH · 61.175321 / 0 | sDIFF / kSMOOTH · 62.570617 / 0 |
 | strip | M3 / rail · 2.505 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 64.7 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

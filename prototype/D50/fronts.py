@@ -42,6 +42,19 @@ TAPS = {
  "oLOCK": "iIN iREF kTHR iHOLD"
 }
 
+# Bring the live grip closer to the thumb while keeping the setup grip clear.
+LIVE_HEIGHT = {
+ "P246-A": 42,
+ "P246-B": 25,
+ "P246-Core": 42,
+ "P247-A": 42,
+ "P247-B": 25,
+ "P247-Core": 42,
+ "P248-A": 42,
+ "P248-Core": 42,
+ "P249-Core": 42
+}
+
 # HP, fader height, order of jacks in the left bank.
 CHOICES = {
  "P246-Core": [
@@ -164,5 +177,7 @@ def plan(c, play, trial=None):
         put(stroke,{8:16.25,9:20.4,10:24.5}[hp],centre,"Thumb")
         for j,ref in enumerate(grip):
             y={2:[32,88],3:[24,60,96],4:[21,47,73,99],5:[19,39,60,81,102]}[len(grip)][j]
+            if not j:
+                y=LIVE_HEIGHT.get(key,y)
             put(ref,w-9.25,y,"Live pair" if not j else "Setup and variation")
     return hp,points,dict(signal=signal,pairs=[[stroke,principal]],offsets=offsets,faders=adapter.tracks(points))

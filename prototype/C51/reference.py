@@ -124,6 +124,8 @@ def run():
     ref = phases(0)[0]
     linked = phases(6)[0]
     assert np.ptp(ref)<1e-9 and linked[-1]>.999
+    # PULL contributes six per second. Dwell expires immediately on loss.
+    assert np.array_equal(phases(min(12,6*5/5))[0],linked)
     dwell = 0
     for ms in [99,0,99,1]:
         dwell = dwell+ms if ms else 0
@@ -134,6 +136,9 @@ def run():
     y = curve([(0,0),(1,1),(1,3),(2,3),(3,1)],q)
     assert np.isfinite(y).all() and y.min()>=0 and y.max()<=3+1e-9
     assert np.max(np.abs(y[256:513]-3))<1e-9 and np.allclose(2.5+np.diff(y[256:513])/2,2.5)
+    def read(phase,reset):
+        return (0.,False) if reset else ((phase+.25)%1,phase>=.75)
+    assert read(.75,False)==(0.,True) and read(.75,True)==read(0,True)==(0.,False)
     assert np.all(np.diff(1-(q/3)**3)<=0)
     rng = np.random.default_rng(255)
     t = np.arange(12)
