@@ -294,12 +294,25 @@ export async function compactFeedback(browser, url, capture) {
             assert(await p.getByRole('searchbox').evaluate(el => el === document.activeElement))
             await p.keyboard.press('Escape')
             assert(await p.locator('#begin:focus').count())
+            if ((width === 320 && height === 320) || width === 510 || width === 620) {
+              const buttons = await p.locator('#try, #monitor:visible, #tools button:visible').all()
+              for (const button of buttons) {
+                await p.keyboard.press('Tab')
+                assert(await button.evaluate(el => {
+                  const r = el.getBoundingClientRect()
+                  return el === document.activeElement && r.width >= 44 && [r.left + 1, r.right - 1].every(
+                    x => el.contains(document.elementFromPoint(x, r.top + r.height / 2)))
+                }), name + ' clipped on Tab to ' + await button.getAttribute('id'))
+              }
+              for (let i = 0; i < buttons.length; i++) await p.keyboard.press('Shift+Tab')
+              assert(await p.locator('#begin:focus').count())
+            }
           }
           assert.deepEqual(await p.evaluate(() => [scrollX, scrollY]), [0, 0])
         }
       }
       await p.goto(url + '?lesson=03')
-      await check('invalid', /Invalid lesson link.*01 or 02/)
+      await check('invalid', /Invalid lesson link.*01 or 02/, [...sizes, [620, 724]])
       assert.equal(await saved(p), null)
       await p.goto(url + '?lesson=01')
       const save = async () => {
