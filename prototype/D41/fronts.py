@@ -20,6 +20,11 @@ def actions(c):
         "oTAP": "iIN iCLK kSPAN kFB iRESET",
     }
     influences.update({
+        "oUP":"iIN iRATE bSHIFT kFB",
+        "oWRAP":"iCLK kRATE sSTEP iHOME",
+        "oTOP":"iIN iRATE kSPLIT sHIGH iXCV",
+        "oDIFF":"iIN iSYNC kRATE sDRIFT kSIZE iPUSH",
+        "oTURN":"iCLK kRATE sDWELL kBEND iHOLD",
         "oBACK":"iIN iGATE kNEAR kFAR sOPEN iOPENV",
         "oLATE":"iIN iCLK kSIZE sEXIT kDEC iEXITV",
         "oMONO":"iIN iHEIGHT kSIZE sROOF kABS iSWAY",
@@ -43,6 +48,10 @@ def plan(c, play):
     ports, main, dials, signal, pairs = actions(c)
     points, offsets = [], []
     n = int(c["key"][1:4])
+    if not play and 211<=n<=215:
+        ports[0],ports[1]=ports[1],ports[0]
+        if len(ports)>=5:
+            ports[2:]=ports[3:]+ports[2:3]
     if not play and n in {206,208,210}:
         ports[0],ports[1]=ports[1],ports[0]
         if len(ports)==6:
@@ -74,7 +83,7 @@ def plan(c, play):
                 x=w-9.3
             put(ref,x,y,"Blend" if ref=="kMIX" else "Shape")
     else:
-        put(main,16.25, (35 if n != 210 else 40) if n in {206,208,210} else (87 if pos==0 else 33 if pos==4 or n==207 else 86) if c["key"].endswith("-A") else [87,43,78,51,62][pos],"Gesture")
+        put(main,16.25, 34 if 211<=n<=215 else (35 if n != 210 else 40) if n in {206,208,210} else (87 if pos==0 else 33 if pos==4 or n==207 else 86) if c["key"].endswith("-A") else [87,43,78,51,62][pos],"Gesture")
         levels = {3:[20,57,96],4:[19,47,76,102],5:[19,40,61,82,103]}
         for ref,y in zip(dials,levels[len(dials)],strict=True):
             put(ref,31,y,"Blend" if ref=="kMIX" else "Shape")
