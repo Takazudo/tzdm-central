@@ -55568,7 +55568,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Tension follows energy down to the same unbent root.",
+     "behavior": "Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Tension follows energy down to the same unbent root.",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -55657,7 +55657,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Convert and condition audio and controls",
-     "behavior": "Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Tension follows energy down to the same unbent root.",
+     "behavior": "Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Tension follows energy down to the same unbent root.",
      "topology": "PCM3060PWR slave with AC coupling and dedicated scan dividers",
      "instances": [
       "mate15.socket",
@@ -64412,7 +64412,7 @@
   },
   "hold": true,
   "tests": "NOT RUN",
-  "patch": "Can touch alone change the pitch attack? Tune 220 Hz, BEND 100 cents, TIP midway and DEC 1 s. Alternate HIT peaks of 3 and 5 V into OUT. Hold HIT at 5 V and step FORCE 0 to 5 V. Monitor ROOT.",
+  "patch": "Can touch alone change the pitch attack? Tune 220 Hz, BEND 100 cents, TIP midway and DEC 1 s. Alternate HIT peaks of 3 and 5 V into OUT. Repeat identical 5 V HIT pulses after full decay, stepping FORCE from 0 to 5 V between them. Monitor ROOT.",
   "controls": [
    {
     "id": "iHIT",
@@ -64687,7 +64687,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP.",
+     "behavior": "Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP.",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -64776,7 +64776,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Convert and condition audio and controls",
-     "behavior": "Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP.",
+     "behavior": "Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP.",
      "topology": "PCM3060PWR slave with AC coupling and dedicated scan dividers",
      "instances": [
       "mate15.socket",
@@ -65062,7 +65062,7 @@
   },
   "experiment": {
    "risk": "Check the predicted response under changing excitation. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP. Prefer for sequenced accents independent of trigger shape.",
-   "procedure": "Can touch alone change the pitch attack? Tune 220 Hz, BEND 100 cents, TIP midway and DEC 1 s. Alternate HIT peaks of 3 and 5 V into OUT. Hold HIT at 5 V and step FORCE 0 to 5 V. Monitor ROOT. Compare against Core at the same root and level.",
+   "procedure": "Can touch alone change the pitch attack? Tune 220 Hz, BEND 100 cents, TIP midway and DEC 1 s. Alternate HIT peaks of 3 and 5 V into OUT. Repeat identical 5 V HIT pulses after full decay, stepping FORCE from 0 to 5 V between them. Monitor ROOT. Compare against Core at the same root and level.",
    "criterion": "Require offsets of 4 and 100 cents. Reject a TIP-dependent level on ROOT."
   },
   "calculations": [
@@ -74297,7 +74297,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Peak-follow squared magnitude with an exponential release floor. STOP clears discs and memory before accepting any strike.",
+     "behavior": "Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Peak-follow squared magnitude with an exponential release floor. STOP clears discs and memory before accepting any strike.",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -74386,7 +74386,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Convert and condition audio and controls",
-     "behavior": "Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Peak-follow squared magnitude with an exponential release floor. STOP clears discs and memory before accepting any strike.",
+     "behavior": "Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Peak-follow squared magnitude with an exponential release floor. STOP clears discs and memory before accepting any strike.",
      "topology": "PCM3060PWR slave with AC coupling and dedicated scan dividers",
      "instances": [
       "mate15.socket",

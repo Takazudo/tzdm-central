@@ -26903,7 +26903,7 @@
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. The short path takes over while some energy leaves at the hole.",
    "clipping": "Limit normalized input and pickup to ±1. Bound internal energy after injection. Mute on nonfinite state.",
    "inactive": "No motion from zero without excitation. Remove drive for decay. Release retained states or reset for silence.",
-   "failure": "At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject return magnitude above r^L.",
+   "failure": "At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject loop gain above (1−.25x)[(1−x)r^L+x r^(.6L)] or unity under modulation.",
    "recovery": "Zero DAC on missed DMA or clock loss. Reset, clear, rearm. Mute downstream during supply changes.",
    "impedance": "Source ≤100 Ω. Loads ≥100 kΩ and ≤1 nF each. Scan after buffering.",
    "depth_with_cable": "10 mm shoulder + 12 mm stack + 21.3 mm rear + 15 mm bend = 58.3 mm trial. Check enclosure.",
@@ -26999,7 +26999,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. The short path takes over while some energy leaves at the hole.",
+     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. The short path takes over while some energy leaves at the hole.",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -27087,7 +27087,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Convert and condition audio and controls",
-     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. The short path takes over while some energy leaves at the hole.",
+     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. The short path takes over while some energy leaves at the hole.",
      "topology": "PCM3060PWR slave with AC coupling and dedicated scan dividers",
      "instances": [
       "mate15.socket",
@@ -27336,7 +27336,7 @@
   "experiment": {
    "risk": "Check the predicted response under changing excitation. The short path takes over while some energy leaves at the hole. Keep as a continuous fingering exercise.",
    "procedure": "Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Sweep OPEN from sealed to full. Compare against Core at the same root and level.",
-   "criterion": "At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject return magnitude above r^L."
+   "criterion": "At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject loop gain above (1−.25x)[(1−x)r^L+x r^(.6L)] or unity under modulation."
   },
   "calculations": [
    {
@@ -35347,10 +35347,10 @@
    "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
-   "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Clamp x then route .25x times the blended read to the second DAC before loss.",
+   "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.",
    "clipping": "Limit normalized input and pickup to ±1. Bound internal energy after injection. Mute on nonfinite state.",
    "inactive": "No motion from zero without excitation. Remove drive for decay. Release retained states or reset for silence.",
-   "failure": "At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude before r^L.",
+   "failure": "At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude for the same lossy read.",
    "recovery": "Zero DAC on missed DMA or clock loss. Reset, clear, rearm. Mute downstream during supply changes.",
    "impedance": "Source ≤100 Ω. Loads ≥100 kΩ and ≤1 nF each. Scan after buffering.",
    "depth_with_cable": "10 mm shoulder + 12 mm stack + 21.3 mm rear + 15 mm bend = 58.3 mm trial. Check enclosure.",
@@ -35452,7 +35452,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. Clamp x then route .25x times the blended read to the second DAC before loss.",
+     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -35540,7 +35540,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Convert and condition audio and controls",
-     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. Clamp x then route .25x times the blended read to the second DAC before loss.",
+     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.",
      "topology": "PCM3060PWR slave with AC coupling and dedicated scan dividers",
      "instances": [
       "mate15.socket",
@@ -35818,9 +35818,9 @@
    ]
   },
   "experiment": {
-   "risk": "Check the predicted response under changing excitation. Clamp x then route .25x times the blended read to the second DAC before loss. Keep for separately amplifying the side aperture.",
+   "risk": "Check the predicted response under changing excitation. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split. Keep for separately amplifying the side aperture.",
    "procedure": "Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Feed +5 V to HOLE from mid travel. Compare VENT to OUT. Compare against Core at the same root and level.",
-   "criterion": "At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude before r^L."
+   "criterion": "At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude for the same lossy read."
   },
   "calculations": [
    {
@@ -44747,7 +44747,7 @@
      "board": "engine",
      "domain": "logic",
      "purpose": "Service synchronous audio and control",
-     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation.",
+     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation.",
      "topology": "RP2354B with integral flash, crystal, converters, RUN, BOOT and SWD",
      "instances": [
       "cpu.filter",
@@ -44836,7 +44836,7 @@
      "board": "engine",
      "domain": "mixed",
      "purpose": "Convert and condition audio and controls",
-     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation.",
+     "behavior": "Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation.",
      "topology": "PCM3060PWR slave with AC coupling and dedicated scan dividers",
      "instances": [
       "mate15.socket",

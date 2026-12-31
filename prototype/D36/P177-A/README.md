@@ -2,13 +2,13 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Feed +5 V to HOLE from mid travel. Compare VENT to OUT. Clamp x then route .25x times the blended read to the second DAC before loss.
+Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Feed +5 V to HOLE from mid travel. Compare VENT to OUT. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.
 
 Choose Compact at 9 HP to save 2 HP. Run leads down the left seam. Hold OPEN with the thumb and roll LEN or LOSS along the right column. Try Play for two independent hands. Put the right hand on OPEN. Reach across to LEN above the fan of leads. Set LOSS separately before returning to the stroke. Keep for separately amplifying the side aperture.
 
 ## Try to reject the choice
 
-With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude before r^L.
+With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude for the same lossy read.
 
 [Image assessment](../review.md#p177-a) · [Hand model](../README.md) · [Paths, grips and track ends](study.json)
 
@@ -40,7 +40,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C36 signal trace](../../C36/P177-A.md) · [All 186 fitted instances](../../C36/P177-A.csv) · [BOM](../../C36/P177-A-bom.md)
 
-Parsed circuit digest `53288bd8772f583de936e39cdc1f415e8ebd7afb058cdf1e566c915099201ec0`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `b2a1f970c79c7f32e5e8f043ae45141d382305022ae59cc5c3b0b7a82b9741e0`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

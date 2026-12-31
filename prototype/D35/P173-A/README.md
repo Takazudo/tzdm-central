@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can touch alone change the pitch attack? Tune 220 Hz, BEND 100 cents, TIP midway and DEC 1 s. Alternate HIT peaks of 3 and 5 V into OUT. Hold HIT at 5 V and step FORCE 0 to 5 V. Monitor ROOT. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP.
+Can touch alone change the pitch attack? Tune 220 Hz, BEND 100 cents, TIP midway and DEC 1 s. Alternate HIT peaks of 3 and 5 V into OUT. Repeat identical 5 V HIT pulses after full decay, stepping FORCE from 0 to 5 V between them. Monitor ROOT. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP.
 
 Choose Compact at 9 HP to save 2 HP. Run leads down the left seam. Hold BEND with the thumb and roll TUNE or TIP along the right column. Try Play for two independent hands. Put the right hand on BEND. Reach across to TUNE above the fan of leads. Set TIP separately before returning to the stroke. Prefer for sequenced accents independent of trigger shape.
 
@@ -40,7 +40,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C35 signal trace](../../C35/P173-A.md) · [All 194 fitted instances](../../C35/P173-A.csv) · [BOM](../../C35/P173-A-bom.md)
 
-Parsed circuit digest `cc179b177ade30feda5ba47acb0c602f438df8887e52fb3407346dc2569df56f`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `e97396ffbb7c5079dca3eded83c14eb23993740c821ae7007d26ec44f26918b7`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

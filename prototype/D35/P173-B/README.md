@@ -40,7 +40,7 @@ architecture/dimensions.mdx · project panel table
 
 [C35 signal trace](../../C35/P173-B.md) · [All 196 fitted instances](../../C35/P173-B.csv) · [BOM](../../C35/P173-B-bom.md)
 
-Parsed circuit digest `71ec112bd52ad2115291199b3ccc031f80a5d9cea67c873044b27dc15d3627b2`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `5edb1bda89e8aac2f55415c2290b228267cc6c21c03c2bfa47bc158c59d5213f`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

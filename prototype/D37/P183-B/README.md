@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can a wound string grow brighter without moving its root? Set ROOT 110 Hz, VOCT zero, TIME 2 s and WIND zero. Trigger PLUCK and check OUT. Set PICK halfway. Raise DAMP on the second strike. Replace fixed pick position by the selected fraction. Apply the damper before propagation, including freshly injected energy.
+Can a wound string grow brighter without moving its root? Set ROOT 110 Hz, VOCT zero, TIME 2 s and WIND zero. Trigger PLUCK and check OUT. Set PICK halfway. Set DAMP to +5 V before the second strike. Replace fixed pick position by the selected fraction. Apply the damper before propagation, including freshly injected energy.
 
 Choose Compact at 9 HP to save 2 HP. Run leads down the left seam. Hold WIND with the thumb and roll ROOT or PICK along the right column. Try Play for two independent hands. Put the right hand on WIND. Reach across to ROOT above the fan of leads. Set PICK separately before returning to the stroke. Prefer for alternating palm and harmonic attacks.
 
@@ -40,7 +40,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C37 signal trace](../../C37/P183-B.md) · [All 197 fitted instances](../../C37/P183-B.csv) · [BOM](../../C37/P183-B-bom.md)
 
-Parsed circuit digest `43afbe6f79c1a7e9c7fd7754bb017cea4534de90da4cdebe38ba0aebfae009b4`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `df0319752aaba35979805c207b35e1975f19cc81533d61d97bf50593c105d0ec`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Parsed circuit digest `43afbe6f79c1a7e9c7fd7754bb017cea4534de90da4cdebe38ba0aebf
 | sWIND | partsWIND | WIND | Raise stiffness B from 0…0.004 | 21.27, 57 | 49.48, 53 |
 | kTIME | partkTIME | TIME | Lengthen amplitude T60 from 0.1 to 3 s | 36.02, 61.0 | 32.48, 74 |
 | oOUT | partoOUT | OUT | Main body mix | 5.45, 109.0 | 50.28, 108 |
-| iDAMP | tipDAMP | DAMP | Shorten all T60 to 100 ms | 5.45, 86.5 | 39.01, 108 |
+| iDAMP | tipDAMP | DAMP | Scan positive voltage above 2 V to shorten all T60 to 100 ms, restore below 1 V | 5.45, 86.5 | 39.01, 108 |
 | kPICK | partkPICK | PICK | Move pick fraction 0.05…0.5 | 36.02, 103.0 | 9.5, 50 |
 
 ## Limiting distances

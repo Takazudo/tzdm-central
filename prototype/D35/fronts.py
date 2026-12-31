@@ -8,8 +8,9 @@ widths = import_module("prototype.panel-tools.widths")
 AUX = {
     "oRIM":"iIN iHIT kBASE kTAIL", "oROOT":"iHIT iPITCH kTUNE sBEND kDEC iFORCE",
     "oLAP":"sWALK iRATE", "oSTEP":"iSTRUM kRATE iCLK", "oWRAP":"iSTEP kRATE iRST",
-    "oNODE":"iIN iPULSE kSIZE sPATH kSHAPE kWALL iPOS", "oAGE":"iIN iHIT kBASE sWEAR kHEAL iRUST",
-    "oHIT":"iDROP kBOUNCE sSLOPE iTILT", "oSLIP":"iRUB sSPEED kGRIP iRATE",
+    "oNODE":"iIN iPULSE kSIZE sPATH kWALL iPOS", "oAGE":"iIN iHIT kBASE sWEAR kHEAL iRUST",
+    "oBACK":"iHIT iIN kNOTE kSHELL kTAIL", "oFLOW":"iGATE kROOT sAIR kREED iAIRCV",
+    "oHIT":"iDROP kBOUNCE", "oSLIP":"iRUB sSPEED kGRIP iRATE",
     "oHELD":"iHIT iIN iFREE kNOTE sCATCH kTIME iLATCH",
 }
 

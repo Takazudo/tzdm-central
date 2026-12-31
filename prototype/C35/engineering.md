@@ -84,7 +84,7 @@ Reserve for patches that need to recover the remaining bright tail. Over the nex
 
 Can touch alone change the pitch attack? Tune 220 Hz, BEND 100 cents, TIP midway and DEC 1 s. Alternate HIT peaks of 3 and 5 V into OUT.
 
-Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups.
+Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups.
 
 P046 changes colour on a bar. P185 shortens a segment on contact. This tine glides smoothly with stored strain.
 
@@ -96,7 +96,7 @@ Keep for an accent that settles into tune. Initial offsets must be 36 and 100 ce
 
 ### P173-A
 
-Hold HIT at 5 V and step FORCE 0 to 5 V. Monitor ROOT. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP.
+Repeat identical 5 V HIT pulses after full decay, stepping FORCE from 0 to 5 V between them. Monitor ROOT. Replace peak estimate by 0.2+0.16 FORCE. Isolate the lower mode before TIP.
 
 Prefer for sequenced accents independent of trigger shape. Require offsets of 4 and 100 cents. Reject a TIP-dependent level on ROOT.
 

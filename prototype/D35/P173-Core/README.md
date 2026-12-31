@@ -40,7 +40,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C35 signal trace](../../C35/P173-Core.md) · [All 183 fitted instances](../../C35/P173-Core.csv) · [BOM](../../C35/P173-Core-bom.md)
 
-Parsed circuit digest `63873c5db36423158c12bf0064bf674d620bdf857dc766300206243390e9a94e`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `1658e157c0c4942eb44f32be64b04980f600ccbdd320d3ed77cf6fa41e084eb4`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

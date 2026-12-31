@@ -1639,8 +1639,8 @@
     ],
     "selection_reason": "Choose Compact at 6 HP to save 3 HP. Run leads below the stroke. Hold OPEN with the thumb and roll LEN or LOSS along the right column. Try Play for two independent hands. Put the right hand on OPEN. Reach across to LEN above the fan of leads. Set LOSS separately before returning to the stroke. Keep as a continuous fingering exercise.",
     "gesture": "Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Sweep OPEN from sealed to full. The short path takes over while some energy leaves at the hole.",
-    "reject_test": "With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject return magnitude above r^L.",
-    "circuit_sha256": "1f3c6d6253edcc8d12bec69dc3f9b682e19c2009b39f25d5839b45690ee5b963",
+    "reject_test": "With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject loop gain above (1−.25x)[(1−x)r^L+x r^(.6L)] or unity under modulation.",
+    "circuit_sha256": "9883570d5c55ee0cb620938e61996fcd5deb13b3723ea4d24f6b6da83a4d3772",
     "comparison": "P177-Core/README.md",
     "width_history": "P177-Core/study.json",
     "rejections": [
@@ -2059,9 +2059,9 @@
       }
     ],
     "selection_reason": "Choose Compact at 9 HP to save 2 HP. Run leads down the left seam. Hold OPEN with the thumb and roll LEN or LOSS along the right column. Try Play for two independent hands. Put the right hand on OPEN. Reach across to LEN above the fan of leads. Set LOSS separately before returning to the stroke. Keep for separately amplifying the side aperture.",
-    "gesture": "Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Feed +5 V to HOLE from mid travel. Compare VENT to OUT. Clamp x then route .25x times the blended read to the second DAC before loss.",
-    "reject_test": "With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude before r^L.",
-    "circuit_sha256": "53288bd8772f583de936e39cdc1f415e8ebd7afb058cdf1e566c915099201ec0",
+    "gesture": "Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Feed +5 V to HOLE from mid travel. Compare VENT to OUT. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.",
+    "reject_test": "With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude for the same lossy read.",
+    "circuit_sha256": "b2a1f970c79c7f32e5e8f043ae45141d382305022ae59cc5c3b0b7a82b9741e0",
     "comparison": "P177-A/README.md",
     "width_history": "P177-A/study.json",
     "rejections": [
@@ -2515,7 +2515,7 @@
     "selection_reason": "Choose Compact at 9 HP to save 1 HP. Run leads down the left seam. Hold OPEN with the thumb and roll LEN or TRIM along the right column. Try Play for two independent hands. Put the right hand on OPEN. Reach across to LEN above the fan of leads. Set TRIM separately before returning to the stroke. Prefer for a register jump without changing the bore.",
     "gesture": "Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. At sealed aperture select CLOSED and increase TRIM to four samples. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation.",
     "reject_test": "With all leads hanging, sweep OPEN to both ends while operating TRIM. Reject a snag, hidden legend or unintended change. Require 48000/(2×222.18) ≈108.02 Hz. Reject an unchanged sign or a second application of default correction.",
-    "circuit_sha256": "2fc6a097ff59cdacd05dc0708ce6cb0da1fde7e0da3750ce5090e9994acca6bd",
+    "circuit_sha256": "ce3fe9dcc923ca68d879a7bc4a94d9fcf85021e4f95cc08a8868b42d674cbf2b",
     "comparison": "P177-B/README.md",
     "width_history": "P177-B/study.json",
     "rejections": [

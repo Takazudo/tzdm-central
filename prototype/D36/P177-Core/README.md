@@ -8,7 +8,7 @@ Choose Compact at 6 HP to save 3 HP. Run leads below the stroke. Hold OPEN with 
 
 ## Try to reject the choice
 
-With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject return magnitude above r^L.
+With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject loop gain above (1−.25x)[(1−x)r^L+x r^(.6L)] or unity under modulation.
 
 [Image assessment](../review.md#p177-core) · [Hand model](../README.md) · [Paths, grips and track ends](study.json)
 
@@ -40,7 +40,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C36 signal trace](../../C36/P177-Core.md) · [All 167 fitted instances](../../C36/P177-Core.csv) · [BOM](../../C36/P177-Core-bom.md)
 
-Parsed circuit digest `1f3c6d6253edcc8d12bec69dc3f9b682e19c2009b39f25d5839b45690ee5b963`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `9883570d5c55ee0cb620938e61996fcd5deb13b3723ea4d24f6b6da83a4d3772`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |

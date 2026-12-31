@@ -76,7 +76,7 @@ Prefer as a contact detector for external playing. Reject a silent contact monit
 
 ### P182-B
 
-Sweep SOFT down to .05 loss, then select UP on LIFT. Use a contact-only multiplier 1−loss×excess after rotation. UP bypasses contact, DOWN enables it.
+Begin with LIFT down. Sweep SOFT to .05 loss, then select UP on LIFT. Use a contact-only multiplier 1−loss×excess after rotation. UP bypasses contact, DOWN enables it.
 
 Keep as a way to withdraw the obstacle mid-note. At .8 peak and gap .5 require .985 amplitude gain in the soft setting, unity when lifted, before common loss.
 
@@ -102,7 +102,7 @@ Keep for separating upper string motion. Require 440 Hz on AIR and no fundamenta
 
 ### P183-B
 
-Set PICK halfway. Raise DAMP on the second strike. Replace fixed pick position by the selected fraction. Apply the damper before propagation, including freshly injected energy.
+Set PICK halfway. Set DAMP to +5 V before the second strike. Replace fixed pick position by the selected fraction. Apply the damper before propagation, including freshly injected energy.
 
 Prefer for alternating palm and harmonic attacks. At midpoint require no new even energy and −60 dB over the next 100 ms on an isolated odd component.
 

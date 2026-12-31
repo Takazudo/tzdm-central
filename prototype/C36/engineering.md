@@ -58,7 +58,7 @@ Keep as a breath-length cutoff. Reject an onset at 200 ms or a tail after the ve
 
 Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT.
 
-Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale.
+Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale.
 
 P050 adds drive to overblow. P180 changes radiation at one end. This shunt blends two paths.
 
@@ -66,13 +66,13 @@ P050 adds drive to overblow. P180 changes radiation at one end. This shunt blend
 
 Sweep OPEN from sealed to full. The short path takes over while some energy leaves at the hole.
 
-Keep as a continuous fingering exercise. At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject return magnitude above r^L.
+Keep as a continuous fingering exercise. At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject loop gain above (1−.25x)[(1−x)r^L+x r^(.6L)] or unity under modulation.
 
 ### P177-A
 
-Feed +5 V to HOLE from mid travel. Compare VENT to OUT. Clamp x then route .25x times the blended read to the second DAC before loss.
+Feed +5 V to HOLE from mid travel. Compare VENT to OUT. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.
 
-Keep for separately amplifying the side aperture. At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude before r^L.
+Keep for separately amplifying the side aperture. At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude for the same lossy read.
 
 ### P177-B
 

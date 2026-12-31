@@ -2,7 +2,7 @@
 
 Can touch alone change the pitch attack? Tune 220 Hz, BEND 100 cents, TIP midway and DEC 1 s. Alternate HIT peaks of 3 and 5 V into OUT. Alternate soft and hard strikes after full decay.
 
-Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Tension follows energy down to the same unbent root.
+Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups. Tension follows energy down to the same unbent root.
 
 **Proposal only · physical hold · hardware and listening NOT RUN.** [Design and bench limits](engineering.md#p173) · [Research](traces.md) · [Grouped BOM](P173-Core-bom.md) · [Instance CSV](P173-Core.csv)
 
@@ -12,7 +12,7 @@ Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both 
 FRONT → numbered contacts → ENGINE → numbered contacts → FRONT
 TRIP edges or pull-ups → HITQ GP6
 Buffered scans → rail clamps → PEAKbuf GP40, PITCHbuf GP41, TUNE GP42, BEND GP43, DEC GP44, TIP GP45
-RP2354B ← ADC GP3 / GP40+ → Buffer HIT for both peak scan and edge. Latch amplitude h=peak/5. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups.
+RP2354B ← ADC GP3 / GP40+ → Sense a HIT edge and take h=peak/5 from its buffered peak unless FORCE replaces that scan. Add h to both unit discs. Rotate ratios 1 and 2.76 about the pitch-CV root with excess cents BEND × squared lower magnitude. TIP crossfades pickups.
 Tension follows energy down to the same unbent root.
 GP4 → VOUTL+ → 10 µF → −22k/10k → OUT follower → 1k5 → OUT
 ```

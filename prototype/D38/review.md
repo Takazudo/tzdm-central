@@ -44,7 +44,7 @@ IN at the rail centre leaves room for the HIT caption. SHELL clears DEPTH.
 
 ## P189-A
 
-DEP reads separately from DEPTH. BACK is below OUT on Compact and rightmost on Play.
+Rechecked contours and legibility after isolating the auxiliary path. DEP reads separately from DEPTH. BACK is below OUT on Compact and rightmost on Play.
 
 ## P189-B
 
@@ -56,7 +56,7 @@ PULSE occupies the low stagger. WALL stays above the rail and clear of PATH.
 
 ## P190-A
 
-POS sits alongside PATH on Compact. NODE caption remains clear of the final lead.
+Rechecked contours and legibility after isolating the auxiliary path. POS sits alongside PATH on Compact. NODE caption remains clear of the final lead.
 
 ## P190-B
 

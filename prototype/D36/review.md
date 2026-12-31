@@ -44,7 +44,7 @@ GATE sits in the low stagger. REED is more accessible next to AIR at the inside 
 
 ## P179-A
 
-FLOW is below OUT in the left stack. The AIRCV label does not disappear when both outputs are patched.
+Rechecked contours and legibility after isolating the auxiliary path. FLOW is below OUT in the left stack. The AIRCV label does not disappear when both outputs are patched.
 
 ## P179-B
 

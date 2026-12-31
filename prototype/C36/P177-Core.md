@@ -2,7 +2,7 @@
 
 Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Sweep OPEN from sealed to full.
 
-Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. The short path takes over while some energy leaves at the hole.
+Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. The short path takes over while some energy leaves at the hole.
 
 **Proposal only · physical hold · hardware and listening NOT RUN.** [Design and bench limits](engineering.md#p177) · [Research](traces.md) · [Grouped BOM](P177-Core-bom.md) · [Instance CSV](P177-Core.csv)
 
@@ -12,7 +12,7 @@ Use positive return length L=fs/f including a two-sample end correction. Read a 
 FRONT → numbered contacts → ENGINE → numbered contacts → FRONT
 IN → 4k7 guard → follower → 20k/10k + 1 nF → 10 µF → VINL → ADC
 Buffered scans → rail clamps → PITCHbuf GP40, LEN GP41, OPEN GP42, LOSS GP43
-RP2354B ← ADC GP3 / GP40+ → Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Crossfade delayed samples with OPEN x, then multiply by 1−.25x and r^L for bounded reflection. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale.
+RP2354B ← ADC GP3 / GP40+ → Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale.
 The short path takes over while some energy leaves at the hole.
 GP4 → VOUTL+ → 10 µF → −22k/10k → OUT follower → 1k5 → OUT
 ```
@@ -87,7 +87,7 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 | Simultaneous | Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. The short path takes over while some energy leaves at the hole. |
 | Clipping | Limit normalized input and pickup to ±1. Bound internal energy after injection. Mute on nonfinite state. |
 | Inactive | No motion from zero without excitation. Remove drive for decay. Release retained states or reset for silence. |
-| Failure | At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject return magnitude above r^L. |
+| Failure | At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject loop gain above (1−.25x)[(1−x)r^L+x r^(.6L)] or unity under modulation. |
 | Recovery | Zero DAC on missed DMA or clock loss. Reset, clear, rearm. Mute downstream during supply changes. |
 | Impedance | Source ≤100 Ω. Loads ≥100 kΩ and ≤1 nF each. Scan after buffering. |
 | Depth with cable | 10 mm shoulder + 12 mm stack + 21.3 mm rear + 15 mm bend = 58.3 mm trial. Check enclosure. |
@@ -126,7 +126,7 @@ Check the predicted response under changing excitation. The short path takes ove
 
 Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Sweep OPEN from sealed to full. Compare against Core at the same root and level.
 
-At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject return magnitude above r^L.
+At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject loop gain above (1−.25x)[(1−x)r^L+x r^(.6L)] or unity under modulation.
 
 ## Physical ledger
 

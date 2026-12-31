@@ -8,7 +8,7 @@ DROP print sits to the left of IN. BOUNCE arc leaves space for the SLOPE grip.
 
 ## P196-A
 
-First Compact attempt failed when TILT touched the slot. After moving ink 0.9 mm left, TILT fits between the cable and window. HIT is red and last.
+Rechecked contours and legibility after isolating the auxiliary path. First Compact attempt failed when TILT touched the slot. After moving ink 0.9 mm left, TILT fits between the cable and window. HIT is red and last.
 
 ## P196-B
 

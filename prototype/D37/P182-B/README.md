@@ -2,7 +2,7 @@
 
 **Proposal on hold. Paper, fitting, real hands, hearing and hardware tests NOT RUN.**
 
-Can pressure turn a quiet string into a buzzing one? Set BASE 220 Hz, FRET 1.5, PRESS .5, NOTE zero and TAIL 1 s. Drive IN with calibrated bursts and follow OUT. Sweep SOFT down to .05 loss, then select UP on LIFT. Use a contact-only multiplier 1−loss×excess after rotation. UP bypasses contact, DOWN enables it.
+Can pressure turn a quiet string into a buzzing one? Set BASE 220 Hz, FRET 1.5, PRESS .5, NOTE zero and TAIL 1 s. Drive IN with calibrated bursts and follow OUT. Begin with LIFT down. Sweep SOFT to .05 loss, then select UP on LIFT. Use a contact-only multiplier 1−loss×excess after rotation. UP bypasses contact, DOWN enables it.
 
 Choose Compact at 9 HP to save 1 HP. Run leads down the left seam. Hold PRESS with the thumb and roll BASE or SOFT along the right column. Try Play for two independent hands. Put the right hand on PRESS. Reach across to BASE above the fan of leads. Set SOFT separately before returning to the stroke. Keep as a way to withdraw the obstacle mid-note.
 
@@ -40,7 +40,7 @@ architecture/dimensions.mdx · project panel table
 
 [C37 signal trace](../../C37/P182-B.md) · [All 184 fitted instances](../../C37/P182-B.csv) · [BOM](../../C37/P182-B-bom.md)
 
-Parsed circuit digest `2617a388f3542c93d3a930c3dfb9fa0d43fde16177faef81a3c0ba6bffaeef9e`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `024fa53974e3205f495cb5d04ad1569d91f2d823a36e7660e1f35e0807806c65`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
