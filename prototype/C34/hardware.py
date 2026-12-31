@@ -138,9 +138,9 @@ class Study(Circuit):
             else:
                 sources.insert(0, dict(
                     id="g34-pad-owner", authority="project", revision="Owner bundle read " + READ, date=READ,
-                    url="https://github.com/Takazudo/tzdm-vcf/tree/main/.claude/skills/component-yageo-rt-precision-resistors",
+                    url="https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/.claude/skills/component-yageo-rt-precision-resistors/sources.json",
                     locator="RT0603BRD07300RL record", conditions="Same part and role as the released filter module",
-                    verdict="NEEDS BENCH"))
+                    verdict="UNSOURCED"))
                 fields["gaps"].append(dict(
                     field="manufacturer evidence", consequence="Rating taken from the owner bundle of another module",
                     resolve="Copy the YAGEO RT record into the hub before an order"))
