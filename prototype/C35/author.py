@@ -46,7 +46,7 @@ def record(i, case):
     for c in b.controls:
         c["instance"] = data["front"][c["id"]]
     states = dict(
-        timing="Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+        timing="Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
         startup="Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
         reset="Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
         simultaneous="Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. "+change,

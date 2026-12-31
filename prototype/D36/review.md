@@ -2,62 +2,64 @@
 
 2026-12-31 UTC, Codex author inspection in headless Chromium. Compared all three options per study with Compact and Play side by side. Bare and fully plugged views share 3 px/mm. Cuts and print sheets share 2 px/mm. Checked both ends of each luminous window, dial sweeps, shoulders, vertical cables, legend masks, slot alignment and the 50 mm bar with end ticks. Up is high, pin 3. Verify actual polarity by continuity. Lower leads can hide title ink. Read the version before patching. No control legend warning under the 4 mm cable model. Real strain relief, off-axis vision, switch continuity, paper calibration, hardware and listening NOT RUN. Independent review remains open.
 
+Revised arrangements following independent review. [First candidate observations](review-first.md) are historical. See [physical diversity check](../D35/handling.md).
+
 ## P176-Core
 
-PUFF sits left of the lower IN jack on Compact. The Play rail puts IN on the same line and separates it from LEAK.
+LEAK is close to OUT but the grip ends well above it. The low IN lead misses BORE.
 
 ## P176-A
 
-STEP stays readable to the right of its hanging cable. On Play the END and OUT rings share a colour so read from the left.
+STEP reads inside the right column. Play places LEAK above the left grip and END at the far right.
 
 ## P176-B
 
-GAP clears the low-right dial sweep on Compact. VENT sits directly under BORE on the left stack but well below it on Play.
+GAP low alongside BORE clears OUT. Raising GAP in Play opens the route to VENT.
 
 ## P177-Core
 
-PITCH fits between IN and OUT on the stagger. The long OPEN stroke has more room at the right of Play.
+PITCH can hang below the lower OPEN stop. Play places LOSS near that stroke at the top.
 
 ## P177-A
 
-HOLE and VENT are separated by OUT in the left stack. On Play the two red jacks are clear below LOSS.
+HOLE beside OPEN remains readable. VENT at the end of the rail is clear of the other plug skirts.
 
 ## P177-B
 
-END reads OPEN above CLOSED. The lever is between LOSS and TRIM on Compact and away from the PITCH cable on Play.
+PITCH beside OPEN is a close read. END prints OPEN over CLOSED with more room above TRIM on Play.
 
 ## P178-Core
 
-LINK and DIFF sit side by side in the narrow version. Play shifts DEC to the left under BASE.
+DIFF beside LINK gives a short reach. The lower TAP label stays below DEC.
 
 ## P178-A
 
-LINKV extends toward the slot but stays readable. FAR is the lowest red jack on Compact and the far right on Play.
+LINKV is offset away from its cable. DIFF and DEC sit on opposite arms of the Play triangle.
 
 ## P178-B
 
-BACK sits alongside LINK. The FAR dial moves near BASE on Play, clear of the red output.
+The high FAR grip leaves BACK visible below TAP. With the Play rail the larger gap opens below LINK.
 
 ## P179-Core
 
-GATE sits in the low stagger. REED is more accessible next to AIR at the inside of Play.
+REED and DRAG sit close together above OUT. The upper Play grip lets the hand leave the leads entirely.
 
 ## P179-A
 
-Rechecked contours and legibility after isolating the auxiliary path. FLOW is below OUT in the left stack. The AIRCV label does not disappear when both outputs are patched.
+AIRCV reads inside the right column. FLOW stays clear of the low DRAG dial on Play.
 
 ## P179-B
 
-PUSH sits over PULL. VENT lies near the lowest plug height on Compact but stays offset horizontally. Play moves it up.
+PUSH appears over PULL on both. VENT releases the hand above the switch in Play.
 
 ## P180-Core
 
-The FLARE name sits below the lever and above the stagger. Play places WALL well above the output cable.
+WALL close to LEN leaves the slot approach clear. HIT sits at the low step.
 
 ## P180-A
 
-FLRCV needs its lateral offset beside the lead. The red THR output on Play lies under the fader hand.
+THR is almost level with the bottom FLARE caption. Play moves the fader far above the red pair.
 
 ## P180-B
 
-The long MOUTH label remains visible by the lowest jack on Compact. Play separates its grip from SEAL.
+SEAL beside the slot is accessible from the right. Play separates WALL from the lower MOUTH dial.

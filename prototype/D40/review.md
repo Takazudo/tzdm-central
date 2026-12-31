@@ -2,62 +2,64 @@
 
 2026-12-31 UTC, Codex author inspection in headless Chromium. Compared all three options per study with Compact and Play side by side. Bare and fully plugged views share 3 px/mm. Cuts and print sheets share 2 px/mm. Checked both ends of each luminous window, dial sweeps, shoulders, vertical cables, legend masks, slot alignment and the 50 mm bar with end ticks. Up is high, pin 3. Verify actual polarity by continuity. Lower leads can hide title ink. Read the version before patching. No control legend warning under the 4 mm cable model. Real strain relief, off-axis vision, switch continuity, paper calibration, hardware and listening NOT RUN. Independent review remains open.
 
+Revised arrangements following independent review. [First candidate observations](review-first.md) are historical. See [physical diversity check](../D35/handling.md).
+
 ## P196-Core
 
-DROP print sits to the left of IN. BOUNCE arc leaves space for the SLOPE grip.
+BOUNCE sits above DROP and across from the low SLOPE slot. Play brings the knob up over IN.
 
 ## P196-A
 
-Rechecked contours and legibility after isolating the auxiliary path. First Compact attempt failed when TILT touched the slot. After moving ink 0.9 mm left, TILT fits between the cable and window. HIT is red and last.
+The adjusted TILT legend stays beside SLOPE at full patch. Play separates HIT from TILT with OUT.
 
 ## P196-B
 
-CATCH label fits near the bottom of SLOPE. FELT moves up on Play, clear of OUT.
+CATCH reads left of the FELT hand. Play moves FELT inward and drops the CATCH cord below it.
 
 ## P197-Core
 
-RUB sits at the lowest step. GRIP pointer has room next to SPEED.
+GRIP and SPEED sit low above RUB. Play lifts both controls and clears the bottom band.
 
 ## P197-A
 
-RATE to the left of the SPEED slot remains readable. SLIP is the lower red jack.
+The SPEED foot sits close to SLIP. Play leaves only the rail plugs near SLIP.
 
 ## P197-B
 
-BRAKE print sits above its plug and left of SPEED. WET moves up out of the lead area on Play.
+BRAKE marks the input above OUT. WET crosses to the centre beside a high SPEED window on Play.
 
 ## P198-Core
 
-SHAKE fits at centre even with both neighbours occupied. DRAG clears DENSE.
+DENSE sits over OUT. Play moves it high on the left and puts DRAG low above SHAKE.
 
 ## P198-A
 
-DENS and DENSE are close in spelling. Read the CV label next to its jack, especially on Compact. LAST clears TAIL.
+DENS reads beside the moving slot. Play gives the control and input separate reading lines.
 
 ## P198-B
 
-RESET and SHAKE remain distinct on the low rail. SEED is well above the two on Play.
+RESET sits beside the upper tip of DENSE. Play opens a diagonal from SEED to the lifted stroke.
 
 ## P199-Core
 
-HIT and IN captions sit at different heights in Compact. PAPER pointer clears GAP.
+PAPER meets the lower reach of GAP. Play lets the hands move lower together above HIT and IN.
 
 ## P199-A
 
-GAPCV is legible alongside the slot. FLAP remains last and red, away from TAIL on Play.
+GAPCV reads at the right column and below the hand on Play. FLAP is last on both paths.
 
 ## P199-B
 
-CLAMP sits beneath IN and left of GAP. FLEX has its own upper dial on Play.
+CLAMP sits clear below the high stroke. Play puts FLEX at the top of a triangle beside TAIL and PAPER.
 
 ## P200-Core
 
-FREE caption is offset away from the cable below HIT. TIME leaves the lower CATCH end clear.
+After moving FREE 0.9 mm toward its jack the narrow gap to CATCH is visible. Play puts FREE on the low rail.
 
 ## P200-A
 
-Six plugs fit on the Play rail. Watch LATCH versus CATCH on Compact, using their different heights. HELD follows OUT.
+LATCH reads below FREE. The raised Play OUT is distinct from HELD but close to the TIME line.
 
 ## P200-B
 
-CLEAR and FREE are separate in the column. BLEED moves above and left of TIME in Play.
+CLEAR is near the upper end of CATCH. Play places BLEED above CLEAR with OUT raised to its right.

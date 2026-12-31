@@ -4,7 +4,7 @@
 
 Can one gong pulse without detuning its centre? Set BASE 440 Hz, SPLIT 4 Hz, LOSS 1 s. Pulse HIT with IN quiet and listen at OUT. Set SOFT 20 ms and raise KILL with the next HIT. Latch the ramp length, scale both states linearly to zero. Inhibit input until KILL falls.
 
-Choose Compact at 9 HP to save 2 HP. Run leads down the left seam. Hold SPLIT with the thumb and roll BASE or SOFT along the right column. Try Play for two independent hands. Put the right hand on SPLIT. Reach across to BASE above the fan of leads. Set SOFT separately before returning to the stroke. Keep as a hand choke when a hard cut clicks.
+Choose Compact at 9 HP to save 2 HP. Count beats against the remaining tail or close it by hand. Start at BASE, then pinch between SPLIT and SOFT in the left finger column. Find SOFT 22 mm below the centre of SPLIT. Try Play for two independent hands. Set BASE at the top. Move SPLIT with the left hand, keeping the other hand on SOFT, 2 mm above the centre of SPLIT. The low rail takes the leads outside both arcs. Keep as a hand choke when a hard cut clicks.
 
 ## Try to reject the choice
 
@@ -14,11 +14,11 @@ With all leads hanging, sweep SPLIT to both ends while operating SOFT. Reject a 
 
 ## Compact · 9 HP · 45.32 × 128.5 mm
 
-Run leads down the left seam. Hold SPLIT with the thumb and roll BASE or SOFT along the right column.
+Count beats against the remaining tail or close it by hand. Start at BASE, then pinch between SPLIT and SOFT in the left finger column. Find SOFT 22 mm below the centre of SPLIT.
 
-Try SPLIT with BASE, SPLIT with SOFT. Release the grip to read the marks. Closest simultaneous clearance in mm is kLOSS / sSPLIT · 0.25 / 0.1.
+Try SPLIT with BASE, SPLIT with SOFT. Release the grip to read the marks. Closest simultaneous clearance in mm is kSOFT / sSPLIT · 1.721128 / 0.1.
 
-Patch top to bottom at left. HIT → IN → VOCT → KILL → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+Patch top to bottom at right. HIT → IN → VOCT → KILL → OUT. Drop leads vertically. Vertical leads cover 19.4% of the bottom title ink and no control legend. Read the version before patching.
 
 Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
@@ -26,7 +26,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ## Play · 11 HP · 55.48 × 128.5 mm
 
-Put the right hand on SPLIT. Reach across to BASE above the fan of leads. Set SOFT separately before returning to the stroke.
+Set BASE at the top. Move SPLIT with the left hand, keeping the other hand on SOFT, 2 mm above the centre of SPLIT. The low rail takes the leads outside both arcs.
 
 Try SPLIT with BASE, SPLIT with SOFT. Release the grip to read the marks. Closest simultaneous clearance in mm is iHIT / iIN · 1.27 / 0.1.
 
@@ -40,19 +40,19 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C35 signal trace](../../C35/P171-B.md) · [All 191 fitted instances](../../C35/P171-B.csv) · [BOM](../../C35/P171-B-bom.md)
 
-Parsed circuit digest `f197ad1a2b01fb4885744c1fb420715c000701ca78eb57749da8b59b95b98085`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `674b4482c7c46152a933979af8b2c05dce66af021646412cf0c0c0523841a287`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iHIT | tipHIT | HIT | Excite the body on a rising edge | 5.45, 19.0 | 5.2, 108 |
-| iIN | tipIN | IN | Inject external audio before resonance | 5.45, 41.5 | 16.47, 108 |
-| iVOCT | tipVOCT | VOCT | Transpose root before tuning compensation | 5.45, 64.0 | 27.74, 108 |
-| kBASE | partkBASE | BASE | Tune unloaded fundamental 110…550 Hz | 36.02, 19.0 | 9.5, 20 |
-| sSPLIT | partsSPLIT | SPLIT | Separate partners by 0…12 Hz | 21.27, 57 | 49.48, 53 |
-| kLOSS | partkLOSS | LOSS | Shorten amplitude T60 from 3 to 0.1 s | 36.02, 61.0 | 32.48, 74 |
-| oOUT | partoOUT | OUT | Main body mix | 5.45, 109.0 | 50.28, 108 |
-| iKILL | tipKILL | KILL | Retire both partners | 5.45, 86.5 | 39.01, 108 |
-| kSOFT | partkSOFT | SOFT | Set kill ramp 1…40 ms | 36.02, 103.0 | 9.5, 50 |
+| iHIT | tipHIT | HIT | Excite the body on a rising edge | 39.87, 19 | 5.2, 108 |
+| iIN | tipIN | IN | Inject external audio before resonance | 39.87, 37 | 16.47, 108 |
+| iVOCT | tipVOCT | VOCT | Transpose root before tuning compensation | 39.87, 55 | 27.74, 108 |
+| kBASE | partkBASE | BASE | Tune unloaded fundamental 110…550 Hz | 9.3, 19 | 45.98, 20 |
+| sSPLIT | partsSPLIT | SPLIT | Separate partners by 0…12 Hz | 24.05, 81 | 6.0, 38 |
+| kLOSS | partkLOSS | LOSS | Shorten amplitude T60 from 3 to 0.1 s | 9.3, 41 | 45.98, 53 |
+| oOUT | partoOUT | OUT | Main body mix | 39.87, 109.0 | 50.28, 100 |
+| iKILL | tipKILL | KILL | Retire both partners | 39.87, 73 | 39.01, 108 |
+| kSOFT | partkSOFT | SOFT | Set kill ramp 1…40 ms | 9.3, 103 | 23.0, 36 |
 
 ## Limiting distances
 
@@ -62,19 +62,19 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | --- | --- | --- |
 | adjacent | kBASE / neighbour · 0.3 / 0.05 | iHIT / neighbour · 0.2 / 0.05 |
 | body | iHIT / support · 0.6 / 0.05 | iHIT / support · 0.35 / 0.05 |
-| column | iHIT / iIN · 22.5 / 13.68 | — |
-| drape | iHIT / sSPLIT · 8.32 / 0.1 | iVOCT / kLOSS · 23.328816 / 0.1 |
+| column | iHIT / iIN · 18.0 / 13.68 | — |
+| drape | iHIT / sSPLIT · 8.32 / 0.1 | kLOSS / oOUT · 36.196292 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sSPLIT SPLIT / iKILL KILL · 2.7904 / 0.05 | iVOCT VOCT / iKILL KILL · 4.8632 / 0.05 |
+| label | sSPLIT SPLIT / oOUT OUT · 3.7008 / 0.05 | iVOCT VOCT / iKILL KILL · 4.8632 / 0.05 |
 | legend | iHIT HIT / iHIT · 0.71 / 0.05 | iVOCT VOCT / iVOCT · 0.6044 / 0.05 |
-| motion | kLOSS / sSPLIT · 5.4 / 0.1 | kLOSS / sSPLIT · 8.5961 / 0.1 |
-| plug | iVOCT / sSPLIT · 7.47 / 0.1 | iHIT / iIN · 1.27 / 0.1 |
+| motion | kSOFT / sSPLIT · 6.871128 / 0.1 | kSOFT / sSPLIT · 7.65 / 0.1 |
+| plug | iKILL / sSPLIT · 7.47 / 0.1 | iHIT / iIN · 1.27 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
-| reach | kLOSS / sSPLIT · 0.25 / 0.1 | iHIT / iIN · 1.27 / 0.1 |
-| screw | kBASE / M3-1 · 4.0 / 0.05 | iHIT / M3-2 · 9.5 / 0.05 |
-| span | sSPLIT / kSOFT · 41.999008 / 0 | sSPLIT / kBASE · 42.338505 / 0 |
+| reach | kSOFT / sSPLIT · 1.721128 / 0.1 | iHIT / iIN · 1.27 / 0.1 |
+| screw | iHIT / M3-1 · 8.0 / 0.05 | kBASE / M3-1 · 5.0 / 0.05 |
+| span | sSPLIT / kBASE · 26.354434 / 0 | sSPLIT / kBASE · 53.000357 / 0 |
 | strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.475 / 0 |
-| support | jack shoulders · 90.0 / 12 | jack shoulders · 45.08 / 12 |
+| support | jack shoulders · 90.0 / 12 | jack shoulders · 45.784347 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |
 
 ## Smaller widths
@@ -83,11 +83,11 @@ The optimistic rear-area bound is 3 HP. Both arrangements were compressed separa
 
 | HP | Width and source | Compact | Play |
 | --- | --- | --- | --- |
-| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kLOSS / sSPLIT · -9.6506 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
-| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kLOSS / sSPLIT · -7.9907 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
-| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kLOSS / sSPLIT · -6.3634 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
-| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | reach · kLOSS / sSPLIT · -4.7361 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
-| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | reach · kLOSS / sSPLIT · -3.0567 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
-| 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | reach · kLOSS / sSPLIT · -1.3839 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
+| 3 | 14.9 mm · architecture/dimensions.mdx · project panel table | reach · kSOFT / sSPLIT · -6.188611 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
+| 4 | 20.0 mm · architecture/dimensions.mdx · project panel table | reach · kSOFT / sSPLIT · -5.122714 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
+| 5 | 25.0 mm · architecture/dimensions.mdx · project panel table | reach · kSOFT / sSPLIT · -3.92802 / 0.1 | column · iHIT / iIN · 0.0 / 13.68 |
+| 6 | 30.0 mm · architecture/dimensions.mdx · project panel table | adjacent · kBASE / neighbour · -2.8438 / 0.05 | column · iHIT / iIN · 0.0 / 13.68 |
+| 7 | 35.16 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | adjacent · kBASE / neighbour · -1.7849 / 0.05 | column · iHIT / iIN · 0.0 / 13.68 |
+| 8 | 40.3 mm · architecture/dimensions.mdx · project panel table | adjacent · kBASE / neighbour · -0.7301 / 0.05 | column · iHIT / iIN · 0.0 / 13.68 |
 | 9 | 45.32 mm · Proposed 5.08 × HP less 0.40 mm total relief · verify on strip | See chosen front above | column · iHIT / iIN · 0.0 / 13.68 |
 | 10 | 50.5 mm · architecture/dimensions.mdx · project panel table | See chosen front above | adjacent · kBASE / neighbour · -0.3527 / 0.05 |

@@ -50,7 +50,12 @@ def check():
     guard=lambda f:max(0,min(1,(14000-f)/2000))
     assert [guard(x) for x in (12000,13000,14000)]==[1,.5,0]
     assert [880*x for x in (7,11,13,17) if guard(880*x)]==[6160,9680,11440]
-    assert 880*17/2==7480
+    from .studies import CASES
+    assert "Set PRIME to one" in CASES[192][7][0]
+    def folded(prime):
+        top=880*(8+(17-8)*prime)
+        return top/2 if top>13000 else top
+    assert folded(0)==7040 and folded(1)==7480 and guard(folded(1))==1
     age=.5*exp(-.01)+.5
     assert abs(age-.995)<.001 and abs(age*exp(-1)-.366)<.001
     assert sum([1,0,0,0,0,0])/6==1/6 and .5*1.5==.75

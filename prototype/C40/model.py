@@ -50,10 +50,77 @@ def energy(state):
     return abs(a)**2+abs(b)**2+(h or 0)**2
 
 
-def paper(x,latched,clamp=False,gap=.5,k=.6):
-    entered=x>gap
-    tap=k*(x-gap) if entered and not latched and not clamp else 0
-    return entered,tap
+def paper(x,state,clamp=False,gap=.5,k=.4):
+    """One half frame. State holds the peak since separation and a clamp veto."""
+    peak,blocked=state
+    if not (-1<=x<=1 and 0<=gap<=1 and .1<=k<=.6 and 0<=peak<=1):
+        raise ValueError("unsafe sheet contact")
+    d=max(0,x-gap)
+    if not d:
+        return (0,False),0
+    blocked=blocked or clamp
+    return (max(d,peak),blocked),0 if blocked else k*max(0,d-peak)
+
+
+def check_paper():
+    from math import sin
+    # Externally imposed displacement separates constitutive response from
+    # the feedback of a moving sheet on the crest actually achieved.
+    for rate in (93750,96000,192000):
+        for amp,gap,k,target in ((.4,.5,.4,0),(.8,.5,.4,.12),(.4,.2,.4,.08),(.8,.5,.6,.18)):
+            state=(0,False)
+            angles=[0.,0.]
+            cycles=[0,0]
+            for j in range(2*rate//220):
+                phase=j*220/rate
+                n=int(phase)
+                x=amp*sin(2*pi*phase)
+                state,angle=paper(x,state,gap=gap,k=k)
+                angles[n]+=angle
+                cycles[n]+=angle>0
+                if phase%1>.26:
+                    assert not angle
+            for total,steps in zip(angles,cycles):
+                assert abs(total-target)<.0001 and (steps>1 if target else steps==0)
+        # Release both while compression is still increasing and after the crest.
+        for release in (.17,.30):
+            state=(0,False)
+            total=0
+            for j in range(2*rate//220):
+                phase=j*220/rate
+                x=.8*sin(2*pi*phase)
+                state,angle=paper(x,state,phase<release,k=.6)
+                if phase<1:
+                    assert angle==0
+                total+=angle
+            assert abs(total-.18)<.0001
+    state=(0,False)
+    for x,expected in ((.8,.12),(.8,0),(.7,0),(.75,0),(.9,.04),(.5,0),(.8,.12)):
+        state,angle=paper(x,state)
+        assert isclose(angle,expected)
+    # Free coupled motion, including a second strike, clamp and separation.
+    a=b=0j
+    state=(0,False)
+    for j in range(12000):
+        if j in (80,4800):
+            a-=.9j
+            scale=max(1,(abs(a)**2+abs(b)**2)**.5)
+            a,b=a/scale,b/scale
+        old=abs(a)**2+abs(b)**2
+        clamp=970<=j<1010
+        state,angle=paper(a.real,state,clamp)
+        a,b=transfer(a,0j if clamp else b,angle)
+        a*=rect(radius(96000,1),2*pi*220/96000)
+        b*=rect(radius(96000,.25),2*pi*660/96000)
+        assert abs(a)**2+abs(b)**2<=old+1e-14
+        if clamp or j<80:
+            assert b==0
+    for x,gap,k in ((float("nan"),.5,.4),(.8,-.5,.4),(.8,.5,1.1)):
+        try:
+            paper(x,(0,False),gap=gap,k=k)
+        except ValueError:
+            continue
+        raise AssertionError("unsafe contact escaped")
 
 
 def check():
@@ -64,16 +131,7 @@ def check():
         assert int(rate*duration/threshold)==count
     assert len(shake(4,1))==16 and len(shake(8,1))==32
     assert shake(8,42)==shake(8,42)!=shake(8,43)
-    for x,g,k,expected in ((.4,.5,.4,0),(.8,.5,.4,.12),(.4,.2,.4,.08),(.8,.5,.6,.18)):
-        angle=k*max(0,x-g)
-        assert isclose(angle,expected)
-        a,b=transfer(x,0,angle)
-        assert isclose(a*a+b*b,x*x)
-    latched=False
-    for x,clamp,expected in ((.4,False,0),(.8,True,0),(.8,False,0),(.1,False,0),
-                              (.8,False,.18),(.85,False,0)):
-        latched,tap=paper(x,latched,clamp)
-        assert isclose(tap,expected)
+    check_paper()
     # LATCH at displacement .4 must discard velocity. HOLD also rejects new hits.
     stored=latch((.4+.6j,0j,None,True),force=True)
     assert stored==(0j,0j,.4,False) and latch(stored,hit=1)==stored

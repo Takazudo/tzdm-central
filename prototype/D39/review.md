@@ -2,62 +2,64 @@
 
 2026-12-31 UTC, Codex author inspection in headless Chromium. Compared all three options per study with Compact and Play side by side. Bare and fully plugged views share 3 px/mm. Cuts and print sheets share 2 px/mm. Checked both ends of each luminous window, dial sweeps, shoulders, vertical cables, legend masks, slot alignment and the 50 mm bar with end ticks. Up is high, pin 3. Verify actual polarity by continuity. Lower leads can hide title ink. Read the version before patching. No control legend warning under the 4 mm cable model. Real strain relief, off-axis vision, switch continuity, paper calibration, hardware and listening NOT RUN. Independent review remains open.
 
+Revised arrangements following independent review. [First candidate observations](review-first.md) are historical. See [physical diversity check](../D35/handling.md).
+
 ## P191-Core
 
-STEP print fits the lower centre between IN and OUT. RING has room for a sweep beside WIDTH.
+WIDTH and RATE face each other above RING. Play drops RATE towards the STEP lead.
 
 ## P191-A
 
-RST caption clear by the slot. WRAP is last at the bottom or right, separate from STEP.
+WRAP and WIDTH share a close baseline on Compact. Play moves the fader high above WRAP.
 
 ## P191-B
 
-SKIP remains readable next to WIDTH. DIR moves high on Play with FWD over REV.
+FWD over REV is next to the top half of WIDTH. SKIP moves between STEP and OUT on the rail.
 
 ## P192-Core
 
-Wide open area below LOSS on Compact. The Play position brings LOSS closer to the PRIME thumb.
+The PRIME stroke sits below the top of ROOT. LOSS moves inward with the switch to the Play rail.
 
 ## P192-A
 
-MORPH clears the central slot. HIGH is the second red jack below OUT.
+MORPH lands above OUT. HIGH stays visually paired with the red OUT ring on the rail.
 
 ## P192-B
 
-PASS above FOLD is clear. The switch separates LOSS and BASS on Compact and moves below ROOT on Play.
+PASS above FOLD is low in Compact. Play lifts the switch over BASS and leaves PRIME on the left.
 
 ## P193-Core
 
-HIT stays visible on the lower step. HEAL sits beside WEAR with unobstructed turn.
+WEAR reaches down towards IN. Play places HEAL alongside the top stroke away from HIT.
 
 ## P193-A
 
-RUST reads across from the stroke. AGE lies below OUT and well away from HEAL.
+AGE sits by the WEAR foot on the right column. Play moves HEAL up across from BASE.
 
 ## P193-B
 
-CLEAN print clears the low end of WEAR. SKEW shifts from low right to mid left.
+CLEAN sits beside an open patch of panel below WEAR. Play puts SKEW at the top of the triangle.
 
 ## P194-Core
 
-CLK sits under the gap between GIVE and STEP. No overlap with either full arc.
+GIVE and STEP form the high pinch above the CLK cable. Play moves GIVE down to the left.
 
 ## P194-A
 
-RST can be patched alongside GIVE. LAST cap clears the STEP grip at the lower end.
+RST and GIVE sit on a tight line. LAST moves to the right of OUT below the Play stroke.
 
 ## P194-B
 
-DIR between STEP and LAG reads FWD above REV. Play separates LAG from the top switch.
+The five-control column keeps LAG above DIR. Play puts FWD over REV across from the GIVE slot.
 
 ## P195-Core
 
-HOLD sits between IN and OUT. BLUR grip is above the red plug.
+PICK is high on the left. The Play rail gives HOLD more air below BLUR.
 
 ## P195-A
 
-PICKV and PICK captions stay separate when plugged. FREE is the last output at the rail end.
+FREE and PICK share a crowded line low on Compact. Play separates the slot from the pair of red returns.
 
 ## P195-B
 
-DROP sits below HOLD in Compact. Play separates FADE from the lower OUT plug and raises it above DEC.
+DROP reads beside the bottom of PICK. Play puts FADE near the high end, separate from BLUR.

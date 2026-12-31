@@ -4,6 +4,7 @@ import json
 from prototype.C35.checks import reject
 from prototype.shared.designs import check_design
 from .fronts import adapter
+from .diversity import normalized, compare, distance
 
 
 def run(path):
@@ -11,6 +12,12 @@ def run(path):
     rows=json.loads((root/"records.json").read_text())
     circuits=json.loads((root.parent/("C"+root.name[1:])/"records.json").read_text())
     assert len(rows)==len(circuits)==15
+    physical=[(r['key']+l['id'],normalized(l['parts'])) for r in rows for l in r['layouts']]
+    assert compare(physical)[0]>=4
+    test=rows[0]['layouts'][0]['parts']
+    renamed=[dict(p,control=f"renamed{j}",x=3*p['x']+6,y=2*p['y']+1)
+             for j,p in enumerate(reversed(test))]
+    assert distance(normalized(test),normalized(renamed))<1e-10
     for r,c in zip(rows,circuits,strict=True):
         check_design(r,c)
         reject(check_design,dict(r,circuit_sha256="0"*64),c)

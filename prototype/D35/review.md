@@ -2,62 +2,64 @@
 
 2026-12-31 UTC, Codex author inspection in headless Chromium. Compared all three options per study with Compact and Play side by side. Bare and fully plugged views share 3 px/mm. Cuts and print sheets share 2 px/mm. Checked both ends of each luminous window, dial sweeps, shoulders, vertical cables, legend masks, slot alignment and the 50 mm bar with end ticks. Up is high, pin 3. Verify actual polarity by continuity. Lower leads can hide title ink. Read the version before patching. No control legend warning under the 4 mm cable model. Real strain relief, off-axis vision, switch continuity, paper calibration, hardware and listening NOT RUN. Independent review remains open.
 
+Revised arrangements following independent review. [First candidate observations](review-first.md) are historical. See [physical diversity check](../D35/handling.md).
+
 ## P171-Core
 
-VOCT sits beside the SPLIT caption in the left stack. Play separates the pitch plug from that stroke but runs OUT over part of the title.
+VOCT clears the lower SPLIT end. LOSS comes in level with the Play stroke, well above the rail.
 
 ## P171-A
 
-BEAT and EVEN share a busy six-jack column. The red OUT and EVEN rings are easier to distinguish across the wide rail.
+BEAT sits among four inputs at right. The raised red OUT on Play distinguishes it from EVEN.
 
 ## P171-B
 
-KILL sits beside the low stroke. SOFT moves up and left on Play, leaving the termination lead below the grip.
+SOFT below LOSS leaves room for KILL. The Play grip lifts SOFT to the right of the high slot.
 
 ## P172-Core
 
-TRIG sits lower between IN and OUT on the narrow front. The stagger leaves room for the plugs while LOAD clears TIME.
+TIME sits beside the high LOAD slot. TRIG hangs clear of the long approach from below.
 
 ## P172-A
 
-POS lies just above OUT. SIZE sits near its shoulder on Compact and moves above the lower fan on Play.
+The high SIZE knob leaves a clear return to POS at right. Play draws SIZE away from TIME.
 
 ## P172-B
 
-WASH clears the right edge of its cable. The two adjacent red outputs on Play need a deliberate left-to-right read.
+WASH sits beside the caption under the high LOAD stroke. The output pair is easier to distinguish under the wider Play grip.
 
 ## P173-Core
 
-TIP and OUT almost align vertically on the narrow panel. Play separates their axes and lets the left hand adjust TIP.
+TIP immediately below TUNE leaves DEC low. Play takes the colour hand to the inside of BEND.
 
 ## P173-A
 
-FORCE lies between PITCH and OUT on the rail. ROOT is easy to identify by position even with both output nuts fitted.
+The right column crowds ROOT and the low BEND caption visually. Play lifts the grip free of both red nuts.
 
 ## P173-B
 
-SAG occupies the lowest knob position on Compact. Moving it near TUNE on Play trades cable clearance for a closer setup grip.
+STOP skirts the slot. SAG stays in the middle as TIP moves above DEC on the opposite side of Play.
 
 ## P174-Core
 
-FILL and TILT form a close central pair on Compact. The rail below leaves the red stroke unobstructed.
+TILT meets FILL near their centres. The recessed HIT position keeps its label clear.
 
 ## P174-A
 
-FILLV text extends toward the slot but stays outside it. WAVE sits above TILT on Play and needs a deliberate fingertip approach.
+WAVE below BASE gives a direct return to FILL. Play moves WAVE below TAIL, away from FILLV.
 
 ## P174-B
 
-GRAB precedes both red sockets. The left stack keeps their leads away from TILT while Play improves access to the rim output.
+GRAB near the high FILL caption needs care. The rightmost red RIM stays visible in the Play row.
 
 ## P175-Core
 
-CUT ends well above IN. The small rail staggers TRIG down without crossing the RING label.
+RING below NOTE leaves the lower approach to CUT empty. Play uses that space for the left thumb.
 
 ## P175-A
 
-CUTCV reads to the right of its cable. The wide rail puts the two output plugs close to the title but away from the dial.
+ODD is low beside CUT. On Play the high slot leaves both output labels in full view.
 
 ## P175-B
 
-ANGLE sits low beside OUT in Compact. Play moves ANGLE to the left above the MUTE cable, with the stroke clear at right.
+MUTE sits below TRIG. ANGLE directly below NOTE moves to the centre of the Play triangle.

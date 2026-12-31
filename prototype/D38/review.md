@@ -2,62 +2,64 @@
 
 2026-12-31 UTC, Codex author inspection in headless Chromium. Compared all three options per study with Compact and Play side by side. Bare and fully plugged views share 3 px/mm. Cuts and print sheets share 2 px/mm. Checked both ends of each luminous window, dial sweeps, shoulders, vertical cables, legend masks, slot alignment and the 50 mm bar with end ticks. Up is high, pin 3. Verify actual polarity by continuity. Lower leads can hide title ink. Read the version before patching. No control legend warning under the 4 mm cable model. Real strain relief, off-axis vision, switch continuity, paper calibration, hardware and listening NOT RUN. Independent review remains open.
 
+Revised arrangements following independent review. [First candidate observations](review-first.md) are historical. See [physical diversity check](../D35/handling.md).
+
 ## P186-Core
 
-L and R read down the column and left to right on the rail. WALK clears ROUND at mid stroke.
+WALK ends above L in the column view. Play sets both returns on the right of the rail.
 
 ## P186-A
 
-LAP follows the stereo pair as a third red plug. RATE is separate from the WALK slot even with all leads hanging.
+LAP follows R at the foot of the column. The low WALK end points between output leads on Play.
 
 ## P186-B
 
-HOME caption visible to the left of WALK. FWD above REV at the lower right moves high on Play.
+HOME and WALK crowd the same line in Compact. FWD above REV reads separately in the Play triangle.
 
 ## P187-Core
 
-SPLIT is level with ANGLE at mid stroke. Play puts DAMP in the opposite hand.
+ANGLE and SPLIT lie across a high pinch. DAMP sits clear of the middle strike cable.
 
 ## P187-A
 
-ROT stays outside the ANGLE slot. Distinguish ORTH by the last position in both runs.
+ORTH sits by the foot of ANGLE. Play splits the two red rings from ROT by a visible gap.
 
 ## P187-B
 
-LOCK by ANGLE has clear print even plugged. TWIST is easier to read at the upper Play position.
+LOCK plugs on the left of TWIST. Play carries TWIST to the other side of the ANGLE stroke.
 
 ## P188-Core
 
-STRK fits on the lower step. SPAN clears NULL from centre to the lower stop.
+NULL moves from right to left. The small STRK legend fits below the line joining IN and OUT.
 
 ## P188-A
 
-Long NULLV caption reads beyond the cable. SUM follows OUT on both panels.
+SUM is bottom left, then far right. The NULLV lead drops outside SPAN travel.
 
 ## P188-B
 
-DIFF over SUM fits between LIFE and SKEW on Compact. The Play switch separates the two grip zones.
+SIGN sits low under LIFE on Compact. DIFF above SUM is easier to sight away from the bottom edge on Play.
 
 ## P189-Core
 
-IN at the rail centre leaves room for the HIT caption. SHELL clears DEPTH.
+SHELL sits close to the OUT legend under the low stroke. Play exchanges that low pinch for a high DEPTH slot.
 
 ## P189-A
 
-Rechecked contours and legibility after isolating the auxiliary path. DEP reads separately from DEPTH. BACK is below OUT on Compact and rightmost on Play.
+DEP and DEPTH read closely adjacent on Compact. The five sockets below TAIL on Play resolve the distinction.
 
 ## P189-B
 
-PALM clears the low DEPTH end. VENT goes from opposite OUT to opposite SIZE in Play hand order.
+PALM is above OUT and clear of the VENT knob. The Play triangle lifts VENT over TAIL.
 
 ## P190-Core
 
-PULSE occupies the low stagger. WALL stays above the rail and clear of PATH.
+The low PATH slot aims at OUT. Play puts it high over IN, leaving PULSE between the cables.
 
 ## P190-A
 
-Rechecked contours and legibility after isolating the auxiliary path. POS sits alongside PATH on Compact. NODE caption remains clear of the final lead.
+POS and PATH align near the column. Play separates that input from NODE with the OUT ring.
 
 ## P190-B
 
-FLIP precedes OUT. TURN is accessible above SHAPE on Play without crossing the leads.
+FLIP clears the low TURN pinch. Play brings TURN across to the centre beside a short reach to PATH.

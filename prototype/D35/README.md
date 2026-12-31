@@ -2,7 +2,7 @@
 
 Physical hold. Hardware, paper, bench, hand and listening tests NOT RUN. [Image inspection](review.md).
 
-The left-column grip favours one hand. The low rail on Play gives each hand a side. Check the vertical cable path before choosing Compact. Both use 128.5 mm grounded 1.5 mm black aluminium, Jost Bold white single print and the same electrical population. Measure the 50 mm reference at 100% before trusting scale.
+[Grip choices](../D35/handling.md) favour one hand on Compact. The low rail on Play gives each hand a side. Check the vertical cable path before choosing Compact. Both use 128.5 mm grounded 1.5 mm black aluminium, Jost Bold white single print and the same electrical population. Measure the 50 mm reference at 100% before trusting scale.
 
 Use the [master envelopes](../panel-tools/README.md). Check Ø10 plugs, 4 mm leads, 9 mm knob pinch, 5.5 mm fader grip, M3 sweep, switch travel, full upward pin 3 stroke and all rear bodies. A 0.6 mm ink gap and a 0.15 mm feature pass do not prove readability. Smaller widths fail the documented compression trials only.
 

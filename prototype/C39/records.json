@@ -134,7 +134,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Only indices 1,2,3 lose an extra 12.04 dB.",
@@ -8924,7 +8924,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. RST returns to zero without damping and wins a tie. Only a natural crossing emits a click.",
@@ -18386,7 +18386,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Move backwards twice before dropping the felt. SKIP suppresses a simultaneous regular advance.",
@@ -27621,7 +27621,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. At 880 Hz the top reaches 14960 Hz and disappears.",
@@ -36171,7 +36171,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Clip blend and isolate the last four components with the same guard and divisor.",
@@ -45426,7 +45426,7 @@
   },
   "hold": true,
   "tests": "NOT RUN",
-  "patch": "Can the upper voices vanish gracefully while the floor holds? Set ROOT 880 Hz, PRIME zero and LOSS 1 s. Pulse TRIG or feed IN and listen at OUT. Select FOLD and set BASS zero before a new trigger.",
+  "patch": "Can the upper voices vanish gracefully while the floor holds? Set ROOT 880 Hz, PRIME zero and LOSS 1 s. Pulse TRIG or feed IN and listen at OUT. Set PRIME to one, select FOLD and set BASS zero before a new trigger.",
   "controls": [
    {
     "id": "iIN",
@@ -45570,7 +45570,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. For each mode approaching the ceiling, use half the normal phase increment after a fresh strike. Latch octave selection at strike above 13 kHz. Suppress the original if folded.",
@@ -46037,7 +46037,7 @@
   },
   "experiment": {
    "risk": "Check the predicted response under changing excitation. For each mode approaching the ceiling, use half the normal phase increment after a fresh strike. Latch octave selection at strike above 13 kHz. Suppress the original if folded. Reserve for retaining high events as lower notes.",
-   "procedure": "Can the upper voices vanish gracefully while the floor holds? Set ROOT 880 Hz, PRIME zero and LOSS 1 s. Pulse TRIG or feed IN and listen at OUT. Select FOLD and set BASS zero before a new trigger. Compare against Core at the same root and level.",
+   "procedure": "Can the upper voices vanish gracefully while the floor holds? Set ROOT 880 Hz, PRIME zero and LOSS 1 s. Pulse TRIG or feed IN and listen at OUT. Set PRIME to one, select FOLD and set BASS zero before a new trigger. Compare against Core at the same root and level.",
    "criterion": "At maximum require a 7480 Hz return and no 880 Hz fundamental. Reject a duplicate high voice or retuning of a sustained folded note."
   },
   "calculations": [
@@ -54530,7 +54530,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Age rises from .5 to .995 in one band and recovers to .366 at rest.",
@@ -63080,7 +63080,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Clip wear at one and map mean age to pilot amplitude independently of pickup.",
@@ -72476,7 +72476,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Linearly scale dose from unity to 1.5 across the bank. Clear age and discard the coincident dose without clearing resonant states.",
@@ -81504,7 +81504,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. The first isolated source splits power equally. Occupied destinations can interfere but total energy falls.",
@@ -90294,7 +90294,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Reset to zero and invalidate the last tap before handling any clock. RST vetoes the coincident transfer. Subsequent clock taps destination after rotation.",
@@ -99756,7 +99756,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Latch a backward pair and apply θ/N per frame for N rounded frames. Ignore clocks while busy. Advance after the final increment.",
@@ -108956,7 +108956,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. The original mask stays locked until release.",
@@ -117746,7 +117746,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Clamp shifted centre to five. Route the unlocked sum separately at the same gain.",
@@ -127382,7 +127382,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms.",
+   "timing": "Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms.",
    "startup": "Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low.",
    "reset": "Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike.",
    "simultaneous": "Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. DROP wins, disarms recapture until a new edge and ramps loss and drive from zero to full over FADE.",

@@ -9,7 +9,7 @@ from shapely.ops import unary_union
 
 from prototype.shared.contract import digest, require
 from prototype.shared.designs import check_design
-from .fronts import adapter, plan, widths
+from .fronts import adapter, plan, widths, hands
 import argparse
 evidence = import_module("prototype.panel-tools.evidence")
 render = import_module("prototype.panel-tools.render").render
@@ -68,12 +68,21 @@ def cable_review(panel):
 
 
 def grouping(c, play, parts):
-    slide, = [p["control"][1:] for p in parts if p["control"][0]=="s"]
-    hands = [p["control"][1:] for p in parts if p["control"][0] in "kt"]
+    focus,side,_,_,reason=hands(c["key"])
+    slider,=[p for p in parts if p["control"][0]=="s"]
+    thumb=slider["control"][1:]
+    target,=[p for p in parts if p["group"]=="Under hand"]
+    anchor,=[p["control"][1:] for p in parts if p["group"]=="Reference"]
+    offset=round(target["y"]-slider["y"],2)
+    relation=(f"{abs(offset):g} mm {'below' if offset>0 else 'above'} the centre of {thumb}"
+              if offset else f"level with the centre of {thumb}")
     if play:
-        return f"Put the right hand on {slide}. Reach across to {hands[0]} above the fan of leads. Set {hands[-1]} separately before returning to the stroke."
-    cable = "below the stroke" if parts[0]["group"]=="Patch rail" else "down the left seam"
-    return f"Run leads {cable}. Hold {slide} with the thumb and roll {hands[0]} or {hands[-1]} along the right column."
+        hand="left" if side else "right"
+        return (f"Set {anchor} at the top. Move {thumb} with the {hand} hand, keeping the other "
+                f"hand on {focus}, {relation}. The low rail takes the leads outside both arcs.")
+    bank="left" if side else "right"
+    return (f"{reason} Start at {anchor}, then pinch between {thumb} and {focus} in the "
+            f"{bank} finger column. Find {focus} {relation}.")
 
 
 def draw(c, folder, play):
@@ -84,7 +93,7 @@ def draw(c, folder, play):
     require(not report.warnings, f"{c['key']} {name} {report.warnings}")
     margins, svgs = render(c, hp, points, study)
     parts = [p for p in points if p["control"][0] in "io"]
-    direction = "left to right below the hands" if parts[0]["group"] == "Patch rail" else "top to bottom at left"
+    direction = "left to right below the hands" if parts[0]["group"] == "Patch rail" else ("top to bottom at right" if hands(c["key"])[1] else "top to bottom at left")
     ports = " → ".join(p["control"][1:] for p in parts)
     pairs = ", ".join(f"{a[1:]} with {b[1:]}" for a, b in study["pairs"])
     row = dict(id=name, hp=hp, width_mm=panel.w, height_mm=panel.h, width_source=widths.source(hp),
@@ -187,7 +196,7 @@ def main(path,reviewed):
     save(ROOT/"records.json",rows)
     index=["# "+STUDIES.TITLE+" · two 3U proposals per instrument","",
            "Physical hold. Hardware, paper, bench, hand and listening tests NOT RUN. [Image inspection](review.md).",
-           "", "The left-column grip favours one hand. The low rail on Play gives each hand a side. Check the vertical cable path before choosing Compact. Both use 128.5 mm grounded 1.5 mm black aluminium, Jost Bold white single print and the same electrical population. Measure the 50 mm reference at 100% before trusting scale.",
+           "", "[Grip choices](../D35/handling.md) favour one hand on Compact. The low rail on Play gives each hand a side. Check the vertical cable path before choosing Compact. Both use 128.5 mm grounded 1.5 mm black aluminium, Jost Bold white single print and the same electrical population. Measure the 50 mm reference at 100% before trusting scale.",
            "", "Use the [master envelopes](../panel-tools/README.md). Check Ø10 plugs, 4 mm leads, 9 mm knob pinch, 5.5 mm fader grip, M3 sweep, switch travel, full upward pin 3 stroke and all rear bodies. A 0.6 mm ink gap and a 0.15 mm feature pass do not prove readability. Smaller widths fail the documented compression trials only.",
            "", "| Comparison | Compact HP | Play HP |","| --- | --- | --- |"]
     for row in rows:

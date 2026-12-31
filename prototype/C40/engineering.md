@@ -8,7 +8,7 @@ One front plus engine on the ±12 V bus. No placement or fitted-inventory change
 
 Follow [C28](../C28/engineering.md) for the protected power entry, converter corners, reset, crystal, unused GPIO, bypass and REF5050 inversion. The alternatives in this family share that physical platform. An analog bank or insert is unnecessary. Every scan has its own reservoir and every event comparator its own tip. On the front the 10 kΩ fader runs from pin 1 ground to 3 +REF, wiper 2 high at top. B anode and E cathode use a follower servo to 2.2 kΩ with reverse bypass and L isolated. At 5.01 V and 2178 Ω allow 2.31 mA. Knobs are 100 kΩ without detent. First switch state is the upper isolated throw 2–3 with pull-up, second grounds 2–1. Require eight equal 1 ms samples. Check polarity and continuity. A turned switch changes no past events unless explicitly stated.
 
-Route the front and engine grounds together through the named mates. Keep clock, lamp and return currents away from ADC bias. Reject >1 mV reference shift with simultaneous lamp and output load. Park the front −REF contact isolated. Each mapped follower has local feedback. All open TN inputs ground to zero through the switched contact. Unpatched outputs keep the tip signal available and isolate TN. Gate input has 100 kΩ shunt and 100 kΩ sense with 1 MΩ positive feedback, 10 kΩ pull-up and TRIP=5/3 V. Threshold ≈1.1 TRIP − .1 collector gives nominal 1.83/1.51 V. Require ≥.17 V hysteresis. HIT peak where present samples the protected parallel branch at 8 kHz after two high samples, retaining the maximum through 0.75 ms from first high. Reject <1 ms high or low.
+Route the front and engine grounds together through the named mates. Keep clock, lamp and return currents away from ADC bias. Reject >1 mV reference shift with simultaneous lamp and output load. Park the front −REF contact isolated. Each mapped follower has local feedback. All open TN inputs ground to zero through the switched contact. Unpatched outputs keep the tip signal available and isolate TN. Gate input has 100 kΩ shunt and 100 kΩ sense with 1 MΩ positive feedback, 10 kΩ pull-up and TRIP=5/3 V. Threshold ≈1.1 TRIP − .1 collector gives nominal 1.83/1.51 V. Require ≥.17 V hysteresis. HIT peak where present samples the protected parallel branch at 8 kHz after two high samples, retaining the maximum through 0.75 ms from first high. Drive the jack with high and low intervals of at least 1 ms each. This is a source requirement. Two consecutive samples at 8 kHz accept a high and two lows rearm, so the detection delay from a clean threshold crossing is 125…250 µs before block scheduling. A 0.30 ms pulse can fire. A 0.20 ms pulse may fire depending on phase. Short pulses are outside the patch specification and have no guaranteed rejection. Ignore a held high on startup until two low samples.
 
 Scan signed CV with 20 kΩ feed, 20 kΩ and 100 kΩ bias from +REF, 10 kΩ shunt, 10 nF reservoir and BAT54S clamp. Ideal (Vin+6)/4.2 V. Wipers and positive amplitude use 10 kΩ over 10 kΩ. Require ±5 V input coverage before clamping pitch to ±1 V. Verify reference 4.99…5.01 V. Fit independent endpoints with sources ≤100 Ω, verify zero and sweep both ways. Two signed inputs add ≤.608 mA to TRIP .169 and inverse reference .099 within the 1.30 mA allocation. Recheck with actual loads. At 3.35 V one ideal code covers 3.44 mV input or 4.13 cents on pitch. Average 16 samples for static pitch and reject >10 cents absolute or >3 cents jitter. This is a difficult open target at 9 effective bits. Require ≤20 mV on other CV. Dedicated 8 kHz scans need at most 8×2×8000 = 128 k conversions/s including a discarded sample per channel. Budget 2 µs per conversion, stagger control reads and allow 0.48 ms analog settling, 2 ms pitch averaging and 2 ms coefficient smoothing. Verify charge kick and leakage at temperature.
 
@@ -110,27 +110,27 @@ Prefer for precisely repeating a collision texture. Require identical time lists
 
 Can a sheet chatter only on louder strokes? Set BASE 220 Hz, PAPER three, GAP .5 and TAIL 1 s. Drive IN or pulse HIT. Listen at OUT.
 
-Add excitation to the membrane at f. On entering positive contact x>gap transfer motion to the sheet at PAPER×f with orthogonal angle .4(x−gap). Latch until separation, at most once per crossing. Dampen sheet four times faster than membrane and average both displacements.
+Add excitation to the membrane at f. At each half frame measure compression d=max(0,x−gap) before exchange. Until separation d=0, remember the greatest compression m seen so far, initially zero. Rotate the two complex axes by .4 max(0,d−m) radians, then update m=max(m,d). This transfers motion to the sheet at PAPER×f as the membrane pushes deeper. Recession and an unchanged crest transfer nothing. For a calibrated displacement trace the sum of the rotation angles is .4 times peak compression. A free membrane can peak lower after coupling. Dampen sheet four times faster than membrane and average both displacements.
 
 P046 changes the initial spectrum. P182 changes a stopped frequency. This membrane keeps its frequency and hands motion to another object.
 
 ### P199-Core
 
-Compare .4 and .8 normalized crests. Only the higher crest excites the paper.
+Compare .4 and .8 normalized crests using calibrated 220 Hz displacement traces at the contact input. Only the higher crest excites the paper.
 
-Keep for velocity-dependent paper noise. Require a first rotation .12 rad at .8 and none at .4. Reject any gain in joint energy or repeated impulses while contact remains latched.
+Keep for velocity-dependent paper noise. Require .12 rad total by the .8 crest and none at .4, within .0001 rad at 96 kHz. Reject growth in joint energy or further transfer on recession.
 
 ### P199-A
 
 Patch GAPCV −3 V at the .4 crest and take FLAP. Clip shifted gap to .2. Read the sheet separately before mixing.
 
-Prefer for monitoring first contact under quiet drive. Require .08 rad transfer and isolated 660 Hz response. Reject feedthrough at a gap of one.
+Prefer for monitoring first contact under quiet drive. Require .08 rad cumulative transfer for a calibrated .4 crest at 220 Hz within .0001 rad at 96 kHz and an isolated 660 Hz free sheet response. Reject feedthrough at a gap of one.
 
 ### P199-B
 
-Set FLEX .6 and clamp over a .8 peak. Release without a fresh crossing. Clamp zeros paper and blocks rotation. Track contact even while pinned and require separation before another tap.
+Set FLEX .6 and clamp over a .8 peak. Release without a fresh crossing. Clamp zeros paper and blocks rotation. Mark any contact during clamp as suppressed through release until d=0, even on a rising stroke.
 
-Keep for silently discarding a selected accent. Reject a catch-up tap on release. Next fresh .8 crossing must rotate by .18 rad.
+Keep for silently discarding a selected accent. Reject a catch-up tap on release. The next fresh calibrated .8 crest at 220 Hz must accumulate .18 rad within .0001 rad at 96 kHz.
 
 ## P200
 

@@ -4,7 +4,7 @@
 
 Can a clapper be caught and released after the hand leaves? Set NOTE 220 Hz, CATCH .6 and TIME 2 s. Pulse HIT then FREE and monitor OUT. Pulse LATCH at .4 displacement below the normal threshold. Monitor HELD. Force capture after injection unless FREE is high. Map absolute stored displacement to pilot amplitude.
 
-Choose Compact at 9 HP to save 4 HP. Run leads down the left seam. Hold CATCH with the thumb and roll NOTE or TIME along the right column. Try Play for two independent hands. Put the right hand on CATCH. Reach across to NOTE above the fan of leads. Set TIME separately before returning to the stroke. Prefer to catch a quiet crossing on command.
+Choose Compact at 9 HP to save 4 HP. Hold the clapper while setting the loss before release. Start at NOTE, then pinch between CATCH and TIME in the right finger column. Find TIME 43 mm below the centre of CATCH. Try Play for two independent hands. Set NOTE at the top. Move CATCH with the right hand, keeping the other hand on TIME, 24 mm below the centre of CATCH. The low rail takes the leads outside both arcs. Prefer to catch a quiet crossing on command.
 
 ## Try to reject the choice
 
@@ -14,7 +14,7 @@ With all leads hanging, sweep CATCH to both ends while operating TIME. Reject a 
 
 ## Compact · 9 HP · 45.32 × 128.5 mm
 
-Run leads down the left seam. Hold CATCH with the thumb and roll NOTE or TIME along the right column.
+Hold the clapper while setting the loss before release. Start at NOTE, then pinch between CATCH and TIME in the right finger column. Find TIME 43 mm below the centre of CATCH.
 
 Try CATCH with NOTE, CATCH with TIME. Release the grip to read the marks. Closest simultaneous clearance in mm is iFREE / sCATCH · 5.32 / 0.1.
 
@@ -26,7 +26,7 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 ## Play · 13 HP · 65.64 × 128.5 mm
 
-Put the right hand on CATCH. Reach across to NOTE above the fan of leads. Set TIME separately before returning to the stroke.
+Set NOTE at the top. Move CATCH with the right hand, keeping the other hand on TIME, 24 mm below the centre of CATCH. The low rail takes the leads outside both arcs.
 
 Try CATCH with NOTE, CATCH with TIME. Release the grip to read the marks. Closest simultaneous clearance in mm is iFREE / iHIT · 1.048 / 0.1.
 
@@ -40,19 +40,19 @@ Proposed 5.08 × HP less 0.40 mm total relief · verify on strip
 
 [C40 signal trace](../../C40/P200-A.md) · [All 193 fitted instances](../../C40/P200-A.csv) · [BOM](../../C40/P200-A-bom.md)
 
-Parsed circuit digest `33795463c0a5b50fdfa67aedc9de93a375d6a8a70874efe18e2c35765def8970`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
+Parsed circuit digest `08dd6aee3b226998c9c4d56f795c5070f6c1d332c9862008d04cc13f265ff732`. No aliases. Positions are x, y in mm. Every part is upright. States read up then down.
 
 | ID | Instance | Print and states | Function | Compact | Play |
 | --- | --- | --- | --- | --- | --- |
-| iIN | tipIN | IN | Inject external audio before resonance | 5.45, 19.0 | 5.2, 108 |
-| iHIT | tipHIT | HIT | Excite the body on a rising edge | 5.45, 37.0 | 16.248, 108 |
-| iFREE | tipFREE | FREE | Release stored deflection | 5.45, 55.0 | 27.296, 108 |
-| kNOTE | partkNOTE | NOTE | Tune unloaded fundamental 110…550 Hz | 36.02, 19.0 | 9.5, 20 |
-| sCATCH | partsCATCH | CATCH | Raise capture threshold 0.1…0.9 | 21.27, 57 | 59.64, 53 |
-| kTIME | partkTIME | TIME | Lengthen amplitude T60 from 0.1 to 3 s | 36.02, 103.0 | 42.64, 74 |
-| oOUT | partoOUT | OUT | Main body mix | 5.45, 91.0 | 49.392, 108 |
-| iLATCH | tipLATCH | LATCH | Force capture at current displacement | 5.45, 73.0 | 38.344, 108 |
-| oHELD | partoHELD | HELD | Held magnitude on pilot | 5.45, 109.0 | 60.44, 108 |
+| iIN | tipIN | IN | Inject external audio before resonance | 5.45, 19 | 5.2, 108 |
+| iHIT | tipHIT | HIT | Excite the body on a rising edge | 5.45, 37 | 16.248, 108 |
+| iFREE | tipFREE | FREE | Release stored deflection | 5.45, 55 | 27.296, 108 |
+| kNOTE | partkNOTE | NOTE | Tune unloaded fundamental 110…550 Hz | 36.02, 19 | 9.5, 20 |
+| sCATCH | partsCATCH | CATCH | Raise capture threshold 0.1…0.9 | 21.27, 59 | 59.64, 51 |
+| kTIME | partkTIME | TIME | Lengthen amplitude T60 from 0.1 to 3 s | 36.02, 102 | 42.64, 75 |
+| oOUT | partoOUT | OUT | Main body mix | 5.45, 91.0 | 49.392, 100 |
+| iLATCH | tipLATCH | LATCH | Force capture at current displacement | 5.45, 73 | 38.344, 108 |
+| oHELD | partoHELD | HELD | Held magnitude on pilot | 5.45, 109 | 60.44, 108 |
 
 ## Limiting distances
 
@@ -63,16 +63,16 @@ Actual / required mm. Span is unused reach inside 105 mm. Feature reports the ce
 | adjacent | kNOTE / neighbour · 0.3 / 0.05 | iIN / neighbour · 0.2 / 0.05 |
 | body | iFREE / support · 0.6 / 0.05 | iIN / support · 0.35 / 0.05 |
 | column | iFREE / iHIT · 18.0 / 13.68 | — |
-| drape | iFREE / sCATCH · 8.32 / 0.1 | iLATCH / kTIME · 23.270331 / 0.1 |
+| drape | iFREE / sCATCH · 8.32 / 0.1 | kTIME / oOUT · 14.895743 / 0.1 |
 | feature | white / thin · 0.15 / 0.15 | white / thin · 0.15 / 0.15 |
-| label | sCATCH CATCH / oOUT OUT · 4.6932 / 0.05 | iLATCH LATCH / iFREE FREE · 3.6788 / 0.05 |
+| label | sCATCH CATCH / oOUT OUT · 2.7084 / 0.05 | iLATCH LATCH / iFREE FREE · 3.6788 / 0.05 |
 | legend | iIN IN / iIN · 0.626 / 0.05 | iIN IN / iIN · 0.626 / 0.05 |
-| motion | kNOTE / sCATCH · 17.763189 / 0.1 | kTIME / sCATCH · 8.5961 / 0.1 |
+| motion | kNOTE / sCATCH · 19.46189 / 0.1 | kTIME / sCATCH · 9.769689 / 0.1 |
 | plug | iFREE / sCATCH · 7.47 / 0.1 | iFREE / iHIT · 1.048 / 0.1 |
 | print | white / edge · 0.6 / 0.6 | white / edge · 0.6 / 0.6 |
 | reach | iFREE / sCATCH · 5.32 / 0.1 | iFREE / iHIT · 1.048 / 0.1 |
 | screw | kNOTE / M3-1 · 4.0 / 0.05 | iIN / M3-2 · 9.5 / 0.05 |
-| span | sCATCH / kTIME · 41.999008 / 0 | sCATCH / kNOTE · 35.414929 / 0 |
+| span | sCATCH / kTIME · 44.911524 / 0 | sCATCH / kNOTE · 36.786496 / 0 |
 | strip | M3 / rail · 2.475 / 0 | M3 / rail · 2.475 / 0 |
 | support | jack shoulders · 90.0 / 12 | jack shoulders · 55.24 / 12 |
 | web | M3-1 / edge · 0.905 / 0.8 | M3-1 / edge · 0.905 / 0.8 |

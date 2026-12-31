@@ -1,8 +1,8 @@
 # P199-Core · Paper Rattle
 
-Can a sheet chatter only on louder strokes? Set BASE 220 Hz, PAPER three, GAP .5 and TAIL 1 s. Drive IN or pulse HIT. Listen at OUT. Compare .4 and .8 normalized crests.
+Can a sheet chatter only on louder strokes? Set BASE 220 Hz, PAPER three, GAP .5 and TAIL 1 s. Drive IN or pulse HIT. Listen at OUT. Compare .4 and .8 normalized crests using calibrated 220 Hz displacement traces at the contact input.
 
-Add excitation to the membrane at f. On entering positive contact x>gap transfer motion to the sheet at PAPER×f with orthogonal angle .4(x−gap). Latch until separation, at most once per crossing. Dampen sheet four times faster than membrane and average both displacements. Only the higher crest excites the paper.
+Add excitation to the membrane at f. At each half frame measure compression d=max(0,x−gap) before exchange. Until separation d=0, remember the greatest compression m seen so far, initially zero. Rotate the two complex axes by .4 max(0,d−m) radians, then update m=max(m,d). This transfers motion to the sheet at PAPER×f as the membrane pushes deeper. Recession and an unchanged crest transfer nothing. For a calibrated displacement trace the sum of the rotation angles is .4 times peak compression. A free membrane can peak lower after coupling. Dampen sheet four times faster than membrane and average both displacements. Only the higher crest excites the paper.
 
 **Proposal only · physical hold · hardware and listening NOT RUN.** [Design and bench limits](engineering.md#p199) · [Research](traces.md) · [Grouped BOM](P199-Core-bom.md) · [Instance CSV](P199-Core.csv)
 
@@ -13,7 +13,7 @@ FRONT → numbered contacts → ENGINE → numbered contacts → FRONT
 IN → 4k7 guard → follower → 20k/10k + 1 nF → 10 µF → VINL → ADC
 TRIP edges or pull-ups → HITQ GP6
 Buffered scans → rail clamps → BASE GP40, GAP GP41, PAPER GP42, TAIL GP43
-RP2354B ← ADC GP3 / GP40+ → Add excitation to the membrane at f. On entering positive contact x>gap transfer motion to the sheet at PAPER×f with orthogonal angle .4(x−gap). Latch until separation, at most once per crossing. Dampen sheet four times faster than membrane and average both displacements.
+RP2354B ← ADC GP3 / GP40+ → Add excitation to the membrane at f. At each half frame measure compression d=max(0,x−gap) before exchange. Until separation d=0, remember the greatest compression m seen so far, initially zero. Rotate the two complex axes by .4 max(0,d−m) radians, then update m=max(m,d). This transfers motion to the sheet at PAPER×f as the membrane pushes deeper. Recession and an unchanged crest transfer nothing. For a calibrated displacement trace the sum of the rotation angles is .4 times peak compression. A free membrane can peak lower after coupling. Dampen sheet four times faster than membrane and average both displacements.
 Only the higher crest excites the paper.
 GP4 → VOUTL+ → 10 µF → −22k/10k → OUT follower → 1k5 → OUT
 ```
@@ -85,13 +85,13 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 
 | State | Response |
 | --- | --- |
-| Timing | Sample events at 8 kHz. Two highs accept, two lows rearm. Require ≥1 ms each. Debounce maintained switches for 8 ms. |
+| Timing | Sample events at 8 kHz. Two highs accept, two lows rearm. Supply ≥1 ms each at the jack. Shorter intervals can still qualify. Debounce maintained switches for 8 ms. |
 | Startup | Zero states and DAC words. Hold codec reset 50 ms with clocks and wait 100 ms after release. Arm each edge on low. |
 | Reset | Drop queued drives, clear memory and delay lines, restart with current settings. No latent strike. |
 | Simultaneous | Fault and reset win. Sample controls, apply vetoes and releases, then add permitted excitation once. Only the higher crest excites the paper. |
 | Clipping | Limit normalized input and pickup to ±1. Bound internal energy after injection. Mute on nonfinite state. |
 | Inactive | No motion from zero without excitation. Remove drive for decay. Release retained states or reset for silence. |
-| Failure | Require a first rotation .12 rad at .8 and none at .4. Reject any gain in joint energy or repeated impulses while contact remains latched. |
+| Failure | Require .12 rad total by the .8 crest and none at .4, within .0001 rad at 96 kHz. Reject growth in joint energy or further transfer on recession. |
 | Recovery | Zero DAC on missed DMA or clock loss. Reset, clear, rearm. Mute downstream during supply changes. |
 | Impedance | Source ≤100 Ω. Loads ≥100 kΩ and ≤1 nF each. Scan after buffering. |
 | Depth with cable | 10 mm shoulder + 12 mm stack + 21.3 mm rear + 15 mm bend = 58.3 mm trial. Check enclosure. |
@@ -127,9 +127,9 @@ Switch order is isolated throw then ground. All faders rise electrically upwards
 
 Check the predicted response under changing excitation. Only the higher crest excites the paper. Keep for velocity-dependent paper noise.
 
-Can a sheet chatter only on louder strokes? Set BASE 220 Hz, PAPER three, GAP .5 and TAIL 1 s. Drive IN or pulse HIT. Listen at OUT. Compare .4 and .8 normalized crests. Compare against Core at the same root and level.
+Can a sheet chatter only on louder strokes? Set BASE 220 Hz, PAPER three, GAP .5 and TAIL 1 s. Drive IN or pulse HIT. Listen at OUT. Compare .4 and .8 normalized crests using calibrated 220 Hz displacement traces at the contact input. Compare against Core at the same root and level.
 
-Require a first rotation .12 rad at .8 and none at .4. Reject any gain in joint energy or repeated impulses while contact remains latched.
+Require .12 rad total by the .8 crest and none at .4, within .0001 rad at 96 kHz. Reject growth in joint energy or further transfer on recession.
 
 ## Physical ledger
 

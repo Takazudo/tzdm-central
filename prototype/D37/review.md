@@ -2,62 +2,64 @@
 
 2026-12-31 UTC, Codex author inspection in headless Chromium. Compared all three options per study with Compact and Play side by side. Bare and fully plugged views share 3 px/mm. Cuts and print sheets share 2 px/mm. Checked both ends of each luminous window, dial sweeps, shoulders, vertical cables, legend masks, slot alignment and the 50 mm bar with end ticks. Up is high, pin 3. Verify actual polarity by continuity. Lower leads can hide title ink. Read the version before patching. No control legend warning under the 4 mm cable model. Real strain relief, off-axis vision, switch continuity, paper calibration, hardware and listening NOT RUN. Independent review remains open.
 
+Revised arrangements following independent review. [First candidate observations](review-first.md) are historical. See [physical diversity check](../D35/handling.md).
+
 ## P181-Core
 
-Compact keeps PLUCK and NOTE at left beside BRIDGE. Play spreads the two along the rail.
+BRIDGE ends near OUT below the right-hand NOTE. Play lifts the working hand to LOSS in the upper left.
 
 ## P181-A
 
-Six sockets fit. MOVE remains readable above OUT and SHORT. Avoid loose loops at the bottom title.
+MOVE sits below NOTE and well above SHORT. Play steps the red pair apart in height.
 
 ## P181-B
 
-FELT moves from low right to below TUNE. Set it before reaching for BRIDGE.
+The first Play trial crowded LOSS with OUT. Lowering that raised return by 2 mm clears the caption while FELT sits inside BRIDGE.
 
 ## P182-Core
 
-NOTE fits between IN and OUT at the lower step. PRESS travels clear of FRET.
+PRESS high on the right leaves NOTE below the grip. FRET comes to the centre on Play.
 
 ## P182-A
 
-HAND sits by PRESS, BUZZ is the lowest red jack. Watch cable stacking on Compact.
+HAND lies above the low PRESS grip. The Play slot sits high beside FRET and away from BUZZ.
 
 ## P182-B
 
-Rechecked after correcting LIFT to UP above DOWN. Switch clear of SOFT, easier to see at the top on Play.
+The lower LIFT still reads UP over DOWN. Play separates SOFT and the lever on opposite diagonals.
 
 ## P183-Core
 
-VOCT lead skirts the WIND caption. Tuning pointer stays clear at the upper end of travel.
+PLUCK at left clears the high WIND grip. Play brings TIME in towards the slot and opens the rail.
 
 ## P183-A
 
-WINDV reads off the column. AIR and OUT become adjacent red sockets on Play.
+AIR beside the low WIND caption needs deliberate reading. The two red jacks are staggered on Play.
 
 ## P183-B
 
-PICK is low right on Compact. Play puts it left above the DAMP lead.
+PICK sits above TIME on the right. The large gap from DAMP to OUT disappears into a raised OUT on Play.
 
 ## P184-Core
 
-STRUM fits in the staggered rail. RATE is clear of the PEDAL travel.
+RATE near ROOT leaves the DAMP dial low above OUT. STRUM is clear at the lower step.
 
 ## P184-A
 
-STEP is the lower of the two red plugs. CLK leaves the PEDAL track visible.
+CLK near the stroke does not cover PEDAL. The two red outputs clear the lower RATE grip on Play.
 
 ## P184-B
 
-FWD above REV remains legible near the bottom. Play puts the switch near ROOT, clear of STOP.
+FWD above REV fits between RATE and DAMP. Play moves DIR down from the raised PEDAL hand.
 
 ## P185-Core
 
-CURVE beside BREAK keeps LIFE above OUT on Compact. The Play rail clears both dials.
+BREAK close to LIFE is low on the left. Play places LIFE higher and frees the BREAK dial.
 
 ## P185-A
 
-SHAPE sits to the side of the leads. EDGE moves beside OUT on the low rail.
+SHAPE beside CURVE needs the wider column clearance. Play separates the low EDGE lead from BREAK.
 
 ## P185-B
 
-MASS rises on Play. PUSH immediately precedes OUT in either patch order.
+PUSH beside the slot stays legible. MASS between TUNE and BREAK moves across to the inner Play position.
