@@ -27,6 +27,11 @@ assert.equal(index.versions.length, pilots ? 30 : 780);
 const saved = "P001-Core-Compact,P260-B-Play";
 const partial = { ...index, versions: index.versions.slice(0, -1) };
 
+const first = index.versions[0];
+const changeFirst = fields => ({ ...index, versions: index.versions.with(0, { ...first, ...fields }) });
+const nullControl = changeFirst({ delta: { ...first.delta, add: [null] } });
+const emptyKey = changeFirst({ burden: { "": first.fitted } });
+
 async function checkSearch() {
   const { searchIndex, readSet, code } = await import("../doc/src/components/prototype/data.ts");
   const decoded = searchIndex(index, !!pilots);
@@ -41,6 +46,28 @@ async function checkSearch() {
     { ...index, versions: index.versions.with(-1, { ...index.versions.at(-1), family: undefined }) },
     { ...index, terms: [] }
   ]) assert.throws(() => searchIndex(bad, !!pilots));
+  const reject = fields => assert.throws(() => searchIndex(changeFirst(fields), !!pilots));
+  for (const field of ["add", "remove"]) {
+    for (const entry of [null, 3, {}, "", "i", "XUNKNOWN", "o A"])
+      reject({ delta: { ...first.delta, [field]: [entry] } });
+  }
+  for (const key of ["", " ", "unknown", "constructor"]) reject({ burden: { [key]: first.fitted } });
+  for (const qty of [null, "1", false, -1, 0.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+    reject({ burden: { unresolved: qty } });
+    reject({ fitted: qty, burden: { unresolved: qty } });
+    reject({ open_lines: qty });
+  }
+  reject({ burden: {} });
+  reject({ burden: { standard: 0, unresolved: first.fitted } });
+  reject({ burden: { standard: 1, unresolved: first.fitted } });
+  reject({ open_lines: first.fitted + 1 });
+  reject({ fitted: 151927, burden: { unresolved: 151927 } });
+  for (const layout of ["Compact", "Play"]) {
+    for (const field of ["hp", "width_mm", "height_mm"]) {
+      for (const n of [null, "10", 0, -1, 10.1, NaN, Infinity, 999])
+        reject({ panels: { ...first.panels, [layout]: { ...first.panels[layout], [field]: n } } });
+    }
+  }
   if (!pilots) {
     assert.throws(() => searchIndex(stale));
     assert.throws(() => searchIndex(decoded));
@@ -407,6 +434,60 @@ async function plainGuide(delayed) {
   }
 }
 
+async function failedActivation(query) {
+  const page = await browser.newPage();
+  try {
+    await page.addInitScript(value => {
+      sessionStorage.setItem("prototype.selected", value);
+      window.selectionWrites = [];
+      const save = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key, value) {
+        if (key === "prototype.selected") window.selectionWrites.push("storage");
+        return save.call(this, key, value);
+      };
+      const replace = history.replaceState;
+      history.replaceState = function(...args) {
+        if (args[0]?.prototypeVisited) window.selectionWrites.push("history");
+        return replace.apply(this, args);
+      };
+      // Fail once at the very end of the first valid collection draw.
+      const children = Element.prototype.replaceChildren;
+      Element.prototype.replaceChildren = function(...nodes) {
+        if (nodes[0]?.classList?.contains("pt-grid")) {
+          Element.prototype.replaceChildren = children;
+          throw Error("Synthetic initial draw failure");
+        }
+        return children.apply(this, nodes);
+      };
+    }, saved);
+    let requests = 0;
+    await page.route("**/prototype-data/index.json", route => {
+      requests++;
+      if (requests <= 2) return route.fulfill({ json: requests === 1 ? nullControl : emptyKey });
+      return route.continue();
+    });
+    const url = origin + base + query;
+    await page.goto(url);
+    for (let i = 1; i <= 3; i++) {
+      const retry = page.getByRole("button", { name: "Retry loading proposals" });
+      await retry.waitFor();
+      assert.equal(requests, i);
+      assert.equal(page.url(), url);
+      assert.deepEqual(await page.evaluate(() => [window.selectionWrites,
+        sessionStorage.getItem("prototype.selected"), !!history.state?.prototypeVisited]), [[], saved, false]);
+      await retry.click();
+    }
+    await page.locator(".pt-grid").waitFor();
+    const expected = query ? "P001-Core-Compact" : saved;
+    assert.equal(requests, 4);
+    assert.equal(new URL(page.url()).searchParams.get("set"), expected);
+    assert.deepEqual(await page.evaluate(() => [window.selectionWrites,
+      sessionStorage.getItem("prototype.selected")]), [["history", "storage"], expected]);
+  } finally {
+    await page.close();
+  }
+}
+
 async function retrySearch() {
   const page = await browser.newPage();
   try {
@@ -481,7 +562,11 @@ try {
     await studies(231, 260, "#three-listening-questions-on-paper", [231, 260], false);
     await studies(141, 170, "#from-a-loose-voltage-to-a-chosen-note", [141, 151, 156, 161, 169], false);
   }
-  if (!pilots) await retrySearch();
+  if (!pilots) {
+    await retrySearch();
+    await failedActivation("?set=P001-Core-Compact");
+    await failedActivation("");
+  }
   await plainGuide(true);
   await regressions(browser, origin, base, inspect);
   if (!regressionsOnly) {
