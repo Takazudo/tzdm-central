@@ -1,14 +1,18 @@
-"""Offline gate for the reviewed W1 projections. No checkout or non-stdlib dependencies."""
+"""Offline gate for the reviewed PCB views. No checkout or non-stdlib dependencies."""
 import argparse
 import json
 import re
+from collections import Counter
+from importlib import import_module
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from prototype.index.build import RECEIPT, FRONTS, render
 from prototype.shared.contract import decode, digest, require, LOCK
 from prototype.shared.groups import owned
-from .source import ROOT, P001, inventory, sha
+from .source import ROOT, P001, TILED, inventory, sha
+
+boards = import_module("prototype.board-tools.check")
 
 HERE = Path(__file__).resolve().parent
 PACK = "9263dd0e6eb6f611cb715e826babf851a2cbdcc8acb4ffef477005791bc1dffb"
@@ -18,7 +22,12 @@ BASE = "/prototype-pcb/v1/"
 PUBLIC = ("mount.js", "viewer.css", "LICENSE.zfb.txt")
 EVIDENCE = {"pcb": "synthetic-unrouted", "schematic": "output-passives",
             "parts": "mapped-instances", "checks": "software-only"}
+TILE_EVIDENCE = {"pcb": "synthetic-routed", "schematic": "tile-passives",
+                 "parts": "mapped-instances", "checks": "software-only"}
 MODES = tuple(EVIDENCE)
+GROUPS = ("B29", "B30", "B31", "B32", "B33", "B34")
+# The six reviewed tile receipts. They hold the digest of every source and view.
+TILE_LOCK = "f4167cbe2d3ae6fa23e7d393da47f324a0737a392337dba04a8b6c5dd92a25c7"
 # Independent anchors from the reviewed readView replay. A replacement snapshot
 # must be reviewed even if all of its generated receipts were updated together.
 REPLAY = {
@@ -100,13 +109,67 @@ def validate_view(source, receipt, data):
                 instance=None, sheet="outputs", selected="send:ocv-limit", modes=list(MODES))
 
 
-def frame_bytes(config, count, files):
-    page = owned(HERE, "frame.html").read_text().replace("@KEY@", config["key"]).replace("@COUNT@", str(count))
+def tile_view(source, data):
+    """The board tools verify the copper. Here the published bytes must be the same view."""
+    key = source["key"]
+    require(sha(data) == source["view"], key + " unreviewed tile view")
+    view = decode(data.decode())
+    revision = view["revision"]
+    names = [name for name, _, _ in source["tiles"]]
+    require(view["version"] == 1 and view["assembly"] is None and revision ==
+            dict(project=key.lower(), sequence=0, epoch=0, manifest=source["revision"]), key + " tile revision")
+    # The generator sorts boards by ID and keeps the sheets in the order of the map.
+    require([b["id"] for b in view["boards"]] == sorted(names) and [s["id"] for s in view["sheets"]] == names,
+            key + " tile names")
+    kinds = Counter((p["board"], p["kind"] == "testpoint") for p in view["parts"])
+    for name, parts, points in source["tiles"]:
+        require((kinds[name, False], kinds[name, True]) == (parts, points), f"{key} {name} tile count")
+    require(sum(kinds.values()) == sum(a + b for _, a, b in source["tiles"]) and
+            any(p["id"] == source["selected"] for p in view["parts"]), key + " tile parts")
+    return dict(key=key, version=1, revision=revision, sha256=sha(data), board="board:" + names[0],
+                instance=None, sheet=names[0], selected=source["selected"], modes=list(MODES))
+
+
+def tile_item(source):
+    count = sum(parts for _, parts, _ in source["tiles"])
+    omitted = source["fitted"] - count
+    require(omitted == sum(source["excluded"].values()), source["key"] + " tile coverage")
+    return dict(modeled=count, omitted=omitted, availability="pcb-partial",
+                reasons=["passives-only", "other-parts-omitted", "synthetic-lands", "routed-tiles"],
+                modes=list(MODES), coverage={mode: dict(modeled=count, omitted=omitted, evidence=label)
+                                             for mode, label in TILE_EVIDENCE.items()},
+                excluded=source["excluded"], tiles=source["tiles"])
+
+
+def tile_text(source):
+    count, points = (sum(t[i] for t in source["tiles"]) for i in (1, 2))
+    return (f"{count} of {source['fitted']} parts on {len(source['tiles'])} routed tiles",
+            f"Synthetic pads, placed and routed by hand. The {points} test points stand for pins of parts that are "
+            "not drawn. Chips, jacks and controls omitted. No physical checks.")
+
+
+def frame_bytes(config, title, summary, note, files):
+    page = owned(HERE, "frame.html").read_text().replace("@KEY@", config["key"])
+    page = page.replace("@TITLE@", title).replace("@SUMMARY@", summary).replace("@NOTE@", note)
     page = page.replace("@CSS@", sha(files[PACK + "/viewer.css"])).replace("@JS@", sha(files[PACK + "/mount.js"]))
     return page.replace("@PACK@", PACK).replace("@CONFIG@", encode(config).decode()).encode()
 
 
-def assemble(rows, candidates):
+def candidate_frame(config, count, files):
+    return frame_bytes(config, "Unverified output passives", f"{count} output passives",
+                       "Unrouted candidate. Synthetic pads and placement. Active drivers, jacks and controls omitted. "
+                       "No physical checks.", files)
+
+
+def tile_frame(config, source, files):
+    return frame_bytes(config, "Unverified PCB tiles", *tile_text(source), files)
+
+
+def tile_folder(key):
+    return ROOT / ("B" + f"{1 + (int(key[1:4]) - 1) // 5:02}")
+
+
+def assemble(rows, candidates, tiled):
     receipt = decode(owned(HERE, "receipt.json").read_text())
     require(digest(rows) == receipt["collection"] and receipt["candidates"].keys() == P001.keys(), "stale inventory")
     require({p.name for p in (HERE / "views").iterdir()} == {k+".json" for k in P001}, "snapshot inventory")
@@ -118,13 +181,23 @@ def assemble(rows, candidates):
                     modeled=0, omitted=fitted, availability="not-yet-evaluated", reasons=["review-pending"],
                     modes=[], coverage={}, artifact=None)
         options.append(item)
+        if key in tiled:
+            source = tiled[key]
+            data = owned(tile_folder(key), key + "/view.json").read_bytes()
+            config = tile_view(source, data)
+            html = tile_frame(config, source, files)
+            folder = sha(html) + "/"
+            files[folder + "index.html"] = html
+            files[folder + "view.json"] = data
+            url = BASE + folder
+            item.update(**tile_item(source), artifact=dict(**config, frame=url, snapshot=url + "view.json"))
         if key not in candidates:
             continue
         source = candidates[key]
         data = owned(HERE, "views/" + key + ".json").read_bytes()
         config = validate_view(source, receipt["candidates"][key], data)
         count = len(source["parts"])
-        html = frame_bytes(config, count, files)
+        html = candidate_frame(config, count, files)
         folder = sha(html) + "/"
         files[folder + "index.html"] = html
         files[folder + "view.json"] = data
@@ -143,13 +216,13 @@ def assemble(rows, candidates):
     return files
 
 
-def bindings(files, rows):
+def bindings(files, rows, tiled):
     manifest = decode(files["index.json"].decode())
     require(manifest["version"] == 1 and manifest["pack"] == PACK and manifest["upstream"] == PIN
             and manifest["register"] == LOCK and manifest["collection"] == digest(rows), "format or collection")
     options = manifest["options"]
     require([r["key"] for r in options] == [r["key"] for r in rows] and
-            [r["key"] for r in options if r["artifact"]] == list(P001), "option inventory")
+            [r["key"] for r in options if r["artifact"]] == [*P001, *TILED], "option inventory")
     pack = assets()
     require(all(files.get(path) == data for path, data in pack.items()), "mixed viewer assets")
     reviewed = decode(owned(HERE, "receipt.json").read_text())["candidates"]
@@ -174,7 +247,17 @@ def bindings(files, rows):
             data = files[path + "view.json"]
             source = {k:v for k,v in candidate.items() if k not in ("view", "revision")}
             config = validate_view(source, candidate, data)
-            html = frame_bytes(config, count, pack)
+            html = candidate_frame(config, count, pack)
+            require(asset == dict(**config, frame=frame, snapshot=frame + "view.json")
+                    and path == sha(html) + "/" and files[path + "index.html"] == html, key + " binding")
+        elif key in TILED:
+            source, asset = tiled[key], item["artifact"]
+            require(all(item[k] == v for k, v in tile_item(source).items()), key + " coverage")
+            frame = asset["frame"]
+            require(re.fullmatch(BASE + "[a-f0-9]{64}/", frame), key + " path")
+            path = frame[len(BASE):]
+            config = tile_view(source, files[path + "view.json"])
+            html = tile_frame(config, source, pack)
             require(asset == dict(**config, frame=frame, snapshot=frame + "view.json")
                     and path == sha(html) + "/" and files[path + "index.html"] == html, key + " binding")
         else:
@@ -182,8 +265,8 @@ def bindings(files, rows):
                     and item["artifact"] is None and not item["modeled"], key + " unexpected admission")
 
 
-def validate(files, rows):
-    bindings(files, rows)
+def validate(files, rows, tiled):
+    bindings(files, rows, tiled)
     # The browser checks the exact same bytes before trusting any option or URL.
     client = ROOT.parent / "doc/src/components/prototype/pcb.ts"
     require('const manifestHash = "' + sha(files["index.json"]) + '";' in client.read_text(), "client receipt")
@@ -223,13 +306,13 @@ def must_reject(check, message=""):
     raise AssertionError("accepted inconsistent PCB input: " + message)
 
 
-def exercise(files, rows):
+def exercise(files, rows, tiled):
     # Exercise semantics independently of the final client hash. Re-encode each mutation.
     def reject(edit, message=""):
         value = decode(files["index.json"].decode())
         edit(value, value["options"])
         changed = {**files, "index.json": encode(value)}
-        must_reject(lambda: bindings(changed, rows), message)
+        must_reject(lambda: bindings(changed, rows, tiled), message)
 
     reject(lambda v, o: v.update(version=2))
     reject(lambda v, o: o.pop())
@@ -246,7 +329,7 @@ def exercise(files, rows):
                          ("sheet", "other"), ("instance", "instance:other"), ("modes", ["pcb", "parts"])):
         reject(lambda v, o: o[2]["artifact"].update({field: value}), "binding")
     wrong = [dict(rows[0], source=rows[1]["source"]), *rows[1:]]
-    must_reject(lambda: bindings(files, wrong), "collection")
+    must_reject(lambda: bindings(files, wrong, tiled), "collection")
 
     key = "P001-B"
     receipt = decode(owned(HERE, "receipt.json").read_text())["candidates"][key]
@@ -273,7 +356,30 @@ def exercise(files, rows):
     changed[path + "view.json"] = changed.pop(old + "view.json")
     asset.update(selected="send:owrap-fast", frame=BASE + path, snapshot=BASE + path + "view.json")
     changed["index.json"] = encode(manifest)
-    must_reject(lambda: bindings(changed, rows), "binding")
+    must_reject(lambda: bindings(changed, rows, tiled), "binding")
+
+    first = next(i for i, r in enumerate(rows) if r["key"] == TILED[0])
+    require(rows[first + 1]["key"] == TILED[1], "tile order")
+    reject(lambda v, o: o[first].update(modeled=o[first]["modeled"] + 1, omitted=o[first]["omitted"] - 1), "coverage")
+    reject(lambda v, o: o[first]["tiles"][0].reverse(), "coverage")
+    reject(lambda v, o: o[first]["excluded"].update(ic=0), "coverage")
+    reject(lambda v, o: o[first].update(artifact=None), "inventory")
+    reject(lambda v, o: o[first].update(artifact=o[first + 1]["artifact"]), "unreviewed tile view")
+    for field, value in (("selected", tiled[TILED[1]]["selected"] + "x"), ("board", "board:out"), ("sheet", "out")):
+        reject(lambda v, o: o[first]["artifact"].update({field: value}), "binding")
+    source = tiled[TILED[0]]
+    data = owned(tile_folder(TILED[0]), TILED[0] + "/view.json").read_bytes()
+
+    def tile(edit, message):
+        view = decode(data.decode())
+        edit(view)
+        changed = encode(view) + b"\n"
+        must_reject(lambda: tile_view(dict(source, view=sha(changed)), changed), message)
+
+    must_reject(lambda: tile_view(source, data + b" "), "unreviewed")
+    tile(lambda v: v["revision"].update(manifest="0" * 64), "revision")
+    tile(lambda v: v["boards"].reverse(), "names")
+    tile(lambda v: v["parts"].pop(), "count")
 
     with TemporaryDirectory() as folder:
         target = Path(folder)
@@ -302,25 +408,33 @@ def main():
     action.add_argument("--all", action="store_true")
     action.add_argument("--output", type=Path)
     args = parser.parse_args()
-    require(sha(RECEIPT.read_bytes()) == "f7ba3729b377753bd527330882680c5336e30e482523106213803fe54a383996"
-            and sha(FRONTS.read_bytes()) == "b091248db5ab8f8b342d6deba5560d17faf042526d7e75ade4c4fdfb199a994f",
+    require(sha(RECEIPT.read_bytes()) == "b21d7ac64d63195bb5c25e1fd00035b9244f3e4501a0c0ec6b1560a28e725f55"
+            and sha(FRONTS.read_bytes()) == "0159b691a99abb5d740a290bdbf61893e68a2016358b20177e4c01d40e1a27e7",
             "review original download changes")
-    rows, candidates = inventory()
-    files = assemble(rows, candidates)
+    rows, candidates, tiled = inventory()
+    require(digest({g: sha(owned(ROOT / g, "receipt.json").read_bytes()) for g in GROUPS}) == TILE_LOCK,
+            "review the tile receipts")
+    for group in GROUPS:
+        boards.check_group(group)
+    files = assemble(rows, candidates, tiled)
     sizes = list(map(len, files.values()))
     print("PCB manifest", sha(files["index.json"]), len(files), "files", max(sizes), "max", sum(sizes), "total")
-    require(len(files) == 10 and max(sizes) < 250_000 and sum(sizes) < 500_000, "review W1 budget")
-    validate(files, rows)
+    # A page loads the manifest. A frame and its view load only after a click on that version.
+    require(len(files) == 10 + 2*len(TILED) and max(sizes) < 250_000 and sum(sizes) < 14_000_000, "review PCB budget")
+    validate(files, rows, tiled)
     if args.all:
-        exercise(files, rows)
+        exercise(files, rows, tiled)
         with TemporaryDirectory() as folder:
             content, hashes = render(Path(folder))
             require(hashes == (RECEIPT.read_text(), FRONTS.read_text()) and
-                    all("prototype/p%03d" % i in content for i in range(1, 141)), "site inventory")
+                    all("prototype/p%03d" % i in content for i in range(1, 171)), "site inventory")
     else:
         publish(args.output, files)
-    print("140 studies, 22 families, 420 options, 5086 controls, 840 fronts, 3360 drawings, 140 routes")
+    drawn = sum(parts for s in tiled.values() for _, parts, _ in s["tiles"])
+    print("170 studies, 27 families, 510 options, 5917 controls, 1020 fronts, 4080 drawings, 170 routes")
     print("P001 Core 9/172, A 9/188, B 12/196. Unrouted. 417 options pending. Hardware NOT RUN.")
+    print(f"P141 to P170: {sum(len(s['tiles']) for s in tiled.values())} routed tiles, "
+          f"{drawn}/{sum(s['fitted'] for s in tiled.values())} parts. Hardware NOT RUN.")
 
 
 if __name__ == "__main__":

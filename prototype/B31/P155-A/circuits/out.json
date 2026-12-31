@@ -1,0 +1,361 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "twosmooth",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "twozero",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "twohush",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "twocalm",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "otwo-limit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "otwo-fast",
+   "ref": "C3",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "otwo-sense",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-two-dac",
+   "ref": "TP1",
+   "value": "TWO.dac",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-two-plus",
+   "ref": "TP2",
+   "value": "TWO.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-two-out",
+   "ref": "TP3",
+   "value": "TWO.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-two-minus",
+   "ref": "TP4",
+   "value": "TWO.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-4",
+   "ref": "TP5",
+   "value": "gain.4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-two-mate",
+   "ref": "TP6",
+   "value": "TWO.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-8",
+   "ref": "TP7",
+   "value": "gain.8",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-1",
+   "ref": "TP8",
+   "value": "gain.1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-otwo-drv",
+   "ref": "TP9",
+   "value": "oTWO.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-otwo-t",
+   "ref": "TP10",
+   "value": "oTWO.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-otwo-minus",
+   "ref": "TP11",
+   "value": "oTWO.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "twozero",
+     "pin": "b"
+    },
+    {
+     "component": "twohush",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gain-1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "name": "TWO",
+   "terminals": [
+    {
+     "component": "twocalm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-two-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-gain-4",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-two-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "two-dac",
+   "name": "TWO_DAC",
+   "terminals": [
+    {
+     "component": "twosmooth",
+     "pin": "a"
+    },
+    {
+     "component": "tp-two-dac",
+     "pin": "tip"
+    },
+    {
+     "component": "twozero",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "two-ref",
+   "name": "TWO_REF",
+   "terminals": [
+    {
+     "component": "twosmooth",
+     "pin": "b"
+    },
+    {
+     "component": "tp-two-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "twohush",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "two-sum",
+   "name": "TWO_SUM",
+   "terminals": [
+    {
+     "component": "twocalm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-two-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-gain-8",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "two-d",
+   "name": "TWO_D",
+   "terminals": [
+    {
+     "component": "tp-otwo-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "otwo-limit",
+     "pin": "a"
+    },
+    {
+     "component": "otwo-fast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "two-t",
+   "name": "TWO_T",
+   "terminals": [
+    {
+     "component": "otwo-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-otwo-t",
+     "pin": "tip"
+    },
+    {
+     "component": "otwo-sense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "two-m",
+   "name": "TWO_M",
+   "terminals": [
+    {
+     "component": "otwo-fast",
+     "pin": "b"
+    },
+    {
+     "component": "otwo-sense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-otwo-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

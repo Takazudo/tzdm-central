@@ -1,0 +1,646 @@
+{
+ "key": "P164-A",
+ "circuit": "48cc6e6a45c781bcacaff16d2a172df10ad0342a62bad5fded30aefc31106752",
+ "csv": "73351e7629b901c96ce5930ff193b9da4cb6893f458e9ab1f3a402116863e64b",
+ "fitted": 146,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "CLK inputs with one threshold",
+   "note": "Only the period of the clock counts here. The threshold is made from the reference and does not follow the supply.",
+   "size": [
+    26.5,
+    17
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0045",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0046",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0047",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0049",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "GND"
+     ]
+    },
+    {
+     "id": "clksense",
+     "instance": "CLKsense",
+     "line": "L0050",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0052",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-clk-t",
+     "instance": "tipCLK",
+     "pin": "T",
+     "net": "CLK"
+    },
+    {
+     "id": "tp-clk-clamp3",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "tipCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK",
+     "ends": [
+      "CLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "BEAT and TRUE gate outputs",
+   "note": "BEAT is a short pulse and TRUE a long level. The 22 pF are there to keep both stages calm with a long cable. This was not measured.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "beatlimit",
+     "instance": "BEATlimit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "BEAT_D",
+      "BEAT_T"
+     ]
+    },
+    {
+     "id": "beatgain",
+     "instance": "BEATgain",
+     "line": "L0066",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "BEAT_D",
+      "BEAT_M"
+     ]
+    },
+    {
+     "id": "beatlead",
+     "instance": "BEATlead",
+     "line": "L0068",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "BEAT_D",
+      "BEAT_M"
+     ]
+    },
+    {
+     "id": "beatfoot",
+     "instance": "BEATfoot",
+     "line": "L0067",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "BEAT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "beatidle",
+     "instance": "BEATidle",
+     "line": "L0065",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "BEAT_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "truelimit",
+     "instance": "TRUElimit",
+     "line": "L0084",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "TRUE_D",
+      "TRUE_T"
+     ]
+    },
+    {
+     "id": "truegain",
+     "instance": "TRUEgain",
+     "line": "L0081",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "TRUE_D",
+      "TRUE_M"
+     ]
+    },
+    {
+     "id": "truelead",
+     "instance": "TRUElead",
+     "line": "L0083",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "TRUE_D",
+      "TRUE_M"
+     ]
+    },
+    {
+     "id": "truefoot",
+     "instance": "TRUEfoot",
+     "line": "L0082",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "TRUE_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "trueidle",
+     "instance": "TRUEidle",
+     "line": "L0080",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "TRUE_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-beat-drv",
+     "instance": "frontQuad1",
+     "pin": "14",
+     "net": "BEAT_D"
+    },
+    {
+     "id": "tp-beat-t",
+     "instance": "partoBEAT",
+     "pin": "T",
+     "net": "BEAT_T"
+    },
+    {
+     "id": "tp-beat-minus",
+     "instance": "frontQuad1",
+     "pin": "13",
+     "net": "BEAT_M"
+    },
+    {
+     "id": "tp-beat-s",
+     "instance": "partoBEAT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-beat-cmd",
+     "instance": "mate17.socket",
+     "pin": "BEATcmd",
+     "net": "BEAT_C"
+    },
+    {
+     "id": "tp-beat-plus",
+     "instance": "frontQuad1",
+     "pin": "12",
+     "net": "BEAT_C"
+    },
+    {
+     "id": "tp-true-drv",
+     "instance": "frontQuad2",
+     "pin": "7",
+     "net": "TRUE_D"
+    },
+    {
+     "id": "tp-true-t",
+     "instance": "partoTRUE",
+     "pin": "T",
+     "net": "TRUE_T"
+    },
+    {
+     "id": "tp-true-minus",
+     "instance": "frontQuad2",
+     "pin": "6",
+     "net": "TRUE_M"
+    },
+    {
+     "id": "tp-true-s",
+     "instance": "partoTRUE",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-true-cmd",
+     "instance": "mate17.socket",
+     "pin": "TRUEcmd",
+     "net": "TRUE_C"
+    },
+    {
+     "id": "tp-true-plus",
+     "instance": "frontQuad2",
+     "pin": "5",
+     "net": "TRUE_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_D",
+     "ends": [
+      "BEATdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_M",
+     "ends": [
+      "BEATneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_T",
+     "ends": [
+      "BEATtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_C",
+     "ends": [
+      "BEATcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_D",
+     "ends": [
+      "TRUEdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_M",
+     "ends": [
+      "TRUEneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_T",
+     "ends": [
+      "TRUEtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_C",
+     "ends": [
+      "TRUEcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "R-CV input and its shift",
+   "note": "1 V at R-CV is one octave of speed. An error here only moves the search. The ratio stays exact after the catch.",
+   "size": [
+    26,
+    15
+   ],
+   "parts": [
+    {
+     "id": "r-cvload",
+     "instance": "R-CVload",
+     "line": "L0086",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "RCV_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "r-cvlimit",
+     "instance": "R-CVlimit",
+     "line": "L0087",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "RCV_T",
+      "RCV_S"
+     ]
+    },
+    {
+     "id": "r-cvfeed",
+     "instance": "R-CVfeed",
+     "line": "L0097",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "RCV",
+      "RCV_A"
+     ]
+    },
+    {
+     "id": "r-cvbias",
+     "instance": "R-CVbias",
+     "line": "L0098",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "RCV_A"
+     ]
+    },
+    {
+     "id": "r-cvguard",
+     "instance": "R-CVguard",
+     "line": "L0099",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VREF",
+      "RCV_A"
+     ]
+    },
+    {
+     "id": "r-cvhalf",
+     "instance": "R-CVhalf",
+     "line": "L0100",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "RCV_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "r-cvhold",
+     "instance": "R-CVhold",
+     "line": "L0101",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "RCV_A",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-r-cv-t",
+     "instance": "tipR-CV",
+     "pin": "T",
+     "net": "RCV_T"
+    },
+    {
+     "id": "tp-r-cv-plus",
+     "instance": "frontQuad2",
+     "pin": "10",
+     "net": "RCV_S"
+    },
+    {
+     "id": "tp-r-cv-clamp3",
+     "instance": "R-CVclamp",
+     "pin": "3",
+     "net": "RCV_S"
+    },
+    {
+     "id": "tp-r-cv-out",
+     "instance": "frontQuad2",
+     "pin": "8",
+     "net": "RCV"
+    },
+    {
+     "id": "tp-r-cv-minus",
+     "instance": "frontQuad2",
+     "pin": "9",
+     "net": "RCV"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-r-cv-catch3",
+     "instance": "R-CVcatch",
+     "pin": "3",
+     "net": "RCV_A"
+    },
+    {
+     "id": "tp-r-cv-s",
+     "instance": "tipR-CV",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "RCV_T",
+     "ends": [
+      "R-CVtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "RCV_S",
+     "ends": [
+      "R-CVsense"
+     ],
+     "because": null
+    },
+    {
+     "name": "RCV",
+     "ends": [
+      "R-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "RCV_A",
+     "ends": [
+      "R-CVadc"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,568 @@
+{
+ "key": "P142-Core",
+ "circuit": "8171960d87f6b44407414bf48f37e7350cde4286904884aafe4ff30f49217fb2",
+ "csv": "d1957fd5d02f744f6e31e0db7a31f10024af83d2b6faa75a0a551906e82bf506",
+ "fitted": 148,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "S-CV from the jack to the processor",
+   "note": "S-CV is added to SPARSE by the program. Two more resistors to +REF lift ±5 V into the 0 to 3.2 V of the processor.",
+   "size": [
+    20,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "s-cvload",
+     "instance": "S-CVload",
+     "line": "L0048",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "SCV_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "s-cvseries",
+     "instance": "S-CVseries",
+     "line": "L0049",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "SCV_T",
+      "SCV_S"
+     ]
+    },
+    {
+     "id": "s-cvfeed",
+     "instance": "S-CVfeed",
+     "line": "L0100",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "SCV",
+      "GP42"
+     ]
+    },
+    {
+     "id": "s-cvfoot",
+     "instance": "S-CVfoot",
+     "line": "L0103",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP42",
+      "GND"
+     ]
+    },
+    {
+     "id": "s-cvbucket",
+     "instance": "S-CVbucket",
+     "line": "L0104",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP42",
+      "GND"
+     ]
+    },
+    {
+     "id": "s-cvlift",
+     "instance": "S-CVlift",
+     "line": "L0101",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "GP42"
+     ]
+    },
+    {
+     "id": "s-cvguard",
+     "instance": "S-CVguard",
+     "line": "L0102",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VREF",
+      "GP42"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-s-cv-t",
+     "instance": "jackS-CV",
+     "pin": "T",
+     "net": "SCV_T"
+    },
+    {
+     "id": "tp-s-cv-plus",
+     "instance": "handsamp1",
+     "pin": "12",
+     "net": "SCV_S"
+    },
+    {
+     "id": "tp-s-cv-clamp",
+     "instance": "S-CVclamp",
+     "pin": "3",
+     "net": "SCV_S"
+    },
+    {
+     "id": "tp-s-cv-s",
+     "instance": "jackS-CV",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-s-cv-out",
+     "instance": "handsamp1",
+     "pin": "14",
+     "net": "SCV"
+    },
+    {
+     "id": "tp-gp42",
+     "instance": "cpu.processor",
+     "pin": "GP42",
+     "net": "GP42"
+    },
+    {
+     "id": "tp-s-cv-lim",
+     "instance": "S-CVlimit",
+     "pin": "3",
+     "net": "GP42"
+    },
+    {
+     "id": "tp-s-cv-gnd",
+     "instance": "S-CVlimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-s-cv-ref",
+     "instance": "mate3.plug",
+     "pin": "+REF",
+     "net": "VREF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "SCV_T",
+     "ends": [
+      "tipS-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "SCV_S",
+     "ends": [
+      "senseS-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "SCV",
+     "ends": [
+      "S-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP42",
+     "ends": [
+      "GP42"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE",
+   "note": "OUT senses the tip behind the 1.5 kΩ limit, so the limit costs no pitch. 1 nF goes straight across the amplifier. MOVE gains 3.2 V up to 5 V. Its 4.7 kΩ resistor keeps the pulse low while the processor starts.",
+   "size": [
+    20,
+    19.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0052",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0054",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0053",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0059",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_MOVE",
+      "T_MOVE"
+     ]
+    },
+    {
+     "id": "movetop",
+     "instance": "MOVEtop",
+     "line": "L0057",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_MOVE",
+      "F_MOVE"
+     ]
+    },
+    {
+     "id": "movefoot",
+     "instance": "MOVEfoot",
+     "line": "L0058",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_MOVE",
+      "GND"
+     ]
+    },
+    {
+     "id": "moveoff",
+     "instance": "MOVEoff",
+     "line": "L0056",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_MOVE",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "handsamp2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "handsamp2",
+     "pin": "2",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-move-drv",
+     "instance": "handsamp2",
+     "pin": "7",
+     "net": "D_MOVE"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "jackMOVE",
+     "pin": "T",
+     "net": "T_MOVE"
+    },
+    {
+     "id": "tp-move-minus",
+     "instance": "handsamp2",
+     "pin": "6",
+     "net": "F_MOVE"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "handsamp2",
+     "pin": "5",
+     "net": "G_MOVE"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "jackMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "driveOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "tipOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "minusOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_MOVE",
+     "ends": [
+      "gMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_MOVE",
+     "ends": [
+      "driveMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_MOVE",
+     "ends": [
+      "gainMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_MOVE",
+     "ends": [
+      "tipMOVE"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "SPARSE and ROOT to the processor",
+   "note": "SPARSE also feeds its lamp current through 2.2 kΩ, so the lamp gets brighter with the voltage. Each input has a divider, 10 nF and a clamp.",
+   "size": [
+    20,
+    15.4
+   ],
+   "parts": [
+    {
+     "id": "sparsefeed",
+     "instance": "SPARSEfeed",
+     "line": "L0092",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "SPARSE",
+      "GP40"
+     ]
+    },
+    {
+     "id": "sparsefoot",
+     "instance": "SPARSEfoot",
+     "line": "L0093",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "sparsebucket",
+     "instance": "SPARSEbucket",
+     "line": "L0094",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "sparselamp",
+     "instance": "SPARSElamp",
+     "line": "L0040",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "SPARSE",
+      "GND"
+     ]
+    },
+    {
+     "id": "rootfeed",
+     "instance": "ROOTfeed",
+     "line": "L0096",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "ROOT",
+      "GP41"
+     ]
+    },
+    {
+     "id": "rootfoot",
+     "instance": "ROOTfoot",
+     "line": "L0097",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    },
+    {
+     "id": "rootbucket",
+     "instance": "ROOTbucket",
+     "line": "L0098",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-sparse-e",
+     "instance": "faderSPARSE",
+     "pin": "E",
+     "net": "SPARSE"
+    },
+    {
+     "id": "tp-gp40",
+     "instance": "cpu.processor",
+     "pin": "GP40",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-sparse-lim",
+     "instance": "SPARSElimit",
+     "pin": "3",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-sparse-gnd",
+     "instance": "SPARSElimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-root-out",
+     "instance": "handsamp1",
+     "pin": "7",
+     "net": "ROOT"
+    },
+    {
+     "id": "tp-gp41",
+     "instance": "cpu.processor",
+     "pin": "GP41",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-root-lim",
+     "instance": "ROOTlimit",
+     "pin": "3",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-root-gnd",
+     "instance": "ROOTlimit",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPARSE",
+     "ends": [
+      "SPARSE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP40",
+     "ends": [
+      "GP40"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROOT",
+     "ends": [
+      "ROOT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP41",
+     "ends": [
+      "GP41"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

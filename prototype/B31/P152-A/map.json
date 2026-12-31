@@ -1,0 +1,579 @@
+{
+ "key": "P152-A",
+ "circuit": "adda2ef6d88495a79712c285de038d0fed9c85720b9f83240f635f911343fa46",
+ "csv": "46e49bb6135b0f0d16276b8874f9546bb5c150a5d86217f9d94002f047be4435",
+ "fitted": 198,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "CHORD to the ADC",
+   "note": "CHORD must read as exactly as NOTE, because the weight of a note depends on both. NOTE has the same path.",
+   "size": [
+    22,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "ichord-load",
+     "instance": "frontiCHORD.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CHORD_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "ichord-series",
+     "instance": "frontiCHORD.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "CHORD_T",
+      "CHORD_S"
+     ]
+    },
+    {
+     "id": "chordtop",
+     "instance": "CHORDtop",
+     "line": "L0086",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "CHORD",
+      "CHORD_HALF"
+     ]
+    },
+    {
+     "id": "chordfoot",
+     "instance": "CHORDfoot",
+     "line": "L0087",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "CHORD_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "chordstop",
+     "instance": "CHORDstop",
+     "line": "L0088",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "CHORD_BUF",
+      "CHORD_ADC"
+     ]
+    },
+    {
+     "id": "adc2store",
+     "instance": "ADC2store",
+     "line": "L0089",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "CHORD_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ichord-t",
+     "instance": "frontiCHORD.panel",
+     "pin": "T",
+     "net": "CHORD_T"
+    },
+    {
+     "id": "tp-ichord-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "CHORD_S"
+    },
+    {
+     "id": "tp-ichord-clamp",
+     "instance": "frontiCHORD.clamp",
+     "pin": "sense",
+     "net": "CHORD_S"
+    },
+    {
+     "id": "tp-ichord-s",
+     "instance": "frontiCHORD.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-chord-front",
+     "instance": "pool.front.amp.1",
+     "pin": "14",
+     "net": "CHORD"
+    },
+    {
+     "id": "tp-chord-half",
+     "instance": "pathQuad1",
+     "pin": "10",
+     "net": "CHORD_HALF"
+    },
+    {
+     "id": "tp-chord-buf",
+     "instance": "pathQuad1",
+     "pin": "8",
+     "net": "CHORD_BUF"
+    },
+    {
+     "id": "tp-adc2",
+     "instance": "cpu.processor",
+     "pin": "ADC2",
+     "net": "CHORD_ADC"
+    },
+    {
+     "id": "tp-adc2-clamp",
+     "instance": "ADC2clamp",
+     "pin": "3",
+     "net": "CHORD_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_T",
+     "ends": [
+      "frontiCHORD/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_S",
+     "ends": [
+      "frontiCHORD/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD",
+     "ends": [
+      "CHORD"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_HALF",
+     "ends": [
+      "CHORDhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_BUF",
+     "ends": [
+      "CHORDbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_ADC",
+     "ends": [
+      "ADC2"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT from the DAC to the jack",
+   "note": "OUT changes note at any time, so the 10 nF filter and the 22 pF set how clean the step sounds.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "outsmooth",
+     "instance": "OUTsmooth",
+     "line": "L0114",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUT_DAC",
+      "OUT_REF"
+     ]
+    },
+    {
+     "id": "outzero",
+     "instance": "OUTzero",
+     "line": "L0113",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "outhush",
+     "instance": "OUThush",
+     "line": "L0115",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "OUT_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "outcalm",
+     "instance": "OUTcalm",
+     "line": "L0117",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "OUT",
+      "OUT_SUM"
+     ]
+    },
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0062",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "oout-fast",
+     "instance": "frontoOUT.fast",
+     "line": "L0064",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "oout-sense",
+     "instance": "frontoOUT.sense",
+     "line": "L0063",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-dac",
+     "instance": "dac",
+     "pin": "2",
+     "net": "OUT_DAC"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "pathQuad1",
+     "pin": "12",
+     "net": "OUT_REF"
+    },
+    {
+     "id": "tp-out-out",
+     "instance": "pathQuad1",
+     "pin": "14",
+     "net": "OUT"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "pathQuad1",
+     "pin": "13",
+     "net": "OUT_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "OUTgain",
+     "pin": "4",
+     "net": "OUT"
+    },
+    {
+     "id": "tp-out-mate",
+     "instance": "mate16.socket",
+     "pin": "OUT",
+     "net": "OUT"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "OUTgain",
+     "pin": "8",
+     "net": "OUT_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "OUTgain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-oout-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "2",
+     "net": "OUT_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT",
+     "ends": [
+      "OUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_DAC",
+     "ends": [
+      "OUTdac"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_REF",
+     "ends": [
+      "OUTref"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_SUM",
+     "ends": [
+      "OUTsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "frontoOUT/minus"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "LAND gate",
+   "note": "LAND brings the 5 V logic supply into this study. High means that only chord notes may win.",
+   "size": [
+    27,
+    17
+   ],
+   "parts": [
+    {
+     "id": "iland-load",
+     "instance": "frontiLAND.load",
+     "line": "L0065",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "LAND_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iland-series",
+     "instance": "frontiLAND.series",
+     "line": "L0066",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "LAND_T",
+      "LAND_P"
+     ]
+    },
+    {
+     "id": "iland-hyst",
+     "instance": "frontiLAND.hyst",
+     "line": "L0068",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "LAND_Q",
+      "LAND_P"
+     ]
+    },
+    {
+     "id": "iland-pull",
+     "instance": "frontiLAND.pull",
+     "line": "L0069",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "V5",
+      "LAND_Q"
+     ]
+    },
+    {
+     "id": "landdrop",
+     "instance": "LANDdrop",
+     "line": "L0099",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "LAND",
+      "LAND_IO"
+     ]
+    },
+    {
+     "id": "landfoot",
+     "instance": "LANDfoot",
+     "line": "L0100",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "LAND_IO",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iland-t",
+     "instance": "frontiLAND.panel",
+     "pin": "T",
+     "net": "LAND_T"
+    },
+    {
+     "id": "tp-iland-plus",
+     "instance": "pool.front.cmp.1",
+     "pin": "3",
+     "net": "LAND_P"
+    },
+    {
+     "id": "tp-iland-out",
+     "instance": "pool.front.cmp.1",
+     "pin": "1",
+     "net": "LAND_Q"
+    },
+    {
+     "id": "tp-iland-s",
+     "instance": "frontiLAND.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-v5-ic",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    },
+    {
+     "id": "tp-land-mate",
+     "instance": "mate12.socket",
+     "pin": "LAND",
+     "net": "LAND"
+    },
+    {
+     "id": "tp-gp17",
+     "instance": "cpu.processor",
+     "pin": "GP17",
+     "net": "LAND_IO"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "LAND_T",
+     "ends": [
+      "frontiLAND/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "LAND_P",
+     "ends": [
+      "frontiLAND/plus"
+     ],
+     "because": null
+    },
+    {
+     "name": "LAND_Q",
+     "ends": [
+      "frontiLAND/collector"
+     ],
+     "because": null
+    },
+    {
+     "name": "LAND",
+     "ends": [
+      "LAND"
+     ],
+     "because": null
+    },
+    {
+     "name": "LAND_IO",
+     "ends": [
+      "GP17"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

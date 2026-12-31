@@ -1,0 +1,258 @@
+{
+ "version": "1",
+ "project": "owna",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "shortlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "shortgain",
+   "ref": "R2",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "shortlead",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "shortfoot",
+   "ref": "R3",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "shortidle",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-short-drv",
+   "ref": "TP1",
+   "value": "SHORT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-short-t",
+   "ref": "TP2",
+   "value": "SHORT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-short-minus",
+   "ref": "TP3",
+   "value": "SHORT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-short-s",
+   "ref": "TP4",
+   "value": "SHORT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-short-cmd",
+   "ref": "TP5",
+   "value": "SHORT.cmd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-short-plus",
+   "ref": "TP6",
+   "value": "SHORT.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "shortfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-short-s",
+     "pin": "tip"
+    },
+    {
+     "component": "shortidle",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "short-d",
+   "name": "SHORT_D",
+   "terminals": [
+    {
+     "component": "tp-short-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "shortlimit",
+     "pin": "a"
+    },
+    {
+     "component": "shortgain",
+     "pin": "a"
+    },
+    {
+     "component": "shortlead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "short-m",
+   "name": "SHORT_M",
+   "terminals": [
+    {
+     "component": "shortgain",
+     "pin": "b"
+    },
+    {
+     "component": "shortlead",
+     "pin": "b"
+    },
+    {
+     "component": "shortfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-short-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "short-t",
+   "name": "SHORT_T",
+   "terminals": [
+    {
+     "component": "shortlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-short-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "short-c",
+   "name": "SHORT_C",
+   "terminals": [
+    {
+     "component": "tp-short-cmd",
+     "pin": "tip"
+    },
+    {
+     "component": "shortidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-short-plus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

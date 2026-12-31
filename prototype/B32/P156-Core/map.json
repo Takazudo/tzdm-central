@@ -1,0 +1,924 @@
+{
+ "key": "P156-Core",
+ "circuit": "b2e73bca64286877e22b3ab6f1a6ce796e1ce39b9bc6af5df52d8c84d0181ba9",
+ "csv": "989d20d7f665c6e61233435a91cf000bc8737f7e974f867dcd6ad64b11fa871f",
+ "fitted": 127,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN through SPAN",
+   "note": "IN feeds the top of the SPAN fader. Three arms lift what SPAN lets through into 0…3.2 V, negative voltages too.",
+   "size": [
+    34.9,
+    8.5
+   ],
+   "parts": [
+    {
+     "id": "inarm",
+     "instance": "INarm",
+     "line": "L0051",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0050",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "spantop",
+     "instance": "SPANtop",
+     "line": "L0078",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "SPAN_F",
+      "SPAN_A"
+     ]
+    },
+    {
+     "id": "spanfoot",
+     "instance": "SPANfoot",
+     "line": "L0080",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "SPAN_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "spanstore",
+     "instance": "SPANstore",
+     "line": "L0081",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "SPAN_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "spanlift",
+     "instance": "SPANlift",
+     "line": "L0079",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SPAN_A"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "quad1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "INsense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-span-buf",
+     "instance": "quad1",
+     "pin": "8",
+     "net": "SPAN_F"
+    },
+    {
+     "id": "tp-span-adc",
+     "instance": "SPANcatch",
+     "pin": "3",
+     "net": "SPAN_A"
+    },
+    {
+     "id": "tp-span-3v2",
+     "instance": "SPANcatch",
+     "pin": "2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "INtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "INsense"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPAN_F",
+     "ends": [
+      "SPANbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPAN_A",
+     "ends": [
+      "SPANadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "The fastest run has 25 ms for each note. The 1 nF from driver to minus settles with 0.1 ms, so no note slides into the next.",
+   "size": [
+    34.9,
+    21.2
+   ],
+   "parts": [
+    {
+     "id": "feeddac",
+     "instance": "feedDAC",
+     "line": "L0054",
+     "mpn": "RC0603FR-0710RL",
+     "value": "10",
+     "nets": [
+      "V3",
+      "VDAC"
+     ]
+    },
+    {
+     "id": "holdsync",
+     "instance": "holdSYNC",
+     "line": "L0059",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SYNC"
+     ]
+    },
+    {
+     "id": "neardac",
+     "instance": "nearDAC",
+     "line": "L0055",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "VDAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "bulkdac",
+     "instance": "bulkDAC",
+     "line": "L0056",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VDAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "storeref",
+     "instance": "storeREF",
+     "line": "L0057",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VREF",
+      "GND"
+     ]
+    },
+    {
+     "id": "dacfoot",
+     "instance": "DACfoot",
+     "line": "L0060",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "DACA",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0063",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "DRIVE",
+      "TIP"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0062",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "DRIVE",
+      "MINUS"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3"
+    },
+    {
+     "id": "tp-dac-sync",
+     "instance": "pitchDAC",
+     "pin": "7",
+     "net": "SYNC"
+    },
+    {
+     "id": "tp-dac-vdd",
+     "instance": "pitchDAC",
+     "pin": "1",
+     "net": "VDAC"
+    },
+    {
+     "id": "tp-dac-vref",
+     "instance": "pitchDAC",
+     "pin": "10",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-ratio-4",
+     "instance": "ratio",
+     "pin": "4",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-dac-gnd",
+     "instance": "pitchDAC",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-dac-zero",
+     "instance": "pitchDAC",
+     "pin": "3",
+     "net": "GND"
+    },
+    {
+     "id": "tp-dac-a",
+     "instance": "pitchDAC",
+     "pin": "2",
+     "net": "DACA"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "quad2",
+     "pin": "3",
+     "net": "DACA"
+    },
+    {
+     "id": "tp-out-drv",
+     "instance": "quad2",
+     "pin": "1",
+     "net": "DRIVE"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "TIP"
+    },
+    {
+     "id": "tp-ratio-1",
+     "instance": "ratio",
+     "pin": "1",
+     "net": "TIP"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "quad2",
+     "pin": "2",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-8",
+     "instance": "ratio",
+     "pin": "8",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-7",
+     "instance": "ratio",
+     "pin": "7",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-6",
+     "instance": "ratio",
+     "pin": "6",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-5",
+     "instance": "ratio",
+     "pin": "5",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "jackOUT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ratio-2",
+     "instance": "ratio",
+     "pin": "2",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ratio-3",
+     "instance": "ratio",
+     "pin": "3",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "VDAC",
+     "ends": [
+      "VDAC"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "VREF"
+     ],
+     "because": null
+    },
+    {
+     "name": "SYNC",
+     "ends": [
+      "SYNC"
+     ],
+     "because": null
+    },
+    {
+     "name": "DACA",
+     "ends": [
+      "DACA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DRIVE",
+     "ends": [
+      "OUTdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "MINUS"
+     ],
+     "because": null
+    },
+    {
+     "name": "TIP",
+     "ends": [
+      "OUTtip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "hit",
+   "title": "HIT and TURN",
+   "note": "Two equal drivers. HIT marks every note of the run, TURN only the first one after the run has changed direction.",
+   "size": [
+    26.6,
+    17.0
+   ],
+   "parts": [
+    {
+     "id": "hittop",
+     "instance": "HITtop",
+     "line": "L0065",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "HIT",
+      "HIT_D"
+     ]
+    },
+    {
+     "id": "hitlimit",
+     "instance": "HITlimit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "HIT_O",
+      "HIT_T"
+     ]
+    },
+    {
+     "id": "hitfoot",
+     "instance": "HITfoot",
+     "line": "L0066",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "HIT_D",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitgain",
+     "instance": "HITgain",
+     "line": "L0067",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_O",
+      "HIT_F"
+     ]
+    },
+    {
+     "id": "hitbase",
+     "instance": "HITbase",
+     "line": "L0068",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_F",
+      "GND"
+     ]
+    },
+    {
+     "id": "turntop",
+     "instance": "TURNtop",
+     "line": "L0071",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "TURN",
+      "TURN_D"
+     ]
+    },
+    {
+     "id": "turnlimit",
+     "instance": "TURNlimit",
+     "line": "L0075",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "TURN_O",
+      "TURN_T"
+     ]
+    },
+    {
+     "id": "turnfoot",
+     "instance": "TURNfoot",
+     "line": "L0072",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "TURN_D",
+      "GND"
+     ]
+    },
+    {
+     "id": "turngain",
+     "instance": "TURNgain",
+     "line": "L0073",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "TURN_O",
+      "TURN_F"
+     ]
+    },
+    {
+     "id": "turnbase",
+     "instance": "TURNbase",
+     "line": "L0074",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "TURN_F",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hit-logic",
+     "instance": "cpu.processor",
+     "pin": "HIT",
+     "net": "HIT"
+    },
+    {
+     "id": "tp-hit-plus",
+     "instance": "quad2",
+     "pin": "5",
+     "net": "HIT_D"
+    },
+    {
+     "id": "tp-hit-drv",
+     "instance": "quad2",
+     "pin": "7",
+     "net": "HIT_O"
+    },
+    {
+     "id": "tp-hit-t",
+     "instance": "jackHIT",
+     "pin": "T",
+     "net": "HIT_T"
+    },
+    {
+     "id": "tp-hit-minus",
+     "instance": "quad2",
+     "pin": "6",
+     "net": "HIT_F"
+    },
+    {
+     "id": "tp-hit-s",
+     "instance": "jackHIT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-turn-logic",
+     "instance": "cpu.processor",
+     "pin": "TURN",
+     "net": "TURN"
+    },
+    {
+     "id": "tp-turn-plus",
+     "instance": "quad2",
+     "pin": "10",
+     "net": "TURN_D"
+    },
+    {
+     "id": "tp-turn-drv",
+     "instance": "quad2",
+     "pin": "8",
+     "net": "TURN_O"
+    },
+    {
+     "id": "tp-turn-t",
+     "instance": "jackTURN",
+     "pin": "T",
+     "net": "TURN_T"
+    },
+    {
+     "id": "tp-turn-minus",
+     "instance": "quad2",
+     "pin": "9",
+     "net": "TURN_F"
+    },
+    {
+     "id": "tp-turn-s",
+     "instance": "jackTURN",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT",
+     "ends": [
+      "HIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_D",
+     "ends": [
+      "HITdiv"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_O",
+     "ends": [
+      "HITdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_F",
+     "ends": [
+      "HITfb"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_T",
+     "ends": [
+      "HITtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN",
+     "ends": [
+      "TURN"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN_D",
+     "ends": [
+      "TURNdiv"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN_O",
+     "ends": [
+      "TURNdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN_F",
+     "ends": [
+      "TURNfb"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN_T",
+     "ends": [
+      "TURNtip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "SPEED and ROOT and the SPAN lamp",
+   "note": "SPEED sets how long each note lasts. The SPAN lamp works from IN itself and not from 3V2, so it shows the climb that the run follows.",
+   "size": [
+    34.9,
+    17.0
+   ],
+   "parts": [
+    {
+     "id": "speediso",
+     "instance": "SPEEDiso",
+     "line": "L0076",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "SPEED_W",
+      "SPEED_A"
+     ]
+    },
+    {
+     "id": "speedstore",
+     "instance": "SPEEDstore",
+     "line": "L0077",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "SPEED_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "speedglow",
+     "instance": "SPEEDglow",
+     "line": "L0043",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "SPEED_L",
+      "GND"
+     ]
+    },
+    {
+     "id": "rootiso",
+     "instance": "ROOTiso",
+     "line": "L0083",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "ROOT_W",
+      "ROOT_A"
+     ]
+    },
+    {
+     "id": "rootstore",
+     "instance": "ROOTstore",
+     "line": "L0084",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "ROOT_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "spanglow",
+     "instance": "SPANglow",
+     "line": "L0046",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "SPAN_L",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-speed-in",
+     "instance": "trackSPEED",
+     "pin": "2",
+     "net": "SPEED_W"
+    },
+    {
+     "id": "tp-speed-adc",
+     "instance": "cpu.processor",
+     "pin": "SPEEDadc",
+     "net": "SPEED_A"
+    },
+    {
+     "id": "tp-speed-gnd",
+     "instance": "trackSPEED",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-speed-e",
+     "instance": "trackSPEED",
+     "pin": "E",
+     "net": "SPEED_L"
+    },
+    {
+     "id": "tp-speed-minus",
+     "instance": "quad1",
+     "pin": "2",
+     "net": "SPEED_L"
+    },
+    {
+     "id": "tp-root-in",
+     "instance": "dialROOT",
+     "pin": "2",
+     "net": "ROOT_W"
+    },
+    {
+     "id": "tp-root-adc",
+     "instance": "cpu.processor",
+     "pin": "ROOTadc",
+     "net": "ROOT_A"
+    },
+    {
+     "id": "tp-root-gnd",
+     "instance": "dialROOT",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-span-e",
+     "instance": "trackSPAN",
+     "pin": "E",
+     "net": "SPAN_L"
+    },
+    {
+     "id": "tp-span-minus",
+     "instance": "quad1",
+     "pin": "6",
+     "net": "SPAN_L"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPEED_W",
+     "ends": [
+      "SPEEDwip"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPEED_A",
+     "ends": [
+      "SPEEDadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPEED_L",
+     "ends": [
+      "SPEEDlamp"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROOT_W",
+     "ends": [
+      "ROOTwip"
+     ],
+     "because": null
+    },
+    {
+     "name": "ROOT_A",
+     "ends": [
+      "ROOTadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPAN_L",
+     "ends": [
+      "SPANlamp"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -9,8 +9,10 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from prototype.parts.check import parse_args
-from prototype.parts.identity import (CHECKED, HERE, LATEST_RECEIPT, check_identities, check_source,
-                                      owner_receipts, provider_checks, read, receipt_map, route_id, token)
+from prototype.parts.identity import (CHECKED, HERE, LATEST_RECEIPT, OWNER_RECEIPT, QUANTIZER_RECEIPT,
+                                      check_identities, check_source,
+                                      owner_receipts, provider_checks, read, receipt_map, receipt_rows,
+                                      reviewed_claims, route_id, token)
 from prototype.parts.register import (build, checked_public_sources, count_lines, selected_set,
                                       selection, verify_matrix)
 from prototype.shared.contract import catalog
@@ -26,7 +28,7 @@ class Parts(unittest.TestCase):
     def test_selection(self):
         self.assertEqual(selection(["P001", "P130-B:Play"], self.ids),
                          {"P001-Core": "Compact", "P130-B": "Play"})
-        for args in (["P001", "P001-A"], ["P001-A", "P001-A:Play"], ["P141"],
+        for args in (["P001", "P001-A"], ["P001-A", "P001-A:Play"], ["P171"],
                      ["P139-Core", "P139-B:Play"],
                      ["P012:"], ["P003:Wide"], ["P001-D"], ["P001-B:Play:Compact"]):
             with self.assertRaises(ValueError):
@@ -44,12 +46,12 @@ class Parts(unittest.TestCase):
     def test_receipts(self):
         access = provider_checks()
         reports = owner_receipts()
-        self.assertEqual((len(access), len(reports["C27"]), len(reports["C28"])), (228, 5, 14))
+        self.assertEqual((len(access), len(reports["C27"]), len(reports["C28"])), (246, 5, 14))
         c28 = reports["C28"]
         self.assertEqual(sum(r["http"] == 200 for r in c28.values()), 12)
         reference = c28["https://www.ti.com/lit/ds/symlink/ref50.pdf"]
         self.assertEqual((reference["authority"], reference["accessed"], reference["http"]),
-                         ("manufacturer", LATEST_RECEIPT, 200))
+                         ("manufacturer", OWNER_RECEIPT, 200))
         self.assertEqual(len(set(reports["C28"]) - access.keys()), 1)
         for owner, expected in (("C27", 1), ("C28", 2)):
             rows = reports[owner]
@@ -61,6 +63,29 @@ class Parts(unittest.TestCase):
                 if owner == "C28":
                     self.assertIsNone(rows[url]["sha256"])
                     self.assertIsNone(rows[url]["bytes"])
+
+    def test_quantizer_receipts(self):
+        first = {r["url"] for r in receipt_rows("parts/access.csv")}
+        rows = receipt_rows("parts/quantizer-access.csv")
+        self.assertEqual((len(rows), {r["checked_utc"] for r in rows}, {r["http"] for r in rows}),
+                         (20, {QUANTIZER_RECEIPT}, {"200"}))
+        # Two converter sheets were read again. Everything else is new.
+        self.assertEqual({r["url"].rsplit("/", 1)[1] for r in rows if r["url"] in first},
+                         {"ads8866.pdf", "dac80502.pdf"})
+        changed = [dict(r, http="403") for r in rows]
+        with patch("prototype.parts.identity.receipt_rows", side_effect=[receipt_rows("parts/access.csv"), changed]):
+            with self.assertRaisesRegex(ValueError, "conflicting provider receipts"):
+                provider_checks()
+
+    def test_new_source_claim(self):
+        rows = read(HERE.parent / "C34/records.json")
+        rows[0]["sources"][0]["locator"] = "another page"
+        reviewed_claims.cache_clear()
+        self.addCleanup(reviewed_claims.cache_clear)
+        with patch("prototype.parts.identity.read",
+                   side_effect=lambda p: rows if p.parent.name == "C34" else read(p)):
+            with self.assertRaisesRegex(ValueError, "source claims in C29–C34"):
+                reviewed_claims()
 
     def test_invalid_receipts(self):
         source = next(s for s in self.row["sources"] if s["authority"] == "manufacturer")

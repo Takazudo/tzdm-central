@@ -1,0 +1,1001 @@
+{
+ "key": "P149-Core",
+ "circuit": "bd5947a1a9800a69f97d7143c2870536be2d291bc28c587620b1e09acaf38fb5",
+ "csv": "5a5941d69043a6bc3be4ed7b87c07e16e70f94a32982b01a82ce6fc1a6991ece",
+ "fitted": 179,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "Pitch input of the 16 bit converter",
+   "note": "0.1 % resistors move the pitch into 0 to 5 V. The last pair keeps the converter from kicking the amplifier.",
+   "size": [
+    21,
+    23.5
+   ],
+   "parts": [
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0065",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN",
+      "GND"
+     ]
+    },
+    {
+     "id": "inarm",
+     "instance": "INarm",
+     "line": "L0066",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN",
+      "INS"
+     ]
+    },
+    {
+     "id": "scale-arm",
+     "instance": "inArm",
+     "line": "L0108",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "INB",
+      "INX"
+     ]
+    },
+    {
+     "id": "inlift",
+     "instance": "inLift",
+     "line": "L0109",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "REF",
+      "INX"
+     ]
+    },
+    {
+     "id": "indown",
+     "instance": "inDown",
+     "line": "L0110",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "INX",
+      "GND"
+     ]
+    },
+    {
+     "id": "inkick",
+     "instance": "inKick",
+     "line": "L0111",
+     "mpn": "RC0603FR-07100RL",
+     "value": "100",
+     "nets": [
+      "INY",
+      "AIN"
+     ]
+    },
+    {
+     "id": "inpool",
+     "instance": "inPool",
+     "line": "L0112",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "AIN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "handsamp2",
+     "pin": "10",
+     "net": "INS"
+    },
+    {
+     "id": "tp-in-guard",
+     "instance": "INguard",
+     "pin": "3",
+     "net": "INS"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-inb",
+     "instance": "handsamp2",
+     "pin": "8",
+     "net": "INB"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-inx",
+     "instance": "pathamp1",
+     "pin": "10",
+     "net": "INX"
+    },
+    {
+     "id": "tp-iny",
+     "instance": "pathamp1",
+     "pin": "8",
+     "net": "INY"
+    },
+    {
+     "id": "tp-sar-ainp",
+     "instance": "sar",
+     "pin": "3",
+     "net": "AIN"
+    },
+    {
+     "id": "tp-sar-gnd",
+     "instance": "sar",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "INB",
+     "ends": [
+      "INb"
+     ],
+     "because": null
+    },
+    {
+     "name": "INX",
+     "ends": [
+      "INx"
+     ],
+     "because": null
+    },
+    {
+     "name": "INY",
+     "ends": [
+      "INy"
+     ],
+     "because": null
+    },
+    {
+     "name": "AIN",
+     "ends": [
+      "AIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "INS",
+     "ends": [
+      "INs"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "adc",
+   "title": "Reference and supply of the 16 bit converter",
+   "note": "10 Ω and two 22 µF at the reference pin. Every bit decision draws its charge from there.",
+   "size": [
+    21.5,
+    16
+   ],
+   "parts": [
+    {
+     "id": "sarfeed",
+     "instance": "sarFeed",
+     "line": "L0113",
+     "mpn": "RC0603FR-0710RL",
+     "value": "10",
+     "nets": [
+      "REF",
+      "SREF"
+     ]
+    },
+    {
+     "id": "sarrefa",
+     "instance": "sarREFa",
+     "line": "L0114",
+     "mpn": "CL21A226MAQNNNE",
+     "value": "22u",
+     "nets": [
+      "SREF",
+      "GND"
+     ]
+    },
+    {
+     "id": "sarrefb",
+     "instance": "sarREFb",
+     "line": "L0115",
+     "mpn": "CL21A226MAQNNNE",
+     "value": "22u",
+     "nets": [
+      "SREF",
+      "GND"
+     ]
+    },
+    {
+     "id": "saravdd",
+     "instance": "sarAVDD",
+     "line": "L0116",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "V3V2",
+      "GND"
+     ]
+    },
+    {
+     "id": "sardvdd",
+     "instance": "sarDVDD",
+     "line": "L0117",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "V3V2",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-sar-ref",
+     "instance": "sar",
+     "pin": "1",
+     "net": "SREF"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3V2"
+    },
+    {
+     "id": "tp-sar-avdd",
+     "instance": "sar",
+     "pin": "2",
+     "net": "V3V2"
+    },
+    {
+     "id": "tp-sar-gnd",
+     "instance": "sar",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "SREF",
+     "ends": [
+      "SREF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3V2",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "Converter, filter, scaling with 0.1 % resistors, and the driver that senses the plug.",
+   "size": [
+    25,
+    30.5
+   ],
+   "parts": [
+    {
+     "id": "noter",
+     "instance": "noteR",
+     "line": "L0088",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DA",
+      "DAF"
+     ]
+    },
+    {
+     "id": "notec",
+     "instance": "noteC",
+     "line": "L0089",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DAF",
+      "GND"
+     ]
+    },
+    {
+     "id": "noteup",
+     "instance": "noteUp",
+     "line": "L0090",
+     "mpn": "RT0603BRD073K01L",
+     "value": "3.01k",
+     "nets": [
+      "OUTV",
+      "OUTN"
+     ]
+    },
+    {
+     "id": "notelift",
+     "instance": "noteLift",
+     "line": "L0091",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "OUTN",
+      "REF"
+     ]
+    },
+    {
+     "id": "notelow1",
+     "instance": "noteLow1",
+     "line": "L0092",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTN",
+      "OUTZ"
+     ]
+    },
+    {
+     "id": "notelow2",
+     "instance": "noteLow2",
+     "line": "L0093",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTZ",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUTD",
+      "OUTT"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0071",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUTD",
+      "OUTM"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0070",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUTT",
+      "OUTM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-da",
+     "instance": "pair",
+     "pin": "2",
+     "net": "DA"
+    },
+    {
+     "id": "tp-outv-plus",
+     "instance": "pathamp1",
+     "pin": "5",
+     "net": "DAF"
+    },
+    {
+     "id": "tp-outv-out",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-outn",
+     "instance": "pathamp1",
+     "pin": "6",
+     "net": "OUTN"
+    },
+    {
+     "id": "tp-outd-plus",
+     "instance": "sendamp1",
+     "pin": "3",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-out-drive",
+     "instance": "sendamp1",
+     "pin": "1",
+     "net": "OUTD"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUTT"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "sendamp1",
+     "pin": "2",
+     "net": "OUTM"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTV",
+     "ends": [
+      "OUTv"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTN",
+     "ends": [
+      "OUTn"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTZ",
+     "ends": [
+      "OUTz"
+     ],
+     "because": null
+    },
+    {
+     "name": "DA",
+     "ends": [
+      "DA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DAF",
+     "ends": [
+      "DAf"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTD",
+     "ends": [
+      "OUTd"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTT",
+     "ends": [
+      "OUTt"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTM",
+     "ends": [
+      "OUTm"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "title": "MOVE output",
+   "note": "A pulse for every new note. The reference sets its height, not a logic pin.",
+   "size": [
+    17,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "movegoidle",
+     "instance": "MOVEgoidle",
+     "line": "L0125",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "MOVEGO",
+      "GND"
+     ]
+    },
+    {
+     "id": "moverest",
+     "instance": "MOVErest",
+     "line": "L0126",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MOVEV",
+      "GND"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0073",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVED",
+      "MOVET"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-move-sel",
+     "instance": "pathmux1",
+     "pin": "1",
+     "net": "MOVEGO"
+    },
+    {
+     "id": "tp-move-d",
+     "instance": "pathmux1",
+     "pin": "2",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "sendamp1",
+     "pin": "5",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-drive",
+     "instance": "sendamp1",
+     "pin": "7",
+     "net": "MOVED"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "partoMOVE",
+     "pin": "T",
+     "net": "MOVET"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "partoMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEGO",
+     "ends": [
+      "MOVEgo"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEV",
+     "ends": [
+      "MOVEv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED",
+     "ends": [
+      "MOVEd"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVET",
+     "ends": [
+      "MOVEt"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Five weight faders",
+   "note": "Five equal rows, one for each fader. The lamp current makes the reading, so the light and the weight always agree.",
+   "size": [
+    20.5,
+    27
+   ],
+   "parts": [
+    {
+     "id": "onefoot",
+     "instance": "ONEfoot",
+     "line": "L0046",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "ONEE",
+      "GND"
+     ]
+    },
+    {
+     "id": "onefeed",
+     "instance": "ONEfeed",
+     "line": "L0096",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "ONEE",
+      "AONE"
+     ]
+    },
+    {
+     "id": "onehold",
+     "instance": "ONEhold",
+     "line": "L0097",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "AONE",
+      "GND"
+     ]
+    },
+    {
+     "id": "twofoot",
+     "instance": "TWOfoot",
+     "line": "L0049",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "TWOE",
+      "GND"
+     ]
+    },
+    {
+     "id": "twofeed",
+     "instance": "TWOfeed",
+     "line": "L0098",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "TWOE",
+      "ATWO"
+     ]
+    },
+    {
+     "id": "twohold",
+     "instance": "TWOhold",
+     "line": "L0099",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "ATWO",
+      "GND"
+     ]
+    },
+    {
+     "id": "threefoot",
+     "instance": "THREEfoot",
+     "line": "L0052",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "THREEE",
+      "GND"
+     ]
+    },
+    {
+     "id": "threefeed",
+     "instance": "THREEfeed",
+     "line": "L0100",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "THREEE",
+      "ATHREE"
+     ]
+    },
+    {
+     "id": "threehold",
+     "instance": "THREEhold",
+     "line": "L0101",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "ATHREE",
+      "GND"
+     ]
+    },
+    {
+     "id": "fivefoot",
+     "instance": "FIVEfoot",
+     "line": "L0055",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "FIVEE",
+      "GND"
+     ]
+    },
+    {
+     "id": "fivefeed",
+     "instance": "FIVEfeed",
+     "line": "L0102",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "FIVEE",
+      "AFIVE"
+     ]
+    },
+    {
+     "id": "fivehold",
+     "instance": "FIVEhold",
+     "line": "L0103",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "AFIVE",
+      "GND"
+     ]
+    },
+    {
+     "id": "sevenfoot",
+     "instance": "SEVENfoot",
+     "line": "L0058",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "SEVENE",
+      "GND"
+     ]
+    },
+    {
+     "id": "sevenfeed",
+     "instance": "SEVENfeed",
+     "line": "L0104",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "SEVENE",
+      "ASEVEN"
+     ]
+    },
+    {
+     "id": "sevenhold",
+     "instance": "SEVENhold",
+     "line": "L0105",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "ASEVEN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-one-e",
+     "instance": "partsONE",
+     "pin": "E",
+     "net": "ONEE"
+    },
+    {
+     "id": "tp-two-e",
+     "instance": "partsTWO",
+     "pin": "E",
+     "net": "TWOE"
+    },
+    {
+     "id": "tp-three-e",
+     "instance": "partsTHREE",
+     "pin": "E",
+     "net": "THREEE"
+    },
+    {
+     "id": "tp-five-e",
+     "instance": "partsFIVE",
+     "pin": "E",
+     "net": "FIVEE"
+    },
+    {
+     "id": "tp-seven-e",
+     "instance": "partsSEVEN",
+     "pin": "E",
+     "net": "SEVENE"
+    },
+    {
+     "id": "tp-seven-1",
+     "instance": "partsSEVEN",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "ONEE",
+     "ends": [
+      "ONEe"
+     ],
+     "because": null
+    },
+    {
+     "name": "AONE",
+     "ends": [
+      "AONE"
+     ],
+     "because": null
+    },
+    {
+     "name": "TWOE",
+     "ends": [
+      "TWOe"
+     ],
+     "because": null
+    },
+    {
+     "name": "ATWO",
+     "ends": [
+      "ATWO"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREEE",
+     "ends": [
+      "THREEe"
+     ],
+     "because": null
+    },
+    {
+     "name": "ATHREE",
+     "ends": [
+      "ATHREE"
+     ],
+     "because": null
+    },
+    {
+     "name": "FIVEE",
+     "ends": [
+      "FIVEe"
+     ],
+     "because": null
+    },
+    {
+     "name": "AFIVE",
+     "ends": [
+      "AFIVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "SEVENE",
+     "ends": [
+      "SEVENe"
+     ],
+     "because": null
+    },
+    {
+     "name": "ASEVEN",
+     "ends": [
+      "ASEVEN"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

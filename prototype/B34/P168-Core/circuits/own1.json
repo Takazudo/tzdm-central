@@ -1,0 +1,377 @@
+{
+ "version": "1",
+ "project": "own1",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "toparm",
+   "ref": "R1",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "toppad",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "bottomarm",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "bottompad",
+   "ref": "R4",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rung1",
+   "ref": "R5",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rung2",
+   "ref": "R6",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rung3",
+   "ref": "R7",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rung4",
+   "ref": "R8",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rung5",
+   "ref": "R9",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-top-e",
+   "ref": "TP1",
+   "value": "TOP.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-top-plus",
+   "ref": "TP2",
+   "value": "TOP.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-bottom-e",
+   "ref": "TP3",
+   "value": "BOTTOM.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-bottom-plus",
+   "ref": "TP4",
+   "value": "BOTTOM.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP5",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-topb",
+   "ref": "TP6",
+   "value": "TOPB",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-bottomb",
+   "ref": "TP7",
+   "value": "BOTTOMB",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-line2",
+   "ref": "TP8",
+   "value": "LINE2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-line3",
+   "ref": "TP9",
+   "value": "LINE3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-line4",
+   "ref": "TP10",
+   "value": "LINE4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-line5",
+   "ref": "TP11",
+   "value": "LINE5",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "toppad",
+     "pin": "b"
+    },
+    {
+     "component": "bottompad",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "top",
+   "name": "TOP",
+   "terminals": [
+    {
+     "component": "toparm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-top-e",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "toptap",
+   "name": "TOPTAP",
+   "terminals": [
+    {
+     "component": "toparm",
+     "pin": "b"
+    },
+    {
+     "component": "toppad",
+     "pin": "a"
+    },
+    {
+     "component": "tp-top-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "topb",
+   "name": "TOPB",
+   "terminals": [
+    {
+     "component": "rung5",
+     "pin": "b"
+    },
+    {
+     "component": "tp-topb",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "bottom",
+   "name": "BOTTOM",
+   "terminals": [
+    {
+     "component": "bottomarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-bottom-e",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "bottap",
+   "name": "BOTTAP",
+   "terminals": [
+    {
+     "component": "bottomarm",
+     "pin": "b"
+    },
+    {
+     "component": "bottompad",
+     "pin": "a"
+    },
+    {
+     "component": "tp-bottom-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "bottomb",
+   "name": "BOTTOMB",
+   "terminals": [
+    {
+     "component": "rung1",
+     "pin": "a"
+    },
+    {
+     "component": "tp-bottomb",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "line2",
+   "name": "LINE2",
+   "terminals": [
+    {
+     "component": "rung1",
+     "pin": "b"
+    },
+    {
+     "component": "rung2",
+     "pin": "a"
+    },
+    {
+     "component": "tp-line2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "line3",
+   "name": "LINE3",
+   "terminals": [
+    {
+     "component": "rung2",
+     "pin": "b"
+    },
+    {
+     "component": "rung3",
+     "pin": "a"
+    },
+    {
+     "component": "tp-line3",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "line4",
+   "name": "LINE4",
+   "terminals": [
+    {
+     "component": "rung3",
+     "pin": "b"
+    },
+    {
+     "component": "rung4",
+     "pin": "a"
+    },
+    {
+     "component": "tp-line4",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "line5",
+   "name": "LINE5",
+   "terminals": [
+    {
+     "component": "rung4",
+     "pin": "b"
+    },
+    {
+     "component": "rung5",
+     "pin": "a"
+    },
+    {
+     "component": "tp-line5",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

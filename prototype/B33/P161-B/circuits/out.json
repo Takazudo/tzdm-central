@@ -1,0 +1,211 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "heldlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "heldfast",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "heldremote",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-held-drv",
+   "ref": "TP1",
+   "value": "HELD.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-held-t",
+   "ref": "TP2",
+   "value": "HELD.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-held-minus",
+   "ref": "TP3",
+   "value": "HELD.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-held-plug",
+   "ref": "TP4",
+   "value": "HELD.plug",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-held-plus",
+   "ref": "TP5",
+   "value": "HELD.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "held-d",
+   "name": "HELD_D",
+   "terminals": [
+    {
+     "component": "tp-held-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "heldlimit",
+     "pin": "a"
+    },
+    {
+     "component": "heldfast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "held-m",
+   "name": "HELD_M",
+   "terminals": [
+    {
+     "component": "heldfast",
+     "pin": "b"
+    },
+    {
+     "component": "heldremote",
+     "pin": "b"
+    },
+    {
+     "component": "tp-held-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "held-t",
+   "name": "HELD_T",
+   "terminals": [
+    {
+     "component": "heldlimit",
+     "pin": "b"
+    },
+    {
+     "component": "heldremote",
+     "pin": "a"
+    },
+    {
+     "component": "tp-held-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "held",
+   "name": "HELD",
+   "terminals": [
+    {
+     "component": "tp-held-plug",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-held-plus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

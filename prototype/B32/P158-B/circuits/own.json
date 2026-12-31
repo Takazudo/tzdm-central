@@ -1,0 +1,461 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "m-cvarm",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "m-cvload",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "m-cvtop",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "m-cvfoot",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "m-cvstore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "m-cvlift",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "wraptop",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "wraplimit",
+   "ref": "R7",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "wrapfoot",
+   "ref": "R8",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "wrapgain",
+   "ref": "R9",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "wrapbase",
+   "ref": "R10",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-mcv-t",
+   "ref": "TP1",
+   "value": "MCV.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mcv-plus",
+   "ref": "TP2",
+   "value": "MCV.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mcv-clamp",
+   "ref": "TP3",
+   "value": "MCV.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mcv-s",
+   "ref": "TP4",
+   "value": "MCV.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mcv-buf",
+   "ref": "TP5",
+   "value": "MCV.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mcv-adc",
+   "ref": "TP6",
+   "value": "MCV.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mcv-3v2",
+   "ref": "TP7",
+   "value": "MCV.3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wrap-logic",
+   "ref": "TP8",
+   "value": "WRAP.logic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wrap-plus",
+   "ref": "TP9",
+   "value": "WRAP.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wrap-drv",
+   "ref": "TP10",
+   "value": "WRAP.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wrap-t",
+   "ref": "TP11",
+   "value": "WRAP.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wrap-minus",
+   "ref": "TP12",
+   "value": "WRAP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wrap-s",
+   "ref": "TP13",
+   "value": "WRAP.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "m-cvload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-mcv-s",
+     "pin": "tip"
+    },
+    {
+     "component": "m-cvfoot",
+     "pin": "b"
+    },
+    {
+     "component": "m-cvstore",
+     "pin": "b"
+    },
+    {
+     "component": "wrapfoot",
+     "pin": "b"
+    },
+    {
+     "component": "wrapbase",
+     "pin": "b"
+    },
+    {
+     "component": "tp-wrap-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mcv-t",
+   "name": "MCV_T",
+   "terminals": [
+    {
+     "component": "m-cvarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-mcv-t",
+     "pin": "tip"
+    },
+    {
+     "component": "m-cvload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "mcv-s",
+   "name": "MCV_S",
+   "terminals": [
+    {
+     "component": "m-cvarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-mcv-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-mcv-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mcv-f",
+   "name": "MCV_F",
+   "terminals": [
+    {
+     "component": "m-cvtop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-mcv-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mcv-a",
+   "name": "MCV_A",
+   "terminals": [
+    {
+     "component": "m-cvtop",
+     "pin": "b"
+    },
+    {
+     "component": "m-cvfoot",
+     "pin": "a"
+    },
+    {
+     "component": "m-cvstore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-mcv-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "m-cvlift",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "m-cvlift",
+     "pin": "a"
+    },
+    {
+     "component": "tp-mcv-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "name": "WRAP",
+   "terminals": [
+    {
+     "component": "wraptop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-wrap-logic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "wrap-d",
+   "name": "WRAP_D",
+   "terminals": [
+    {
+     "component": "wraptop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-wrap-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "wrapfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "wrap-o",
+   "name": "WRAP_O",
+   "terminals": [
+    {
+     "component": "wraplimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-wrap-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "wrapgain",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "wrap-f",
+   "name": "WRAP_F",
+   "terminals": [
+    {
+     "component": "wrapgain",
+     "pin": "b"
+    },
+    {
+     "component": "wrapbase",
+     "pin": "a"
+    },
+    {
+     "component": "tp-wrap-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "wrap-t",
+   "name": "WRAP_T",
+   "terminals": [
+    {
+     "component": "wraplimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-wrap-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

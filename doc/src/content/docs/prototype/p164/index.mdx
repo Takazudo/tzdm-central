@@ -1,0 +1,314 @@
+---
+title: "P164 · Ratio Lock"
+description: "Send the master clock to CLK and turn RATE by ear. The second beat drifts freely, then falls into 2/3 or 3/2 and TRUE lights. Turn CATCH to zero and the same fader is a free clock again."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P012 · Clock Flywheel](/docs/prototype/p012/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P164-Core
+
+Send the master clock to CLK and turn RATE by ear. The second beat drifts freely, then falls into 2/3 or 3/2 and TRUE lights. Turn CATCH to zero and the same fader is a free clock again.
+
+Close CATCH, sweep RATE until the two beats nearly agree, then open CATCH and let them fall together.
+
+Compact is the choice because it needs 6 HP instead of 7 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P164-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P164-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P164-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P164-Core-Compact-print.svg)
+
+[Play · 7 HP](/prototype-data/P164-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P164-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P164-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P164-Core-Play-print.svg)
+
+Preferred front · Compact. 136 proposed fitted parts. [Expanded CSV](/prototype-data/P164-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P164-Core.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · All nine ratios are offered. Inside a zone the beat bends its speed by at most a quarter until its phase agrees with the clock.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P164-Core with the other versions](/docs/prototype/p164/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · A free beat falls into 2/3 or 3/2 and TRUE says when it has arrived.
+
+**Risk** · The step into the lock can add a beat or leave a hole. The ear hears a flam long before TRUE reports anything.
+
+**Cable path** · From the top: CLK → RESET → TRUE → RAMP → BEAT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of RESET, BEAT, RAMP, TRUE. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Hold RATE still and turn CATCH through its whole range. Reject the front if the beat changes because the lever moved.
+
+#### P164-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>RAMP pulses<small>3.2 V PWM at 93.75 kHz</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, RESETQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, CATCH<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>BEATcmd, TRUEcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAMPdc<small>0…3.2 V</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| clock.RAMP pulses | path.RAMP pulses | RAMP pulses | 3.2 V PWM at 93.75 kHz |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.RATE | path.RATE | RATE | buffered controls |
+| hands.CATCH | path.CATCH | CATCH | buffered controls |
+| clock.BEATcmd | send.BEATcmd | BEATcmd | 3.2 V logic |
+| clock.TRUEcmd | send.TRUEcmd | TRUEcmd | 3.2 V logic |
+| path.RAMPdc | send.RAMPdc | RAMPdc | 0…3.2 V |
+
+#### P164-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Closest ratios** · log2(2/3 ÷ 1/2) = 0.41504 octave. The same between 1/4 and 1/3, 3/2 and 2, 3 and 4. Two half zones of 0.20 fit.
+- **Zones at full CATCH** · 2 × (0.19 + 0.01) = 0.4 octave. 0.01 octave is the extra way out of a lock. Always one candidate only.
+- **Longest time to close** · (0.5 − 0.0625) / 0.25 + ln(0.0625 / 0.02) / 4 = 2.03485 beats. Half a turn of phase error, speed change at most a quarter.
+- **RAMP ripple** · 3.2 × 2/π ÷ (27.7 × 58.9) × 1.55 × 1000 = 1.93538 mV peak. First harmonic of 93.75 kHz after 3.39 and 1.59 kHz, half duty.
+- **RAMP fall** · 5 × (47 + 100) / 1000 = 0.735 ms. Both poles to 1 % after the turn. At 12.8 Hz this is 1 % of the ramp.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 3.00 + 2.02 + 2.31 + 25.22 + 0.45 + 1 = 33.99791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 3.00 + 1 = 4.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.00 = 62.00209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P164-A
+
+Send a four-step sequence at 1 V per octave to R-CV. RATE at the clock speed gives 1/2, 1, 2 and 4 in turn, and a fifth above gives 3/2. A slow voltage walks through the ratios like a gear box.
+
+Set RATE so that 0 V at R-CV gives 1/1. After that only the sequence moves the ratio.
+
+Compact is the choice because it needs 6 HP instead of 9 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P164-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P164-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P164-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P164-A-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P164-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P164-A-Play-plugged.svg) · [Cutouts](/prototype-data/P164-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P164-A-Play-print.svg)
+
+Preferred front · Compact. 146 proposed fitted parts. [Expanded CSV](/prototype-data/P164-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P164-A.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · R-CV adds octaves to RATE before the zones are searched, so a rough voltage still lands on an exact ratio.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P164-A with the other versions](/docs/prototype/p164/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A sequence can shift gears by voltage if noise near a zone does not bend the beat.
+
+**Risk** · A voltage with noise near the edge of a zone can lock and unlock many times per second, and each change bends the beat.
+
+**Cable path** · From the top: CLK → RESET → R-CV → TRUE → RAMP → BEAT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of R-CV, RESET, BEAT, RAMP, TRUE. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Patch R-CV and reach for the bottom of RATE. Reject the front if the reading of the fader is hidden by the hand and the lead together.
+
+#### P164-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>RAMP pulses<small>3.2 V PWM at 93.75 kHz</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, RESETQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, CATCH, R-CV<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>BEATcmd, TRUEcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAMPdc<small>0…3.2 V</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| clock.RAMP pulses | path.RAMP pulses | RAMP pulses | 3.2 V PWM at 93.75 kHz |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.RATE | path.RATE | RATE | buffered controls |
+| hands.CATCH | path.CATCH | CATCH | buffered controls |
+| hands.R-CV | path.R-CV | R-CV | buffered controls |
+| clock.BEATcmd | send.BEATcmd | BEATcmd | 3.2 V logic |
+| clock.TRUEcmd | send.TRUEcmd | TRUEcmd | 3.2 V logic |
+| path.RAMPdc | send.RAMPdc | RAMPdc | 0…3.2 V |
+
+#### P164-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Closest ratios** · log2(2/3 ÷ 1/2) = 0.41504 octave. The same between 1/4 and 1/3, 3/2 and 2, 3 and 4. Two half zones of 0.20 fit.
+- **Zones at full CATCH** · 2 × (0.19 + 0.01) = 0.4 octave. 0.01 octave is the extra way out of a lock. Always one candidate only.
+- **Longest time to close** · (0.5 − 0.0625) / 0.25 + ln(0.0625 / 0.02) / 4 = 2.03485 beats. Half a turn of phase error, speed change at most a quarter.
+- **RAMP ripple** · 3.2 × 2/π ÷ (27.7 × 58.9) × 1.55 × 1000 = 1.93538 mV peak. First harmonic of 93.75 kHz after 3.39 and 1.59 kHz, half duty.
+- **RAMP fall** · 5 × (47 + 100) / 1000 = 0.735 ms. Both poles to 1 % after the turn. At 12.8 Hz this is 1 % of the ramp.
+- **R-CV error in cents of rate** · 11 mV × 1.2 = 13.2 cents. 11 mV after both ends are stored. 7 % of a zone at CATCH 0.16 octave.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 3.00 + 2.02 + 2.31 + 25.22 + 0.45 + 1 = 33.99791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 3.00 + 1 = 4.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.00 = 62.00209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P164-B
+
+Send RATIO to an oscillator tuned to the key and BEAT to its envelope. EVEN gives octaves, TRIPLE gives fifths and twelfths: the rhythm chooses its own harmony.
+
+Stay down in EVEN for the verse and flip TRIP up to TRIPLE for one bar. RATIO moves the oscillator with the beat.
+
+Compact is the choice because it needs 6 HP instead of 9 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P164-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P164-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P164-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P164-B-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P164-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P164-B-Play-plugged.svg) · [Cutouts](/prototype-data/P164-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P164-B-Play-print.svg)
+
+Preferred front · Compact. 153 proposed fitted parts. [Expanded CSV](/prototype-data/P164-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P164-B.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold, the ratio converter.
+- **Run the timing rule** · TRIP splits the nine ratios into 1/4, 1/2, 1, 2, 4 and 1/3, 2/3, 3/2, 3. RATIO takes the ratio that really runs once per turn, 1 ms before BEAT.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+- **Give the ratio as a pitch** · One volt per octave of ratio, 2 V at 1/1.
+
+[Compare P164-B with the other versions](/docs/prototype/p164/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Rhythm that chooses its own harmony needs two stored readings before every fifth is in tune.
+
+**Risk** · RATIO is a pitch. The converter may be off by 0.1 % of its range, 6 cents, before two stored numbers correct it, and a wrong correction would be heard on every fifth.
+
+**Cable path** · From the top: CLK → RESET → RATIO → TRUE → RAMP → BEAT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of RESET, BEAT, RAMP, RATIO, TRUE. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Flip TRIP and return to RATE without looking. Reject the front if CATCH is turned on the way.
+
+#### P164-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>RAMP pulses<small>3.2 V PWM at 93.75 kHz</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, RESETQ, TRIP<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>RATE, CATCH<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>BEATcmd, TRUEcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>RAMPdc<small>0…3.2 V</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>SCK TX SYNC<small>3.2 V SPI</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF GND<small>power</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>HALF<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| clock.RAMP pulses | path.RAMP pulses | RAMP pulses | 3.2 V PWM at 93.75 kHz |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.TRIP | clock.TRIP | TRIP | events and switch |
+| hands.RATE | path.RATE | RATE | buffered controls |
+| hands.CATCH | path.CATCH | CATCH | buffered controls |
+| clock.BEATcmd | send.BEATcmd | BEATcmd | 3.2 V logic |
+| clock.TRUEcmd | send.TRUEcmd | TRUEcmd | 3.2 V logic |
+| path.RAMPdc | send.RAMPdc | RAMPdc | 0…3.2 V |
+| clock.SCK TX SYNC | pitch.SCK TX SYNC | SCK TX SYNC | 3.2 V SPI |
+| rack.+REF GND | pitch.+REF GND | +REF GND | power |
+| pitch.HALF | send.HALF | HALF | pitch |
+
+#### P164-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Closest ratios** · log2(2/3 ÷ 1/2) = 0.41504 octave. The same between 1/4 and 1/3, 3/2 and 2, 3 and 4. Two half zones of 0.20 fit.
+- **Zones at full CATCH** · 2 × (0.19 + 0.01) = 0.4 octave. 0.01 octave is the extra way out of a lock. Always one candidate only.
+- **Longest time to close** · (0.5 − 0.0625) / 0.25 + ln(0.0625 / 0.02) / 4 = 2.03485 beats. Half a turn of phase error, speed change at most a quarter.
+- **RAMP ripple** · 3.2 × 2/π ÷ (27.7 × 58.9) × 1.55 × 1000 = 1.93538 mV peak. First harmonic of 93.75 kHz after 3.39 and 1.59 kHz, half duty.
+- **RAMP fall** · 5 × (47 + 100) / 1000 = 0.735 ms. Both poles to 1 % after the turn. At 12.8 Hz this is 1 % of the ramp.
+- **RATIO at 3/2** · 2 + log2(1.5) = 2.58496 V. 2/3 gives 1.41504 V, 1/4 gives 0 V, 4 gives 4 V.
+- **Uncorrected error** · 0.1 % × 5000 = 5 mV. DAC80502 total unadjusted error, 6 cents. The two 0.1 % resistors can add 5 mV more. Too much, so two readings per unit are stored.
+- **Lowest converter supply** · 5 × 0.999 − 33 × 1.01 × 0.0026 = 4.90834 V. REF5050 at its lower limit, 33 Ω and the largest current of the DAC80502.
+- **Reference limit undivided** · 4.90834 / 2 = 2.45417 V. With REF-DIV 0. The internal reference has 2.4975…2.5025 V, so this setting is refused.
+- **Reference margin** · 4.90834 − 2.5025 = 2.40584 V. With REF-DIV 1 the whole supply is allowed. BUFF-GAIN 1 gives 0…2.5 V and the send doubles it.
+- **RATIO step** · 2500 / 65536 × 2 = 0.07629 mV. 0.09 cent at the jack.
+- **Headroom** · 4.90834 − 0.3 − 4.6 / 2 = 2.30834 V. Below the supply of the converter at the 10 mA headroom limit. The real load is below 0.1 mA.
+- **RATIO settles** · 0.051 × 1.05 × ln(2000 / 0.1 × 51 / 41) = 0.5421 ms. 51 kΩ and 1 nF of the send after the 10 µs filter, to 0.1 mV after a step from 0 to 4 V. It is written 1 ms before BEAT.
+- **RATIO error** · 0.076 + 0.038 + 0.3 + 0.2 + 0.07 + 0.1 + 0.016 + 1 = 1.8 mV. Added without any averaging: one step of nonlinearity 0.076, half a step 0.038, meter used for the two readings 0.3, reference drift over 10 °C at 4 V 0.2, scale and zero drift 0.07, front amplifier × 2 0.1, its drift × 2 0.016, two 51 kΩ, 25 ppm per °C against each other, 10 °C at 4 V 1. With the two stored readings.
+- **RATIO error in cents** · 1.800 / 0.8333 = 2.16 cents. Limit ±3 cents. Calculated, not measured.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 3.00 + 3.52 + 2.31 + 25.22 + 0.60 + 1 = 35.64791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 3.00 + 1 = 4.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 35.65 = 60.35209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.

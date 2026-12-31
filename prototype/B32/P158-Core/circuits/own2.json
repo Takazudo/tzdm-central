@@ -1,0 +1,278 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "moveiso",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "movestore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "moveglow",
+   "ref": "R2",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lengthiso",
+   "ref": "R3",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lengthstore",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-move-in",
+   "ref": "TP1",
+   "value": "MOVE.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-adc",
+   "ref": "TP2",
+   "value": "MOVE.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-gnd",
+   "ref": "TP3",
+   "value": "MOVE.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-e",
+   "ref": "TP4",
+   "value": "MOVE.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-move-minus",
+   "ref": "TP5",
+   "value": "MOVE.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-length-in",
+   "ref": "TP6",
+   "value": "LENGTH.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-length-adc",
+   "ref": "TP7",
+   "value": "LENGTH.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-length-gnd",
+   "ref": "TP8",
+   "value": "LENGTH.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "movestore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-move-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "moveglow",
+     "pin": "b"
+    },
+    {
+     "component": "lengthstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-length-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "move-w",
+   "name": "MOVE_W",
+   "terminals": [
+    {
+     "component": "moveiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-move-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "move-a",
+   "name": "MOVE_A",
+   "terminals": [
+    {
+     "component": "moveiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-move-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "movestore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "move-l",
+   "name": "MOVE_L",
+   "terminals": [
+    {
+     "component": "tp-move-e",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-move-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "moveglow",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "length-w",
+   "name": "LENGTH_W",
+   "terminals": [
+    {
+     "component": "lengthiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-length-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "length-a",
+   "name": "LENGTH_A",
+   "terminals": [
+    {
+     "component": "lengthiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-length-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "lengthstore",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -1,0 +1,747 @@
+{
+ "key": "P155-Core",
+ "circuit": "ce22d3bb9fcc0b60e8e5936b8b8450909a7a086f470126fb293e6ead39fd8060",
+ "csv": "6c29fe77009fb68d048b2a3ccce54ba1fddb24bc013cec84993543211c43de3e",
+ "fitted": 177,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "LEAD and MATE to the ADC",
+   "note": "Two melodies through two equal paths. Their difference decides, so equal errors cancel.",
+   "size": [
+    22,
+    51.0
+   ],
+   "parts": [
+    {
+     "id": "ilead-load",
+     "instance": "frontiLEAD.load",
+     "line": "L0052",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "LEAD_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "ilead-series",
+     "instance": "frontiLEAD.series",
+     "line": "L0053",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "LEAD_T",
+      "LEAD_S"
+     ]
+    },
+    {
+     "id": "leadtop",
+     "instance": "LEADtop",
+     "line": "L0069",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "LEAD",
+      "LEAD_HALF"
+     ]
+    },
+    {
+     "id": "leadfoot",
+     "instance": "LEADfoot",
+     "line": "L0070",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "LEAD_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "leadstop",
+     "instance": "LEADstop",
+     "line": "L0071",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "LEAD_BUF",
+      "LEAD_ADC"
+     ]
+    },
+    {
+     "id": "adc1store",
+     "instance": "ADC1store",
+     "line": "L0072",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "LEAD_ADC",
+      "GND"
+     ]
+    },
+    {
+     "id": "imate-load",
+     "instance": "frontiMATE.load",
+     "line": "L0052",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "MATE_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "imate-series",
+     "instance": "frontiMATE.series",
+     "line": "L0053",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "MATE_T",
+      "MATE_S"
+     ]
+    },
+    {
+     "id": "matetop",
+     "instance": "MATEtop",
+     "line": "L0074",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "MATE",
+      "MATE_HALF"
+     ]
+    },
+    {
+     "id": "matefoot",
+     "instance": "MATEfoot",
+     "line": "L0075",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "MATE_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "matestop",
+     "instance": "MATEstop",
+     "line": "L0076",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "MATE_BUF",
+      "MATE_ADC"
+     ]
+    },
+    {
+     "id": "adc2store",
+     "instance": "ADC2store",
+     "line": "L0077",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "MATE_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ilead-t",
+     "instance": "frontiLEAD.panel",
+     "pin": "T",
+     "net": "LEAD_T"
+    },
+    {
+     "id": "tp-ilead-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "10",
+     "net": "LEAD_S"
+    },
+    {
+     "id": "tp-ilead-clamp",
+     "instance": "frontiLEAD.clamp",
+     "pin": "sense",
+     "net": "LEAD_S"
+    },
+    {
+     "id": "tp-ilead-s",
+     "instance": "frontiLEAD.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-lead-front",
+     "instance": "pool.front.amp.1",
+     "pin": "8",
+     "net": "LEAD"
+    },
+    {
+     "id": "tp-lead-half",
+     "instance": "pathQuad1",
+     "pin": "5",
+     "net": "LEAD_HALF"
+    },
+    {
+     "id": "tp-lead-buf",
+     "instance": "pathQuad1",
+     "pin": "7",
+     "net": "LEAD_BUF"
+    },
+    {
+     "id": "tp-adc1",
+     "instance": "cpu.processor",
+     "pin": "ADC1",
+     "net": "LEAD_ADC"
+    },
+    {
+     "id": "tp-adc1-clamp",
+     "instance": "ADC1clamp",
+     "pin": "3",
+     "net": "LEAD_ADC"
+    },
+    {
+     "id": "tp-imate-t",
+     "instance": "frontiMATE.panel",
+     "pin": "T",
+     "net": "MATE_T"
+    },
+    {
+     "id": "tp-imate-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "MATE_S"
+    },
+    {
+     "id": "tp-imate-clamp",
+     "instance": "frontiMATE.clamp",
+     "pin": "sense",
+     "net": "MATE_S"
+    },
+    {
+     "id": "tp-imate-s",
+     "instance": "frontiMATE.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-mate-front",
+     "instance": "pool.front.amp.1",
+     "pin": "14",
+     "net": "MATE"
+    },
+    {
+     "id": "tp-mate-half",
+     "instance": "pathQuad1",
+     "pin": "10",
+     "net": "MATE_HALF"
+    },
+    {
+     "id": "tp-mate-buf",
+     "instance": "pathQuad1",
+     "pin": "8",
+     "net": "MATE_BUF"
+    },
+    {
+     "id": "tp-adc2",
+     "instance": "cpu.processor",
+     "pin": "ADC2",
+     "net": "MATE_ADC"
+    },
+    {
+     "id": "tp-adc2-clamp",
+     "instance": "ADC2clamp",
+     "pin": "3",
+     "net": "MATE_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAD_T",
+     "ends": [
+      "frontiLEAD/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAD_S",
+     "ends": [
+      "frontiLEAD/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAD",
+     "ends": [
+      "LEAD"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAD_HALF",
+     "ends": [
+      "LEADhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAD_BUF",
+     "ends": [
+      "LEADbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAD_ADC",
+     "ends": [
+      "ADC1"
+     ],
+     "because": null
+    },
+    {
+     "name": "MATE_T",
+     "ends": [
+      "frontiMATE/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "MATE_S",
+     "ends": [
+      "frontiMATE/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "MATE",
+     "ends": [
+      "MATE"
+     ],
+     "because": null
+    },
+    {
+     "name": "MATE_HALF",
+     "ends": [
+      "MATEhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "MATE_BUF",
+     "ends": [
+      "MATEbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "MATE_ADC",
+     "ends": [
+      "ADC2"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "TWO from the DAC to the jack",
+   "note": "TWO is the corrected melody. It meets ONE at the ear, so both outputs need the same gain.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "twosmooth",
+     "instance": "TWOsmooth",
+     "line": "L0105",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "TWO_DAC",
+      "TWO_REF"
+     ]
+    },
+    {
+     "id": "twozero",
+     "instance": "TWOzero",
+     "line": "L0104",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "TWO_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "twohush",
+     "instance": "TWOhush",
+     "line": "L0106",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "TWO_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "twocalm",
+     "instance": "TWOcalm",
+     "line": "L0108",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "TWO",
+      "TWO_SUM"
+     ]
+    },
+    {
+     "id": "otwo-limit",
+     "instance": "frontoTWO.limit",
+     "line": "L0056",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "TWO_D",
+      "TWO_T"
+     ]
+    },
+    {
+     "id": "otwo-fast",
+     "instance": "frontoTWO.fast",
+     "line": "L0058",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "TWO_D",
+      "TWO_M"
+     ]
+    },
+    {
+     "id": "otwo-sense",
+     "instance": "frontoTWO.sense",
+     "line": "L0057",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "TWO_T",
+      "TWO_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-two-dac",
+     "instance": "dac",
+     "pin": "3",
+     "net": "TWO_DAC"
+    },
+    {
+     "id": "tp-two-plus",
+     "instance": "pathQuad2",
+     "pin": "3",
+     "net": "TWO_REF"
+    },
+    {
+     "id": "tp-two-out",
+     "instance": "pathQuad2",
+     "pin": "1",
+     "net": "TWO"
+    },
+    {
+     "id": "tp-two-minus",
+     "instance": "pathQuad2",
+     "pin": "2",
+     "net": "TWO_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "TWOgain",
+     "pin": "4",
+     "net": "TWO"
+    },
+    {
+     "id": "tp-two-mate",
+     "instance": "mate13.socket",
+     "pin": "TWO",
+     "net": "TWO"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "TWOgain",
+     "pin": "8",
+     "net": "TWO_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "TWOgain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-otwo-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "TWO_D"
+    },
+    {
+     "id": "tp-otwo-t",
+     "instance": "frontoTWO.panel",
+     "pin": "T",
+     "net": "TWO_T"
+    },
+    {
+     "id": "tp-otwo-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "6",
+     "net": "TWO_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "TWO",
+     "ends": [
+      "TWO"
+     ],
+     "because": null
+    },
+    {
+     "name": "TWO_DAC",
+     "ends": [
+      "TWOdac"
+     ],
+     "because": null
+    },
+    {
+     "name": "TWO_REF",
+     "ends": [
+      "TWOref"
+     ],
+     "because": null
+    },
+    {
+     "name": "TWO_SUM",
+     "ends": [
+      "TWOsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "TWO_D",
+     "ends": [
+      "frontoTWO/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "TWO_T",
+     "ends": [
+      "frontoTWO/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "TWO_M",
+     "ends": [
+      "frontoTWO/minus"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "CLASH pulse",
+   "note": "High while TWO is more than a semitone away from MATE. 12.1 kΩ and 22 kΩ make 5.1 V from the 3.3 V pin.",
+   "size": [
+    19,
+    29
+   ],
+   "parts": [
+    {
+     "id": "clashidle",
+     "instance": "CLASHidle",
+     "line": "L0109",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "CLASH_IO",
+      "GND"
+     ]
+    },
+    {
+     "id": "clashrise",
+     "instance": "CLASHrise",
+     "line": "L0110",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "CLASH",
+      "CLASH_SUM"
+     ]
+    },
+    {
+     "id": "clashfoot",
+     "instance": "CLASHfoot",
+     "line": "L0111",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "CLASH_SUM",
+      "GND"
+     ]
+    },
+    {
+     "id": "oclash-limit",
+     "instance": "frontoCLASH.limit",
+     "line": "L0056",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "CLASH_D",
+      "CLASH_T"
+     ]
+    },
+    {
+     "id": "oclash-fast",
+     "instance": "frontoCLASH.fast",
+     "line": "L0058",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "CLASH_D",
+      "CLASH_M"
+     ]
+    },
+    {
+     "id": "oclash-sense",
+     "instance": "frontoCLASH.sense",
+     "line": "L0057",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLASH_T",
+      "CLASH_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-gp18",
+     "instance": "cpu.processor",
+     "pin": "GP18",
+     "net": "CLASH_IO"
+    },
+    {
+     "id": "tp-clash-plus",
+     "instance": "pathQuad2",
+     "pin": "5",
+     "net": "CLASH_IO"
+    },
+    {
+     "id": "tp-clash-out",
+     "instance": "pathQuad2",
+     "pin": "7",
+     "net": "CLASH"
+    },
+    {
+     "id": "tp-clash-mate",
+     "instance": "mate15.socket",
+     "pin": "CLASH",
+     "net": "CLASH"
+    },
+    {
+     "id": "tp-clash-minus",
+     "instance": "pathQuad2",
+     "pin": "6",
+     "net": "CLASH_SUM"
+    },
+    {
+     "id": "tp-oclash-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "CLASH_D"
+    },
+    {
+     "id": "tp-oclash-t",
+     "instance": "frontoCLASH.panel",
+     "pin": "T",
+     "net": "CLASH_T"
+    },
+    {
+     "id": "tp-oclash-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "9",
+     "net": "CLASH_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLASH",
+     "ends": [
+      "CLASH"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLASH_IO",
+     "ends": [
+      "GP18"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLASH_SUM",
+     "ends": [
+      "CLASHsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLASH_D",
+     "ends": [
+      "frontoCLASH/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLASH_T",
+     "ends": [
+      "frontoCLASH/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLASH_M",
+     "ends": [
+      "frontoCLASH/minus"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -17,8 +17,17 @@ type Proposal = {
 };
 type Card = { row: Proposal; front: Front; id: string; focused: boolean; live: Signal<number[]> };
 const limit = 20;
-const studies = 140;
+const studies = 170;
 const versions = ["Core", "A", "B"];
+type Packed = Omit<Proposal, "controls"> & { controls: Record<string, [number, string, boolean]> };
+// fronts.json lists each part profile once and refers to it by position.
+function unpack({ profiles, proposals }: { profiles: Profile[]; proposals: Packed[] }): Proposal[] {
+  return proposals.map(row => ({ ...row, controls: Object.fromEntries(
+    Object.entries(row.controls).map(([ref, [profile, name, centred]]) => {
+      if (!Object.hasOwn(profiles, profile)) throw Error("Unknown profile");
+      return [ref, [profiles[profile], name, centred]];
+    })) }));
+}
 function validate(rows: Proposal[]) {
   if (!Array.isArray(rows) || rows.length !== studies * versions.length) throw Error("Incomplete collection");
   for (const [i, row] of rows.entries()) {
@@ -394,7 +403,7 @@ export default function PrototypePanels() {
     async function load() {
       tools.textContent = "Loading layouts…";
       try {
-        const rows = await get<Proposal[]>(data + "fronts.json");
+        const rows = unpack(await get(data + "fronts.json"));
         validate(rows);
         if (!disposed) viewer = activate(root.current!, rows, visible);
       } catch {

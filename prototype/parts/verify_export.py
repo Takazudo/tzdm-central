@@ -13,7 +13,7 @@ from prototype.shared.contract import digest, require
 
 def checked_index(index):
     # Only the requested studies and layouts are user input. Recompute everything
-    # else, including the original circuit digests, from validated C01–C28 data.
+    # else, including the original circuit digests, from validated C01–C34 data.
     choices = []
     if "selection" in index:
         choices = [c["key"] + ":" + c["layout"] for c in index["selection"]["choices"]]

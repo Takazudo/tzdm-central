@@ -1,0 +1,513 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "feeddac",
+   "ref": "R1",
+   "value": "10",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "holdsync",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "neardac",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "bulkdac",
+   "ref": "C2",
+   "value": "1u",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "storeref",
+   "ref": "C3",
+   "value": "1u",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tapref",
+   "ref": "R3",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "dacfoot",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "outlimit",
+   "ref": "R5",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "outfast",
+   "ref": "C4",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP1",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dac-sync",
+   "ref": "TP2",
+   "value": "DAC.SYNC",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dac-vdd",
+   "ref": "TP3",
+   "value": "DAC.VDD",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dac-vref",
+   "ref": "TP4",
+   "value": "DAC.VREF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-4",
+   "ref": "TP5",
+   "value": "ratio.4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dac-gnd",
+   "ref": "TP6",
+   "value": "DAC.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dac-zero",
+   "ref": "TP7",
+   "value": "DAC.zero",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref-far",
+   "ref": "TP8",
+   "value": "VREF.far",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dac-a",
+   "ref": "TP9",
+   "value": "DAC.A",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-plus",
+   "ref": "TP10",
+   "value": "OUT.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-drv",
+   "ref": "TP11",
+   "value": "OUT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-t",
+   "ref": "TP12",
+   "value": "OUT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-1",
+   "ref": "TP13",
+   "value": "ratio.1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-minus",
+   "ref": "TP14",
+   "value": "OUT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-8",
+   "ref": "TP15",
+   "value": "ratio.8",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-7",
+   "ref": "TP16",
+   "value": "ratio.7",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-6",
+   "ref": "TP17",
+   "value": "ratio.6",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-5",
+   "ref": "TP18",
+   "value": "ratio.5",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-s",
+   "ref": "TP19",
+   "value": "OUT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-2",
+   "ref": "TP20",
+   "value": "ratio.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ratio-3",
+   "ref": "TP21",
+   "value": "ratio.3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "neardac",
+     "pin": "b"
+    },
+    {
+     "component": "bulkdac",
+     "pin": "b"
+    },
+    {
+     "component": "storeref",
+     "pin": "b"
+    },
+    {
+     "component": "tp-dac-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-dac-zero",
+     "pin": "tip"
+    },
+    {
+     "component": "dacfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-s",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-2",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-3",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "feeddac",
+     "pin": "a"
+    },
+    {
+     "component": "holdsync",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vdac",
+   "name": "VDAC",
+   "terminals": [
+    {
+     "component": "feeddac",
+     "pin": "b"
+    },
+    {
+     "component": "tp-dac-vdd",
+     "pin": "tip"
+    },
+    {
+     "component": "neardac",
+     "pin": "a"
+    },
+    {
+     "component": "bulkdac",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "tp-dac-vref",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-4",
+     "pin": "tip"
+    },
+    {
+     "component": "storeref",
+     "pin": "a"
+    },
+    {
+     "component": "tapref",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "sync",
+   "name": "SYNC",
+   "terminals": [
+    {
+     "component": "holdsync",
+     "pin": "b"
+    },
+    {
+     "component": "tp-dac-sync",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "daca",
+   "name": "DACA",
+   "terminals": [
+    {
+     "component": "tp-dac-a",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-out-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "dacfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "drive",
+   "name": "DRIVE",
+   "terminals": [
+    {
+     "component": "tp-out-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "outlimit",
+     "pin": "a"
+    },
+    {
+     "component": "outfast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "name": "MINUS",
+   "terminals": [
+    {
+     "component": "outfast",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-8",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-7",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-6",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-5",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "tip",
+   "name": "TIP",
+   "terminals": [
+    {
+     "component": "outlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-t",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ratio-1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "far",
+   "name": "FAR",
+   "terminals": [
+    {
+     "component": "tapref",
+     "pin": "b"
+    },
+    {
+     "component": "tp-vref-far",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

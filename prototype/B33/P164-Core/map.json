@@ -1,0 +1,658 @@
+{
+ "key": "P164-Core",
+ "circuit": "6bf02297136dc0194bce09cb2c96f351f9dd7861f00368bfe5c78ee8acd13961",
+ "csv": "a880a73aebe6f06553fcfc8fd88c2f15aebfc437d8726914f826e08266a0d249",
+ "fitted": 136,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "CLK inputs with one threshold",
+   "note": "Only the period of the clock counts here. The threshold is made from the reference and does not follow the supply.",
+   "size": [
+    26.5,
+    17
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0045",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0046",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0047",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0049",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "GND"
+     ]
+    },
+    {
+     "id": "clksense",
+     "instance": "CLKsense",
+     "line": "L0050",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0052",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-clk-t",
+     "instance": "tipCLK",
+     "pin": "T",
+     "net": "CLK"
+    },
+    {
+     "id": "tp-clk-clamp3",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "tipCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK",
+     "ends": [
+      "CLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "BEAT and TRUE gate outputs",
+   "note": "BEAT is a short pulse and TRUE a long level. The 22 pF are there to keep both stages calm with a long cable. This was not measured.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "beatlimit",
+     "instance": "BEATlimit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "BEAT_D",
+      "BEAT_T"
+     ]
+    },
+    {
+     "id": "beatgain",
+     "instance": "BEATgain",
+     "line": "L0066",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "BEAT_D",
+      "BEAT_M"
+     ]
+    },
+    {
+     "id": "beatlead",
+     "instance": "BEATlead",
+     "line": "L0068",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "BEAT_D",
+      "BEAT_M"
+     ]
+    },
+    {
+     "id": "beatfoot",
+     "instance": "BEATfoot",
+     "line": "L0067",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "BEAT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "beatidle",
+     "instance": "BEATidle",
+     "line": "L0065",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "BEAT_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "truelimit",
+     "instance": "TRUElimit",
+     "line": "L0084",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "TRUE_D",
+      "TRUE_T"
+     ]
+    },
+    {
+     "id": "truegain",
+     "instance": "TRUEgain",
+     "line": "L0081",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "TRUE_D",
+      "TRUE_M"
+     ]
+    },
+    {
+     "id": "truelead",
+     "instance": "TRUElead",
+     "line": "L0083",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "TRUE_D",
+      "TRUE_M"
+     ]
+    },
+    {
+     "id": "truefoot",
+     "instance": "TRUEfoot",
+     "line": "L0082",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "TRUE_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "trueidle",
+     "instance": "TRUEidle",
+     "line": "L0080",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "TRUE_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-beat-drv",
+     "instance": "frontQuad1",
+     "pin": "14",
+     "net": "BEAT_D"
+    },
+    {
+     "id": "tp-beat-t",
+     "instance": "partoBEAT",
+     "pin": "T",
+     "net": "BEAT_T"
+    },
+    {
+     "id": "tp-beat-minus",
+     "instance": "frontQuad1",
+     "pin": "13",
+     "net": "BEAT_M"
+    },
+    {
+     "id": "tp-beat-s",
+     "instance": "partoBEAT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-beat-cmd",
+     "instance": "mate16.socket",
+     "pin": "BEATcmd",
+     "net": "BEAT_C"
+    },
+    {
+     "id": "tp-beat-plus",
+     "instance": "frontQuad1",
+     "pin": "12",
+     "net": "BEAT_C"
+    },
+    {
+     "id": "tp-true-drv",
+     "instance": "frontQuad2",
+     "pin": "7",
+     "net": "TRUE_D"
+    },
+    {
+     "id": "tp-true-t",
+     "instance": "partoTRUE",
+     "pin": "T",
+     "net": "TRUE_T"
+    },
+    {
+     "id": "tp-true-minus",
+     "instance": "frontQuad2",
+     "pin": "6",
+     "net": "TRUE_M"
+    },
+    {
+     "id": "tp-true-s",
+     "instance": "partoTRUE",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-true-cmd",
+     "instance": "mate16.socket",
+     "pin": "TRUEcmd",
+     "net": "TRUE_C"
+    },
+    {
+     "id": "tp-true-plus",
+     "instance": "frontQuad2",
+     "pin": "5",
+     "net": "TRUE_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_D",
+     "ends": [
+      "BEATdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_M",
+     "ends": [
+      "BEATneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_T",
+     "ends": [
+      "BEATtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "BEAT_C",
+     "ends": [
+      "BEATcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_D",
+     "ends": [
+      "TRUEdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_M",
+     "ends": [
+      "TRUEneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_T",
+     "ends": [
+      "TRUEtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRUE_C",
+     "ends": [
+      "TRUEcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "RAMP filter and output",
+   "note": "RAMP starts as a fast pulse train. Two RC steps smooth it before the amplifier drives the cable.",
+   "size": [
+    29.2,
+    19.5
+   ],
+   "parts": [
+    {
+     "id": "rampone",
+     "instance": "RAMPone",
+     "line": "L0070",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "PWM",
+      "MID"
+     ]
+    },
+    {
+     "id": "ramptwo",
+     "instance": "RAMPtwo",
+     "line": "L0072",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MID",
+      "DC"
+     ]
+    },
+    {
+     "id": "ramponec",
+     "instance": "RAMPoneC",
+     "line": "L0071",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "MID",
+      "GND"
+     ]
+    },
+    {
+     "id": "ramptwoc",
+     "instance": "RAMPtwoC",
+     "line": "L0073",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DC",
+      "GND"
+     ]
+    },
+    {
+     "id": "ramplimit",
+     "instance": "RAMPlimit",
+     "line": "L0078",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "RAMP_D",
+      "RAMP_T"
+     ]
+    },
+    {
+     "id": "rampgain",
+     "instance": "RAMPgain",
+     "line": "L0075",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "RAMP_D",
+      "RAMP_M"
+     ]
+    },
+    {
+     "id": "ramplead",
+     "instance": "RAMPlead",
+     "line": "L0077",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "RAMP_D",
+      "RAMP_M"
+     ]
+    },
+    {
+     "id": "rampfoot",
+     "instance": "RAMPfoot",
+     "line": "L0076",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "RAMP_M",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-cpu-pwm",
+     "instance": "cpu.processor",
+     "pin": "RAMPpwm",
+     "net": "PWM"
+    },
+    {
+     "id": "tp-ramp-plug",
+     "instance": "mate18.plug",
+     "pin": "RAMPdc",
+     "net": "DC"
+    },
+    {
+     "id": "tp-ramp-plus",
+     "instance": "frontQuad2",
+     "pin": "3",
+     "net": "DC"
+    },
+    {
+     "id": "tp-ramp-drv",
+     "instance": "frontQuad2",
+     "pin": "1",
+     "net": "RAMP_D"
+    },
+    {
+     "id": "tp-ramp-t",
+     "instance": "partoRAMP",
+     "pin": "T",
+     "net": "RAMP_T"
+    },
+    {
+     "id": "tp-ramp-minus",
+     "instance": "frontQuad2",
+     "pin": "2",
+     "net": "RAMP_M"
+    },
+    {
+     "id": "tp-ramp-s",
+     "instance": "partoRAMP",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "PWM",
+     "ends": [
+      "RAMPpwm"
+     ],
+     "because": null
+    },
+    {
+     "name": "MID",
+     "ends": [
+      "RAMPmid"
+     ],
+     "because": null
+    },
+    {
+     "name": "DC",
+     "ends": [
+      "RAMPdc"
+     ],
+     "because": null
+    },
+    {
+     "name": "RAMP_D",
+     "ends": [
+      "RAMPdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "RAMP_M",
+     "ends": [
+      "RAMPneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "RAMP_T",
+     "ends": [
+      "RAMPtip"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

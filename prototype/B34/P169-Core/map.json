@@ -1,0 +1,589 @@
+{
+ "key": "P169-Core",
+ "circuit": "b878b76400f9f68692191aa12aa72c9b29caaaf40eedcb8f6459f5ef8335d4ee",
+ "csv": "d2547df9a3757e60a7683a0118b6184b1f1b807bd7c69fdfc78d0b1fcc2d5d45",
+ "fitted": 174,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0052",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE outputs",
+   "note": "Audio needs no sense line. 1.5 kΩ limit a short to ground.",
+   "size": [
+    20,
+    8.5
+   ],
+   "parts": [
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0061",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "omove-limit",
+     "instance": "frontoMOVE.limit",
+     "line": "L0061",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVE_D",
+      "MOVE_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-omove-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "MOVE_D"
+    },
+    {
+     "id": "tp-omove-t",
+     "instance": "frontoMOVE.panel",
+     "pin": "T",
+     "net": "MOVE_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_D",
+     "ends": [
+      "frontoMOVE/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_T",
+     "ends": [
+      "frontoMOVE/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "Decibel control",
+   "note": "VC = 3.54 V − 1.43 DA. With the converter at zero the cell is shut, whatever the processor does.",
+   "size": [
+    25,
+    18
+   ],
+   "parts": [
+    {
+     "id": "bias1",
+     "instance": "bias1",
+     "line": "L0098",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "REF",
+      "BIASA"
+     ]
+    },
+    {
+     "id": "bias2",
+     "instance": "bias2",
+     "line": "L0099",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "BIASA",
+      "BIASB"
+     ]
+    },
+    {
+     "id": "bias3",
+     "instance": "bias3",
+     "line": "L0100",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "BIASB",
+      "PLUS"
+     ]
+    },
+    {
+     "id": "biasfoot",
+     "instance": "biasFoot",
+     "line": "L0101",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "PLUS",
+      "GND"
+     ]
+    },
+    {
+     "id": "vcin",
+     "instance": "vcIn",
+     "line": "L0102",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "DA",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "vcback2",
+     "instance": "vcBack2",
+     "line": "L0104",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "MID",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "vcback1",
+     "instance": "vcBack1",
+     "line": "L0103",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "VC",
+      "MID"
+     ]
+    },
+    {
+     "id": "vcslow",
+     "instance": "vcSlow",
+     "line": "L0105",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "VC",
+      "MINUS"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-vref",
+     "instance": "reference.ic",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-vc-plus",
+     "instance": "pathamp1",
+     "pin": "3",
+     "net": "PLUS"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-dac-a",
+     "instance": "pair",
+     "pin": "2",
+     "net": "DA"
+    },
+    {
+     "id": "tp-vc-minus",
+     "instance": "pathamp1",
+     "pin": "2",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-vc-out",
+     "instance": "pathamp1",
+     "pin": "1",
+     "net": "VC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "BIASA",
+     "ends": [
+      "biasA"
+     ],
+     "because": null
+    },
+    {
+     "name": "BIASB",
+     "ends": [
+      "biasB"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLUS",
+     "ends": [
+      "vcPlus"
+     ],
+     "because": null
+    },
+    {
+     "name": "DA",
+     "ends": [
+      "DA"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "vcMinus"
+     ],
+     "because": null
+    },
+    {
+     "name": "MID",
+     "ends": [
+      "vcMid"
+     ],
+     "because": null
+    },
+    {
+     "name": "VC",
+     "ends": [
+      "VC"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "Gain cell and the way back to volts",
+   "note": "The cell works on currents: 51 kΩ in, 51 kΩ back. 499 Ω and 560 pF keep its input quiet. 22 pF ends each loop.",
+   "size": [
+    27,
+    24
+   ],
+   "parts": [
+    {
+     "id": "gainfeed",
+     "instance": "gainfeed",
+     "line": "L0106",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN",
+      "CELLIN"
+     ]
+    },
+    {
+     "id": "gaindamp",
+     "instance": "gaindamp",
+     "line": "L0107",
+     "mpn": "RC0603FR-07499RL",
+     "value": "499",
+     "nets": [
+      "CELLIN",
+      "CELLZ"
+     ]
+    },
+    {
+     "id": "gainstable",
+     "instance": "gainstable",
+     "line": "L0108",
+     "mpn": "CC0603JRNPO9BN561",
+     "value": "560p",
+     "nets": [
+      "CELLZ",
+      "GND"
+     ]
+    },
+    {
+     "id": "turnfb",
+     "instance": "turnfb",
+     "line": "L0109",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "TURN",
+      "SUM"
+     ]
+    },
+    {
+     "id": "turnpole",
+     "instance": "turnpole",
+     "line": "L0110",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "TURN",
+      "SUM"
+     ]
+    },
+    {
+     "id": "outbin1",
+     "instance": "OUTBin1",
+     "line": "L0111",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "TURN",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "outbfb",
+     "instance": "OUTBfb",
+     "line": "L0112",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "OUTB",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "outbcomp",
+     "instance": "OUTBcomp",
+     "line": "L0113",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "OUTB",
+      "MINUS"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in",
+     "instance": "pool.front.amp.1",
+     "pin": "1",
+     "net": "IN"
+    },
+    {
+     "id": "tp-cell-in",
+     "instance": "cell1",
+     "pin": "2",
+     "net": "CELLIN"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "cell1",
+     "pin": "8",
+     "net": "GND"
+    },
+    {
+     "id": "tp-cell-out",
+     "instance": "cell1",
+     "pin": "4",
+     "net": "SUM"
+    },
+    {
+     "id": "tp-turn-minus",
+     "instance": "pathamp1",
+     "pin": "6",
+     "net": "SUM"
+    },
+    {
+     "id": "tp-turn-out",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "TURN"
+    },
+    {
+     "id": "tp-outb-minus",
+     "instance": "pathamp1",
+     "pin": "9",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-outb-out",
+     "instance": "pathamp1",
+     "pin": "8",
+     "net": "OUTB"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "CELLIN",
+     "ends": [
+      "gainI"
+     ],
+     "because": null
+    },
+    {
+     "name": "CELLZ",
+     "ends": [
+      "gainZ"
+     ],
+     "because": null
+    },
+    {
+     "name": "SUM",
+     "ends": [
+      "turnsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN",
+     "ends": [
+      "turn"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "OUTBminus"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTB",
+     "ends": [
+      "OUTB"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

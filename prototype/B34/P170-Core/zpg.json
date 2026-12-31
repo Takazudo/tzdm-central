@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "product": "p170-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own1",
+   "file": "circuits/own1.json"
+  },
+  {
+   "id": "own2",
+   "file": "circuits/own2.json"
+  },
+  {
+   "id": "own3",
+   "file": "circuits/own3.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own1",
+   "circuit": "own1",
+   "board": "own1"
+  },
+  {
+   "id": "own2",
+   "circuit": "own2",
+   "board": "own2"
+  },
+  {
+   "id": "own3",
+   "circuit": "own3",
+   "board": "own3"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "PITCH and OUT outputs",
+   "parts": [
+    "out:opitch-limit",
+    "out:opitch-fast",
+    "out:opitch-sense",
+    "out:oout-limit",
+    "out:tp-opitch-drv",
+    "out:tp-opitch-t",
+    "out:tp-opitch-minus",
+    "out:tp-oout-drv",
+    "out:tp-oout-t"
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "Tuning law of the filter",
+   "parts": [
+    "own1:tunea",
+    "own1:tuneb",
+    "own1:tunepad",
+    "own1:tuneptc",
+    "own1:tunepole",
+    "own1:scalein",
+    "own1:scaleb",
+    "own1:scalea",
+    "own1:scalepole",
+    "own1:tp-dac-b",
+    "own1:tp-law-out",
+    "own1:tp-law-minus",
+    "own1:tp-vcf-minus",
+    "own1:tp-vcf-out"
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "What makes the ring die away",
+   "parts": [
+    "own2:lossplus",
+    "own2:lossground",
+    "own2:lossminus",
+    "own2:lossfeedback",
+    "own2:floor1",
+    "own2:floor2",
+    "own2:floor3",
+    "own2:loop",
+    "own2:hpfb",
+    "own2:hppole",
+    "own2:tp-in",
+    "own2:tp-loss-plus",
+    "own2:tp-bp",
+    "own2:tp-loss-minus",
+    "own2:tp-loss-out",
+    "own2:tp-gnd",
+    "own2:tp-lp",
+    "own2:tp-hp-minus",
+    "own2:tp-hp-out"
+   ]
+  },
+  {
+   "id": "own3",
+   "title": "Pitch output stage",
+   "parts": [
+    "own3:pitchrf",
+    "own3:pitchrfc",
+    "own3:pitchfoot",
+    "own3:pitchadd",
+    "own3:pitchtop",
+    "own3:pedestal1",
+    "own3:pedestal2",
+    "own3:tp-dac-a",
+    "own3:tp-pitch-plus",
+    "own3:tp-pitch-minus",
+    "own3:tp-pitch-out",
+    "own3:tp-vref",
+    "own3:tp-gnd"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own1",
+   "file": "boards/own1/board.json"
+  },
+  {
+   "id": "own2",
+   "file": "boards/own2/board.json"
+  },
+  {
+   "id": "own3",
+   "file": "boards/own3/board.json"
+  }
+ ]
+}

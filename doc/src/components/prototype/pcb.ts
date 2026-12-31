@@ -2,7 +2,7 @@ import type { Version } from "./data";
 import { button, el, link, p, strip } from "./dom";
 
 // Review with prototype.pcb.check. A mixed deployment must fail closed.
-const manifestHash = "4aace65e037d2b36bc213871d760c63b6124117386d772fe4acb947b863fbdfc";
+const manifestHash = "f55abadb4abf9c7856c3a3c69ddc46683503cb515d3ed73c50a5b787c7b381ae";
 const base = "/prototype-pcb/v1/";
 interface Entry {
   key: string;
@@ -10,6 +10,7 @@ interface Entry {
   modeled: number;
   fitted: number;
   omitted: number;
+  tiles?: [id:string, parts:number, points:number][];
   artifact: null | { key:string; frame:string; sha256:string };
 }
 
@@ -45,6 +46,15 @@ const labels: Record<string, string> = {
 function label(entry: Entry) {
   return entry.artifact ? "Partial PCB · " + entry.modeled + " of " + entry.fitted + " parts" :
     "PCB · " + (labels[entry.availability] || "Unavailable");
+}
+
+function limits(entry: Entry) {
+  if (!entry.tiles) return "Unverified, unrouted output passives on synthetic pads. " + entry.omitted +
+    " parts omitted. Drivers, jacks, controls and other circuits are outside this fragment.";
+  const points = entry.tiles.reduce((sum, tile) => sum + tile[2], 0);
+  return entry.tiles.length + " unverified routed tiles with resistors and capacitors on synthetic pads. " + entry.omitted +
+    " parts omitted. " + points + " test points stand for pins of chips, jacks and controls that are not drawn. " +
+    "This is not a complete board. Choose a tile in the list at the top right of the viewer.";
 }
 
 // One controller per island. Only an explicit action creates a browsing context.
@@ -96,13 +106,12 @@ export function candidates(rows: Version[]) {
       if (!asset) return;
       const loadButton = button("Inspect PCB", open);
       const actions = strip(loadButton, status);
-      const note = el("p", "pt-hold", "Unverified, unrouted output passives on synthetic pads. " +
-        entry.omitted + " parts omitted. Drivers, jacks, controls and other circuits are outside this fragment.");
+      const note = el("p", "pt-hold", limits(entry));
       root.append(note, actions);
       function open() {
         if (!asset || !root.isConnected) return;
         const frame = el("iframe");
-        frame.title = row.key + " unrouted PCB candidate";
+        frame.title = row.key + (entry!.tiles ? " routed PCB tiles" : " unrouted PCB candidate");
         frame.style.visibility = "hidden";
         const pending = new AbortController();
         const address = new URL(asset.frame, location.origin).href;

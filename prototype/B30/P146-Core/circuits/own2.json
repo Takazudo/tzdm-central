@@ -1,0 +1,164 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "blendfoot",
+   "ref": "R1",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "blendfeed",
+   "ref": "R2",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "blendhold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-blend-e",
+   "ref": "TP1",
+   "value": "BLEND.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lamp-gnd",
+   "ref": "TP2",
+   "value": "lamp.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "blendfoot",
+     "pin": "b"
+    },
+    {
+     "component": "blendhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-lamp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "blende",
+   "name": "BLENDE",
+   "terminals": [
+    {
+     "component": "blendfoot",
+     "pin": "a"
+    },
+    {
+     "component": "blendfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-blend-e",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ablend",
+   "name": "ABLEND",
+   "terminals": [
+    {
+     "component": "blendfeed",
+     "pin": "b"
+    },
+    {
+     "component": "blendhold",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

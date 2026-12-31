@@ -1,0 +1,846 @@
+{
+ "key": "P154-B",
+ "circuit": "13492cc277a982fc9f956b096b24212eaece4f74e5384cafe2e3d8a4b4819a7f",
+ "csv": "0e6a7e2f00d936af161c111869a86e59a4388de649a2aa310b78f66a4c5cea31",
+ "fitted": 216,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN to the ADC",
+   "note": "One input drives four voices, so an error here moves the whole chord and stays inaudible inside it.",
+   "size": [
+    22,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0052",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0053",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "intop",
+     "instance": "INtop",
+     "line": "L0069",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN",
+      "IN_HALF"
+     ]
+    },
+    {
+     "id": "infoot",
+     "instance": "INfoot",
+     "line": "L0070",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "instop",
+     "instance": "INstop",
+     "line": "L0071",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "IN_BUF",
+      "IN_ADC"
+     ]
+    },
+    {
+     "id": "adc1store",
+     "instance": "ADC1store",
+     "line": "L0072",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "IN_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.2",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-in-front",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "IN"
+    },
+    {
+     "id": "tp-in-half",
+     "instance": "pathQuad1",
+     "pin": "5",
+     "net": "IN_HALF"
+    },
+    {
+     "id": "tp-in-buf",
+     "instance": "pathQuad1",
+     "pin": "7",
+     "net": "IN_BUF"
+    },
+    {
+     "id": "tp-adc1",
+     "instance": "cpu.processor",
+     "pin": "ADC1",
+     "net": "IN_ADC"
+    },
+    {
+     "id": "tp-adc1-clamp",
+     "instance": "ADC1clamp",
+     "pin": "3",
+     "net": "IN_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_HALF",
+     "ends": [
+      "INhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_BUF",
+     "ends": [
+      "INbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_ADC",
+     "ends": [
+      "ADC1"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "V1 from the DAC to the jack",
+   "note": "V1 to V3 leave on one LDAC edge in Core and A, on one register write in B. This is one of the equal rows.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "v1smooth",
+     "instance": "V1smooth",
+     "line": "L0113",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "V1_DAC",
+      "V1_REF"
+     ]
+    },
+    {
+     "id": "v1zero",
+     "instance": "V1zero",
+     "line": "L0112",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "V1_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "v1hush",
+     "instance": "V1hush",
+     "line": "L0114",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "V1_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "v1calm",
+     "instance": "V1calm",
+     "line": "L0116",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "V1",
+      "V1_SUM"
+     ]
+    },
+    {
+     "id": "ov1-limit",
+     "instance": "frontoV1.limit",
+     "line": "L0056",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "V1_D",
+      "V1_T"
+     ]
+    },
+    {
+     "id": "ov1-fast",
+     "instance": "frontoV1.fast",
+     "line": "L0058",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "V1_D",
+      "V1_M"
+     ]
+    },
+    {
+     "id": "ov1-sense",
+     "instance": "frontoV1.sense",
+     "line": "L0057",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "V1_T",
+      "V1_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-v1-dac",
+     "instance": "dac",
+     "pin": "3",
+     "net": "V1_DAC"
+    },
+    {
+     "id": "tp-v1-plus",
+     "instance": "pathQuad2",
+     "pin": "3",
+     "net": "V1_REF"
+    },
+    {
+     "id": "tp-v1-out",
+     "instance": "pathQuad2",
+     "pin": "1",
+     "net": "V1"
+    },
+    {
+     "id": "tp-v1-minus",
+     "instance": "pathQuad2",
+     "pin": "2",
+     "net": "V1_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "V1gain",
+     "pin": "4",
+     "net": "V1"
+    },
+    {
+     "id": "tp-v1-mate",
+     "instance": "mate15.socket",
+     "pin": "V1",
+     "net": "V1"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "V1gain",
+     "pin": "8",
+     "net": "V1_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "V1gain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ov1-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "V1_D"
+    },
+    {
+     "id": "tp-ov1-t",
+     "instance": "frontoV1.panel",
+     "pin": "T",
+     "net": "V1_T"
+    },
+    {
+     "id": "tp-ov1-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "9",
+     "net": "V1_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1",
+     "ends": [
+      "V1"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_DAC",
+     "ends": [
+      "V1dac"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_REF",
+     "ends": [
+      "V1ref"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_SUM",
+     "ends": [
+      "V1sum"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_D",
+     "ends": [
+      "frontoV1/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_T",
+     "ends": [
+      "frontoV1/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_M",
+     "ends": [
+      "frontoV1/minus"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "SHIFT input",
+   "note": "SHIFT counts scale steps, seven per volt, so one step is 143 mV at the jack and 41 mV at the pin.",
+   "size": [
+    22,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "ishift-load",
+     "instance": "frontiSHIFT.load",
+     "line": "L0052",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "SHIFT_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "ishift-series",
+     "instance": "frontiSHIFT.series",
+     "line": "L0053",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "SHIFT_T",
+      "SHIFT_S"
+     ]
+    },
+    {
+     "id": "shifttop",
+     "instance": "SHIFTtop",
+     "line": "L0074",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "SHIFT",
+      "SHIFT_HALF"
+     ]
+    },
+    {
+     "id": "shiftfoot",
+     "instance": "SHIFTfoot",
+     "line": "L0076",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "SHIFT_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "shifttrim",
+     "instance": "SHIFTtrim",
+     "line": "L0077",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "SHIFT_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "shiftup",
+     "instance": "SHIFTup",
+     "line": "L0075",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "VREF",
+      "SHIFT_HALF"
+     ]
+    },
+    {
+     "id": "shiftstop",
+     "instance": "SHIFTstop",
+     "line": "L0078",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "SHIFT_BUF",
+      "SHIFT_ADC"
+     ]
+    },
+    {
+     "id": "adc2store",
+     "instance": "ADC2store",
+     "line": "L0079",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "SHIFT_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ishift-t",
+     "instance": "frontiSHIFT.panel",
+     "pin": "T",
+     "net": "SHIFT_T"
+    },
+    {
+     "id": "tp-ishift-amp",
+     "instance": "pool.front.amp.3",
+     "pin": "5",
+     "net": "SHIFT_S"
+    },
+    {
+     "id": "tp-ishift-clamp",
+     "instance": "frontiSHIFT.clamp",
+     "pin": "sense",
+     "net": "SHIFT_S"
+    },
+    {
+     "id": "tp-ishift-s",
+     "instance": "frontiSHIFT.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-shift-front",
+     "instance": "pool.front.amp.3",
+     "pin": "7",
+     "net": "SHIFT"
+    },
+    {
+     "id": "tp-shift-half",
+     "instance": "pathQuad1",
+     "pin": "10",
+     "net": "SHIFT_HALF"
+    },
+    {
+     "id": "tp-ref-6",
+     "instance": "reference.ic",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-shift-buf",
+     "instance": "pathQuad1",
+     "pin": "8",
+     "net": "SHIFT_BUF"
+    },
+    {
+     "id": "tp-adc2",
+     "instance": "cpu.processor",
+     "pin": "ADC2",
+     "net": "SHIFT_ADC"
+    },
+    {
+     "id": "tp-adc2-clamp",
+     "instance": "ADC2clamp",
+     "pin": "3",
+     "net": "SHIFT_ADC"
+    },
+    {
+     "id": "tp-ref-mate",
+     "instance": "mate3.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "SHIFT_T",
+     "ends": [
+      "frontiSHIFT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "SHIFT_S",
+     "ends": [
+      "frontiSHIFT/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "SHIFT",
+     "ends": [
+      "SHIFT"
+     ],
+     "because": null
+    },
+    {
+     "name": "SHIFT_HALF",
+     "ends": [
+      "SHIFTlift"
+     ],
+     "because": null
+    },
+    {
+     "name": "SHIFT_BUF",
+     "ends": [
+      "SHIFTbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "SHIFT_ADC",
+     "ends": [
+      "ADC2"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "TOP output",
+   "note": "The fifth output is why this version has an eight-channel DAC. TOP always repeats the highest voice.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "topsmooth",
+     "instance": "TOPsmooth",
+     "line": "L0128",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "TOP_DAC",
+      "TOP_REF"
+     ]
+    },
+    {
+     "id": "topzero",
+     "instance": "TOPzero",
+     "line": "L0127",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "TOP_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "tophush",
+     "instance": "TOPhush",
+     "line": "L0129",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "TOP_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "topcalm",
+     "instance": "TOPcalm",
+     "line": "L0131",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "TOP",
+      "TOP_SUM"
+     ]
+    },
+    {
+     "id": "otop-limit",
+     "instance": "frontoTOP.limit",
+     "line": "L0056",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "TOP_D",
+      "TOP_T"
+     ]
+    },
+    {
+     "id": "otop-fast",
+     "instance": "frontoTOP.fast",
+     "line": "L0058",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "TOP_D",
+      "TOP_M"
+     ]
+    },
+    {
+     "id": "otop-sense",
+     "instance": "frontoTOP.sense",
+     "line": "L0057",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "TOP_T",
+      "TOP_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-top-dac",
+     "instance": "dac",
+     "pin": "8",
+     "net": "TOP_DAC"
+    },
+    {
+     "id": "tp-top-plus",
+     "instance": "pathQuad2",
+     "pin": "12",
+     "net": "TOP_REF"
+    },
+    {
+     "id": "tp-top-out",
+     "instance": "pathQuad2",
+     "pin": "14",
+     "net": "TOP"
+    },
+    {
+     "id": "tp-top-minus",
+     "instance": "pathQuad2",
+     "pin": "13",
+     "net": "TOP_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "TOPgain",
+     "pin": "4",
+     "net": "TOP"
+    },
+    {
+     "id": "tp-top-mate",
+     "instance": "mate18.socket",
+     "pin": "TOP",
+     "net": "TOP"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "TOPgain",
+     "pin": "8",
+     "net": "TOP_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "TOPgain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-otop-drv",
+     "instance": "pool.front.amp.3",
+     "pin": "8",
+     "net": "TOP_D"
+    },
+    {
+     "id": "tp-otop-t",
+     "instance": "frontoTOP.panel",
+     "pin": "T",
+     "net": "TOP_T"
+    },
+    {
+     "id": "tp-otop-minus",
+     "instance": "pool.front.amp.3",
+     "pin": "9",
+     "net": "TOP_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOP",
+     "ends": [
+      "TOP"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOP_DAC",
+     "ends": [
+      "TOPdac"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOP_REF",
+     "ends": [
+      "TOPref"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOP_SUM",
+     "ends": [
+      "TOPsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOP_D",
+     "ends": [
+      "frontoTOP/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOP_T",
+     "ends": [
+      "frontoTOP/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "TOP_M",
+     "ends": [
+      "frontoTOP/minus"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

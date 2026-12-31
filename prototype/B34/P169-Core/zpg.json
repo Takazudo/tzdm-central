@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "product": "p169-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own1",
+   "file": "circuits/own1.json"
+  },
+  {
+   "id": "own2",
+   "file": "circuits/own2.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own1",
+   "circuit": "own1",
+   "board": "own1"
+  },
+  {
+   "id": "own2",
+   "circuit": "own2",
+   "board": "own2"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE outputs",
+   "parts": [
+    "out:oout-limit",
+    "out:omove-limit",
+    "out:tp-oout-drv",
+    "out:tp-oout-t",
+    "out:tp-omove-drv",
+    "out:tp-omove-t"
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "Decibel control",
+   "parts": [
+    "own1:bias1",
+    "own1:bias2",
+    "own1:bias3",
+    "own1:biasfoot",
+    "own1:vcin",
+    "own1:vcback2",
+    "own1:vcback1",
+    "own1:vcslow",
+    "own1:tp-vref",
+    "own1:tp-vc-plus",
+    "own1:tp-gnd",
+    "own1:tp-dac-a",
+    "own1:tp-vc-minus",
+    "own1:tp-vc-out"
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "Gain cell and the way back to volts",
+   "parts": [
+    "own2:gainfeed",
+    "own2:gaindamp",
+    "own2:gainstable",
+    "own2:turnfb",
+    "own2:turnpole",
+    "own2:outbin1",
+    "own2:outbfb",
+    "own2:outbcomp",
+    "own2:tp-in",
+    "own2:tp-cell-in",
+    "own2:tp-gnd",
+    "own2:tp-cell-out",
+    "own2:tp-turn-minus",
+    "own2:tp-turn-out",
+    "own2:tp-outb-minus",
+    "own2:tp-outb-out"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own1",
+   "file": "boards/own1/board.json"
+  },
+  {
+   "id": "own2",
+   "file": "boards/own2/board.json"
+  }
+ ]
+}

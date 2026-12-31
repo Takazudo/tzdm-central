@@ -22,7 +22,9 @@ for (const name of ["viewer.css","mount.js","LICENSE.zfb.txt"]) {
   expected.push(pack + "/" + name);
   assert.equal(hash(read(prefix + pack + "/" + name)), packed[name].sha256);
 }
-assert.equal(options.length, 420);
+assert.equal(options.length, 510);
+const first = options.filter(o=>o.artifact && !o.tiles), tiled = options.filter(o=>o.tiles);
+assert.deepEqual([first.length, tiled.length], [3, 90]);
 assert.deepEqual(options.map(o=>o.key), versions.map(o=>o.key));
 for (const entry of options.filter(r=>r.artifact)) {
   const {frame,snapshot,sha256,revision} = entry.artifact;
@@ -66,12 +68,13 @@ async function ready(page, row) {
   const inspector = page.frameLocator(".pt-pcb iframe");
   const viewer = inspector.locator(".zpg-viewer");
   assert.equal(await viewer.getAttribute("data-revision"),row.artifact.revision.manifest);
-  assert.equal(await viewer.getAttribute("data-scope"),"board:candidate");
-  assert.equal(await viewer.getAttribute("data-selected"),"send:ocv-limit");
+  assert.equal(await viewer.getAttribute("data-scope"),row.artifact.board);
+  assert.equal(await viewer.getAttribute("data-selected"),row.artifact.selected);
   assert.equal(await page.locator(".pt-pcb a").getAttribute("href"),row.artifact.frame);
   assert.deepEqual(await viewer.locator("nav [data-view]").evaluateAll(nodes =>
     nodes.map(n=>n.dataset.view).sort()), [...row.modes].sort());
-  assert.equal(await viewer.locator("[data-kind=pad]").count(),row.modeled*2);
+  assert.equal(await viewer.locator("[data-kind=pad]").count(),
+    row.tiles ? row.tiles[0][1]*2+row.tiles[0][2] : row.modeled*2);
   return viewer;
 }
 
@@ -131,7 +134,7 @@ async function suite(browser) {
   await page.locator('[data-pcb="P001-A"]').filter({hasText:"Partial PCB"}).waitFor();
   const cards = await page.locator(".pt-option [data-pcb]").evaluateAll(nodes =>
     nodes.map(n=>[n.dataset.pcb,n.textContent, n.closest(".pt-option").querySelector("a").href]));
-  assert.equal(cards.length,420);
+  assert.equal(cards.length,510);
   for (const [i,[key,text,href]] of cards.entries()) {
     const row=options[i];
     assert.equal(key,row.key);
@@ -140,14 +143,14 @@ async function suite(browser) {
     assert.equal(new URL(href).pathname,versions[i].path);
   }
   assert.deepEqual(requests,[prefix+"index.json"]);
-  console.log("420 options, initial PCB transfer",index.length,"uncompressed bytes");
+  console.log("510 options, initial PCB transfer",index.length,"uncompressed bytes");
   for (const key of ["P121-A","P130-B","P131-Core","P139-A","P140-B"]) {
     await page.goto(route(key));
     await page.locator(".pt-pcb strong").filter({hasText:key+" · PCB · Awaiting review"}).waitFor();
     assert.equal(await page.locator(".pt-pcb :is(iframe,a,button)").count(),0);
   }
   assert(requests.every(p=>p===prefix+"index.json"));
-  for (const row of options.filter(r=>r.artifact)) {
+  for (const row of first) {
     await page.goto(route(row.key));
     await inspect(page).waitFor();
     assert.equal(await page.locator(".pt-pcb iframe").count(),0);
@@ -173,6 +176,27 @@ async function suite(browser) {
     assert.equal(new URL(page.url()).searchParams.get("layout"),"Compact");
     console.log(row.key,"both fronts, selection, zoom, checks and keyboard passed");
   }
+
+  for (const row of tiled) {
+    await page.goto(route(row.key));
+    await inspect(page).click();
+    const viewer = await ready(page,row);
+    const omitted = row.fitted-row.tiles.reduce((sum,tile)=>sum+tile[1],0);
+    assert((await page.locator(".pt-pcb .pt-hold").innerText()).startsWith(row.tiles.length+" unverified routed tiles"));
+    assert((await page.locator(".pt-pcb .pt-hold").innerText()).includes(omitted+" parts omitted"));
+    // Boards have their own order in the selector, so ask for each one by name.
+    const scope = viewer.locator("select").filter({has:page.locator('option[value="board:in"]')}).first();
+    for (const [name,parts,points] of row.tiles) {
+      await scope.selectOption("board:"+name);
+      assert.equal(await viewer.getAttribute("data-scope"),"board:"+name);
+      assert.equal(await viewer.locator("[data-kind=pad]").count(),parts*2+points,row.key+" "+name);
+    }
+    if (row.variant==="Core") {
+      await viewer.locator('nav [data-view="checks"]').click();
+      assert.match(await viewer.locator(".zpg-stage").innerText(),/not run/i);
+    }
+  }
+  console.log("90 tile projects, every tile, its pads and the omitted parts passed");
 
   await page.goto(route("P001-B"));
   await page.route("**/view.json",r=>r.fulfill({body:read(options[0].artifact.snapshot)}),{times:1});

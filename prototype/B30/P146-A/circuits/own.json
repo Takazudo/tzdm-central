@@ -1,0 +1,303 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "swapload",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "swaparm",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "swaphyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "swapup",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "triphi",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "triplo",
+   "ref": "R6",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripcalm",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-swap-t",
+   "ref": "TP1",
+   "value": "SWAP.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-swap-plus",
+   "ref": "TP2",
+   "value": "SWAP.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-swap-out",
+   "ref": "TP3",
+   "value": "SWAP.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP4",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-swap-s",
+   "ref": "TP5",
+   "value": "SWAP.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-track",
+   "ref": "TP6",
+   "value": "TRACK",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-swap-minus",
+   "ref": "TP7",
+   "value": "SWAP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "swapload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-swap-s",
+     "pin": "tip"
+    },
+    {
+     "component": "triplo",
+     "pin": "b"
+    },
+    {
+     "component": "tripcalm",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "name": "SWAP",
+   "terminals": [
+    {
+     "component": "tp-swap-t",
+     "pin": "tip"
+    },
+    {
+     "component": "swapload",
+     "pin": "a"
+    },
+    {
+     "component": "swaparm",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "swapp",
+   "name": "SWAPP",
+   "terminals": [
+    {
+     "component": "swaparm",
+     "pin": "b"
+    },
+    {
+     "component": "swaphyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-swap-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "swapq",
+   "name": "SWAPQ",
+   "terminals": [
+    {
+     "component": "swaphyst",
+     "pin": "a"
+    },
+    {
+     "component": "swapup",
+     "pin": "b"
+    },
+    {
+     "component": "tp-swap-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3v2",
+   "name": "V3V2",
+   "terminals": [
+    {
+     "component": "swapup",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "name": "TRACK",
+   "terminals": [
+    {
+     "component": "triphi",
+     "pin": "a"
+    },
+    {
+     "component": "tp-track",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "TRIP",
+   "terminals": [
+    {
+     "component": "triphi",
+     "pin": "b"
+    },
+    {
+     "component": "triplo",
+     "pin": "a"
+    },
+    {
+     "component": "tripcalm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-swap-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

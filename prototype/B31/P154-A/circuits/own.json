@@ -1,0 +1,264 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "ilatch-load",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ilatch-series",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ilatch-hyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ilatch-pull",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "latchdrop",
+   "ref": "R5",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "latchfoot",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-ilatch-t",
+   "ref": "TP1",
+   "value": "iLATCH.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ilatch-plus",
+   "ref": "TP2",
+   "value": "iLATCH.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ilatch-out",
+   "ref": "TP3",
+   "value": "iLATCH.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ilatch-s",
+   "ref": "TP4",
+   "value": "iLATCH.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-v5-ic",
+   "ref": "TP5",
+   "value": "V5.ic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-latch-mate",
+   "ref": "TP6",
+   "value": "LATCH.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp17",
+   "ref": "TP7",
+   "value": "GP17",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "ilatch-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ilatch-s",
+     "pin": "tip"
+    },
+    {
+     "component": "latchfoot",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "v5",
+   "name": "V5",
+   "terminals": [
+    {
+     "component": "ilatch-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v5-ic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "latch-t",
+   "name": "LATCH_T",
+   "terminals": [
+    {
+     "component": "tp-ilatch-t",
+     "pin": "tip"
+    },
+    {
+     "component": "ilatch-load",
+     "pin": "a"
+    },
+    {
+     "component": "ilatch-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "latch-p",
+   "name": "LATCH_P",
+   "terminals": [
+    {
+     "component": "ilatch-series",
+     "pin": "b"
+    },
+    {
+     "component": "ilatch-hyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ilatch-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "latch-q",
+   "name": "LATCH_Q",
+   "terminals": [
+    {
+     "component": "ilatch-hyst",
+     "pin": "a"
+    },
+    {
+     "component": "ilatch-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ilatch-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "latch",
+   "name": "LATCH",
+   "terminals": [
+    {
+     "component": "latchdrop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-latch-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "latch-io",
+   "name": "LATCH_IO",
+   "terminals": [
+    {
+     "component": "latchdrop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp17",
+     "pin": "tip"
+    },
+    {
+     "component": "latchfoot",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

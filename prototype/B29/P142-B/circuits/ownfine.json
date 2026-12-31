@@ -1,0 +1,334 @@
+{
+ "version": "1",
+ "project": "ownfine",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "negarm",
+   "ref": "R1",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "negback",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "negpole",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "finefeed",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "finefoot",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "finebucket",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "finelift",
+   "ref": "R5",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "fineguard",
+   "ref": "R6",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP1",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-zero",
+   "ref": "TP2",
+   "value": "zero",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-nref-out",
+   "ref": "TP3",
+   "value": "NREF.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-fine-1",
+   "ref": "TP4",
+   "value": "FINE.1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-fine-out",
+   "ref": "TP5",
+   "value": "FINE.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp43",
+   "ref": "TP6",
+   "value": "GP43",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-fine-lim",
+   "ref": "TP7",
+   "value": "FINE.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-fine-gnd",
+   "ref": "TP8",
+   "value": "FINE.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-fine-ref",
+   "ref": "TP9",
+   "value": "FINE.ref",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "finefoot",
+     "pin": "b"
+    },
+    {
+     "component": "finebucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-fine-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    },
+    {
+     "component": "negarm",
+     "pin": "a"
+    },
+    {
+     "component": "finelift",
+     "pin": "a"
+    },
+    {
+     "component": "fineguard",
+     "pin": "a"
+    },
+    {
+     "component": "tp-fine-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "nref",
+   "name": "NREF",
+   "terminals": [
+    {
+     "component": "negback",
+     "pin": "a"
+    },
+    {
+     "component": "negpole",
+     "pin": "a"
+    },
+    {
+     "component": "tp-nref-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-fine-1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "zero",
+   "name": "ZERO",
+   "terminals": [
+    {
+     "component": "negarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-zero",
+     "pin": "tip"
+    },
+    {
+     "component": "negback",
+     "pin": "b"
+    },
+    {
+     "component": "negpole",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "fine",
+   "name": "FINE",
+   "terminals": [
+    {
+     "component": "tp-fine-out",
+     "pin": "tip"
+    },
+    {
+     "component": "finefeed",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp43",
+   "name": "GP43",
+   "terminals": [
+    {
+     "component": "finefeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp43",
+     "pin": "tip"
+    },
+    {
+     "component": "finefoot",
+     "pin": "a"
+    },
+    {
+     "component": "finebucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-fine-lim",
+     "pin": "tip"
+    },
+    {
+     "component": "finelift",
+     "pin": "b"
+    },
+    {
+     "component": "fineguard",
+     "pin": "b"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

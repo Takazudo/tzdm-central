@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "product": "p164-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "CLK inputs with one threshold",
+   "parts": [
+    "in:edgetop",
+    "in:edgefoot",
+    "in:edgehold",
+    "in:clkload",
+    "in:clksense",
+    "in:clkhyst",
+    "in:clkpull",
+    "in:tp-ref",
+    "in:tp-edge-b",
+    "in:tp-edge-a",
+    "in:tp-clk-t",
+    "in:tp-clk-clamp3",
+    "in:tp-clk-plus",
+    "in:tp-clk-out",
+    "in:tp-clk-s",
+    "in:tp-3v2"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "BEAT and TRUE gate outputs",
+   "parts": [
+    "out:beatlimit",
+    "out:beatgain",
+    "out:beatlead",
+    "out:beatfoot",
+    "out:beatidle",
+    "out:truelimit",
+    "out:truegain",
+    "out:truelead",
+    "out:truefoot",
+    "out:trueidle",
+    "out:tp-beat-drv",
+    "out:tp-beat-t",
+    "out:tp-beat-minus",
+    "out:tp-beat-s",
+    "out:tp-beat-cmd",
+    "out:tp-beat-plus",
+    "out:tp-true-drv",
+    "out:tp-true-t",
+    "out:tp-true-minus",
+    "out:tp-true-s",
+    "out:tp-true-cmd",
+    "out:tp-true-plus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "RAMP filter and output",
+   "parts": [
+    "own:rampone",
+    "own:ramptwo",
+    "own:ramponec",
+    "own:ramptwoc",
+    "own:ramplimit",
+    "own:rampgain",
+    "own:ramplead",
+    "own:rampfoot",
+    "own:tp-cpu-pwm",
+    "own:tp-ramp-plug",
+    "own:tp-ramp-plus",
+    "own:tp-ramp-drv",
+    "own:tp-ramp-t",
+    "own:tp-ramp-minus",
+    "own:tp-ramp-s"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

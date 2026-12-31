@@ -1,0 +1,343 @@
+{
+ "version": "1",
+ "project": "ownb",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "rawr",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rawc",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "back",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "backc",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "lega",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "legb",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "legc",
+   "ref": "R5",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "legd",
+   "ref": "R6",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "downa",
+   "ref": "R7",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "downb",
+   "ref": "R8",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-pair-outa",
+   "ref": "TP1",
+   "value": "pair.OUTA",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-held-plus",
+   "ref": "TP2",
+   "value": "HELD.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-held-out",
+   "ref": "TP3",
+   "value": "HELD.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-held-minus",
+   "ref": "TP4",
+   "value": "HELD.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP5",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pair-gnd",
+   "ref": "TP6",
+   "value": "pair.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "rawc",
+     "pin": "b"
+    },
+    {
+     "component": "lega",
+     "pin": "b"
+    },
+    {
+     "component": "legb",
+     "pin": "b"
+    },
+    {
+     "component": "legd",
+     "pin": "b"
+    },
+    {
+     "component": "tp-pair-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "downa",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "raw",
+   "name": "RAW",
+   "terminals": [
+    {
+     "component": "rawr",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pair-outa",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "rawdc",
+   "name": "RAWDC",
+   "terminals": [
+    {
+     "component": "rawr",
+     "pin": "b"
+    },
+    {
+     "component": "rawc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-held-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "name": "SUM",
+   "terminals": [
+    {
+     "component": "back",
+     "pin": "b"
+    },
+    {
+     "component": "backc",
+     "pin": "b"
+    },
+    {
+     "component": "lega",
+     "pin": "a"
+    },
+    {
+     "component": "legb",
+     "pin": "a"
+    },
+    {
+     "component": "legc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-held-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "downb",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "held",
+   "name": "HELD",
+   "terminals": [
+    {
+     "component": "back",
+     "pin": "a"
+    },
+    {
+     "component": "backc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-held-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "leg",
+   "name": "LEG",
+   "terminals": [
+    {
+     "component": "legc",
+     "pin": "b"
+    },
+    {
+     "component": "legd",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "name": "DOWN",
+   "terminals": [
+    {
+     "component": "downa",
+     "pin": "b"
+    },
+    {
+     "component": "downb",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

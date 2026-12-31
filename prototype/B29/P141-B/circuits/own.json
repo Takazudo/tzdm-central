@@ -1,0 +1,319 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "rootload",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootseries",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootfeed",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootfoot",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootbucket",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "rootlift",
+   "ref": "R5",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootguard",
+   "ref": "R6",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-root-t",
+   "ref": "TP1",
+   "value": "ROOT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-plus",
+   "ref": "TP2",
+   "value": "ROOT.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-clamp",
+   "ref": "TP3",
+   "value": "ROOT.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-s",
+   "ref": "TP4",
+   "value": "ROOT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-out",
+   "ref": "TP5",
+   "value": "ROOT.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp40",
+   "ref": "TP6",
+   "value": "GP40",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-lim",
+   "ref": "TP7",
+   "value": "ROOT.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-gnd",
+   "ref": "TP8",
+   "value": "ROOT.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-ref",
+   "ref": "TP9",
+   "value": "ROOT.ref",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "rootload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-root-s",
+     "pin": "tip"
+    },
+    {
+     "component": "rootfoot",
+     "pin": "b"
+    },
+    {
+     "component": "rootbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-root-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "rootlift",
+     "pin": "a"
+    },
+    {
+     "component": "rootguard",
+     "pin": "a"
+    },
+    {
+     "component": "tp-root-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "root-t",
+   "name": "ROOT_T",
+   "terminals": [
+    {
+     "component": "tp-root-t",
+     "pin": "tip"
+    },
+    {
+     "component": "rootload",
+     "pin": "a"
+    },
+    {
+     "component": "rootseries",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "root-s",
+   "name": "ROOT_S",
+   "terminals": [
+    {
+     "component": "rootseries",
+     "pin": "b"
+    },
+    {
+     "component": "tp-root-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-root-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "root",
+   "name": "ROOT",
+   "terminals": [
+    {
+     "component": "tp-root-out",
+     "pin": "tip"
+    },
+    {
+     "component": "rootfeed",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp40",
+   "name": "GP40",
+   "terminals": [
+    {
+     "component": "rootfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp40",
+     "pin": "tip"
+    },
+    {
+     "component": "rootfoot",
+     "pin": "a"
+    },
+    {
+     "component": "rootbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-root-lim",
+     "pin": "tip"
+    },
+    {
+     "component": "rootlift",
+     "pin": "b"
+    },
+    {
+     "component": "rootguard",
+     "pin": "b"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

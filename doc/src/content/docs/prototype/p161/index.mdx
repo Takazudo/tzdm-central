@@ -1,0 +1,301 @@
+---
+title: "P161 · Grid Pull"
+description: "Play a finger drum into GATE and take CLK from the sequencer that drives the bass. Send OUT to the snare. Start with PULL at the top so every hit waits for the grid, then lower it until the player is back but the mistakes are not."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P163 · Tight Loop](/docs/prototype/p163/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P161-Core
+
+Play a finger drum into GATE and take CLK from the sequencer that drives the bass. Send OUT to the snare. Start with PULL at the top so every hit waits for the grid, then lower it until the player is back but the mistakes are not.
+
+Hold a finger on PULL and play into GATE with the other hand. Lower the fader until OUT follows the finger, then raise it for the chorus.
+
+Compact is the choice because it needs 6 HP instead of 8 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P161-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P161-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P161-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P161-Core-Compact-print.svg)
+
+[Play · 8 HP](/prototype-data/P161-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P161-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P161-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P161-Core-Play-print.svg)
+
+Preferred front · Compact. 133 proposed fitted parts. [Expanded CSV](/prototype-data/P161-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P161-Core.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · One queue of four gates serves OUT. PULL is read all the time, so pulling the fader down releases a waiting gate at once.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P161-Core with the other versions](/docs/prototype/p161/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Half the way to the line keeps the player and removes the slip, as long as the tempo is steady.
+
+**Risk** · Between two clocks the lines are predicted from the last period. When the tempo falls, lines inside the clock come too early and PULL 100 % is audibly off the beat.
+
+**Cable path** · From the top: GATE → CLK → RESET → WAIT → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, RESET, OUT, WAIT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Turn DIV from 1/4 to 4 with all five leads in. Reject the front if the fader moves or the number 1/4 cannot be read.
+
+#### P161-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, CLKQ, RESETQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PULL, DIV<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, WAITcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.GATEQ | clock.GATEQ | GATEQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.PULL | path.PULL | PULL | buffered controls |
+| hands.DIV | path.DIV | DIV | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.WAITcmd | send.WAITcmd | WAITcmd | 3.2 V logic |
+
+#### P161-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Longest added wait** · 500 / 0.25 = 2000 ms. DIV 1/4 and PULL 100 %. At DIV 4 it is 125 ms.
+- **Slack after a line** · min(5 ms, 125 ms / 8) = 5 ms. DIV 4. From lines closer than 40 ms on it is an eighth of their distance.
+- **Line error after a tempo step** · 0.75 × (550 − 500) = 37.5 ms. Last line at DIV 4 in the first clock after a step from 500 to 550 ms. Gone at the next edge.
+- **PULL step** · 500 / 512 = 0.97656 ms. Nine effective converter bits over one line at DIV 1.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 4.00 + 2.02 + 2.31 + 25.22 + 0.30 + 1 = 34.84791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 4.00 + 1 = 5.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.85 = 61.15209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P161-A
+
+Send a busy random gate source to GATE and a slow clock to CLK, DIV at 1/2. In DROP the snare gets one hit per line. Flip to KEEP before a fill: up to four gates are saved and come out one line after another.
+
+Leave PULL at the top and flip DROP down to KEEP one bar before the fill. Saved gates leave line by line after the flip.
+
+Compact is the choice because it needs 6 HP instead of 8 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P161-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P161-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P161-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P161-A-Compact-print.svg)
+
+[Play · 8 HP](/prototype-data/P161-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P161-A-Play-plugged.svg) · [Cutouts](/prototype-data/P161-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P161-A-Play-print.svg)
+
+Preferred front · Compact. 138 proposed fitted parts. [Expanded CSV](/prototype-data/P161-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P161-A.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · DROP makes WAIT a door: while one gate waits, every other gate is refused.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P161-A with the other versions](/docs/prototype/p161/?variant=A&compare=variants&view=plugged)
+
+**Hold** · KEEP can play a gate sixteen clocks after the finger, which reads as a mistake and not as an echo.
+
+**Risk** · In KEEP the queue can hold notes from long ago. At DIV 1/4 a stored gate can sound sixteen clocks after it was played and the player hears a mistake, not an echo.
+
+**Cable path** · From the top: GATE → CLK → RESET → WAIT → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, RESET, OUT, WAIT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Flip DROP ten times without looking while PULL stays at the top. Reject the front if the fader slips below full pull once.
+
+#### P161-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, CLKQ, RESETQ, DROP<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PULL, DIV<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, WAITcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.GATEQ | clock.GATEQ | GATEQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.DROP | clock.DROP | DROP | events and switch |
+| hands.PULL | path.PULL | PULL | buffered controls |
+| hands.DIV | path.DIV | DIV | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.WAITcmd | send.WAITcmd | WAITcmd | 3.2 V logic |
+
+#### P161-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Longest added wait** · 500 / 0.25 = 2000 ms. DIV 1/4 and PULL 100 %. At DIV 4 it is 125 ms.
+- **Slack after a line** · min(5 ms, 125 ms / 8) = 5 ms. DIV 4. From lines closer than 40 ms on it is an eighth of their distance.
+- **Line error after a tempo step** · 0.75 × (550 − 500) = 37.5 ms. Last line at DIV 4 in the first clock after a step from 500 to 550 ms. Gone at the next edge.
+- **PULL step** · 500 / 512 = 0.97656 ms. Nine effective converter bits over one line at DIV 1.
+- **Oldest gate in KEEP** · 4 lines × 2000 = 8000 ms. DIV 1/4 with a full queue. In DROP the oldest gate is one line old, 2000 ms.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 4.00 + 2.02 + 2.31 + 25.22 + 0.30 + 1 = 34.84791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 4.00 + 1 = 5.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.85 = 61.15209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P161-B
+
+Take GATE and PITCH from a sequencer that changes its notes off the beat. HELD goes to the oscillator, OUT to the envelope. The melody keeps its notes although each one now starts on the line.
+
+Ride PULL during a melody. HELD changes just before OUT, so no note slides.
+
+Compact is the choice because it needs 6 HP instead of 9 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P161-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P161-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P161-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P161-B-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P161-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P161-B-Play-plugged.svg) · [Cutouts](/prototype-data/P161-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P161-B-Play-print.svg)
+
+Preferred front · Compact. 188 proposed fitted parts. [Expanded CSV](/prototype-data/P161-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P161-B.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold, the converter scaling.
+- **Run the timing rule** · PITCH is read once per note, kept as a number and written to HELD 1 ms before OUT rises.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+- **Copy the pitch without a sagging capacitor** · Measure PITCH and HELD with the same follower, network and converter. Step the DAC until both read alike.
+
+[Compare P161-B with the other versions](/docs/prototype/p161/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Moved notes keep their pitch only if the copy at HELD stays inside 3 cents.
+
+**Risk** · The copy must be as good as the cable. If the shared measuring path does not settle before each reading, HELD is wrong by more than 3 cents and every note sounds detuned.
+
+**Cable path** · From the top: GATE → PITCH → CLK → RESET → WAIT → HELD → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, PITCH, RESET, HELD, OUT, WAIT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Follow PITCH to HELD and GATE to OUT with a finger on the full patch. Reject the front if one lead is taken for its neighbour.
+
+#### P161-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, CLKQ, RESETQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PULL, DIV<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, WAITcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>PITCH<small>pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>HELD<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>SCK TX SYNC CONV PICKIN PICKOUT<small>3.2 V SPI and select</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>3.2 V SPI</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>power</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.GATEQ | clock.GATEQ | GATEQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.RESETQ | clock.RESETQ | RESETQ | events and switch |
+| hands.PULL | path.PULL | PULL | buffered controls |
+| hands.DIV | path.DIV | DIV | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.WAITcmd | send.WAITcmd | WAITcmd | 3.2 V logic |
+| hands.PITCH | pitch.PITCH | PITCH | pitch |
+| pitch.HELD | send.HELD | HELD | pitch |
+| clock.SCK TX SYNC CONV PICKIN PICKOUT | pitch.SCK TX SYNC CONV PICKIN PICKOUT | SCK TX SYNC CONV PICKIN PICKOUT | 3.2 V SPI and select |
+| pitch.RX | clock.RX | RX | 3.2 V SPI |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | power |
+
+#### P161-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Longest added wait** · 500 / 0.25 = 2000 ms. DIV 1/4 and PULL 100 %. At DIV 4 it is 125 ms.
+- **Slack after a line** · min(5 ms, 125 ms / 8) = 5 ms. DIV 4. From lines closer than 40 ms on it is an eighth of their distance.
+- **Line error after a tempo step** · 0.75 × (550 − 500) = 37.5 ms. Last line at DIV 4 in the first clock after a step from 500 to 550 ms. Gone at the next edge.
+- **PULL step** · 500 / 512 = 0.97656 ms. Nine effective converter bits over one line at DIV 1.
+- **Comparison step** · 4000 / 65536 × 4 = 0.24414 mV. One ADS8866 step at the PITCH jack after the four-to-one network.
+- **HELD step** · 2500 / 65536 × 4 = 0.15259 mV. DAC80502 with REF-DIV 1 and BUFF-GAIN 1, so 0…2.5 V. Amplifier gain 4.
+- **Lowest converter supply** · 3.1 − 33 × 1.01 × 0.0026 = 3.01334 V. 3V2 at 3.1 V, 33 Ω and the largest current of the DAC80502.
+- **Reference limit undivided** · (3.01334 − 0.2) / 2 = 1.40667 V. With REF-DIV 0. The internal reference has 2.4975…2.5025 V, so the alarm would hold the output at 0 V.
+- **Reference margin** · 3.01334 − 0.2 − 2.5025 = 0.31084 V. With REF-DIV 1 the reference may reach the supply minus 0.2 V.
+- **Conversion range** · 4 × 4 − 5 = 11 V. Upper end. The lower end is −5 V. HELD itself reaches −2.5…+7.5 V.
+- **Time to copy** · 2 × (120 + 50 + 16 × 11.5) = 708 µs. Two rounds of DAC filter to 6 ppm, switch and network, 16 conversions with their 6 MHz read-out. A PITCH reading that comes in between adds 234 µs. OUT waits 1000 µs.
+- **Source loss** · 7 V × 100 / 1004800 × 1000 = 0.69666 mV. 100 Ω source into 1 MΩ. A 1 kΩ source costs 7 mV, 8.4 cents at 7 V.
+- **HELD error** · 0.244 + 0.1 + 0.076 + 0.1 + 0.048 + 0.024 + 0.055 + 0.697 + 0.25 = 1.594 mV. Added without any averaging: one comparison step 0.244, noise after 16 readings 0.1, half a HELD step 0.076, front amplifiers 0.1, their drift over 30 °C 0.048, input leakage 0.024, switch mismatch 0.055, source loss at 7 V 0.697, one degree of drift until the next check 0.25. The offset and scale of the converters and the resistor ratios cancel, because PITCH and HELD use the same path.
+- **HELD error in cents** · 1.594 / 0.8333 = 1.9128 cents. Limit ±3 cents. Calculated, not measured.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 5.05 + 3.52 + 2.31 + 25.22 + 0.45 + 1 = 37.54791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 5.05 + 1 = 6.05 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 37.55 = 58.45209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.

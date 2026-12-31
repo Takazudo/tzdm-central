@@ -250,8 +250,11 @@ def extension_mutations(identities):
     lines[-2], lines[-1] = lines[-1], lines[-2]
     reject("instrument lock", lambda: parse_register(b"".join(lines)))
     reject("instrument lock", lambda: parse_register(raw.replace(b"Rumble Press", b"Rumble Grid")))
+    reject("instrument lock", lambda: parse_register(raw.replace(b"Scale Sweep", b"Scale Sweeq")))
+    reject("instrument lock", lambda: parse_register(b"".join(raw.splitlines(keepends=True)[:-1])))
 
-    for group, count in (("C27", 131), ("C28", 192)):
+    for group, count in (("C27", 131), ("C28", 192), ("C29", 142), ("C30", 145), ("C31", 140),
+                         ("C32", 147), ("C33", 126), ("C34", 131)):
         members = [v for v in identities.values() if v["circuit_group"] == group]
         require(len(members) == 15 and sum(len(v["controls"]) for v in members) == count,
                 f"{group} extension totals")
@@ -272,6 +275,17 @@ def extension_mutations(identities):
             missing, _ = fixture(dict(identity, controls=controls))
             reject("front set", lambda: check_circuit(missing, identity))
 
+    last = identities["P170-B"]
+    circuit, _ = fixture(last)
+    check_circuit(circuit, last)
+    reject("identity", lambda: check_circuit(circuit, identities["P169-B"]))
+    reject("identity", lambda: check_circuit(dict(circuit, family="time-quantizers"), last))
+    reject("stale delta", lambda: check_circuit(dict(circuit, delta=identities["P170-A"]["delta"]), last))
+    for version in ("Core", "A", "B"):
+        identity = identities[f"P170-{version}"]
+        missing, _ = fixture(dict(identity, controls=[c for c in identity["controls"] if c != "oPITCH"]))
+        reject("front set", lambda: check_circuit(missing, identity))
+
 
 def self_test(data):
     _, identities = data
@@ -291,10 +305,10 @@ def self_test(data):
         reject("wrong record scope", lambda: load_all(root, data))
         collection_mutations(root, data)
         index, rows = load_all(root, data, fixtures=True)
-        require(len(index) == 420 and sum(len(r["controls"]) for r in rows) == 5086, "projection")
-        require(sum(r["fitted"] for r in rows) == 7186 and
-                sum(len(r["layouts"]) for r in rows) == 840, "fixture totals")
-        for group in ("C28", "D28"):
+        require(len(index) == 510 and sum(len(r["controls"]) for r in rows) == 5917, "projection")
+        require(sum(r["fitted"] for r in rows) == 8467 and
+                sum(len(r["layouts"]) for r in rows) == 1020, "fixture totals")
+        for group in ("C28", "D28", "C34", "D34"):
             last = root / group / "records.json"
             saved = last.read_bytes()
             last.unlink()

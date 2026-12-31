@@ -1,0 +1,359 @@
+---
+title: "P167 · Fuzzy Note"
+description: "Slow random voltage into IN, clock into TRIG, OUT to an oscillator, UPPER to its accent. Open FUZZ until the tune starts to wander."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P149 · Wide Notes](/docs/prototype/p149/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P167-Core
+
+Slow random voltage into IN, clock into TRIG, OUT to an oscillator, UPPER to its accent. Open FUZZ until the tune starts to wander.
+
+Turn ROOT by three marks while FUZZ stays at half with the other hand.
+
+Compact, 6 HP. It saves 5 HP. Core needs two outputs for the winner, so that an accent can follow the upper notes only.
+
+[Compact · 6 HP](/prototype-data/P167-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P167-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P167-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P167-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P167-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P167-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P167-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P167-Core-Play-print.svg)
+
+Preferred front · Compact. 204 proposed fitted parts. [Expanded CSV](/prototype-data/P167-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P167-Core.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Read IN finely and turn a note number into volts** · IN reaches a 16 bit converter through eight equal arms, so no level between ±12 V overloads it. OUT can only be one of 61 calibrated notes.
+- **Weigh the two neighbours and draw** · Find the notes below and above IN. Give the upper one a chance that grows from 0 to 1 across the FUZZ zone. Draw, write the note, wait 1 ms, then raise UPPER or LOWER.
+
+[Compare P167-Core with the other versions](/docs/prototype/p167/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · FUZZ lets a tune wander between two right notes instead of between wrong ones.
+
+**Risk** · Noise at IN or a biased generator could pull the halfway point to one side.
+
+**Cable path** · IN, TRIG, OUT, UPPER, LOWER. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if the hand on ROOT hides the letters it needs, or if MINOR flips on the way out.
+
+#### P167-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>3V2, GND<small>lever supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FUZZ, ROOT<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>3V2 lever</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG<small>5 V gate</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>bucket REF4<small>input and reference of the converter</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>note 0…2.5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PITCHLEVEL<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>UPPER, LOWER<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>PROBE<small>plug test</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| brain.3V2 | hands.3V2 | 3V2 | lever supply |
+| brain.GND | hands.GND | GND | lever supply |
+| hands.FUZZ | brain.FUZZ | FUZZ | setting or voltage |
+| hands.ROOT | brain.ROOT | ROOT | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| hands.MINOR | brain.MINOR | MINOR | 3V2 lever |
+| hands.TRIG | brain.TRIG | TRIG | 5 V gate |
+| path.bucket REF4 | brain.bucket REF4 | bucket REF4 | input and reference of the converter |
+| brain.DA | path.DA | DA | note 0…2.5 V |
+| path.PITCHLEVEL | send.PITCHLEVEL | PITCHLEVEL | pitch |
+| brain.UPPER | send.UPPER | UPPER | 0/5 V event |
+| brain.LOWER | send.LOWER | LOWER | 0/5 V event |
+| brain.PROBE | hands.PROBE | PROBE | plug test |
+
+#### P167-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Input step** · 8 × 4 V / 65536 × 1200 = 0.58594 cent. One converter code at IN
+- **Decision line error** · 2 + 0.5 codes, 0.1% arms at 5 V = 7.46484 cent. Before calibration. It moves the point where the choice is made. OUT itself is always a scale note
+- **Pitch step** · 2.5 V / 65536 × 2.0861 × 1200 = 0.09549 cent. One DAC code at the tip. The finest correction the calibration can make
+- **Pitch error, worst sum** · 0.10 + 0.05 + 0.31 + 0.06 + 0.05 + 0.09 + 1.60 + 0.34 = 2.59665 cent. At 5 V, 10 K from the calibration temperature. INL, rounding, DAC reference, gain, offset, amplifiers, resistor tracking, pedestal. Every term at its limit and with the same sign
+- **Pitch error, root sum square** · √Σ term² = 1.67565 cent. Same terms taken as independent. Typical values stand where the maker gives no limit
+- **Pitch range** · 2.5 × 2.0861 − 0.135 = 5.08025 V. Top code. The highest note used is 5 V, so 80 mV remain for gain calibration
+- **Settling before an event** · 100 µs × ln(6000 / 1) = 0.86995 ms. 100 kΩ and 1 nF at the tip, a 5 V jump down to one cent. Events wait 1 ms
+- **TRIG logic high** · 5 × 30/(4.7 + 20 + 30) = 2.74223 V. At the GPIO, from the collector pull-up. The RP2350 needs 0.625 × 3.208 = 2.0 V
+- **Plug test level** · 3.208 × 100/(100 + 10) = 2.91636 V. At the open jack. The receiver switches at about 1.83 V up and 1.33 V down
+- **Halfway spread** · √(1000 × 0.25) / 1000 × 100 = 1.58114 %. One standard deviation of the UPPER share in 1000 RANDOM draws. The stated bound is ±5%, 3.2 deviations
+- **Free draw rate** · 1 / 125 ms = 8.0 draws/s. No cable in TRIG and IN inside the random zone
+- **Trigger to event** · 0.05 + 0.02 + 1.0 = 1.07 ms. Read IN eight times, write the DAC, wait. UPPER or LOWER rises after the pitch has settled
+- **Packages on both rails** · 6 × 4 + 8 × 0 + 0.05 × 0 = 24.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 1 × 2.31 = 2.31 mA. All levers at the top
+- **Reference load** · 0.625 × 1 + 0.063 × 1 + 1.25 × 0 + 2.5 = 3.188 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 2 = 10.08 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 24.00 + 2.31 + 3.19 + 1.2 + 10.08 + 25.40 + 2 + 6 = 74.17844 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 24.00 + 1.25 × 0 + 8 = 32.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 21.82156 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P167-A
+
+Envelope into F-CV. Each phrase begins on the right notes and falls apart towards its end.
+
+Set FUZZ low, patch an envelope into F-CV and ride FUZZ against it.
+
+Compact, 6 HP. It saves 7 HP. F-CV sits next to the lever it adds to on Compact, and with the other inputs on Play.
+
+[Compact · 6 HP](/prototype-data/P167-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P167-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P167-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P167-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P167-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P167-A-Play-plugged.svg) · [Cutouts](/prototype-data/P167-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P167-A-Play-print.svg)
+
+Preferred front · Compact. 214 proposed fitted parts. [Expanded CSV](/prototype-data/P167-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P167-A.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Read IN finely and turn a note number into volts** · IN reaches a 16 bit converter through eight equal arms, so no level between ±12 V overloads it. OUT can only be one of 61 calibrated notes.
+- **Weigh the two neighbours and draw** · Find the notes below and above IN. Give the upper one a chance that grows from 0 to 1 across the FUZZ zone. Draw, write the note, wait 1 ms, then raise UPPER or LOWER.
+
+[Compare P167-A with the other versions](/docs/prototype/p167/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · A phrase that falls apart must find its plain notes again when F-CV returns to zero.
+
+**Risk** · The zone must close completely, otherwise the plain quantizer never comes back.
+
+**Cable path** · IN, TRIG, F-CV, OUT, UPPER, LOWER. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if the third lead at the top makes the lower end of FUZZ hard to reach.
+
+#### P167-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>3V2, GND<small>lever supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FUZZ, ROOT, F-CV<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>3V2 lever</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG<small>5 V gate</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>bucket REF4<small>input and reference of the converter</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>note 0…2.5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PITCHLEVEL<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>UPPER, LOWER<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>PROBE<small>plug test</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| brain.3V2 | hands.3V2 | 3V2 | lever supply |
+| brain.GND | hands.GND | GND | lever supply |
+| hands.FUZZ | brain.FUZZ | FUZZ | setting or voltage |
+| hands.ROOT | brain.ROOT | ROOT | setting or voltage |
+| hands.F-CV | brain.F-CV | F-CV | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| hands.MINOR | brain.MINOR | MINOR | 3V2 lever |
+| hands.TRIG | brain.TRIG | TRIG | 5 V gate |
+| path.bucket REF4 | brain.bucket REF4 | bucket REF4 | input and reference of the converter |
+| brain.DA | path.DA | DA | note 0…2.5 V |
+| path.PITCHLEVEL | send.PITCHLEVEL | PITCHLEVEL | pitch |
+| brain.UPPER | send.UPPER | UPPER | 0/5 V event |
+| brain.LOWER | send.LOWER | LOWER | 0/5 V event |
+| brain.PROBE | hands.PROBE | PROBE | plug test |
+
+#### P167-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Input step** · 8 × 4 V / 65536 × 1200 = 0.58594 cent. One converter code at IN
+- **Decision line error** · 2 + 0.5 codes, 0.1% arms at 5 V = 7.46484 cent. Before calibration. It moves the point where the choice is made. OUT itself is always a scale note
+- **Pitch step** · 2.5 V / 65536 × 2.0861 × 1200 = 0.09549 cent. One DAC code at the tip. The finest correction the calibration can make
+- **Pitch error, worst sum** · 0.10 + 0.05 + 0.31 + 0.06 + 0.05 + 0.09 + 1.60 + 0.34 = 2.59665 cent. At 5 V, 10 K from the calibration temperature. INL, rounding, DAC reference, gain, offset, amplifiers, resistor tracking, pedestal. Every term at its limit and with the same sign
+- **Pitch error, root sum square** · √Σ term² = 1.67565 cent. Same terms taken as independent. Typical values stand where the maker gives no limit
+- **Pitch range** · 2.5 × 2.0861 − 0.135 = 5.08025 V. Top code. The highest note used is 5 V, so 80 mV remain for gain calibration
+- **Settling before an event** · 100 µs × ln(6000 / 1) = 0.86995 ms. 100 kΩ and 1 nF at the tip, a 5 V jump down to one cent. Events wait 1 ms
+- **TRIG logic high** · 5 × 30/(4.7 + 20 + 30) = 2.74223 V. At the GPIO, from the collector pull-up. The RP2350 needs 0.625 × 3.208 = 2.0 V
+- **Plug test level** · 3.208 × 100/(100 + 10) = 2.91636 V. At the open jack. The receiver switches at about 1.83 V up and 1.33 V down
+- **Halfway spread** · √(1000 × 0.25) / 1000 × 100 = 1.58114 %. One standard deviation of the UPPER share in 1000 RANDOM draws. The stated bound is ±5%, 3.2 deviations
+- **Free draw rate** · 1 / 125 ms = 8.0 draws/s. No cable in TRIG and IN inside the random zone
+- **Trigger to event** · 0.05 + 0.02 + 1.0 = 1.07 ms. Read IN eight times, write the DAC, wait. UPPER or LOWER rises after the pitch has settled
+- **Packages on both rails** · 6 × 4 + 8 × 0 + 0.05 × 0 = 24.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 1 × 2.31 = 2.31 mA. All levers at the top
+- **Reference load** · 0.625 × 1 + 0.063 × 1 + 1.25 × 0 + 2.5 = 3.188 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 2 = 10.08 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 24.00 + 2.31 + 3.19 + 1.2 + 10.08 + 25.40 + 2 + 6 = 74.17844 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 24.00 + 1.25 × 0 + 8 = 32.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 21.82156 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P167-B
+
+A fixed voltage between two notes and a steady clock. FAIR turns chance into a repeating figure, RANDOM shakes it up.
+
+Flip FAIR in time with the clock while FUZZ stays where it is.
+
+Compact, 6 HP. It saves 5 HP. FAIR changes what FUZZ means, so it stands beside it and not beside the key.
+
+[Compact · 6 HP](/prototype-data/P167-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P167-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P167-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P167-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P167-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P167-B-Play-plugged.svg) · [Cutouts](/prototype-data/P167-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P167-B-Play-print.svg)
+
+Preferred front · Compact. 207 proposed fitted parts. [Expanded CSV](/prototype-data/P167-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P167-B.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Read IN finely and turn a note number into volts** · IN reaches a 16 bit converter through eight equal arms, so no level between ±12 V overloads it. OUT can only be one of 61 calibrated notes.
+- **Weigh the two neighbours and draw** · Find the notes below and above IN. Give the upper one a chance that grows from 0 to 1 across the FUZZ zone. Draw, write the note, wait 1 ms, then raise UPPER or LOWER.
+
+[Compare P167-B with the other versions](/docs/prototype/p167/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · FAIR turns chance into a figure only if a moving melody does not clear its memory.
+
+**Risk** · If the debt were cleared at every new pair of notes a moving melody would always get the nearest note.
+
+**Cable path** · IN, TRIG, OUT, UPPER, LOWER. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if a finger on FAIR drags FUZZ along.
+
+#### P167-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>3V2, GND<small>lever supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>FUZZ, ROOT<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR, FAIR<small>3V2 lever</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>TRIG<small>5 V gate</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>bucket REF4<small>input and reference of the converter</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA<small>note 0…2.5 V</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PITCHLEVEL<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>UPPER, LOWER<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>PROBE<small>plug test</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| brain.3V2 | hands.3V2 | 3V2 | lever supply |
+| brain.GND | hands.GND | GND | lever supply |
+| hands.FUZZ | brain.FUZZ | FUZZ | setting or voltage |
+| hands.ROOT | brain.ROOT | ROOT | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| hands.MINOR | brain.MINOR | MINOR | 3V2 lever |
+| hands.FAIR | brain.FAIR | FAIR | 3V2 lever |
+| hands.TRIG | brain.TRIG | TRIG | 5 V gate |
+| path.bucket REF4 | brain.bucket REF4 | bucket REF4 | input and reference of the converter |
+| brain.DA | path.DA | DA | note 0…2.5 V |
+| path.PITCHLEVEL | send.PITCHLEVEL | PITCHLEVEL | pitch |
+| brain.UPPER | send.UPPER | UPPER | 0/5 V event |
+| brain.LOWER | send.LOWER | LOWER | 0/5 V event |
+| brain.PROBE | hands.PROBE | PROBE | plug test |
+
+#### P167-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Input step** · 8 × 4 V / 65536 × 1200 = 0.58594 cent. One converter code at IN
+- **Decision line error** · 2 + 0.5 codes, 0.1% arms at 5 V = 7.46484 cent. Before calibration. It moves the point where the choice is made. OUT itself is always a scale note
+- **Pitch step** · 2.5 V / 65536 × 2.0861 × 1200 = 0.09549 cent. One DAC code at the tip. The finest correction the calibration can make
+- **Pitch error, worst sum** · 0.10 + 0.05 + 0.31 + 0.06 + 0.05 + 0.09 + 1.60 + 0.34 = 2.59665 cent. At 5 V, 10 K from the calibration temperature. INL, rounding, DAC reference, gain, offset, amplifiers, resistor tracking, pedestal. Every term at its limit and with the same sign
+- **Pitch error, root sum square** · √Σ term² = 1.67565 cent. Same terms taken as independent. Typical values stand where the maker gives no limit
+- **Pitch range** · 2.5 × 2.0861 − 0.135 = 5.08025 V. Top code. The highest note used is 5 V, so 80 mV remain for gain calibration
+- **Settling before an event** · 100 µs × ln(6000 / 1) = 0.86995 ms. 100 kΩ and 1 nF at the tip, a 5 V jump down to one cent. Events wait 1 ms
+- **TRIG logic high** · 5 × 30/(4.7 + 20 + 30) = 2.74223 V. At the GPIO, from the collector pull-up. The RP2350 needs 0.625 × 3.208 = 2.0 V
+- **Plug test level** · 3.208 × 100/(100 + 10) = 2.91636 V. At the open jack. The receiver switches at about 1.83 V up and 1.33 V down
+- **Halfway spread** · √(1000 × 0.25) / 1000 × 100 = 1.58114 %. One standard deviation of the UPPER share in 1000 RANDOM draws. The stated bound is ±5%, 3.2 deviations
+- **Free draw rate** · 1 / 125 ms = 8.0 draws/s. No cable in TRIG and IN inside the random zone
+- **Trigger to event** · 0.05 + 0.02 + 1.0 = 1.07 ms. Read IN eight times, write the DAC, wait. UPPER or LOWER rises after the pitch has settled
+- **Packages on both rails** · 6 × 4 + 8 × 0 + 0.05 × 0 = 24.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 1 × 2.31 = 2.31 mA. All levers at the top
+- **Reference load** · 0.625 × 1 + 0.063 × 1 + 1.25 × 0 + 2.5 = 3.188 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 2 = 10.08 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 24.00 + 2.31 + 3.19 + 1.2 + 10.08 + 25.40 + 2 + 6 = 74.17844 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 24.00 + 1.25 × 0 + 8 = 32.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 21.82156 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included

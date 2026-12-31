@@ -12,7 +12,7 @@ hide_toc: true
 
 Open an example to see its grouped bill of materials filtered to one line. Expand that line to check instance IDs, tolerance, rating, assembly rationale, unresolved fields and dated evidence. Choose the MPN to search across versions. A search includes partial matches. Use the exact route and the quantity in its version column for accounting.
 
-**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front. These 150 manufacturer, package and supplier combinations cover 120 full ordering strings. Of those, 57 appear in both the inventory and current designs, 34 only in current designs and 29 in neither. Even a familiar part can have an unresolved assembly route. No stock, price or substitution is assumed.
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front. These 162 manufacturer, package and supplier combinations cover 130 full ordering strings. Of those, 57 appear in both the inventory and current designs, 37 only in current designs, one only in the inventory and 35 in neither. Even a familiar part can have an unresolved assembly route. No stock, price or substitution is assumed.
 
 [Candidate details](/prototype-data/candidates.csv) · [Exact quantities per option](/prototype-data/where-used.csv) · [Open fields and next checks](/prototype-data/gaps.csv) · [Reuse by study](/prototype-data/reuse.csv)
 
@@ -22,6 +22,7 @@ Open an example to see its grouped bill of materials filtered to one line. Expan
 - **PLL capture.** Check the capture range of [CD4046BPWR in P012-Core · L0051](/docs/prototype/p012/?variant=Core&part=L0051) independently of DAC settling.
 - **Missing code.** SSI2164S-TU in [P026](/docs/prototype/p026/) still needs an exact tube label, supplier code and service decision. Retain the counted packages. A different 2164 designation cannot resolve those fields.
 - **Installed device and socket.** In [P038](/docs/prototype/p038/) check the programmed NOISE2 label, insertion direction and power-up current separately from the socket. A service that fits the socket leaves the installation question open.
+- **A DAC that stays at 0 V.** The quantizers use DAC80501, DAC80502, DAC80504 and DAC80508 with their internal 2.5 V reference. On a 3.2 V supply this works only with REF-DIV and BUFF-GAIN set to 1. See [P151-Core](/docs/prototype/p151/?variant=Core&part=DAC80504RTET).
 - **A branch changes the research.** [P011-B](/docs/prototype/p011/?variant=B&part=AD734ANZ) introduces AD734ANZ. Confirm the N-14 package and supplier reference before evaluating divider error.
 
 ## Candidate register
@@ -39,6 +40,7 @@ Open an example to see its grouped bill of materials filtered to one line. Expan
 | Analog Devices [AD734ANZ](/docs/prototype/?component=AD734ANZ) | PDIP-14 (N-14) | Mouser 584-AD734ANZ | [P011-B · L0110](/docs/prototype/p011/?variant=B&part=L0110) | assembly, current supply route, divider accuracy |
 | Analog Devices [LT5400ACMS8E-1#PBF](/docs/prototype/?component=LT5400ACMS8E-1%23PBF) | 8-MSOP-EP | DigiKey 505-LT5400ACMS8E-1#PBF-ND | [P098-Core · L0028](/docs/prototype/p098/?variant=Core&part=L0028) | assembly |
 | Bourns [PTL30-10R0-103B2](/docs/prototype/?component=PTL30-10R0-103B2) | 30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT) | JLCPCB C17590043 | [P001-Core · L0020](/docs/prototype/p001/?variant=Core&part=L0020) | assembly, lamp |
+| Bourns [PTV09A-4025F-B103](/docs/prototype/?component=PTV09A-4025F-B103) | 9 mm potentiometer, rear mount, 25 mm flat shaft (THT) | JLCPCB C7262626 | [P156-Core · L0048](/docs/prototype/p156/?variant=Core&part=L0048) | assembly, track law |
 | Bourns [PTV09A-4025F-B104](/docs/prototype/?component=PTV09A-4025F-B104) | 9 mm potentiometer, rear mount, 25 mm flat shaft (THT) | JLCPCB C5830005 | [P001-Core · L0023](/docs/prototype/p001/?variant=Core&part=L0023) | assembly |
 | Bourns [PTV09A-4225F-B103](/docs/prototype/?component=PTV09A-4225F-B103) | 9 mm potentiometer, rear mount, 25 mm flat shaft, centre click (THT) | JLCPCB C5440403 | [P004-Core · L0041](/docs/prototype/p004/?variant=Core&part=L0041) | assembly |
 | Bourns [TC33X-2-103E](/docs/prototype/?component=TC33X-2-103E) | SMD-3 3.8×3.6 mm | LCSC C719176 | [P031-Core · L0046](/docs/prototype/p031/?variant=Core&part=L0046) | assembly, manufacturer evidence, track rating |
@@ -85,16 +87,20 @@ Open an example to see its grouped bill of materials filtered to one line. Expan
 | Sound Semiconductor [SSI2164S-TU](/docs/prototype/?component=SSI2164S-TU) | 16-lead SOP, 150 mil | Thonk Unresolved | [P026-Core · L0176](/docs/prototype/p026/?variant=Core&part=L0176) | assembly, order&#95;code |
 | TDK [CGA5L2C0G1H104J160AA](/docs/prototype/?component=CGA5L2C0G1H104J160AA) | 1206 | LCSC C2167479 | [P002-B · L0084](/docs/prototype/p002/?variant=B&part=L0084) | assembly, warm insulation |
 | Texas Instruments [ADS8689IPWR](/docs/prototype/?component=ADS8689IPWR) | TSSOP-16 (PW) | DigiKey 296-48486-2-ND | [P111-Core · L0084](/docs/prototype/p111/?variant=Core&part=L0084) | application, assembly |
-| Texas Instruments [ADS8866IDGSR](/docs/prototype/?component=ADS8866IDGSR) | VSSOP-10 DGS | DigiKey 296-39885-2-ND | [P069-Core · L0085](/docs/prototype/p069/?variant=Core&part=L0085) | assembly, dynamic accuracy |
+| Texas Instruments [ADS8866IDGSR](/docs/prototype/?component=ADS8866IDGSR) | VSSOP-10 DGS | DigiKey 296-39885-2-ND | [P069-Core · L0085](/docs/prototype/p069/?variant=Core&part=L0085) | assembly, driver settling, dynamic accuracy, supplier evidence date |
+| Texas Instruments [ADS8866IDGSR](/docs/prototype/?component=ADS8866IDGSR) | VSSOP-10 (DGS) | LCSC C455432 | [P141-Core · L0069](/docs/prototype/p141/?variant=Core&part=L0069) | assembly, reference transient |
 | Texas Instruments [CD4017BM96](/docs/prototype/?component=CD4017BM96) | SOIC-16 | JLCPCB C11349 | [P107-Core · L0039](/docs/prototype/p107/?variant=Core&part=L0039) | application, assembly |
 | Texas Instruments [CD4017BM96](/docs/prototype/?component=CD4017BM96) | SOIC-16 (D) | LCSC C11349 | [P004-Core · L0134](/docs/prototype/p004/?variant=Core&part=L0134) | assembly |
 | Texas Instruments [CD4029BM96](/docs/prototype/?component=CD4029BM96) | SOIC-16 | DigiKey 296-38054-1-ND | [P126-Core · L0079](/docs/prototype/p126/?variant=Core&part=L0079) | application, assembly |
 | Texas Instruments [CD4046BPWR](/docs/prototype/?component=CD4046BPWR) | TSSOP-16 (PW) | LCSC C2651240 | [P012-Core · L0051](/docs/prototype/p012/?variant=Core&part=L0051) | assembly, capture |
 | Texas Instruments [CD4046BPWR](/docs/prototype/?component=CD4046BPWR) | TSSOP-16 (PW) | DigiKey 296-14109-2-ND | [P029-Core · L0047](/docs/prototype/p029/?variant=Core&part=L0047) | assembly |
 | Texas Instruments [CD74HC221M96](/docs/prototype/?component=CD74HC221M96) | SOIC-16 (D) | JLCPCB C133954 | [P003-Core · L0112](/docs/prototype/p003/?variant=Core&part=L0112) | assembly |
+| Texas Instruments [DAC80501ZDGSR](/docs/prototype/?component=DAC80501ZDGSR) | VSSOP-10 (DGS) | LCSC C1852033 | [P141-Core · L0073](/docs/prototype/p141/?variant=Core&part=L0073) | assembly, reference drift |
 | Texas Instruments [DAC80502DRXR](/docs/prototype/?component=DAC80502DRXR) | WSON-10 (DRX) | JLCPCB C1880990 | [P104-Core · L0134](/docs/prototype/p104/?variant=Core&part=L0134) | application, assembly |
-| Texas Instruments [DAC80502DRXT](/docs/prototype/?component=DAC80502DRXT) | WSON-10 DRX | DigiKey 296-DAC80502DRXTTR-ND | [P069-Core · L0089](/docs/prototype/p069/?variant=Core&part=L0089) | assembly, dynamic accuracy |
+| Texas Instruments [DAC80502DRXT](/docs/prototype/?component=DAC80502DRXT) | WSON-10 DRX | DigiKey 296-DAC80502DRXTTR-ND | [P069-Core · L0089](/docs/prototype/p069/?variant=Core&part=L0089) | assembly, current supplier evidence, drift, dynamic accuracy, gain drift, supplier evidence date |
 | Texas Instruments [DAC80502DRXT](/docs/prototype/?component=DAC80502DRXT) | WSON-10 (DRX) | LCSC C2861168 | [P117-Core · L0106](/docs/prototype/p117/?variant=Core&part=L0106) | assembly |
+| Texas Instruments [DAC80504RTET](/docs/prototype/?component=DAC80504RTET) | WQFN-16 RTE | JLCPCB C2862796 | [P151-Core · L0104](/docs/prototype/p151/?variant=Core&part=L0104) | assembly, typical drift |
+| Texas Instruments [DAC80508ZRTER](/docs/prototype/?component=DAC80508ZRTER) | WQFN-16 RTE | JLCPCB C2679499 | [P154-B · L0100](/docs/prototype/p154/?variant=B&part=L0100) | assembly, typical drift |
 | Texas Instruments [LM13700MX/NOPB](/docs/prototype/?component=LM13700MX%2FNOPB) | SOIC-16 (D) | JLCPCB C174050 | [P002-Core · L0106](/docs/prototype/p002/?variant=Core&part=L0106) | assembly |
 | Texas Instruments [LM393BIPWR](/docs/prototype/?component=LM393BIPWR) | TSSOP-8 (PW) | JLCPCB C2869777 | [P001-Core · L0069](/docs/prototype/p001/?variant=Core&part=L0069) | assembly |
 | Texas Instruments [LMC555CMX/NOPB](/docs/prototype/?component=LMC555CMX%2FNOPB) | SOIC-8 D | LCSC C90760 | [P047-Core · L0086](/docs/prototype/p047/?variant=Core&part=L0086) | assembly |
@@ -113,11 +119,13 @@ Open an example to see its grouped bill of materials filtered to one line. Expan
 | Texas Instruments [OPA551UA](/docs/prototype/?component=OPA551UA) | D SOIC-8 tube | DigiKey OPA551UA-ND | [P092-Core · L0117](/docs/prototype/p092/?variant=Core&part=L0117) | application, assembly |
 | Texas Instruments [PCM3060PWR](/docs/prototype/?component=PCM3060PWR) | PW TSSOP-28 reel | DigiKey 296-38201-2-ND | [P093-Core · L0120](/docs/prototype/p093/?variant=Core&part=L0120) | application, assembly, current supplier evidence, supplier refresh |
 | Texas Instruments [REF5050AIDGKR](/docs/prototype/?component=REF5050AIDGKR) | VSSOP-8 (DGK) | JLCPCB C194571 | [P001-Core · L0012](/docs/prototype/p001/?variant=Core&part=L0012) | assembly |
+| Texas Instruments [SN74HC08PWR](/docs/prototype/?component=SN74HC08PWR) | TSSOP-14 (PW) | LCSC C7642 | [P168-A · L0082](/docs/prototype/p168/?variant=A&part=L0082) | assembly |
 | Texas Instruments [SN74HC132PWR](/docs/prototype/?component=SN74HC132PWR) | TSSOP-14 (PW) | LCSC C132995 | [P003-Core · L0102](/docs/prototype/p003/?variant=Core&part=L0102) | assembly |
 | Texas Instruments [SN74HC132PWR](/docs/prototype/?component=SN74HC132PWR) | TSSOP-14 (PW) | JLCPCB C132995 | [P022-Core · L0069](/docs/prototype/p022/?variant=Core&part=L0069) | application, assembly |
 | Texas Instruments [SN74HC138PWR](/docs/prototype/?component=SN74HC138PWR) | TSSOP-16 (PW) | DigiKey 296-8228-1-ND | [P126-Core · L0081](/docs/prototype/p126/?variant=Core&part=L0081) | application, assembly |
 | Texas Instruments [SN74HC148DR](/docs/prototype/?component=SN74HC148DR) | SOIC-16 (D) | LCSC C6819 | [P028-Core · L0121](/docs/prototype/p028/?variant=Core&part=L0121) | assembly |
 | Texas Instruments [SN74HC161PWR](/docs/prototype/?component=SN74HC161PWR) | TSSOP-16 | LCSC C543083 | [P031-Core · L0121](/docs/prototype/p031/?variant=Core&part=L0121) | assembly |
+| Texas Instruments [SN74HC573APWR](/docs/prototype/?component=SN74HC573APWR) | TSSOP-20 (PW) | LCSC C6759 | [P168-B · L0084](/docs/prototype/p168/?variant=B&part=L0084) | assembly |
 | Texas Instruments [SN74HC74PWR](/docs/prototype/?component=SN74HC74PWR) | TSSOP-14 (PW) | LCSC C6761 | [P003-Core · L0108](/docs/prototype/p003/?variant=Core&part=L0108) | assembly |
 | Texas Instruments [SN74HC74PWR](/docs/prototype/?component=SN74HC74PWR) | TSSOP-14 (PW) | JLCPCB C6761 | [P022-Core · L0083](/docs/prototype/p022/?variant=Core&part=L0083) | application, assembly |
 | Texas Instruments [SN74HC86PWR](/docs/prototype/?component=SN74HC86PWR) | TSSOP-14 (PW) | DigiKey 296-8376-2-ND | [P009-Core · L0053](/docs/prototype/p009/?variant=Core&part=L0053) | assembly |
@@ -125,7 +133,11 @@ Open an example to see its grouped bill of materials filtered to one line. Expan
 | Texas Instruments [TMUX6112PWR](/docs/prototype/?component=TMUX6112PWR) | TSSOP-16 PW | JLCPCB C2673384 | [P046-Core · L0179](/docs/prototype/p046/?variant=Core&part=L0179) | assembly |
 | Texas Instruments [TPS562208DDCR](/docs/prototype/?component=TPS562208DDCR) | SOT-6 | JLCPCB C91301 | [P001-Core · L0041](/docs/prototype/p001/?variant=Core&part=L0041) | assembly |
 | Texas Instruments [UA78L05ACDR](/docs/prototype/?component=UA78L05ACDR) | SOIC-8 (D) | JLCPCB C87360 | [P001-Core · L0006](/docs/prototype/p001/?variant=Core&part=L0006) | assembly |
+| Vishay [ACASA1002U1002P1AT](/docs/prototype/?component=ACASA1002U1002P1AT) | 0612 array | JLCPCB C1731082 | [P151-Core · L0116](/docs/prototype/p151/?variant=Core&part=L0116) | assembly, load life |
 | Vishay [SS14-E3/61T](/docs/prototype/?component=SS14-E3%2F61T) | SMA (DO-214AC) | JLCPCB C47460 | [P001-Core · L0002](/docs/prototype/p001/?variant=Core&part=L0002) | assembly |
+| Vishay [TFPT0603L1001FV](/docs/prototype/?component=TFPT0603L1001FV) | 0603 | JLCPCB C143724 | [P170-Core · L0102](/docs/prototype/p170/?variant=Core&part=L0102) | assembly |
+| Vishay Beyschlag [ACASA1003U1003P1AT](/docs/prototype/?component=ACASA1003U1003P1AT) | ACAS 0612 | JLCPCB C1731054 | [P156-Core · L0061](/docs/prototype/p156/?variant=Core&part=L0061) | assembly, stock |
+| Vishay Beyschlag [ACASA1003U1003P1AT](/docs/prototype/?component=ACASA1003U1003P1AT) | ACAS 0612 AT | JLCPCB C1731054 | [P141-Core · L0060](/docs/prototype/p141/?variant=Core&part=L0060) | ageing, assembly |
 | XFCN [PM254V-11-03-H85](/docs/prototype/?component=PM254V-11-03-H85) | 1x3 socket, 2.54 mm, 8.5 mm high (THT) | JLCPCB C541850 | [P001-Core · L0035](/docs/prototype/p001/?variant=Core&part=L0035) | assembly, manufacturer evidence |
 | XKB Connection [TS-1187A-B-A-B](/docs/prototype/?component=TS-1187A-B-A-B) | SMD-4P,5.1x5.1mm | JLCPCB C318884 | [P001-Core · L0064](/docs/prototype/p001/?variant=Core&part=L0064) | assembly, manufacturer evidence |
 | XUNPU [IDC2.54-01-05PZS](/docs/prototype/?component=IDC2.54-01-05PZS) | 2x5 shrouded header, 2.54 mm (THT) | JLCPCB C7501626 | [P001-Core · L0001](/docs/prototype/p001/?variant=Core&part=L0001) | assembly, key, manufacturer evidence |
@@ -173,6 +185,7 @@ Open an example to see its grouped bill of materials filtered to one line. Expan
 | YAGEO [RT0603BRD071K5L](/docs/prototype/?component=RT0603BRD071K5L) | 0603 | JLCPCB C705741 | [P026-Core · L0059](/docs/prototype/p026/?variant=Core&part=L0059) | assembly |
 | YAGEO [RT0603BRD071K5L](/docs/prototype/?component=RT0603BRD071K5L) | 0603 | LCSC C705741 | [P031-Core · L0048](/docs/prototype/p031/?variant=Core&part=L0048) | assembly, manufacturer evidence |
 | YAGEO [RT0603BRD071KL](/docs/prototype/?component=RT0603BRD071KL) | 0603 | JLCPCB C110776 | [P001-Core · L0051](/docs/prototype/p001/?variant=Core&part=L0051) | assembly |
+| YAGEO [RT0603BRD07300RL](/docs/prototype/?component=RT0603BRD07300RL) | 0603 | JLCPCB C705763 | [P170-Core · L0103](/docs/prototype/p170/?variant=Core&part=L0103) | assembly, manufacturer evidence |
 | YAGEO [RT0603BRD073K01L](/docs/prototype/?component=RT0603BRD073K01L) | 0603 | JLCPCB C705772 | [P001-Core · L0050](/docs/prototype/p001/?variant=Core&part=L0050) | assembly |
 | YAGEO [RT0603BRD0751KL](/docs/prototype/?component=RT0603BRD0751KL) | 0603 | JLCPCB C861458 | [P001-Core · L0017](/docs/prototype/p001/?variant=Core&part=L0017) | assembly |
 | YAGEO [RT0603BRD075K76L](/docs/prototype/?component=RT0603BRD075K76L) | 0603 | JLCPCB C861489 | [P026-Core · L0058](/docs/prototype/p026/?variant=Core&part=L0058) | assembly |

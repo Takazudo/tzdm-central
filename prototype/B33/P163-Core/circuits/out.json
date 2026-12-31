@@ -1,0 +1,423 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "playlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "playgain",
+   "ref": "R2",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "playlead",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "playfoot",
+   "ref": "R3",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "playidle",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "downlimit",
+   "ref": "R5",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "downgain",
+   "ref": "R6",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "downlead",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "downfoot",
+   "ref": "R7",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "downidle",
+   "ref": "R8",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-play-drv",
+   "ref": "TP1",
+   "value": "PLAY.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-play-t",
+   "ref": "TP2",
+   "value": "PLAY.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-play-minus",
+   "ref": "TP3",
+   "value": "PLAY.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-play-s",
+   "ref": "TP4",
+   "value": "PLAY.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-play-cmd",
+   "ref": "TP5",
+   "value": "PLAY.cmd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-play-plus",
+   "ref": "TP6",
+   "value": "PLAY.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-drv",
+   "ref": "TP7",
+   "value": "DOWN.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-t",
+   "ref": "TP8",
+   "value": "DOWN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-minus",
+   "ref": "TP9",
+   "value": "DOWN.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-s",
+   "ref": "TP10",
+   "value": "DOWN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-cmd",
+   "ref": "TP11",
+   "value": "DOWN.cmd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-down-plus",
+   "ref": "TP12",
+   "value": "DOWN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "playfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-play-s",
+     "pin": "tip"
+    },
+    {
+     "component": "playidle",
+     "pin": "b"
+    },
+    {
+     "component": "downfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-down-s",
+     "pin": "tip"
+    },
+    {
+     "component": "downidle",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "play-d",
+   "name": "PLAY_D",
+   "terminals": [
+    {
+     "component": "tp-play-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "playlimit",
+     "pin": "a"
+    },
+    {
+     "component": "playgain",
+     "pin": "a"
+    },
+    {
+     "component": "playlead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "play-m",
+   "name": "PLAY_M",
+   "terminals": [
+    {
+     "component": "playgain",
+     "pin": "b"
+    },
+    {
+     "component": "playlead",
+     "pin": "b"
+    },
+    {
+     "component": "playfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-play-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "play-t",
+   "name": "PLAY_T",
+   "terminals": [
+    {
+     "component": "playlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-play-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "play-c",
+   "name": "PLAY_C",
+   "terminals": [
+    {
+     "component": "tp-play-cmd",
+     "pin": "tip"
+    },
+    {
+     "component": "playidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-play-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "down-d",
+   "name": "DOWN_D",
+   "terminals": [
+    {
+     "component": "tp-down-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "downlimit",
+     "pin": "a"
+    },
+    {
+     "component": "downgain",
+     "pin": "a"
+    },
+    {
+     "component": "downlead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "down-m",
+   "name": "DOWN_M",
+   "terminals": [
+    {
+     "component": "downgain",
+     "pin": "b"
+    },
+    {
+     "component": "downlead",
+     "pin": "b"
+    },
+    {
+     "component": "downfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-down-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "down-t",
+   "name": "DOWN_T",
+   "terminals": [
+    {
+     "component": "downlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-down-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "down-c",
+   "name": "DOWN_C",
+   "terminals": [
+    {
+     "component": "tp-down-cmd",
+     "pin": "tip"
+    },
+    {
+     "component": "downidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-down-plus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

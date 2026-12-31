@@ -1,0 +1,402 @@
+{
+ "version": "1",
+ "project": "own1",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "average1",
+   "ref": "R1",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "average2",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "average3",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "average4",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "average5",
+   "ref": "R5",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "average6",
+   "ref": "R6",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "average7",
+   "ref": "R7",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "average8",
+   "ref": "R8",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ref1",
+   "ref": "R9",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ref2",
+   "ref": "R10",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ref3",
+   "ref": "R11",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ref4",
+   "ref": "R12",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ref5",
+   "ref": "R13",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "reffeed",
+   "ref": "R14",
+   "value": "10",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-in",
+   "ref": "TP1",
+   "value": "IN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref",
+   "ref": "TP2",
+   "value": "VREF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mean-plus",
+   "ref": "TP3",
+   "value": "MEAN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP4",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref4b-plus",
+   "ref": "TP5",
+   "value": "REF4B.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref4b-out",
+   "ref": "TP6",
+   "value": "REF4B.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sar-ref",
+   "ref": "TP7",
+   "value": "SAR.ref",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "average5",
+     "pin": "a"
+    },
+    {
+     "component": "average6",
+     "pin": "a"
+    },
+    {
+     "component": "average7",
+     "pin": "a"
+    },
+    {
+     "component": "average8",
+     "pin": "a"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "ref1",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "average2",
+     "pin": "a"
+    },
+    {
+     "component": "average3",
+     "pin": "a"
+    },
+    {
+     "component": "average4",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vref",
+     "pin": "tip"
+    },
+    {
+     "component": "ref5",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "name": "IN",
+   "terminals": [
+    {
+     "component": "average1",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mean",
+   "name": "MEAN",
+   "terminals": [
+    {
+     "component": "average1",
+     "pin": "b"
+    },
+    {
+     "component": "average2",
+     "pin": "b"
+    },
+    {
+     "component": "average3",
+     "pin": "b"
+    },
+    {
+     "component": "average4",
+     "pin": "b"
+    },
+    {
+     "component": "average5",
+     "pin": "b"
+    },
+    {
+     "component": "average6",
+     "pin": "b"
+    },
+    {
+     "component": "average7",
+     "pin": "b"
+    },
+    {
+     "component": "average8",
+     "pin": "b"
+    },
+    {
+     "component": "tp-mean-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "tap1",
+   "name": "TAP1",
+   "terminals": [
+    {
+     "component": "ref1",
+     "pin": "b"
+    },
+    {
+     "component": "ref2",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "tap2",
+   "name": "TAP2",
+   "terminals": [
+    {
+     "component": "ref2",
+     "pin": "b"
+    },
+    {
+     "component": "ref3",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "tap3",
+   "name": "TAP3",
+   "terminals": [
+    {
+     "component": "ref3",
+     "pin": "b"
+    },
+    {
+     "component": "ref4",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "tap4",
+   "name": "TAP4",
+   "terminals": [
+    {
+     "component": "ref4",
+     "pin": "b"
+    },
+    {
+     "component": "ref5",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref4b-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ref4b",
+   "name": "REF4B",
+   "terminals": [
+    {
+     "component": "reffeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref4b-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sarref",
+   "name": "SARREF",
+   "terminals": [
+    {
+     "component": "reffeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-sar-ref",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
