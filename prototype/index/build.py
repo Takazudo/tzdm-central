@@ -211,8 +211,13 @@ def main():
         check_pages(args.check, keys)
         return
 
-    with TemporaryDirectory() as folder:
-        target = Path(folder)
+    # Stage beside the destination, so a fresh build can move the complete
+    # verified directory without a second copy of all 7,806 files.
+    if args.output:
+        args.output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=args.output) as folder:
+        target = Path(folder) / "prototype-data"
+        target.mkdir()
         content, hashes = render(target)
         for name, value in content.items():
             file = DOCS / name / "index.mdx"
@@ -226,7 +231,11 @@ def main():
             FRONTS.write_text(hashes[1])
         else:
             require(hashes == (RECEIPT.read_text(), FRONTS.read_text()), "review changed downloads before publication")
-            shutil.copytree(target, args.output / "prototype-data", dirs_exist_ok=True)
+            destination = args.output / "prototype-data"
+            if destination.exists():
+                shutil.copytree(target, destination, dirs_exist_ok=True)
+            else:
+                target.rename(destination)
 
 
 if __name__ == "__main__":
