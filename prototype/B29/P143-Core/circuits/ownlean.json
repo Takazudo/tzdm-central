@@ -1,0 +1,302 @@
+{
+ "version": "1",
+ "project": "ownlean",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "leanfeed",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "leanfoot",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "leanbucket",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "leanlamp",
+   "ref": "R3",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hystfeed",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hystfoot",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hystbucket",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-lean-e",
+   "ref": "TP1",
+   "value": "LEAN.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp40",
+   "ref": "TP2",
+   "value": "GP40",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lean-lim",
+   "ref": "TP3",
+   "value": "LEAN.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lean-gnd",
+   "ref": "TP4",
+   "value": "LEAN.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hyst-out",
+   "ref": "TP5",
+   "value": "HYST.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp41",
+   "ref": "TP6",
+   "value": "GP41",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hyst-lim",
+   "ref": "TP7",
+   "value": "HYST.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hyst-gnd",
+   "ref": "TP8",
+   "value": "HYST.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "leanfoot",
+     "pin": "b"
+    },
+    {
+     "component": "leanbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-lean-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "leanlamp",
+     "pin": "b"
+    },
+    {
+     "component": "hystfoot",
+     "pin": "b"
+    },
+    {
+     "component": "hystbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hyst-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lean",
+   "name": "LEAN",
+   "terminals": [
+    {
+     "component": "tp-lean-e",
+     "pin": "tip"
+    },
+    {
+     "component": "leanfeed",
+     "pin": "a"
+    },
+    {
+     "component": "leanlamp",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp40",
+   "name": "GP40",
+   "terminals": [
+    {
+     "component": "leanfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp40",
+     "pin": "tip"
+    },
+    {
+     "component": "leanfoot",
+     "pin": "a"
+    },
+    {
+     "component": "leanbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-lean-lim",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "hyst",
+   "name": "HYST",
+   "terminals": [
+    {
+     "component": "tp-hyst-out",
+     "pin": "tip"
+    },
+    {
+     "component": "hystfeed",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp41",
+   "name": "GP41",
+   "terminals": [
+    {
+     "component": "hystfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp41",
+     "pin": "tip"
+    },
+    {
+     "component": "hystfoot",
+     "pin": "a"
+    },
+    {
+     "component": "hystbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-hyst-lim",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

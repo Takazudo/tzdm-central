@@ -1,0 +1,136 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "tskip-pull",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tskip-series",
+   "ref": "R2",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-skip-2",
+   "ref": "TP1",
+   "value": "SKIP.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-skip",
+   "ref": "TP2",
+   "value": "SKIP",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP3",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "p3v3",
+   "name": "P3V3",
+   "terminals": [
+    {
+     "component": "tskip-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "skip-sw",
+   "name": "SKIP_SW",
+   "terminals": [
+    {
+     "component": "tskip-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-skip-2",
+     "pin": "tip"
+    },
+    {
+     "component": "tskip-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "skip",
+   "name": "SKIP",
+   "terminals": [
+    {
+     "component": "tskip-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-skip",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

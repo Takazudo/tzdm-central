@@ -1,0 +1,392 @@
+{
+ "version": "1",
+ "project": "ownb",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "tcs-pull",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tcs-series",
+   "ref": "R2",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tds-pull",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tds-series",
+   "ref": "R4",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tfs-pull",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tfs-series",
+   "ref": "R6",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tgs-pull",
+   "ref": "R7",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tgs-series",
+   "ref": "R8",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tas-pull",
+   "ref": "R9",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tas-series",
+   "ref": "R10",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-cs-2",
+   "ref": "TP1",
+   "value": "CS.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-cs",
+   "ref": "TP2",
+   "value": "CS",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ds-2",
+   "ref": "TP3",
+   "value": "DS.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ds",
+   "ref": "TP4",
+   "value": "DS",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-fs-2",
+   "ref": "TP5",
+   "value": "FS.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-fs",
+   "ref": "TP6",
+   "value": "FS",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gs-2",
+   "ref": "TP7",
+   "value": "GS.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gs",
+   "ref": "TP8",
+   "value": "GS",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-as-2",
+   "ref": "TP9",
+   "value": "AS.2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-as",
+   "ref": "TP10",
+   "value": "AS",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP11",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "p3v3",
+   "name": "P3V3",
+   "terminals": [
+    {
+     "component": "tcs-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tds-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tfs-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tgs-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tas-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "cs-sw",
+   "name": "CS_SW",
+   "terminals": [
+    {
+     "component": "tcs-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-cs-2",
+     "pin": "tip"
+    },
+    {
+     "component": "tcs-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "CS",
+   "terminals": [
+    {
+     "component": "tcs-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-cs",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ds-sw",
+   "name": "DS_SW",
+   "terminals": [
+    {
+     "component": "tds-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ds-2",
+     "pin": "tip"
+    },
+    {
+     "component": "tds-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "ds",
+   "name": "DS",
+   "terminals": [
+    {
+     "component": "tds-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ds",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "fs-sw",
+   "name": "FS_SW",
+   "terminals": [
+    {
+     "component": "tfs-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-fs-2",
+     "pin": "tip"
+    },
+    {
+     "component": "tfs-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "fs",
+   "name": "FS",
+   "terminals": [
+    {
+     "component": "tfs-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-fs",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "gs-sw",
+   "name": "GS_SW",
+   "terminals": [
+    {
+     "component": "tgs-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gs-2",
+     "pin": "tip"
+    },
+    {
+     "component": "tgs-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "GS",
+   "terminals": [
+    {
+     "component": "tgs-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gs",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "as-sw",
+   "name": "AS_SW",
+   "terminals": [
+    {
+     "component": "tas-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-as-2",
+     "pin": "tip"
+    },
+    {
+     "component": "tas-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "as",
+   "name": "AS",
+   "terminals": [
+    {
+     "component": "tas-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-as",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -1,0 +1,325 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "nowload",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "nowseries",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "nowhyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "nowpull",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "triptop",
+   "ref": "R5",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripfoot",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripstore",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-now-t",
+   "ref": "TP1",
+   "value": "NOW.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP2",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-now-plus",
+   "ref": "TP3",
+   "value": "NOW.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-now-clamp",
+   "ref": "TP4",
+   "value": "NOW.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-now-out",
+   "ref": "TP5",
+   "value": "NOW.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-now-s",
+   "ref": "TP6",
+   "value": "NOW.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP7",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trip-minus",
+   "ref": "TP8",
+   "value": "TRIP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-cmp-4",
+   "ref": "TP9",
+   "value": "CMP.4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "nowload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-now-s",
+     "pin": "tip"
+    },
+    {
+     "component": "tripfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tripstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-cmp-4",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "t-now",
+   "name": "T_NOW",
+   "terminals": [
+    {
+     "component": "tp-now-t",
+     "pin": "tip"
+    },
+    {
+     "component": "nowload",
+     "pin": "a"
+    },
+    {
+     "component": "nowseries",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "p-now",
+   "name": "P_NOW",
+   "terminals": [
+    {
+     "component": "nowseries",
+     "pin": "b"
+    },
+    {
+     "component": "nowhyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-now-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-now-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "q-now",
+   "name": "Q_NOW",
+   "terminals": [
+    {
+     "component": "nowhyst",
+     "pin": "a"
+    },
+    {
+     "component": "nowpull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-now-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "p3v3",
+   "name": "P3V3",
+   "terminals": [
+    {
+     "component": "nowpull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    },
+    {
+     "component": "triptop",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "TRIP",
+   "terminals": [
+    {
+     "component": "triptop",
+     "pin": "b"
+    },
+    {
+     "component": "tripfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tripstore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-trip-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

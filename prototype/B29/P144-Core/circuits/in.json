@@ -1,0 +1,289 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "inload",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "inseries",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "meanpole",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "adcseries",
+   "ref": "R3",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adcbucket",
+   "ref": "C2",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-in-t",
+   "ref": "TP1",
+   "value": "IN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-plus",
+   "ref": "TP2",
+   "value": "IN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-clamp",
+   "ref": "TP3",
+   "value": "IN.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-s",
+   "ref": "TP4",
+   "value": "IN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-array-8",
+   "ref": "TP5",
+   "value": "array.8",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-mean-plus",
+   "ref": "TP6",
+   "value": "mean.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc-drv",
+   "ref": "TP7",
+   "value": "ADC.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc-in",
+   "ref": "TP8",
+   "value": "ADC.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc-gnd",
+   "ref": "TP9",
+   "value": "ADC.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "inload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-s",
+     "pin": "tip"
+    },
+    {
+     "component": "meanpole",
+     "pin": "b"
+    },
+    {
+     "component": "adcbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in-t",
+   "name": "IN_T",
+   "terminals": [
+    {
+     "component": "tp-in-t",
+     "pin": "tip"
+    },
+    {
+     "component": "inload",
+     "pin": "a"
+    },
+    {
+     "component": "inseries",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "in-s",
+   "name": "IN_S",
+   "terminals": [
+    {
+     "component": "inseries",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-in-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mean",
+   "name": "MEAN",
+   "terminals": [
+    {
+     "component": "tp-array-8",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-mean-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "meanpole",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "adc-d",
+   "name": "ADC_D",
+   "terminals": [
+    {
+     "component": "tp-adc-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "adcseries",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "adc-in",
+   "name": "ADC_IN",
+   "terminals": [
+    {
+     "component": "adcseries",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc-in",
+     "pin": "tip"
+    },
+    {
+     "component": "adcbucket",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

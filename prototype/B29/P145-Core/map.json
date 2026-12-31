@@ -1,0 +1,767 @@
+{
+ "key": "P145-Core",
+ "circuit": "269538a62ad15d17b104af49a74e11902568bb7ef63a3407247c888cf23992d7",
+ "csv": "164c252582481ba038063a6636e3f5f63cd5cd9108ce3d32852b512e3ea513b9",
+ "fitted": 163,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "D-CV from the jack to the processor",
+   "note": "D-CV is added to DIV by the program. Two more resistors to +REF lift ±5 V into the 0 to 3.2 V of the processor.",
+   "size": [
+    20,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "d-cvload",
+     "instance": "D-CVload",
+     "line": "L0049",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "DCV_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "d-cvseries",
+     "instance": "D-CVseries",
+     "line": "L0050",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "DCV_T",
+      "DCV_S"
+     ]
+    },
+    {
+     "id": "d-cvfeed",
+     "instance": "D-CVfeed",
+     "line": "L0110",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "DCV",
+      "GP43"
+     ]
+    },
+    {
+     "id": "d-cvfoot",
+     "instance": "D-CVfoot",
+     "line": "L0113",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP43",
+      "GND"
+     ]
+    },
+    {
+     "id": "d-cvbucket",
+     "instance": "D-CVbucket",
+     "line": "L0114",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP43",
+      "GND"
+     ]
+    },
+    {
+     "id": "d-cvlift",
+     "instance": "D-CVlift",
+     "line": "L0111",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "GP43"
+     ]
+    },
+    {
+     "id": "d-cvguard",
+     "instance": "D-CVguard",
+     "line": "L0112",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VREF",
+      "GP43"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-d-cv-t",
+     "instance": "jackD-CV",
+     "pin": "T",
+     "net": "DCV_T"
+    },
+    {
+     "id": "tp-d-cv-plus",
+     "instance": "handsamp2",
+     "pin": "3",
+     "net": "DCV_S"
+    },
+    {
+     "id": "tp-d-cv-clamp",
+     "instance": "D-CVclamp",
+     "pin": "3",
+     "net": "DCV_S"
+    },
+    {
+     "id": "tp-d-cv-s",
+     "instance": "jackD-CV",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-d-cv-out",
+     "instance": "handsamp2",
+     "pin": "1",
+     "net": "DCV"
+    },
+    {
+     "id": "tp-gp43",
+     "instance": "cpu.processor",
+     "pin": "GP43",
+     "net": "GP43"
+    },
+    {
+     "id": "tp-d-cv-lim",
+     "instance": "D-CVlimit",
+     "pin": "3",
+     "net": "GP43"
+    },
+    {
+     "id": "tp-d-cv-gnd",
+     "instance": "D-CVlimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-d-cv-ref",
+     "instance": "mate3.plug",
+     "pin": "+REF",
+     "net": "VREF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "DCV_T",
+     "ends": [
+      "tipD-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "DCV_S",
+     "ends": [
+      "senseD-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "DCV",
+     "ends": [
+      "D-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP43",
+     "ends": [
+      "GP43"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE",
+   "note": "OUT senses the tip behind the 1.5 kΩ limit, so the limit costs no pitch. 1 nF goes straight across the amplifier. MOVE gains 3.2 V up to 5 V. Its 4.7 kΩ resistor keeps the pulse low while the processor starts.",
+   "size": [
+    20,
+    19.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0053",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0055",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0054",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0060",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_MOVE",
+      "T_MOVE"
+     ]
+    },
+    {
+     "id": "movetop",
+     "instance": "MOVEtop",
+     "line": "L0058",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_MOVE",
+      "F_MOVE"
+     ]
+    },
+    {
+     "id": "movefoot",
+     "instance": "MOVEfoot",
+     "line": "L0059",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_MOVE",
+      "GND"
+     ]
+    },
+    {
+     "id": "moveoff",
+     "instance": "MOVEoff",
+     "line": "L0057",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_MOVE",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "handsamp2",
+     "pin": "7",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "handsamp2",
+     "pin": "6",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-move-drv",
+     "instance": "handsamp2",
+     "pin": "8",
+     "net": "D_MOVE"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "jackMOVE",
+     "pin": "T",
+     "net": "T_MOVE"
+    },
+    {
+     "id": "tp-move-minus",
+     "instance": "handsamp2",
+     "pin": "9",
+     "net": "F_MOVE"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "handsamp2",
+     "pin": "10",
+     "net": "G_MOVE"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "jackMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "driveOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "tipOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "minusOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_MOVE",
+     "ends": [
+      "gMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_MOVE",
+     "ends": [
+      "driveMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_MOVE",
+     "ends": [
+      "gainMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_MOVE",
+     "ends": [
+      "tipMOVE"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "DIV and STRETCH to the processor",
+   "note": "DIV sets the number of steps, STRETCH the size of the octave. STRETCH has its lamp resistor.",
+   "size": [
+    20,
+    15.4
+   ],
+   "parts": [
+    {
+     "id": "divfeed",
+     "instance": "DIVfeed",
+     "line": "L0096",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "DIV",
+      "GP40"
+     ]
+    },
+    {
+     "id": "divfoot",
+     "instance": "DIVfoot",
+     "line": "L0097",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "divbucket",
+     "instance": "DIVbucket",
+     "line": "L0098",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "stretchfeed",
+     "instance": "STRETCHfeed",
+     "line": "L0100",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "STRETCH",
+      "GP41"
+     ]
+    },
+    {
+     "id": "stretchfoot",
+     "instance": "STRETCHfoot",
+     "line": "L0101",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    },
+    {
+     "id": "stretchbucket",
+     "instance": "STRETCHbucket",
+     "line": "L0102",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    },
+    {
+     "id": "stretchlamp",
+     "instance": "STRETCHlamp",
+     "line": "L0041",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "STRETCH",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-div-out",
+     "instance": "handsamp1",
+     "pin": "1",
+     "net": "DIV"
+    },
+    {
+     "id": "tp-gp40",
+     "instance": "cpu.processor",
+     "pin": "GP40",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-div-lim",
+     "instance": "DIVlimit",
+     "pin": "3",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-div-gnd",
+     "instance": "DIVlimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-stretch-e",
+     "instance": "faderSTRETCH",
+     "pin": "E",
+     "net": "STRETCH"
+    },
+    {
+     "id": "tp-gp41",
+     "instance": "cpu.processor",
+     "pin": "GP41",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-stretch-lim",
+     "instance": "STRETCHlimit",
+     "pin": "3",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-stretch-gnd",
+     "instance": "STRETCHlimit",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "DIV",
+     "ends": [
+      "DIV"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP40",
+     "ends": [
+      "GP40"
+     ],
+     "because": null
+    },
+    {
+     "name": "STRETCH",
+     "ends": [
+      "STRETCH"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP41",
+     "ends": [
+      "GP41"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "ownfine",
+   "title": "FINE and its negative reference",
+   "note": "Two equal resistors make −5 V, so the centre click of FINE is 0 V. Two more resistors to +REF lift ±5 V into the 0 to 3.2 V of the processor.",
+   "size": [
+    20,
+    18
+   ],
+   "parts": [
+    {
+     "id": "negarm",
+     "instance": "negArm",
+     "line": "L0066",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "VREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "negback",
+     "instance": "negBack",
+     "line": "L0067",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "NREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "negpole",
+     "instance": "negPole",
+     "line": "L0068",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "NREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "finefeed",
+     "instance": "FINEfeed",
+     "line": "L0104",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "FINE",
+      "GP42"
+     ]
+    },
+    {
+     "id": "finefoot",
+     "instance": "FINEfoot",
+     "line": "L0107",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP42",
+      "GND"
+     ]
+    },
+    {
+     "id": "finebucket",
+     "instance": "FINEbucket",
+     "line": "L0108",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP42",
+      "GND"
+     ]
+    },
+    {
+     "id": "finelift",
+     "instance": "FINElift",
+     "line": "L0105",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "GP42"
+     ]
+    },
+    {
+     "id": "fineguard",
+     "instance": "FINEguard",
+     "line": "L0106",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VREF",
+      "GP42"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-zero",
+     "instance": "pitchamp1",
+     "pin": "2",
+     "net": "ZERO"
+    },
+    {
+     "id": "tp-nref-out",
+     "instance": "pitchamp1",
+     "pin": "1",
+     "net": "NREF"
+    },
+    {
+     "id": "tp-fine-1",
+     "instance": "dialFINE",
+     "pin": "1",
+     "net": "NREF"
+    },
+    {
+     "id": "tp-fine-out",
+     "instance": "handsamp1",
+     "pin": "8",
+     "net": "FINE"
+    },
+    {
+     "id": "tp-gp42",
+     "instance": "cpu.processor",
+     "pin": "GP42",
+     "net": "GP42"
+    },
+    {
+     "id": "tp-fine-lim",
+     "instance": "FINElimit",
+     "pin": "3",
+     "net": "GP42"
+    },
+    {
+     "id": "tp-fine-gnd",
+     "instance": "FINElimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-fine-ref",
+     "instance": "mate3.plug",
+     "pin": "+REF",
+     "net": "VREF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "NREF",
+     "ends": [
+      "-REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "ZERO",
+     "ends": [
+      "zero"
+     ],
+     "because": null
+    },
+    {
+     "name": "FINE",
+     "ends": [
+      "FINE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP42",
+     "ends": [
+      "GP42"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

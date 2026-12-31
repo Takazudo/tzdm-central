@@ -1,0 +1,208 @@
+{
+ "version": "1",
+ "project": "ownwait",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "waitlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "waittop",
+   "ref": "R2",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "waitfoot",
+   "ref": "R3",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "waitoff",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-wait-drv",
+   "ref": "TP1",
+   "value": "WAIT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wait-t",
+   "ref": "TP2",
+   "value": "WAIT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wait-minus",
+   "ref": "TP3",
+   "value": "WAIT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wait-plus",
+   "ref": "TP4",
+   "value": "WAIT.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-wait-s",
+   "ref": "TP5",
+   "value": "WAIT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "waitfoot",
+     "pin": "b"
+    },
+    {
+     "component": "waitoff",
+     "pin": "b"
+    },
+    {
+     "component": "tp-wait-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g-wait",
+   "name": "G_WAIT",
+   "terminals": [
+    {
+     "component": "tp-wait-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "waitoff",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "d-wait",
+   "name": "D_WAIT",
+   "terminals": [
+    {
+     "component": "tp-wait-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "waitlimit",
+     "pin": "a"
+    },
+    {
+     "component": "waittop",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "f-wait",
+   "name": "F_WAIT",
+   "terminals": [
+    {
+     "component": "waittop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-wait-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "waitfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "t-wait",
+   "name": "T_WAIT",
+   "terminals": [
+    {
+     "component": "waitlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-wait-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
