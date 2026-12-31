@@ -1,0 +1,722 @@
+{
+ "key": "P142-B",
+ "circuit": "ba81a5f8d0fcb100c10c93e586de4d7d3153a7af259f33e5bb9cc03abef642dc",
+ "csv": "ae3cc95fc5192b3241b229e794133c8793210c0abb5d90ab8068f7a378207cc4",
+ "fitted": 169,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "S-CV from the jack to the processor",
+   "note": "S-CV is added to SPARSE by the program. Two more resistors to +REF lift ±5 V into the 0 to 3.2 V of the processor.",
+   "size": [
+    20,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "s-cvload",
+     "instance": "S-CVload",
+     "line": "L0048",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "SCV_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "s-cvseries",
+     "instance": "S-CVseries",
+     "line": "L0049",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "SCV_T",
+      "SCV_S"
+     ]
+    },
+    {
+     "id": "s-cvfeed",
+     "instance": "S-CVfeed",
+     "line": "L0110",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "SCV",
+      "GP42"
+     ]
+    },
+    {
+     "id": "s-cvfoot",
+     "instance": "S-CVfoot",
+     "line": "L0113",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP42",
+      "GND"
+     ]
+    },
+    {
+     "id": "s-cvbucket",
+     "instance": "S-CVbucket",
+     "line": "L0114",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP42",
+      "GND"
+     ]
+    },
+    {
+     "id": "s-cvlift",
+     "instance": "S-CVlift",
+     "line": "L0111",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "GP42"
+     ]
+    },
+    {
+     "id": "s-cvguard",
+     "instance": "S-CVguard",
+     "line": "L0112",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VREF",
+      "GP42"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-s-cv-t",
+     "instance": "jackS-CV",
+     "pin": "T",
+     "net": "SCV_T"
+    },
+    {
+     "id": "tp-s-cv-plus",
+     "instance": "handsamp1",
+     "pin": "12",
+     "net": "SCV_S"
+    },
+    {
+     "id": "tp-s-cv-clamp",
+     "instance": "S-CVclamp",
+     "pin": "3",
+     "net": "SCV_S"
+    },
+    {
+     "id": "tp-s-cv-s",
+     "instance": "jackS-CV",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-s-cv-out",
+     "instance": "handsamp1",
+     "pin": "14",
+     "net": "SCV"
+    },
+    {
+     "id": "tp-gp42",
+     "instance": "cpu.processor",
+     "pin": "GP42",
+     "net": "GP42"
+    },
+    {
+     "id": "tp-s-cv-lim",
+     "instance": "S-CVlimit",
+     "pin": "3",
+     "net": "GP42"
+    },
+    {
+     "id": "tp-s-cv-gnd",
+     "instance": "S-CVlimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-s-cv-ref",
+     "instance": "mate3.plug",
+     "pin": "+REF",
+     "net": "VREF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "SCV_T",
+     "ends": [
+      "tipS-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "SCV_S",
+     "ends": [
+      "senseS-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "SCV",
+     "ends": [
+      "S-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP42",
+     "ends": [
+      "GP42"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE",
+   "note": "OUT senses the tip behind the 1.5 kΩ limit, so the limit costs no pitch. 1 nF goes straight across the amplifier. MOVE gains 3.2 V up to 5 V. Its 4.7 kΩ resistor keeps the pulse low while the processor starts.",
+   "size": [
+    20,
+    19.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0052",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0054",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0053",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0059",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_MOVE",
+      "T_MOVE"
+     ]
+    },
+    {
+     "id": "movetop",
+     "instance": "MOVEtop",
+     "line": "L0057",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_MOVE",
+      "F_MOVE"
+     ]
+    },
+    {
+     "id": "movefoot",
+     "instance": "MOVEfoot",
+     "line": "L0058",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_MOVE",
+      "GND"
+     ]
+    },
+    {
+     "id": "moveoff",
+     "instance": "MOVEoff",
+     "line": "L0056",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_MOVE",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "handsamp2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "handsamp2",
+     "pin": "2",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-move-drv",
+     "instance": "handsamp2",
+     "pin": "7",
+     "net": "D_MOVE"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "jackMOVE",
+     "pin": "T",
+     "net": "T_MOVE"
+    },
+    {
+     "id": "tp-move-minus",
+     "instance": "handsamp2",
+     "pin": "6",
+     "net": "F_MOVE"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "handsamp2",
+     "pin": "5",
+     "net": "G_MOVE"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "jackMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "driveOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "tipOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "minusOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_MOVE",
+     "ends": [
+      "gMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_MOVE",
+     "ends": [
+      "driveMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_MOVE",
+     "ends": [
+      "gainMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_MOVE",
+     "ends": [
+      "tipMOVE"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "ERROR from OUT and IN",
+   "note": "A matched array, which is not drawn, subtracts IN from OUT. 22 pF calms the difference stage. ERROR leaves through its own protected driver.",
+   "size": [
+    20,
+    13
+   ],
+   "parts": [
+    {
+     "id": "errpole",
+     "instance": "errPole",
+     "line": "L0090",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "DIFF",
+      "DIFF_M"
+     ]
+    },
+    {
+     "id": "errorlimit",
+     "instance": "ERRORlimit",
+     "line": "L0061",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "ERROR_D",
+      "ERROR_T"
+     ]
+    },
+    {
+     "id": "errorfast",
+     "instance": "ERRORfast",
+     "line": "L0063",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "ERROR_D",
+      "ERROR_M"
+     ]
+    },
+    {
+     "id": "errorsense",
+     "instance": "ERRORsense",
+     "line": "L0062",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "ERROR_T",
+      "ERROR_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-error-out",
+     "instance": "pitchamp2",
+     "pin": "7",
+     "net": "DIFF"
+    },
+    {
+     "id": "tp-diff-minus",
+     "instance": "pitchamp2",
+     "pin": "6",
+     "net": "DIFF_M"
+    },
+    {
+     "id": "tp-array-6",
+     "instance": "errArray",
+     "pin": "6",
+     "net": "DIFF_M"
+    },
+    {
+     "id": "tp-error-drv",
+     "instance": "handsamp2",
+     "pin": "8",
+     "net": "ERROR_D"
+    },
+    {
+     "id": "tp-error-t",
+     "instance": "jackERROR",
+     "pin": "T",
+     "net": "ERROR_T"
+    },
+    {
+     "id": "tp-error-minus",
+     "instance": "handsamp2",
+     "pin": "9",
+     "net": "ERROR_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "DIFF",
+     "ends": [
+      "ERROR"
+     ],
+     "because": null
+    },
+    {
+     "name": "DIFF_M",
+     "ends": [
+      "errMinus"
+     ],
+     "because": null
+    },
+    {
+     "name": "ERROR_D",
+     "ends": [
+      "driveERROR"
+     ],
+     "because": null
+    },
+    {
+     "name": "ERROR_T",
+     "ends": [
+      "tipERROR"
+     ],
+     "because": null
+    },
+    {
+     "name": "ERROR_M",
+     "ends": [
+      "minusERROR"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "ownfine",
+   "title": "FINE and its negative reference",
+   "note": "Two equal resistors make −5 V, so the centre click of FINE is 0 V. Two more resistors to +REF lift ±5 V into the 0 to 3.2 V of the processor.",
+   "size": [
+    20,
+    18
+   ],
+   "parts": [
+    {
+     "id": "negarm",
+     "instance": "negArm",
+     "line": "L0070",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "VREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "negback",
+     "instance": "negBack",
+     "line": "L0071",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "NREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "negpole",
+     "instance": "negPole",
+     "line": "L0072",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "NREF",
+      "ZERO"
+     ]
+    },
+    {
+     "id": "finefeed",
+     "instance": "FINEfeed",
+     "line": "L0116",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "FINE",
+      "GP43"
+     ]
+    },
+    {
+     "id": "finefoot",
+     "instance": "FINEfoot",
+     "line": "L0119",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP43",
+      "GND"
+     ]
+    },
+    {
+     "id": "finebucket",
+     "instance": "FINEbucket",
+     "line": "L0120",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP43",
+      "GND"
+     ]
+    },
+    {
+     "id": "finelift",
+     "instance": "FINElift",
+     "line": "L0117",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "GP43"
+     ]
+    },
+    {
+     "id": "fineguard",
+     "instance": "FINEguard",
+     "line": "L0118",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "VREF",
+      "GP43"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-zero",
+     "instance": "pitchamp1",
+     "pin": "2",
+     "net": "ZERO"
+    },
+    {
+     "id": "tp-nref-out",
+     "instance": "pitchamp1",
+     "pin": "1",
+     "net": "NREF"
+    },
+    {
+     "id": "tp-fine-1",
+     "instance": "dialFINE",
+     "pin": "1",
+     "net": "NREF"
+    },
+    {
+     "id": "tp-fine-out",
+     "instance": "handsamp2",
+     "pin": "14",
+     "net": "FINE"
+    },
+    {
+     "id": "tp-gp43",
+     "instance": "cpu.processor",
+     "pin": "GP43",
+     "net": "GP43"
+    },
+    {
+     "id": "tp-fine-lim",
+     "instance": "FINElimit",
+     "pin": "3",
+     "net": "GP43"
+    },
+    {
+     "id": "tp-fine-gnd",
+     "instance": "FINElimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-fine-ref",
+     "instance": "mate3.plug",
+     "pin": "+REF",
+     "net": "VREF"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "NREF",
+     "ends": [
+      "-REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "ZERO",
+     "ends": [
+      "zero"
+     ],
+     "because": null
+    },
+    {
+     "name": "FINE",
+     "ends": [
+      "FINE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP43",
+     "ends": [
+      "GP43"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1003 @@
+{
+ "key": "P141-Core",
+ "circuit": "1b86dd97c43f27c347362487070484ae8d5b3fe3abb8ef9f329412f169e51364",
+ "csv": "96980ba51b65d5bfcfdc39c008615ff2750e31864f95413cc2f9ef1502b21f64",
+ "fitted": 167,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "note": "The load, the series resistor and the clamp stand in front of the follower. A matched array, which is not drawn, makes the mean of IN and the reference. The last resistor and 1 nF feed the converter.",
+   "size": [
+    21,
+    20
+   ],
+   "parts": [
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0043",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "inseries",
+     "instance": "INseries",
+     "line": "L0044",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "meanpole",
+     "instance": "meanPole",
+     "line": "L0061",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "MEAN",
+      "GND"
+     ]
+    },
+    {
+     "id": "adcseries",
+     "instance": "adcSeries",
+     "line": "L0062",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "ADC_D",
+      "ADC_IN"
+     ]
+    },
+    {
+     "id": "adcbucket",
+     "instance": "adcBucket",
+     "line": "L0063",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "ADC_IN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "handsamp1",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-array-8",
+     "instance": "inArray",
+     "pin": "8",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-mean-plus",
+     "instance": "pitchamp1",
+     "pin": "3",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-adc-drv",
+     "instance": "pitchamp1",
+     "pin": "1",
+     "net": "ADC_D"
+    },
+    {
+     "id": "tp-adc-in",
+     "instance": "adc",
+     "pin": "3",
+     "net": "ADC_IN"
+    },
+    {
+     "id": "tp-adc-gnd",
+     "instance": "adc",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "tipIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "senseIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "MEAN",
+     "ends": [
+      "mean"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_D",
+     "ends": [
+      "adcDrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_IN",
+     "ends": [
+      "adcIn"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE",
+   "note": "OUT senses the tip behind the 1.5 kΩ limit, so the limit costs no pitch. 1 nF goes straight across the amplifier. MOVE gains 3.2 V up to 5 V. Its 4.7 kΩ resistor keeps the pulse low while the processor starts.",
+   "size": [
+    20,
+    19.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0047",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0049",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0048",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0054",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_MOVE",
+      "T_MOVE"
+     ]
+    },
+    {
+     "id": "movetop",
+     "instance": "MOVEtop",
+     "line": "L0052",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_MOVE",
+      "F_MOVE"
+     ]
+    },
+    {
+     "id": "movefoot",
+     "instance": "MOVEfoot",
+     "line": "L0053",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_MOVE",
+      "GND"
+     ]
+    },
+    {
+     "id": "moveoff",
+     "instance": "MOVEoff",
+     "line": "L0051",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_MOVE",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "handsamp1",
+     "pin": "7",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "handsamp1",
+     "pin": "6",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-move-drv",
+     "instance": "handsamp1",
+     "pin": "8",
+     "net": "D_MOVE"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "jackMOVE",
+     "pin": "T",
+     "net": "T_MOVE"
+    },
+    {
+     "id": "tp-move-minus",
+     "instance": "handsamp1",
+     "pin": "9",
+     "net": "F_MOVE"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "handsamp1",
+     "pin": "10",
+     "net": "G_MOVE"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "jackMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "driveOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "tipOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "minusOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_MOVE",
+     "ends": [
+      "gMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_MOVE",
+     "ends": [
+      "driveMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_MOVE",
+     "ends": [
+      "gainMOVE"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_MOVE",
+     "ends": [
+      "tipMOVE"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "ownw",
+   "title": "Seven levers for the white keys",
+   "note": "One pull-up and one series resistor per lever. Up is the open contact and reads high, which means ON.",
+   "size": [
+    20,
+    22.6
+   ],
+   "parts": [
+    {
+     "id": "tc-pull",
+     "instance": "fronttC.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "C_SW"
+     ]
+    },
+    {
+     "id": "tc-series",
+     "instance": "fronttC.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "C_SW",
+      "C"
+     ]
+    },
+    {
+     "id": "td-pull",
+     "instance": "fronttD.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "D_SW"
+     ]
+    },
+    {
+     "id": "td-series",
+     "instance": "fronttD.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "D_SW",
+      "D"
+     ]
+    },
+    {
+     "id": "te-pull",
+     "instance": "fronttE.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "E_SW"
+     ]
+    },
+    {
+     "id": "te-series",
+     "instance": "fronttE.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "E_SW",
+      "E"
+     ]
+    },
+    {
+     "id": "tf-pull",
+     "instance": "fronttF.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "F_SW"
+     ]
+    },
+    {
+     "id": "tf-series",
+     "instance": "fronttF.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "F_SW",
+      "F"
+     ]
+    },
+    {
+     "id": "tg-pull",
+     "instance": "fronttG.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "G_SW"
+     ]
+    },
+    {
+     "id": "tg-series",
+     "instance": "fronttG.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "G_SW",
+      "G"
+     ]
+    },
+    {
+     "id": "ta-pull",
+     "instance": "fronttA.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "A_SW"
+     ]
+    },
+    {
+     "id": "ta-series",
+     "instance": "fronttA.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "A_SW",
+      "A"
+     ]
+    },
+    {
+     "id": "tb-pull",
+     "instance": "fronttB.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "B_SW"
+     ]
+    },
+    {
+     "id": "tb-series",
+     "instance": "fronttB.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "B_SW",
+      "B"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-c-2",
+     "instance": "fronttC.panel",
+     "pin": "2",
+     "net": "C_SW"
+    },
+    {
+     "id": "tp-c",
+     "instance": "mate14.plug",
+     "pin": "C",
+     "net": "C"
+    },
+    {
+     "id": "tp-d-2",
+     "instance": "fronttD.panel",
+     "pin": "2",
+     "net": "D_SW"
+    },
+    {
+     "id": "tp-d",
+     "instance": "mate14.plug",
+     "pin": "D",
+     "net": "D"
+    },
+    {
+     "id": "tp-e-2",
+     "instance": "fronttE.panel",
+     "pin": "2",
+     "net": "E_SW"
+    },
+    {
+     "id": "tp-e",
+     "instance": "mate17.plug",
+     "pin": "E",
+     "net": "E"
+    },
+    {
+     "id": "tp-f-2",
+     "instance": "fronttF.panel",
+     "pin": "2",
+     "net": "F_SW"
+    },
+    {
+     "id": "tp-f",
+     "instance": "mate17.plug",
+     "pin": "F",
+     "net": "F"
+    },
+    {
+     "id": "tp-g-2",
+     "instance": "fronttG.panel",
+     "pin": "2",
+     "net": "G_SW"
+    },
+    {
+     "id": "tp-g",
+     "instance": "mate20.plug",
+     "pin": "G",
+     "net": "G"
+    },
+    {
+     "id": "tp-a-2",
+     "instance": "fronttA.panel",
+     "pin": "2",
+     "net": "A_SW"
+    },
+    {
+     "id": "tp-a",
+     "instance": "mate23.plug",
+     "pin": "A",
+     "net": "A"
+    },
+    {
+     "id": "tp-b-2",
+     "instance": "fronttB.panel",
+     "pin": "2",
+     "net": "B_SW"
+    },
+    {
+     "id": "tp-b",
+     "instance": "mate23.plug",
+     "pin": "B",
+     "net": "B"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "P3V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "P3V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "C_SW",
+     "ends": [
+      "fronttC/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "C",
+     "ends": [
+      "fronttC/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_SW",
+     "ends": [
+      "fronttD/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "D",
+     "ends": [
+      "fronttD/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "E_SW",
+     "ends": [
+      "fronttE/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "E",
+     "ends": [
+      "fronttE/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_SW",
+     "ends": [
+      "fronttF/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "F",
+     "ends": [
+      "fronttF/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_SW",
+     "ends": [
+      "fronttG/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "G",
+     "ends": [
+      "fronttG/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "A_SW",
+     "ends": [
+      "fronttA/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "A",
+     "ends": [
+      "fronttA/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "B_SW",
+     "ends": [
+      "fronttB/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "B",
+     "ends": [
+      "fronttB/GPIO"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "ownb",
+   "title": "Five levers for the black keys",
+   "note": "One pull-up and one series resistor per lever. Up is the open contact and reads high, which means ON.",
+   "size": [
+    20,
+    17.4
+   ],
+   "parts": [
+    {
+     "id": "tcs-pull",
+     "instance": "fronttCS.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "CS_SW"
+     ]
+    },
+    {
+     "id": "tcs-series",
+     "instance": "fronttCS.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "CS_SW",
+      "CS"
+     ]
+    },
+    {
+     "id": "tds-pull",
+     "instance": "fronttDS.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "DS_SW"
+     ]
+    },
+    {
+     "id": "tds-series",
+     "instance": "fronttDS.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "DS_SW",
+      "DS"
+     ]
+    },
+    {
+     "id": "tfs-pull",
+     "instance": "fronttFS.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "FS_SW"
+     ]
+    },
+    {
+     "id": "tfs-series",
+     "instance": "fronttFS.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "FS_SW",
+      "FS"
+     ]
+    },
+    {
+     "id": "tgs-pull",
+     "instance": "fronttGS.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "GS_SW"
+     ]
+    },
+    {
+     "id": "tgs-series",
+     "instance": "fronttGS.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "GS_SW",
+      "GS"
+     ]
+    },
+    {
+     "id": "tas-pull",
+     "instance": "fronttAS.pull",
+     "line": "L0002",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "AS_SW"
+     ]
+    },
+    {
+     "id": "tas-series",
+     "instance": "fronttAS.series",
+     "line": "L0003",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "AS_SW",
+      "AS"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-cs-2",
+     "instance": "fronttCS.panel",
+     "pin": "2",
+     "net": "CS_SW"
+    },
+    {
+     "id": "tp-cs",
+     "instance": "mate14.plug",
+     "pin": "CS",
+     "net": "CS"
+    },
+    {
+     "id": "tp-ds-2",
+     "instance": "fronttDS.panel",
+     "pin": "2",
+     "net": "DS_SW"
+    },
+    {
+     "id": "tp-ds",
+     "instance": "mate17.plug",
+     "pin": "DS",
+     "net": "DS"
+    },
+    {
+     "id": "tp-fs-2",
+     "instance": "fronttFS.panel",
+     "pin": "2",
+     "net": "FS_SW"
+    },
+    {
+     "id": "tp-fs",
+     "instance": "mate20.plug",
+     "pin": "FS",
+     "net": "FS"
+    },
+    {
+     "id": "tp-gs-2",
+     "instance": "fronttGS.panel",
+     "pin": "2",
+     "net": "GS_SW"
+    },
+    {
+     "id": "tp-gs",
+     "instance": "mate20.plug",
+     "pin": "GS",
+     "net": "GS"
+    },
+    {
+     "id": "tp-as-2",
+     "instance": "fronttAS.panel",
+     "pin": "2",
+     "net": "AS_SW"
+    },
+    {
+     "id": "tp-as",
+     "instance": "mate23.plug",
+     "pin": "AS",
+     "net": "AS"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "P3V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "P3V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "CS_SW",
+     "ends": [
+      "fronttCS/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "CS",
+     "ends": [
+      "fronttCS/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "DS_SW",
+     "ends": [
+      "fronttDS/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "DS",
+     "ends": [
+      "fronttDS/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "FS_SW",
+     "ends": [
+      "fronttFS/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "FS",
+     "ends": [
+      "fronttFS/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "GS_SW",
+     "ends": [
+      "fronttGS/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "GS",
+     "ends": [
+      "fronttGS/GPIO"
+     ],
+     "because": null
+    },
+    {
+     "name": "AS_SW",
+     "ends": [
+      "fronttAS/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "AS",
+     "ends": [
+      "fronttAS/GPIO"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "version": 1,
+ "product": "p143-a",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "parts": [
+    "in:inload",
+    "in:inseries",
+    "in:meanpole",
+    "in:adcseries",
+    "in:adcbucket",
+    "in:tp-in-t",
+    "in:tp-in-plus",
+    "in:tp-in-clamp",
+    "in:tp-in-s",
+    "in:tp-array-8",
+    "in:tp-mean-plus",
+    "in:tp-adc-drv",
+    "in:tp-adc-in",
+    "in:tp-adc-gnd"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT",
+   "parts": [
+    "out:outlimit",
+    "out:outfast",
+    "out:outsense",
+    "out:tp-out-drv",
+    "out:tp-out-t",
+    "out:tp-out-minus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "L-CV from the jack to the processor",
+   "parts": [
+    "own:l-cvload",
+    "own:l-cvseries",
+    "own:l-cvfeed",
+    "own:l-cvfoot",
+    "own:l-cvbucket",
+    "own:l-cvlift",
+    "own:l-cvguard",
+    "own:tp-l-cv-t",
+    "own:tp-l-cv-plus",
+    "own:tp-l-cv-clamp",
+    "own:tp-l-cv-s",
+    "own:tp-l-cv-out",
+    "own:tp-gp43",
+    "own:tp-l-cv-lim",
+    "own:tp-l-cv-gnd",
+    "own:tp-l-cv-ref"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

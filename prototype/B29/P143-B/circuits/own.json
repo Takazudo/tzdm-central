@@ -1,0 +1,186 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "glidefeed",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "glidefoot",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "glidebucket",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-glide-out",
+   "ref": "TP1",
+   "value": "GLIDE.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp43",
+   "ref": "TP2",
+   "value": "GP43",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-glide-lim",
+   "ref": "TP3",
+   "value": "GLIDE.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-glide-gnd",
+   "ref": "TP4",
+   "value": "GLIDE.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "glidefoot",
+     "pin": "b"
+    },
+    {
+     "component": "glidebucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-glide-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "glide",
+   "name": "GLIDE",
+   "terminals": [
+    {
+     "component": "tp-glide-out",
+     "pin": "tip"
+    },
+    {
+     "component": "glidefeed",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp43",
+   "name": "GP43",
+   "terminals": [
+    {
+     "component": "glidefeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp43",
+     "pin": "tip"
+    },
+    {
+     "component": "glidefoot",
+     "pin": "a"
+    },
+    {
+     "component": "glidebucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-glide-lim",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

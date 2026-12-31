@@ -1,0 +1,325 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "holdload",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "holdseries",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "holdhyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "holdpull",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "triptop",
+   "ref": "R5",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripfoot",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripstore",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-hold-t",
+   "ref": "TP1",
+   "value": "HOLD.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP2",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hold-plus",
+   "ref": "TP3",
+   "value": "HOLD.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hold-clamp",
+   "ref": "TP4",
+   "value": "HOLD.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hold-out",
+   "ref": "TP5",
+   "value": "HOLD.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hold-s",
+   "ref": "TP6",
+   "value": "HOLD.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP7",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trip-minus",
+   "ref": "TP8",
+   "value": "TRIP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-cmp-4",
+   "ref": "TP9",
+   "value": "CMP.4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "holdload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hold-s",
+     "pin": "tip"
+    },
+    {
+     "component": "tripfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tripstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-cmp-4",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "t-hold",
+   "name": "T_HOLD",
+   "terminals": [
+    {
+     "component": "tp-hold-t",
+     "pin": "tip"
+    },
+    {
+     "component": "holdload",
+     "pin": "a"
+    },
+    {
+     "component": "holdseries",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "p-hold",
+   "name": "P_HOLD",
+   "terminals": [
+    {
+     "component": "holdseries",
+     "pin": "b"
+    },
+    {
+     "component": "holdhyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hold-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-hold-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "q-hold",
+   "name": "Q_HOLD",
+   "terminals": [
+    {
+     "component": "holdhyst",
+     "pin": "a"
+    },
+    {
+     "component": "holdpull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hold-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "p3v3",
+   "name": "P3V3",
+   "terminals": [
+    {
+     "component": "holdpull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    },
+    {
+     "component": "triptop",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "TRIP",
+   "terminals": [
+    {
+     "component": "triptop",
+     "pin": "b"
+    },
+    {
+     "component": "tripfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tripstore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-trip-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -1,0 +1,557 @@
+{
+ "key": "P144-Core",
+ "circuit": "1c28d8aeb468d956fe5ada8192603499a8a72effb1b39ed8b2c28da258635bb7",
+ "csv": "b524eba988c3551000fa727e438098f74160a6dc9e53ea5a7f8168a4d0df4584",
+ "fitted": 152,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "note": "The load, the series resistor and the clamp stand in front of the follower. A matched array, which is not drawn, makes the mean of IN and the reference. The last resistor and 1 nF feed the converter.",
+   "size": [
+    21,
+    20
+   ],
+   "parts": [
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0050",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "inseries",
+     "instance": "INseries",
+     "line": "L0051",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "meanpole",
+     "instance": "meanPole",
+     "line": "L0068",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "MEAN",
+      "GND"
+     ]
+    },
+    {
+     "id": "adcseries",
+     "instance": "adcSeries",
+     "line": "L0069",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "ADC_D",
+      "ADC_IN"
+     ]
+    },
+    {
+     "id": "adcbucket",
+     "instance": "adcBucket",
+     "line": "L0070",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "ADC_IN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "handsamp1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-array-8",
+     "instance": "inArray",
+     "pin": "8",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-mean-plus",
+     "instance": "pitchamp1",
+     "pin": "3",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-adc-drv",
+     "instance": "pitchamp1",
+     "pin": "1",
+     "net": "ADC_D"
+    },
+    {
+     "id": "tp-adc-in",
+     "instance": "adc",
+     "pin": "3",
+     "net": "ADC_IN"
+    },
+    {
+     "id": "tp-adc-gnd",
+     "instance": "adc",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "tipIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "senseIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "MEAN",
+     "ends": [
+      "mean"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_D",
+     "ends": [
+      "adcDrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_IN",
+     "ends": [
+      "adcIn"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and NEW",
+   "note": "OUT senses the tip behind the 1.5 kΩ limit, so the limit costs no pitch. 1 nF goes straight across the amplifier. NEW gains 3.2 V up to 5 V. Its 4.7 kΩ resistor keeps the pulse low while the processor starts.",
+   "size": [
+    20,
+    19.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0054",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0056",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0055",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "newlimit",
+     "instance": "NEWlimit",
+     "line": "L0061",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_NEW",
+      "T_NEW"
+     ]
+    },
+    {
+     "id": "newtop",
+     "instance": "NEWtop",
+     "line": "L0059",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_NEW",
+      "F_NEW"
+     ]
+    },
+    {
+     "id": "newfoot",
+     "instance": "NEWfoot",
+     "line": "L0060",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_NEW",
+      "GND"
+     ]
+    },
+    {
+     "id": "newoff",
+     "instance": "NEWoff",
+     "line": "L0058",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_NEW",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "handsamp2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "handsamp2",
+     "pin": "2",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-new-drv",
+     "instance": "handsamp2",
+     "pin": "7",
+     "net": "D_NEW"
+    },
+    {
+     "id": "tp-new-t",
+     "instance": "jackNEW",
+     "pin": "T",
+     "net": "T_NEW"
+    },
+    {
+     "id": "tp-new-minus",
+     "instance": "handsamp2",
+     "pin": "6",
+     "net": "F_NEW"
+    },
+    {
+     "id": "tp-new-plus",
+     "instance": "handsamp2",
+     "pin": "5",
+     "net": "G_NEW"
+    },
+    {
+     "id": "tp-new-s",
+     "instance": "jackNEW",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "driveOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "tipOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "minusOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_NEW",
+     "ends": [
+      "gNEW"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_NEW",
+     "ends": [
+      "driveNEW"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_NEW",
+     "ends": [
+      "gainNEW"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_NEW",
+     "ends": [
+      "tipNEW"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "DWELL and WIDTH to the processor",
+   "note": "Two equal rows for the two faders of the pair, each with its lamp resistor.",
+   "size": [
+    20,
+    15.4
+   ],
+   "parts": [
+    {
+     "id": "dwellfeed",
+     "instance": "DWELLfeed",
+     "line": "L0094",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "DWELL",
+      "GP40"
+     ]
+    },
+    {
+     "id": "dwellfoot",
+     "instance": "DWELLfoot",
+     "line": "L0095",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "dwellbucket",
+     "instance": "DWELLbucket",
+     "line": "L0096",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "dwelllamp",
+     "instance": "DWELLlamp",
+     "line": "L0043",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "DWELL",
+      "GND"
+     ]
+    },
+    {
+     "id": "widthfeed",
+     "instance": "WIDTHfeed",
+     "line": "L0098",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "WIDTH",
+      "GP41"
+     ]
+    },
+    {
+     "id": "widthfoot",
+     "instance": "WIDTHfoot",
+     "line": "L0099",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    },
+    {
+     "id": "widthbucket",
+     "instance": "WIDTHbucket",
+     "line": "L0100",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    },
+    {
+     "id": "widthlamp",
+     "instance": "WIDTHlamp",
+     "line": "L0046",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "WIDTH",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-dwell-e",
+     "instance": "faderDWELL",
+     "pin": "E",
+     "net": "DWELL"
+    },
+    {
+     "id": "tp-gp40",
+     "instance": "cpu.processor",
+     "pin": "GP40",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-dwell-lim",
+     "instance": "DWELLlimit",
+     "pin": "3",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-dwell-gnd",
+     "instance": "DWELLlimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-width-e",
+     "instance": "faderWIDTH",
+     "pin": "E",
+     "net": "WIDTH"
+    },
+    {
+     "id": "tp-gp41",
+     "instance": "cpu.processor",
+     "pin": "GP41",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-width-lim",
+     "instance": "WIDTHlimit",
+     "pin": "3",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-width-gnd",
+     "instance": "WIDTHlimit",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "DWELL",
+     "ends": [
+      "DWELL"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP40",
+     "ends": [
+      "GP40"
+     ],
+     "because": null
+    },
+    {
+     "name": "WIDTH",
+     "ends": [
+      "WIDTH"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP41",
+     "ends": [
+      "GP41"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

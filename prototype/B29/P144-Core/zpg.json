@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "product": "p144-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "parts": [
+    "in:inload",
+    "in:inseries",
+    "in:meanpole",
+    "in:adcseries",
+    "in:adcbucket",
+    "in:tp-in-t",
+    "in:tp-in-plus",
+    "in:tp-in-clamp",
+    "in:tp-in-s",
+    "in:tp-array-8",
+    "in:tp-mean-plus",
+    "in:tp-adc-drv",
+    "in:tp-adc-in",
+    "in:tp-adc-gnd"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and NEW",
+   "parts": [
+    "out:outlimit",
+    "out:outfast",
+    "out:outsense",
+    "out:newlimit",
+    "out:newtop",
+    "out:newfoot",
+    "out:newoff",
+    "out:tp-out-drv",
+    "out:tp-out-t",
+    "out:tp-out-minus",
+    "out:tp-new-drv",
+    "out:tp-new-t",
+    "out:tp-new-minus",
+    "out:tp-new-plus",
+    "out:tp-new-s"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "DWELL and WIDTH to the processor",
+   "parts": [
+    "own:dwellfeed",
+    "own:dwellfoot",
+    "own:dwellbucket",
+    "own:dwelllamp",
+    "own:widthfeed",
+    "own:widthfoot",
+    "own:widthbucket",
+    "own:widthlamp",
+    "own:tp-dwell-e",
+    "own:tp-gp40",
+    "own:tp-dwell-lim",
+    "own:tp-dwell-gnd",
+    "own:tp-width-e",
+    "own:tp-gp41",
+    "own:tp-width-lim",
+    "own:tp-width-gnd"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}
