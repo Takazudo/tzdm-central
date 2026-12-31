@@ -17,7 +17,7 @@ Five timing quantizers. The rule itself is firmware, so the tiles show what stan
 | [P163-B](P163-B/map.json) | in 26.5 × 25 · out 29.2 × 22.5 · own 23.2 × 12 · owna 29.2 × 11.5 | 25 / 51 | 5 / 49 | 30 / 154 | 37 |
 | [P164-Core](P164-Core/map.json) | in 26.5 × 17 · out 29.2 × 22.5 · own 29.2 × 19.5 | 19 / 41 | 6 / 49 | 25 / 136 | 28 |
 | [P164-A](P164-A/map.json) | in 26.5 × 17 · out 29.2 × 22.5 · own 26 × 15 | 20 / 47 | 4 / 50 | 24 / 146 | 29 |
-| [P164-B](P164-B/map.json) | in 26.5 × 17 · out 29.2 × 22.5 · own 27 × 13 · owna 23 × 16 | 21 / 48 | 7 / 53 | 28 / 152 | 37 |
+| [P164-B](P164-B/map.json) | in 26.5 × 17 · out 29.2 × 22.5 · own 27 × 13 · owna 23 × 16 | 22 / 49 | 7 / 53 | 29 / 153 | 38 |
 | [P165-Core](P165-Core/map.json) | in 26.5 × 25 · out 29.2 × 22.5 · own 23.2 × 28 | 25 / 38 | 6 / 47 | 31 / 130 | 37 |
 | [P165-A](P165-A/map.json) | in 26.5 × 25 · out 29.2 × 22.5 · own 23 × 4 | 20 / 40 | 3 / 47 | 23 / 133 | 29 |
 | [P165-B](P165-B/map.json) | in 26.5 × 25 · out 29.2 × 22.5 · own 26 × 15 · owna 29.2 × 11.5 | 28 / 48 | 5 / 49 | 33 / 148 | 40 |
@@ -75,7 +75,7 @@ Numbers are drawn / fitted. A test point stands for one pin of a fitted part tha
 
 - **HIT and CLEAR inputs with one threshold** (in). CLEAR deletes the loop, so its row has the same hysteresis as HIT. A slow edge gives one event and not two.
 - **PLAY and DOWN gate outputs** (out). PLAY can fire before a recorded hit was played, DOWN marks the first line. Both start low, so power-up is no hit.
-- **OVER switch** (own). OVER decides whether HIT writes into the running loop. A broken wire reads PLAY, so it cannot damage the loop.
+- **OVER switch** (own). OVER decides whether HIT writes into the running loop. A broken wire reads ADD, so look at the solder joints of this switch first when a loop collects hits by itself.
 
 ### P163-B
 
@@ -100,8 +100,8 @@ Numbers are drawn / fitted. A test point stands for one pin of a fitted part tha
 
 - **CLK inputs with one threshold** (in). Only the period of the clock counts here. The threshold is made from the reference and does not follow the supply.
 - **BEAT and TRUE gate outputs** (out). BEAT is a short pulse and TRUE a long level. The 22 pF are there to keep both stages calm with a long cable. This was not measured.
-- **RATIO converter** (own). The converter is fed from the 5 V reference through 33 Ω, so the pitch of RATIO follows the reference and not the logic supply.
-- **RATIO output and TRIP switch** (owna). The ratio leaves as a pitch with the loop closed at the jack. TRIP only pulls one logic wire to ground.
+- **RATIO converter** (own). The converter is fed from the 5 V reference through 33 Ω and not from the logic supply. It gives half of RATIO, 0…2.5 V, because its own reference must stay under the limit of that supply.
+- **RATIO output and TRIP switch** (owna). Two 51 kΩ resistors double the voltage of the converter, and the loop closes at the jack. TRIP only pulls one logic wire to ground.
 
 ### P165-Core
 

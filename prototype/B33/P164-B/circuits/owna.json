@@ -97,20 +97,27 @@
   {
    "id": "ratioremote",
    "ref": "R2",
-   "value": "100k",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ratiofoot",
+   "ref": "R3",
+   "value": "51k",
    "symbol": "resistor",
    "footprint": "r-narrow"
   },
   {
    "id": "swtrip-pull",
-   "ref": "R3",
+   "ref": "R4",
    "value": "10k",
    "symbol": "resistor",
    "footprint": "r-narrow"
   },
   {
    "id": "swtrip-series",
-   "ref": "R4",
+   "ref": "R5",
    "value": "1k",
    "symbol": "resistor",
    "footprint": "r-narrow"
@@ -137,36 +144,43 @@
    "footprint": "testpad"
   },
   {
-   "id": "tp-ratio-plug",
+   "id": "tp-ratio-s",
    "ref": "TP4",
-   "value": "RATIO.plug",
+   "value": "RATIO.S",
    "symbol": "testpoint",
    "footprint": "testpad"
   },
   {
-   "id": "tp-ratio-plus",
+   "id": "tp-half-plug",
    "ref": "TP5",
-   "value": "RATIO.plus",
+   "value": "HALF.plug",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-half-plus",
+   "ref": "TP6",
+   "value": "HALF.plus",
    "symbol": "testpoint",
    "footprint": "testpad"
   },
   {
    "id": "tp-3v2",
-   "ref": "TP6",
+   "ref": "TP7",
    "value": "3V2",
    "symbol": "testpoint",
    "footprint": "testpad"
   },
   {
    "id": "tp-trip-pin2",
-   "ref": "TP7",
+   "ref": "TP8",
    "value": "TRIP.pin2",
    "symbol": "testpoint",
    "footprint": "testpad"
   },
   {
    "id": "tp-trip-plug",
-   "ref": "TP8",
+   "ref": "TP9",
    "value": "TRIP.plug",
    "symbol": "testpoint",
    "footprint": "testpad"
@@ -206,6 +220,10 @@
     {
      "component": "tp-ratio-minus",
      "pin": "tip"
+    },
+    {
+     "component": "ratiofoot",
+     "pin": "a"
     }
    ]
   },
@@ -228,15 +246,29 @@
    ]
   },
   {
-   "id": "ratio",
-   "name": "RATIO",
+   "id": "gnd",
+   "name": "GND",
    "terminals": [
     {
-     "component": "tp-ratio-plug",
+     "component": "ratiofoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ratio-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "name": "HALF",
+   "terminals": [
+    {
+     "component": "tp-half-plug",
      "pin": "tip"
     },
     {
-     "component": "tp-ratio-plus",
+     "component": "tp-half-plus",
      "pin": "tip"
     }
    ]

@@ -1,8 +1,8 @@
 {
  "key": "P164-B",
- "circuit": "e5963fc1adf17059e43b13d23fd0adaebce5ccb2a276e334c20386ee9736ae81",
- "csv": "27d9dff23c4d234e901e8b324d1a02d0258b670a6b5599eb76ffaca89b159115",
- "fitted": 152,
+ "circuit": "450f36a239622a86bcacf6955cf4b67e80decba1a766e8183a60cab375059c2f",
+ "csv": "ab2f261f130125ad3b2294949c1a2d365b5310250d9cd0aa3f9441a9f820711f",
+ "fitted": 153,
  "no_own": null,
  "tiles": [
   {
@@ -463,7 +463,7 @@
   {
    "id": "own",
    "title": "RATIO converter",
-   "note": "The converter is fed from the 5 V reference through 33 Ω, so the pitch of RATIO follows the reference and not the logic supply.",
+   "note": "The converter is fed from the 5 V reference through 33 Ω and not from the logic supply. It gives half of RATIO, 0…2.5 V, because its own reference must stay under the limit of that supply.",
    "size": [
     27,
     13
@@ -472,7 +472,7 @@
     {
      "id": "dacdamp",
      "instance": "dacDamp",
-     "line": "L0092",
+     "line": "L0093",
      "mpn": "RC0402FR-0733RL",
      "value": "33",
      "nets": [
@@ -483,7 +483,7 @@
     {
      "id": "pairvdd",
      "instance": "pairVDD",
-     "line": "L0093",
+     "line": "L0094",
      "mpn": "CC0603KRX7R9BB104",
      "value": "100n",
      "nets": [
@@ -494,7 +494,7 @@
     {
      "id": "pairvrefio",
      "instance": "pairVREFIO",
-     "line": "L0094",
+     "line": "L0095",
      "mpn": "CL10A105KB8NNNC",
      "value": "1u",
      "nets": [
@@ -505,29 +505,29 @@
     {
      "id": "rawr",
      "instance": "rawR",
-     "line": "L0097",
+     "line": "L0098",
      "mpn": "RT0603BRD071KL",
      "value": "1k",
      "nets": [
       "RAW",
-      "RATIO"
+      "HALF"
      ]
     },
     {
      "id": "rawc",
      "instance": "rawC",
-     "line": "L0098",
+     "line": "L0099",
      "mpn": "GRM1885C1H103JA01D",
      "value": "10n",
      "nets": [
-      "RATIO",
+      "HALF",
       "GND"
      ]
     },
     {
      "id": "syncidle",
      "instance": "syncIdle",
-     "line": "L0096",
+     "line": "L0097",
      "mpn": "RC0603FR-0710KL",
      "value": "10k",
      "nets": [
@@ -562,10 +562,10 @@
      "net": "RAW"
     },
     {
-     "id": "tp-ratio-plug",
+     "id": "tp-half-plug",
      "instance": "mate22.plug",
-     "pin": "RATIO",
-     "net": "RATIO"
+     "pin": "HALF",
+     "net": "HALF"
     },
     {
      "id": "tp-pair-gnd",
@@ -623,9 +623,9 @@
      "because": null
     },
     {
-     "name": "RATIO",
+     "name": "HALF",
      "ends": [
-      "RATIO"
+      "HALF"
      ],
      "because": null
     },
@@ -648,7 +648,7 @@
   {
    "id": "owna",
    "title": "RATIO output and TRIP switch",
-   "note": "The ratio leaves as a pitch with the loop closed at the jack. TRIP only pulls one logic wire to ground.",
+   "note": "Two 51 kΩ resistors double the voltage of the converter, and the loop closes at the jack. TRIP only pulls one logic wire to ground.",
    "size": [
     23,
     16
@@ -668,7 +668,7 @@
     {
      "id": "ratiofast",
      "instance": "RATIOfast",
-     "line": "L0091",
+     "line": "L0092",
      "mpn": "CL10C102JB8NNNC",
      "value": "1n",
      "nets": [
@@ -680,11 +680,22 @@
      "id": "ratioremote",
      "instance": "RATIOremote",
      "line": "L0090",
-     "mpn": "RT0603BRD07100KL",
-     "value": "100k",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
      "nets": [
       "RATIO_T",
       "RATIO_M"
+     ]
+    },
+    {
+     "id": "ratiofoot",
+     "instance": "RATIOfoot",
+     "line": "L0091",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "RATIO_M",
+      "GND"
      ]
     },
     {
@@ -730,16 +741,22 @@
      "net": "RATIO_M"
     },
     {
-     "id": "tp-ratio-plug",
-     "instance": "mate22.socket",
-     "pin": "RATIO",
-     "net": "RATIO"
+     "id": "tp-ratio-s",
+     "instance": "partoRATIO",
+     "pin": "S",
+     "net": "GND"
     },
     {
-     "id": "tp-ratio-plus",
+     "id": "tp-half-plug",
+     "instance": "mate22.socket",
+     "pin": "HALF",
+     "net": "HALF"
+    },
+    {
+     "id": "tp-half-plus",
      "instance": "frontQuad2",
      "pin": "10",
-     "net": "RATIO"
+     "net": "HALF"
     },
     {
      "id": "tp-3v2",
@@ -783,9 +800,16 @@
      "because": null
     },
     {
-     "name": "RATIO",
+     "name": "GND",
      "ends": [
-      "RATIO"
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "HALF",
+     "ends": [
+      "HALF"
      ],
      "because": null
     },

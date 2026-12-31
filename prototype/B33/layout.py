@@ -233,7 +233,10 @@ def bipolar(pop, n, note):
 
 
 def pitch_send(t, pop, n, y, source):
-    """Pitch output: 1.5 kΩ inside the loop, 100 kΩ from the jack and 1 nF from the amplifier. 20 x 9.5 mm."""
+    """Pitch output: 1.5 kΩ inside the loop, one resistor from the jack and 1 nF from the amplifier. 20 x 9.5 mm.
+
+    With a second resistor to ground the stage doubles its input.
+    """
     amp, out, minus, plus = section(pop, n + "drive")
     for name, end in ((n + "_D", n + "drive"), (n + "_M", n + "neg"), (n + "_T", n + "tip")):
         t.net(name, end)
@@ -246,16 +249,21 @@ def pitch_send(t, pop, n, y, source):
     t.track((15, y + 2), Y(y + 5), remote.a, net=n + "_T")
     t.track(fast.b, remote.b)
     t.track((9.5, y + 5), t.point(n + ".minus", 9.5, y + 8, n + "_M", amp, minus))
-    if source:
-        t.net(n, n)
-        t.track(t.point(n + ".plug", 2, y + 8, n, plug(pop, n, "send"), n), Y(y + 10.5), X(14), t.point(n + ".plus", 14, y + 8, n, amp, plus))
+    if n + "foot" in pop:
+        t.net("GND", "GND")
+        foot = t.part(n + "foot", 7, y + 8, 180)
+        t.track((9.5, y + 8), foot.a, net=n + "_M")
+        t.track(foot.b, t.point(n + ".S", 4.5, y + 8, "GND", "parto" + n, "S"))
+    t.net(source, source)
+    t.track(t.point(source + ".plug", 2, y + 8, source, plug(pop, source, "send"), source), Y(y + 10.5), X(14),
+            t.point(source + ".plus", 14, y + 8, source, amp, plus))
 
 
 def held(pop):
     """P161-B: what goes into the converter, the 4 V it measures against, and what comes out of the DAC."""
     out = T.Tile("out", "HELD pitch output", 20, 11.5, pop,
                  "The loop closes at the jack, so the 1.5 kΩ that protects the output does not change the note.")
-    pitch_send(out, pop, "HELD", 0, True)
+    pitch_send(out, pop, "HELD", 0, "HELD")
 
     code = T.Tile("own", "One fourth of a pitch for the converter", 28, 17, pop,
                   "Four equal resistors make a quarter of the pitch plus a quarter of the reference. PITCH and HELD take the same way, "
@@ -343,8 +351,8 @@ def held(pop):
 def ratio(pop):
     """P164-B: the DAC that runs from the reference, its output and the TRIP switch."""
     t = T.Tile("own", "RATIO converter", 27, 13, pop,
-               "The converter is fed from the 5 V reference through 33 Ω, so the pitch of RATIO follows the reference and not the logic supply.")
-    for name, end in (("GND", "GND"), ("VREF", "+REF"), ("VDD", "VDD"), ("VREFIO", "VREFIO"), ("RAW", "raw"), ("RATIO", "RATIO"),
+               "The converter is fed from the 5 V reference through 33 Ω and not from the logic supply. It gives half of RATIO, 0…2.5 V, because its own reference must stay under the limit of that supply.")
+    for name, end in (("GND", "GND"), ("VREF", "+REF"), ("VDD", "VDD"), ("VREFIO", "VREFIO"), ("RAW", "raw"), ("HALF", "HALF"),
                       ("V3", "3V2"), ("SYNC", "SYNC")):
         t.net(name, end)
     damp, near, ref = t.part("dacDamp", 6, 1.5), t.part("pairVDD", 9.5, 5, 90), t.part("pairVREFIO", 13, 5, 90)
@@ -354,15 +362,15 @@ def ratio(pop):
     slow, tank = t.part("rawR", 19, 1.5), t.part("rawC", 22, 5, 90)
     t.track(t.point("pair.OUTA", 16, 1.5, "RAW", "pair", 2), slow.a)
     t.track(slow.b, X(22), tank.a)
-    t.track((22, 1.5), t.point("RATIO.plug", 25, 1.5, "RATIO", plug(pop, "RATIO", "pitch"), "RATIO"), net="RATIO")
+    t.track((22, 1.5), t.point("HALF.plug", 25, 1.5, "HALF", plug(pop, "HALF", "pitch"), "HALF"), net="HALF")
     t.track(t.point("pair.GND", 5.5, 6, "GND", "pair", 4), near.b, ref.b, tank.b)
     idle = t.part("syncIdle", 9.5, 10.5)
     t.track(t.point("pair.SYNC", 4, 10.5, "SYNC", "pair", 7), idle.a)
     t.track(idle.b, t.point("3V2", 15, 10.5, "V3", plug(pop, "3V2", "clock"), "3V2"))
 
     send = T.Tile("owna", "RATIO output and TRIP switch", 23, 16, pop,
-                  "The ratio leaves as a pitch with the loop closed at the jack. TRIP only pulls one logic wire to ground.")
-    pitch_send(send, pop, "RATIO", 0, True)
+                  "Two 51 kΩ resistors double the voltage of the converter, and the loop closes at the jack. TRIP only pulls one logic wire to ground.")
+    pitch_send(send, pop, "RATIO", 0, "HALF")
     switch(send, pop, "TRIP", 12)
     return [t, send]
 
@@ -392,7 +400,7 @@ def version(key, pop):
         t.id = "owna"
         tiles.append(t)
     elif key == "P163-A":
-        tiles.append(toggle(pop, "OVER", "OVER decides whether HIT writes into the running loop. A broken wire reads PLAY, so it cannot damage the loop."))
+        tiles.append(toggle(pop, "OVER", "OVER decides whether HIT writes into the running loop. A broken wire reads ADD, so look at the solder joints of this switch first when a loop collects hits by itself."))
     elif key == "P163-B":
         tiles.append(hands(pop, ["THIN"], "THIN is a second lit fader with its own lamp current and its own converter pin.", title="THIN fader"))
         tiles.append(gates(pop, ["LOST"], "LOST repeats every hit that THIN takes away.", "owna", "LOST gate output"))
