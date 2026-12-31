@@ -1,0 +1,398 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "roundshine",
+   "ref": "R1",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "roundfeed",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "roundhalf",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "roundhold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "minfeed",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "minhalf",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "minhold",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "maxfeed",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "maxhalf",
+   "ref": "R7",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "maxhold",
+   "ref": "C3",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-round-sense",
+   "ref": "TP1",
+   "value": "ROUND.sense",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-round-levere",
+   "ref": "TP2",
+   "value": "ROUND.leverE",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-round-amp",
+   "ref": "TP3",
+   "value": "ROUND.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-round-catch3",
+   "ref": "TP4",
+   "value": "ROUND.catch3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-round-catch1",
+   "ref": "TP5",
+   "value": "ROUND.catch1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-min-amp",
+   "ref": "TP6",
+   "value": "MIN.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-min-catch3",
+   "ref": "TP7",
+   "value": "MIN.catch3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-min-catch1",
+   "ref": "TP8",
+   "value": "MIN.catch1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-max-amp",
+   "ref": "TP9",
+   "value": "MAX.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-max-catch3",
+   "ref": "TP10",
+   "value": "MAX.catch3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-max-catch1",
+   "ref": "TP11",
+   "value": "MAX.catch1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "roundshine",
+     "pin": "b"
+    },
+    {
+     "component": "roundhalf",
+     "pin": "b"
+    },
+    {
+     "component": "roundhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-round-catch1",
+     "pin": "tip"
+    },
+    {
+     "component": "minhalf",
+     "pin": "b"
+    },
+    {
+     "component": "minhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-min-catch1",
+     "pin": "tip"
+    },
+    {
+     "component": "maxhalf",
+     "pin": "b"
+    },
+    {
+     "component": "maxhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-max-catch1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "round-l",
+   "name": "ROUND_L",
+   "terminals": [
+    {
+     "component": "roundshine",
+     "pin": "a"
+    },
+    {
+     "component": "tp-round-sense",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-round-levere",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "round",
+   "name": "ROUND",
+   "terminals": [
+    {
+     "component": "roundfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-round-amp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "round-a",
+   "name": "ROUND_A",
+   "terminals": [
+    {
+     "component": "roundfeed",
+     "pin": "b"
+    },
+    {
+     "component": "roundhalf",
+     "pin": "a"
+    },
+    {
+     "component": "roundhold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-round-catch3",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "min",
+   "name": "MIN",
+   "terminals": [
+    {
+     "component": "minfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-min-amp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "min-a",
+   "name": "MIN_A",
+   "terminals": [
+    {
+     "component": "minfeed",
+     "pin": "b"
+    },
+    {
+     "component": "minhalf",
+     "pin": "a"
+    },
+    {
+     "component": "minhold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-min-catch3",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "max",
+   "name": "MAX",
+   "terminals": [
+    {
+     "component": "maxfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-max-amp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "max-a",
+   "name": "MAX_A",
+   "terminals": [
+    {
+     "component": "maxfeed",
+     "pin": "b"
+    },
+    {
+     "component": "maxhalf",
+     "pin": "a"
+    },
+    {
+     "component": "maxhold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-max-catch3",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

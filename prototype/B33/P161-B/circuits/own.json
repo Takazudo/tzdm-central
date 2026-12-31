@@ -1,0 +1,314 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "pickidle",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "armin",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "armref",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "arma",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "armb",
+   "ref": "R5",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "codedamp",
+   "ref": "R6",
+   "value": "499",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "codehold",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-select-d1",
+   "ref": "TP1",
+   "value": "select.D1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pick-plus",
+   "ref": "TP2",
+   "value": "PICK.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pick-out",
+   "ref": "TP3",
+   "value": "PICK.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP4",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-code-plus",
+   "ref": "TP5",
+   "value": "CODE.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-code-out",
+   "ref": "TP6",
+   "value": "CODE.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sar-ain",
+   "ref": "TP7",
+   "value": "sar.AIN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sar-ainm",
+   "ref": "TP8",
+   "value": "sar.AINM",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "pickidle",
+     "pin": "b"
+    },
+    {
+     "component": "arma",
+     "pin": "b"
+    },
+    {
+     "component": "armb",
+     "pin": "b"
+    },
+    {
+     "component": "codehold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-sar-ainm",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref",
+   "name": "VREF",
+   "terminals": [
+    {
+     "component": "armref",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "pick",
+   "name": "PICK",
+   "terminals": [
+    {
+     "component": "pickidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-select-d1",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-pick-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "pick-b",
+   "name": "PICK_B",
+   "terminals": [
+    {
+     "component": "armin",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pick-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "fourth",
+   "name": "FOURTH",
+   "terminals": [
+    {
+     "component": "armin",
+     "pin": "b"
+    },
+    {
+     "component": "armref",
+     "pin": "b"
+    },
+    {
+     "component": "arma",
+     "pin": "a"
+    },
+    {
+     "component": "armb",
+     "pin": "a"
+    },
+    {
+     "component": "tp-code-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "code-b",
+   "name": "CODE_B",
+   "terminals": [
+    {
+     "component": "codedamp",
+     "pin": "a"
+    },
+    {
+     "component": "tp-code-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "name": "CODE",
+   "terminals": [
+    {
+     "component": "codedamp",
+     "pin": "b"
+    },
+    {
+     "component": "codehold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-sar-ain",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

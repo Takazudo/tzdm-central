@@ -1,0 +1,258 @@
+{
+ "version": "1",
+ "project": "owna",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "lostlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "lostgain",
+   "ref": "R2",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lostlead",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "lostfoot",
+   "ref": "R3",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lostidle",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-lost-drv",
+   "ref": "TP1",
+   "value": "LOST.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lost-t",
+   "ref": "TP2",
+   "value": "LOST.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lost-minus",
+   "ref": "TP3",
+   "value": "LOST.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lost-s",
+   "ref": "TP4",
+   "value": "LOST.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lost-cmd",
+   "ref": "TP5",
+   "value": "LOST.cmd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-lost-plus",
+   "ref": "TP6",
+   "value": "LOST.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "lostfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-lost-s",
+     "pin": "tip"
+    },
+    {
+     "component": "lostidle",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "lost-d",
+   "name": "LOST_D",
+   "terminals": [
+    {
+     "component": "tp-lost-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "lostlimit",
+     "pin": "a"
+    },
+    {
+     "component": "lostgain",
+     "pin": "a"
+    },
+    {
+     "component": "lostlead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "lost-m",
+   "name": "LOST_M",
+   "terminals": [
+    {
+     "component": "lostgain",
+     "pin": "b"
+    },
+    {
+     "component": "lostlead",
+     "pin": "b"
+    },
+    {
+     "component": "lostfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-lost-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lost-t",
+   "name": "LOST_T",
+   "terminals": [
+    {
+     "component": "lostlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-lost-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lost-c",
+   "name": "LOST_C",
+   "terminals": [
+    {
+     "component": "tp-lost-cmd",
+     "pin": "tip"
+    },
+    {
+     "component": "lostidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-lost-plus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
