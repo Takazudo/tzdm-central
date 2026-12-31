@@ -268,6 +268,7 @@ def extension_mutations(identities):
         reject("duplicate", lambda: expand(dict(last, Core=last["Core"] + [extra])))
     lines[-2], lines[-1] = lines[-1], lines[-2]
     reject("instrument lock", lambda: parse_register(b"".join(lines)))
+    reject("instrument lock", lambda: parse_register(raw.replace(b"Scale Sweep", b"Scale Sweeq")))
 
     require(len(GROUPS) == len(GROUP_CONTROLS) == 52, "group coverage")
     for n, count in enumerate(GROUP_CONTROLS, 1):
@@ -299,6 +300,17 @@ def extension_mutations(identities):
             controls.remove("kDUCK")
             missing, _ = fixture(dict(identity, controls=controls))
             reject("front set", lambda: check_circuit(missing, identity))
+
+    last = identities["P170-B"]
+    circuit, _ = fixture(last)
+    check_circuit(circuit, last)
+    reject("identity", lambda: check_circuit(circuit, identities["P169-B"]))
+    reject("identity", lambda: check_circuit(dict(circuit, family="time-quantizers"), last))
+    reject("stale delta", lambda: check_circuit(dict(circuit, delta=identities["P170-A"]["delta"]), last))
+    for version in ("Core", "A", "B"):
+        identity = identities[f"P170-{version}"]
+        missing, _ = fixture(dict(identity, controls=[c for c in identity["controls"] if c != "oPITCH"]))
+        reject("front set", lambda: check_circuit(missing, identity))
 
 
 def self_test(data):

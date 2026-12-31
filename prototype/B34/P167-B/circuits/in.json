@@ -1,0 +1,147 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "iin-load",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "iin-series",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-iin-t",
+   "ref": "TP1",
+   "value": "iIN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iin-amp",
+   "ref": "TP2",
+   "value": "iIN.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iin-clamp",
+   "ref": "TP3",
+   "value": "iIN.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iin-s",
+   "ref": "TP4",
+   "value": "iIN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "iin-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iin-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in-t",
+   "name": "IN_T",
+   "terminals": [
+    {
+     "component": "tp-iin-t",
+     "pin": "tip"
+    },
+    {
+     "component": "iin-load",
+     "pin": "a"
+    },
+    {
+     "component": "iin-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "in-s",
+   "name": "IN_S",
+   "terminals": [
+    {
+     "component": "iin-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iin-amp",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-iin-clamp",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

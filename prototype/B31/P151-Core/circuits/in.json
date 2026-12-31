@@ -1,0 +1,310 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "iin-load",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "iin-series",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "intop",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "infoot",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "instop",
+   "ref": "R5",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "adc1store",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-iin-t",
+   "ref": "TP1",
+   "value": "iIN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iin-amp",
+   "ref": "TP2",
+   "value": "iIN.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iin-clamp",
+   "ref": "TP3",
+   "value": "iIN.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iin-s",
+   "ref": "TP4",
+   "value": "iIN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-front",
+   "ref": "TP5",
+   "value": "IN.front",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-half",
+   "ref": "TP6",
+   "value": "IN.half",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-buf",
+   "ref": "TP7",
+   "value": "IN.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc1",
+   "ref": "TP8",
+   "value": "ADC1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-adc1-clamp",
+   "ref": "TP9",
+   "value": "ADC1.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "iin-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iin-s",
+     "pin": "tip"
+    },
+    {
+     "component": "infoot",
+     "pin": "b"
+    },
+    {
+     "component": "adc1store",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "in-t",
+   "name": "IN_T",
+   "terminals": [
+    {
+     "component": "tp-iin-t",
+     "pin": "tip"
+    },
+    {
+     "component": "iin-load",
+     "pin": "a"
+    },
+    {
+     "component": "iin-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "in-s",
+   "name": "IN_S",
+   "terminals": [
+    {
+     "component": "iin-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iin-amp",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-iin-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "name": "IN",
+   "terminals": [
+    {
+     "component": "intop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in-front",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in-half",
+   "name": "IN_HALF",
+   "terminals": [
+    {
+     "component": "intop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-half",
+     "pin": "tip"
+    },
+    {
+     "component": "infoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "in-buf",
+   "name": "IN_BUF",
+   "terminals": [
+    {
+     "component": "instop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in-adc",
+   "name": "IN_ADC",
+   "terminals": [
+    {
+     "component": "instop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-adc1",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-adc1-clamp",
+     "pin": "tip"
+    },
+    {
+     "component": "adc1store",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

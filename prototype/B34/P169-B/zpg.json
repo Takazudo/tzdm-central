@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "product": "p169-b",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own1",
+   "file": "circuits/own1.json"
+  },
+  {
+   "id": "own2",
+   "file": "circuits/own2.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own1",
+   "circuit": "own1",
+   "board": "own1"
+  },
+  {
+   "id": "own2",
+   "circuit": "own2",
+   "board": "own2"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE outputs",
+   "parts": [
+    "out:oout-limit",
+    "out:omove-limit",
+    "out:tp-oout-drv",
+    "out:tp-oout-t",
+    "out:tp-omove-drv",
+    "out:tp-omove-t"
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "CLK gate input",
+   "parts": [
+    "own1:iclk-load",
+    "own1:iclk-series",
+    "own1:iclk-hyst",
+    "own1:iclk-pull",
+    "own1:tp-iclk-t",
+    "own1:tp-iclk-plus",
+    "own1:tp-iclk-out",
+    "own1:tp-iclk-s",
+    "own1:tp-v5"
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "Cable test",
+   "parts": [
+    "own2:probefeed",
+    "own2:proberest",
+    "own2:clkdrop",
+    "own2:clkfoot",
+    "own2:clkfoot2",
+    "own2:tp-gp14",
+    "own2:tp-clk-tn",
+    "own2:tp-clk-out",
+    "own2:tp-gp8",
+    "own2:tp-gnd"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own1",
+   "file": "boards/own1/board.json"
+  },
+  {
+   "id": "own2",
+   "file": "boards/own2/board.json"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "product": "p143-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  },
+  {
+   "id": "ownlean",
+   "file": "circuits/ownlean.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  },
+  {
+   "id": "ownlean",
+   "circuit": "ownlean",
+   "board": "ownlean"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "parts": [
+    "in:inload",
+    "in:inseries",
+    "in:meanpole",
+    "in:adcseries",
+    "in:adcbucket",
+    "in:tp-in-t",
+    "in:tp-in-plus",
+    "in:tp-in-clamp",
+    "in:tp-in-s",
+    "in:tp-array-8",
+    "in:tp-mean-plus",
+    "in:tp-adc-drv",
+    "in:tp-adc-in",
+    "in:tp-adc-gnd"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT",
+   "parts": [
+    "out:outlimit",
+    "out:outfast",
+    "out:outsense",
+    "out:tp-out-drv",
+    "out:tp-out-t",
+    "out:tp-out-minus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "UP and DOWN outputs",
+   "parts": [
+    "own:uplimit",
+    "own:uptop",
+    "own:upfoot",
+    "own:upoff",
+    "own:downlimit",
+    "own:downtop",
+    "own:downfoot",
+    "own:downoff",
+    "own:tp-up-drv",
+    "own:tp-up-t",
+    "own:tp-up-minus",
+    "own:tp-up-plus",
+    "own:tp-up-s",
+    "own:tp-down-drv",
+    "own:tp-down-t",
+    "own:tp-down-minus",
+    "own:tp-down-plus",
+    "own:tp-down-s"
+   ]
+  },
+  {
+   "id": "ownlean",
+   "title": "LEAN and HYST to the processor",
+   "parts": [
+    "ownlean:leanfeed",
+    "ownlean:leanfoot",
+    "ownlean:leanbucket",
+    "ownlean:leanlamp",
+    "ownlean:hystfeed",
+    "ownlean:hystfoot",
+    "ownlean:hystbucket",
+    "ownlean:tp-lean-e",
+    "ownlean:tp-gp40",
+    "ownlean:tp-lean-lim",
+    "ownlean:tp-lean-gnd",
+    "ownlean:tp-hyst-out",
+    "ownlean:tp-gp41",
+    "ownlean:tp-hyst-lim",
+    "ownlean:tp-hyst-gnd"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  },
+  {
+   "id": "ownlean",
+   "file": "boards/ownlean/board.json"
+  }
+ ]
+}

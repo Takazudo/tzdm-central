@@ -1,0 +1,535 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "inarm",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "inload",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "intop",
+   "ref": "R3",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "infoot",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "instore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "vrefiso",
+   "ref": "R5",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "vrefstore",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "trigarm",
+   "ref": "R6",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "trighyst",
+   "ref": "R7",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "trigpull",
+   "ref": "R8",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "trigload",
+   "ref": "R9",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "probetrig",
+   "ref": "R10",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-in-t",
+   "ref": "TP1",
+   "value": "IN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-plus",
+   "ref": "TP2",
+   "value": "IN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-clamp",
+   "ref": "TP3",
+   "value": "IN.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-s",
+   "ref": "TP4",
+   "value": "IN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-buf",
+   "ref": "TP5",
+   "value": "IN.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-in-adc",
+   "ref": "TP6",
+   "value": "IN.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref-in",
+   "ref": "TP7",
+   "value": "VREF.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref-adc",
+   "ref": "TP8",
+   "value": "VREF.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref-gnd",
+   "ref": "TP9",
+   "value": "VREF.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trig-t",
+   "ref": "TP10",
+   "value": "TRIG.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trig-plus",
+   "ref": "TP11",
+   "value": "TRIG.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trig-clamp",
+   "ref": "TP12",
+   "value": "TRIG.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trig-q",
+   "ref": "TP13",
+   "value": "TRIG.Q",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP14",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trig-s",
+   "ref": "TP15",
+   "value": "TRIG.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-probe-pin",
+   "ref": "TP16",
+   "value": "PROBE.pin",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-probe-clamp",
+   "ref": "TP17",
+   "value": "PROBE.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trig-tn",
+   "ref": "TP18",
+   "value": "TRIG.TN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "inload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-s",
+     "pin": "tip"
+    },
+    {
+     "component": "infoot",
+     "pin": "b"
+    },
+    {
+     "component": "instore",
+     "pin": "b"
+    },
+    {
+     "component": "vrefstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-vref-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "trigload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-trig-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in-t",
+   "name": "IN_T",
+   "terminals": [
+    {
+     "component": "inarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in-t",
+     "pin": "tip"
+    },
+    {
+     "component": "inload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "in-s",
+   "name": "IN_S",
+   "terminals": [
+    {
+     "component": "inarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-in-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-in-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in-f",
+   "name": "IN_F",
+   "terminals": [
+    {
+     "component": "intop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in-a",
+   "name": "IN_A",
+   "terminals": [
+    {
+     "component": "intop",
+     "pin": "b"
+    },
+    {
+     "component": "infoot",
+     "pin": "a"
+    },
+    {
+     "component": "instore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in-adc",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref-w",
+   "name": "VREF_W",
+   "terminals": [
+    {
+     "component": "vrefiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vref-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "vref-a",
+   "name": "VREF_A",
+   "terminals": [
+    {
+     "component": "vrefiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-vref-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "vrefstore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "trigpull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trig-t",
+   "name": "TRIG_T",
+   "terminals": [
+    {
+     "component": "trigarm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-trig-t",
+     "pin": "tip"
+    },
+    {
+     "component": "trigload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "trig-p",
+   "name": "TRIG_P",
+   "terminals": [
+    {
+     "component": "trigarm",
+     "pin": "b"
+    },
+    {
+     "component": "trighyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-trig-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-trig-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trig-q",
+   "name": "TRIG_Q",
+   "terminals": [
+    {
+     "component": "trighyst",
+     "pin": "a"
+    },
+    {
+     "component": "trigpull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-trig-q",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "probe",
+   "name": "PROBE",
+   "terminals": [
+    {
+     "component": "probetrig",
+     "pin": "a"
+    },
+    {
+     "component": "tp-probe-pin",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-probe-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trig-n",
+   "name": "TRIG_N",
+   "terminals": [
+    {
+     "component": "probetrig",
+     "pin": "b"
+    },
+    {
+     "component": "tp-trig-tn",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

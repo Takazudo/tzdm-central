@@ -1,0 +1,48 @@
+"""How the hands work on each front, and how to prove a front wrong."""
+
+# Compact, Play
+GROUPS = {
+    "P141": ("The octave stands upright like a piano roll. White keys left, black keys beside them, low notes at the bottom.",
+             "The octave lies like a keyboard, black keys behind the white ones. Two or three fingers of each hand rest on it."),
+    "P142": ("One hand. The thumb rides SPARSE, the same hand moves up to ROOT between two phrases.",
+             "Two hands. The right hand stays on SPARSE, the left hand prepares ROOT."),
+    "P143": ("One hand. LEAN moves with the thumb while two fingers turn HYST directly above it.",
+             "Two hands or a wide grip. HYST stands to the right of LEAN, the scale stands to the left."),
+    "P144": ("One hand. Thumb and finger move DWELL and WIDTH together, 15.5 mm apart.",
+             "Two hands. DWELL left and WIDTH right are 45 mm apart, the scale stands between them."),
+    "P145": ("One hand travels down. DIV at the top, FINE below it, STRETCH at the foot.",
+             "Left hand turns DIV, right hand lifts STRETCH beside it at the same time."),
+}
+# What to play, what would prove the front wrong
+TASKS = {
+    "P141-Core": ("Rest one finger on D#. Open it on the first beat of a phrase and close it on the last.",
+                  "Flip F# ten times without looking. Reject if a neighbour moves or if ON and OFF get mixed up."),
+    "P141-A": ("Raise HOLD, set the next chord on the levers, then let HOLD fall on the downbeat.",
+               "Set four levers with all cables patched while HOLD is high. Reject if a cable has to be moved aside."),
+    "P141-B": ("Keep the doors. Turn SHIFT up by a fifth for the second half, then return to the centre click.",
+               "Return SHIFT to its click without looking. Reject if the hand touches a lever."),
+    "P142-Core": ("Lift SPARSE in a break until one note is left. Lower it one zone at a time after the drop.",
+                  "Stop on each number once, up and down. Reject if the numbers are hidden by the hand."),
+    "P142-A": ("Thin the scale out, change to MINOR while one or two notes are left, then fill it again.",
+               "Flip MINOR directly after a full SPARSE move. Reject if SPARSE or ROOT is touched."),
+    "P142-B": ("Lift SPARSE and listen to ERROR on a filter. The filter moves more as the scale gets thinner.",
+               "Turn FINE while SPARSE is held. Reject if SPARSE moves by a zone."),
+    "P143-Core": ("Send UP and DOWN to two voices. Ride LEAN, then widen HYST until the voices slow down.",
+                  "Turn HYST while LEAN is held at the top and at the bottom. Reject if either hand has to let go."),
+    "P143-A": ("Patch a slow sine to L-CV and set LEAN in the middle. The melody leans to and fro.",
+               "Read L-CV and IN with all cables patched. Reject if the wrong jack is taken once in ten tries."),
+    "P143-B": ("Ride LEAN and open GLIDE for the long notes only. Bring it back before the next run.",
+               "Change from HYST to GLIDE five times without looking. Reject if the wrong dial moves."),
+    "P144-Core": ("Hold DWELL high and WIDTH low until the melody rests. Close both together to let it run.",
+                  "Move both strokes in opposite directions. Reject if the fingers touch each other."),
+    "P144-A": ("Watch or hear WAIT. When a note waits, fire NOW from a drum and place it on the beat.",
+               "Patch all five jacks and move DWELL to the bottom. Reject if a plug stops the hand."),
+    "P144-B": ("Patch an envelope to D-CV so that the melody rests at the start of each phrase.",
+               "Follow the cable of D-CV with the other hand on both strokes. Reject if it pulls on another plug."),
+    "P145-Core": ("Turn DIV to 7 and lock the pattern. Then lift STRETCH slowly until the octave beats.",
+                  "Set 5, 7, 12 and 19 by eye. Reject if one of them is missed twice in ten tries."),
+    "P145-A": ("Set 14 steps and change between ALL and ODD. The same knob position gives two related scales.",
+               "Flip SKIP while the other hand holds DIV. Reject if DIV leaves its zone."),
+    "P145-B": ("Send INDEX to a filter or a drum decay, so each step of the scale gets its own colour.",
+               "Patch OUT and INDEX in the dark. Reject if they are mixed up once in ten tries."),
+}

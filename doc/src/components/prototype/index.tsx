@@ -4,6 +4,7 @@ import { getScope } from "@takazudo/zfb/zudo-react";
 import { base, data, layouts, get, family, choice, code, hp, label, readSet, study, variant, csv,
   type Choice, type Index, type Layout, type Version } from "./data";
 import { button, el, link, p, save, select, strip } from "./dom";
+import { candidates } from "./pcb";
 import { showDetail } from "./detail";
 
 const human = (value: string) => value[0].toUpperCase() + value.slice(1);
@@ -59,6 +60,7 @@ function activate(root: HTMLElement, index: Index) {
   const versions = rows.filter(r => r.path === location.pathname);
   const isDetail = location.pathname !== base;
   if (isDetail && !versions.length) throw new Error("unknown study");
+  const pcb = candidates(rows);
   const selected = readSet(index, initialSet(query));
   const current = () => Array.from(selected.values());
   const filters = ["order", "q", "family", "hp", "component", "assembly", "hold"];
@@ -238,16 +240,19 @@ function activate(root: HTMLElement, index: Index) {
         cards.set(id, card);
       }
       const delta = [...row.delta.add.map(a => "+" + a.slice(1)), ...row.delta.remove.map(a => "−" + a.slice(1))];
+      const coverage = el("div", "pt-meta");
+      coverage.dataset.pcb = row.key;
       card.append(el("div", "pt-option",
         el("div", "", link(variant(row) + (delta.length ? " · " + delta.join(" ") : ""), destination(item)),
           el("div", "pt-meta", matches.map(l => l + " " + row.panels[l].hp + " HP").join(" · ") +
-            " · " + row.fitted + " fitted")), pick(item)));
+            " · " + row.fitted + " fitted"), coverage), pick(item)));
       count++;
     }
     status.textContent = count ? cards.size + " instruments · " + count + " versions · Select a version to compare fronts." :
       "No matches. Try another gesture or reset filters.";
     const sorted = [...cards.keys()].sort((a,b) => ranks.get(a)! - ranks.get(b)!);
     output.replaceChildren(el("div", "pt-grid", ...sorted.map(id => cards.get(id)!)));
+    pcb.list(output);
   }
   function instrument(initial: boolean) {
     const row = versions.find(r => variant(r) === query.get("variant")) || versions[0];
@@ -280,7 +285,9 @@ function activate(root: HTMLElement, index: Index) {
           (mode === "variants" ? i.row.recommendation : i.layout === row.selected ? "Preferred front" : "Alternative front")));
       }
     }
-    output.replaceChildren(el("div", "pt-split", drawings, report));
+    const inspector = el("div", "pt-pcb");
+    pcb.detail(inspector, row);
+    output.replaceChildren(inspector, el("div", "pt-split", drawings, report));
     // Only move the horizontal rail. Keep the page and its controls in place.
     const active = rail.children[items.findIndex(i => code(i) === code(item))];
     active.querySelector("a")!.setAttribute("aria-current", "true");
@@ -314,7 +321,7 @@ function activate(root: HTMLElement, index: Index) {
   updateSet();
   if (!isDetail) searchForm();
   draw(true);
-  return () => comparison?.disconnect();
+  return () => { pcb.dispose(); comparison?.disconnect(); };
 }
 
 export default function PrototypeViewer() {

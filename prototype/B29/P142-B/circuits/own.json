@@ -1,0 +1,243 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "errpole",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "errorlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "errorfast",
+   "ref": "C2",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "errorsense",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-error-out",
+   "ref": "TP1",
+   "value": "ERROR.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-diff-minus",
+   "ref": "TP2",
+   "value": "diff.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-array-6",
+   "ref": "TP3",
+   "value": "array.6",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-error-drv",
+   "ref": "TP4",
+   "value": "ERROR.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-error-t",
+   "ref": "TP5",
+   "value": "ERROR.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-error-minus",
+   "ref": "TP6",
+   "value": "ERROR.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "diff",
+   "name": "DIFF",
+   "terminals": [
+    {
+     "component": "tp-error-out",
+     "pin": "tip"
+    },
+    {
+     "component": "errpole",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "diff-m",
+   "name": "DIFF_M",
+   "terminals": [
+    {
+     "component": "errpole",
+     "pin": "b"
+    },
+    {
+     "component": "tp-diff-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-array-6",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "error-d",
+   "name": "ERROR_D",
+   "terminals": [
+    {
+     "component": "tp-error-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "errorlimit",
+     "pin": "a"
+    },
+    {
+     "component": "errorfast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "error-t",
+   "name": "ERROR_T",
+   "terminals": [
+    {
+     "component": "errorlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-error-t",
+     "pin": "tip"
+    },
+    {
+     "component": "errorsense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "error-m",
+   "name": "ERROR_M",
+   "terminals": [
+    {
+     "component": "errorfast",
+     "pin": "b"
+    },
+    {
+     "component": "errorsense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-error-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

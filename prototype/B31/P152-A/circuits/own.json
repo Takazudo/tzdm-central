@@ -1,0 +1,264 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "iland-load",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "iland-series",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "iland-hyst",
+   "ref": "R3",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "iland-pull",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "landdrop",
+   "ref": "R5",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "landfoot",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-iland-t",
+   "ref": "TP1",
+   "value": "iLAND.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iland-plus",
+   "ref": "TP2",
+   "value": "iLAND.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iland-out",
+   "ref": "TP3",
+   "value": "iLAND.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-iland-s",
+   "ref": "TP4",
+   "value": "iLAND.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-v5-ic",
+   "ref": "TP5",
+   "value": "V5.ic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-land-mate",
+   "ref": "TP6",
+   "value": "LAND.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp17",
+   "ref": "TP7",
+   "value": "GP17",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "iland-load",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iland-s",
+     "pin": "tip"
+    },
+    {
+     "component": "landfoot",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "v5",
+   "name": "V5",
+   "terminals": [
+    {
+     "component": "iland-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v5-ic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "land-t",
+   "name": "LAND_T",
+   "terminals": [
+    {
+     "component": "tp-iland-t",
+     "pin": "tip"
+    },
+    {
+     "component": "iland-load",
+     "pin": "a"
+    },
+    {
+     "component": "iland-series",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "land-p",
+   "name": "LAND_P",
+   "terminals": [
+    {
+     "component": "iland-series",
+     "pin": "b"
+    },
+    {
+     "component": "iland-hyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iland-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "land-q",
+   "name": "LAND_Q",
+   "terminals": [
+    {
+     "component": "iland-hyst",
+     "pin": "a"
+    },
+    {
+     "component": "iland-pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-iland-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "name": "LAND",
+   "terminals": [
+    {
+     "component": "landdrop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-land-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "land-io",
+   "name": "LAND_IO",
+   "terminals": [
+    {
+     "component": "landdrop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp17",
+     "pin": "tip"
+    },
+    {
+     "component": "landfoot",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

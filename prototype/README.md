@@ -21,6 +21,10 @@ Set `PRIVATE_DIR` to an existing private directory outside any checkout. Exports
 * A circuit run requires one whole group. A design run also checks the matching circuit group. Each prints PARTIAL and cannot export. Missing groups, plugins or evidence are failures.
 * Full mode and export without a mode require **all 52 pairs**. There is no discovery, fixture fallback or subset switch in full mode. Both work from the same validated records. A failure exits nonzero.
 
+## PCB tiles
+
+Groups B29 to B34 hold small routed tiles for part of each quantizer circuit, P141 to P170. The [tile tool](board-tools/README.md) draws them from the fitted CSV of the matching C group and checks them on their own. They are drawings, not evidence, so `shared/check.py` does not read them.
+
 ## Stable identity
 
 [The instrument register](shared/instruments.jsonl) contains one record per instrument. Family keys are lower-case slugs. Each record gives the full Core IDs and two independent lists of additions and removals. Use `catalog()` from [contract.py](shared/contract.py) to get names by study and 780 expanded identities by key. The register is byte-locked. A deliberate change needs a reviewed update to the lock and downstream consumers. Write UTF-8 with LF endings.
@@ -33,7 +37,7 @@ The 260 studies span 45 families. The checker protects two historical prefixes a
 | P170 | 38,819 | 510 | 5,917 | 1,020 | 8,467 |
 | P260 | 57,385 | 780 | 8,185 | 1,560 | 12,085 |
 
-P131–P138 belong to `drum-circuits` and P139–P140 to `kick-rumble`. Group 27 adds 131 stable controls and group 28 adds 192. Groups 29–34 reserve [P141–P170](https://github.com/Takazudo/tzdm-central/issues/306). The next three ranges each add 30 studies. [Resonators](https://github.com/Takazudo/tzdm-central/issues/318) occupy groups 35–40, [effects](https://github.com/Takazudo/tzdm-central/issues/317) groups 41–46 and [DSP instruments and utilities](https://github.com/Takazudo/tzdm-central/issues/316) groups 47–52. Each version still needs its own patch, signal path and proposed test.
+P131–P138 belong to `drum-circuits` and P139–P140 to `kick-rumble`. P141–P150 are `scale-quantizers`, P151–P155 `chord-quantizers`, P156–P160 `quantized-melody`, P161–P165 `time-quantizers` and P166–P170 `quantized-control`. Groups 27 to 34 add 131, 192, 142, 145, 140, 147, 126 and 131 stable controls. The next three ranges each add 30 studies. [Resonators](https://github.com/Takazudo/tzdm-central/issues/318) occupy groups 35–40, [effects](https://github.com/Takazudo/tzdm-central/issues/317) groups 41–46 and [DSP instruments and utilities](https://github.com/Takazudo/tzdm-central/issues/316) groups 47–52. Each version still needs its own patch, signal path and proposed test.
 
 A key such as `P001-A` scopes its control IDs. The first character supplies the immutable role, the rest the original legend.
 

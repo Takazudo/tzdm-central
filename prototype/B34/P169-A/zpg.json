@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "product": "p169-a",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE outputs",
+   "parts": [
+    "out:oout-limit",
+    "out:omove-limit",
+    "out:tp-oout-drv",
+    "out:tp-oout-t",
+    "out:tp-omove-drv",
+    "out:tp-omove-t"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Where IN crosses 0 V",
+   "parts": [
+    "own:zeroin",
+    "own:zerolift",
+    "own:zeromid1",
+    "own:zeromid2",
+    "own:crosspull",
+    "own:crossdrop",
+    "own:crossfoot",
+    "own:crossfoot2",
+    "own:tp-in",
+    "own:tp-zero-plus",
+    "own:tp-vref",
+    "own:tp-zero-minus",
+    "own:tp-gnd",
+    "own:tp-v5",
+    "own:tp-cross",
+    "own:tp-gp9"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

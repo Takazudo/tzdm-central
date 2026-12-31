@@ -62,6 +62,7 @@ def all_ids():
         counts.append(len(controls))
     assert len(counts[:390]) == 390 and sum(counts[:390]) == 4763
     assert len(counts[390:420]) == 30 and sum(counts[390:420]) == 323
+    assert [sum(counts[n:n+15]) for n in range(420, 510, 15)] == [142, 145, 140, 147, 126, 131]
     assert len(counts[:420]) == 420 and sum(counts[:420]) == 5086
     assert len(counts[:510]) == 510 and sum(counts[:510]) == 5917
     assert len(counts) == 780 and sum(counts) == 8185
@@ -408,6 +409,47 @@ def remainder():
     print("PASS Remainder 25 STEP marks, 13/14/24 HP, three views, unchanged cuts and invalid intents")
 
 
+def zones():
+    notes = ["C", "", "D", "", "E", "F", "", "G", "", "A", "", "B"]
+    spec = dict(zones=dict(kROOT=notes, sSPARSE=["12", "7", "5", "3", "2", "1"]), provisional=True)
+    c, _ = fixture(dict(catalog()[1]["P142-Core"], controls=["iNOTE", "kROOT", "sSPARSE", "oOUT"]))
+    c["supplemental"][0]["label"] = "LED"
+    dial, fader = c["controls"][1:3]
+    dial["range"], fader["range"] = "12 zones C…B", "6 zones, 12 to 1 notes"
+    for line in c["population"]["lines"]:
+        if "kROOT" in line["controls"]:
+            line["mpn"] = "PTV09A-4025F-B104"
+    positions = [("iNOTE", 8, 109), ("kROOT", 15, 60), ("sSPARSE", 36, 60), ("oOUT", 40, 109), ("extra-status", 25, 25)]
+    pts = [dict(control=k, x=x, y=y, rotation=0, group="test") for k, x, y in positions]
+    plain = dict(signal=[["iNOTE", "kROOT", "sSPARSE", "oOUT"]], pairs=[], offsets=[], faders=adapter.tracks(pts))
+    panel, _, rings = marked_views(c, 10, pts, plain, spec)
+    for label, angle in (("C", -140+140/12), ("B", 140-140/12)):
+        assert outlines(art._path(art.text(*art.polar(panel["kROOT"], 8.75, angle), label, 2.4))) <= rings
+    for label, y in (("12", 72.5), ("1", 47.5)):
+        assert outlines(art._path(art.text(39.9, y, label, 2.4, anchor="start"))) <= rings
+    # A narrow front whose edge is no exact float, and a field that only touches a contour line.
+    for hp, x, y, out in ((7, 17.5, 60, 27), (8, 14, 60, 31), (10, 27, 60, 40), (11, 25, 60, 45)):
+        moved = dict(c, controls=[c["controls"][i] for i in (0, 1, 3)])
+        spots = [("iNOTE", 8, 109), ("kROOT", x, y), ("oOUT", out, 109), ("extra-status", 17.5, 28)]
+        rendering.render(moved, hp, [dict(control=k, x=u, y=v, rotation=0, group="test") for k, u, v in spots],
+                         dict(signal=[["iNOTE", "kROOT", "oOUT"]], pairs=[], offsets=[], faders=[],
+                              sectors=dict(spec, zones=dict(kROOT=notes))))
+    intent = dict(plain, sectors=spec)
+    for change in (dict(provisional=False), dict(count=12), dict(zones={}), dict(zones=dict(kROOT=["C"])),
+                   dict(zones=dict(kROOT=[""]*12)), dict(zones=dict(kROOT=["C", "Long"]))):
+        reject("sectors", lambda: adapter.build(c, 10, pts, dict(plain, sectors=spec | change)))
+    reject("must say 2 zones", lambda: adapter.build(c, 10, pts, dict(plain, sectors=dict(spec, zones=dict(kROOT=["a", "b"])))))
+    reject("must say 11 zones", lambda: adapter.build(c, 10, pts, dict(plain, sectors=dict(spec, zones=dict(kROOT=notes[1:])))))
+    for ref in ("iNOTE", "kGONE"):
+        reject("plain dial or fader", lambda: adapter.build(c, 10, pts, dict(plain, sectors=dict(spec, zones={ref: notes}))))
+    reject("sector-label", lambda: rendering.render(c, 10, pts, dict(intent, offsets=[dict(control="kROOT", dx=0, dy=-8.75)])))
+    dial["range"] = "24 zones"
+    reject("sector-spacing", lambda: rendering.render(c, 10, pts, dict(plain, sectors=dict(spec, zones=dict(kROOT=notes*2)))))
+    dial["centre_zero"] = True
+    reject("plain dial or fader", lambda: adapter.build(c, 10, pts, intent))
+    print("PASS zone marks on a dial and a fader, three views, unchanged cuts and invalid intents")
+
+
 def pair(root):
     c, design, _, _, _ = example()
     design["circuit_sha256"] = digest(c)
@@ -475,5 +517,6 @@ if __name__ == "__main__":
     needlework()
     bookends()
     remainder()
+    zones()
     joined()
     import_module("prototype.panel-tools.width_test").run()

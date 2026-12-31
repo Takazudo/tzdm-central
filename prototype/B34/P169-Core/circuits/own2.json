@@ -1,0 +1,335 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "gainfeed",
+   "ref": "R1",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gaindamp",
+   "ref": "R2",
+   "value": "499",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gainstable",
+   "ref": "C1",
+   "value": "560p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "turnfb",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "turnpole",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "outbin1",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "outbfb",
+   "ref": "R5",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "outbcomp",
+   "ref": "C3",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-in",
+   "ref": "TP1",
+   "value": "IN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-cell-in",
+   "ref": "TP2",
+   "value": "CELL.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP3",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-cell-out",
+   "ref": "TP4",
+   "value": "CELL.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turn-minus",
+   "ref": "TP5",
+   "value": "turn.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turn-out",
+   "ref": "TP6",
+   "value": "turn.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-outb-minus",
+   "ref": "TP7",
+   "value": "OUTB.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-outb-out",
+   "ref": "TP8",
+   "value": "OUTB.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "gainstable",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "name": "IN",
+   "terminals": [
+    {
+     "component": "gainfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "cellin",
+   "name": "CELLIN",
+   "terminals": [
+    {
+     "component": "gainfeed",
+     "pin": "b"
+    },
+    {
+     "component": "gaindamp",
+     "pin": "a"
+    },
+    {
+     "component": "tp-cell-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "cellz",
+   "name": "CELLZ",
+   "terminals": [
+    {
+     "component": "gaindamp",
+     "pin": "b"
+    },
+    {
+     "component": "gainstable",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "name": "SUM",
+   "terminals": [
+    {
+     "component": "turnfb",
+     "pin": "b"
+    },
+    {
+     "component": "turnpole",
+     "pin": "b"
+    },
+    {
+     "component": "tp-cell-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-turn-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "name": "TURN",
+   "terminals": [
+    {
+     "component": "turnfb",
+     "pin": "a"
+    },
+    {
+     "component": "turnpole",
+     "pin": "a"
+    },
+    {
+     "component": "tp-turn-out",
+     "pin": "tip"
+    },
+    {
+     "component": "outbin1",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "name": "MINUS",
+   "terminals": [
+    {
+     "component": "outbin1",
+     "pin": "b"
+    },
+    {
+     "component": "outbfb",
+     "pin": "b"
+    },
+    {
+     "component": "outbcomp",
+     "pin": "b"
+    },
+    {
+     "component": "tp-outb-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "outb",
+   "name": "OUTB",
+   "terminals": [
+    {
+     "component": "outbfb",
+     "pin": "a"
+    },
+    {
+     "component": "outbcomp",
+     "pin": "a"
+    },
+    {
+     "component": "tp-outb-out",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -1,0 +1,309 @@
+---
+title: "P158 · Phrase Stamp"
+description: "Hold WRITE high for one bar while a keyboard feeds IN, let go, and the bar loops. Then play MOVE like a chord lever over a bass line."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P160 · Stair Echo](/docs/prototype/p160/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P158-Core
+
+Hold WRITE high for one bar while a keyboard feeds IN, let go, and the bar loops. Then play MOVE like a chord lever over a bass line.
+
+Stamp eight notes, then play MOVE like a chord lever on every bar.
+
+Compact. After stamping only MOVE is played, and it has the best place. It saves 5 HP. Take Play if two hands are free.
+
+[Compact · 7 HP](/prototype-data/P158-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P158-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P158-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P158-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P158-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P158-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P158-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P158-Core-Play-print.svg)
+
+Preferred front · Compact. 151 proposed fitted parts. [Expanded CSV](/prototype-data/P158-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P158-Core.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · Store the scale degree under IN per clocked slot, read slots back with MOVE added, look the note up in the key of the moment.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P158-Core with the other versions](/docs/prototype/p158/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · One stamped bar follows the chords when MOVE is played like a lever.
+
+**Risk** · Stored degrees sound right only if the player set the key before stamping.
+
+**Cable path** · Jacks in the order IN CLK WRITE RESET HIT OUT. Cables hang straight down and cover no control name. They cover 0% of the module name at the bottom.
+
+**Next rehearsal** · Jump from 0 to 4 on MOVE in time, ten times. Reject if more than two jumps land in a neighbouring zone.
+
+#### P158-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, LENGTHwip, MOVEwip, ROOTwip<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, WRITEQ, RESETQ, MINOR<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · mixed</small></span><span>VREFfar<small>reference copy</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>INadc LENGTHadc MOVEadc ROOTadc VREFadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.INbuf | scan.INbuf | INbuf | voltage |
+| hands.LENGTHwip | scan.LENGTHwip | LENGTHwip | voltage |
+| hands.MOVEwip | scan.MOVEwip | MOVEwip | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.CLKQ | brain.CLKQ | CLKQ | 3.2 V state |
+| hands.WRITEQ | brain.WRITEQ | WRITEQ | 3.2 V state |
+| hands.RESETQ | brain.RESETQ | RESETQ | 3.2 V state |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| send.VREFfar | scan.VREFfar | VREFfar | reference copy |
+| scan.INadc LENGTHadc MOVEadc ROOTadc VREFadc | brain.INadc LENGTHadc MOVEadc ROOTadc VREFadc | INadc LENGTHadc MOVEadc ROOTadc VREFadc | 0…3.2 V |
+
+#### P158-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 6.1 V. Lowest 0 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.305 + 0.430 + 0.540 + 0.100 + 0.100 + 0.500 = 2.20388 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.204 mV × 1.2 = 2.64466 cent. Worst sum within ±10 °C of the calibration, 0…6.1 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Note choice error** · 6.27 + 6.27 + 9.40 + 5.00 = 26.93125 mV. converter, 4 LSB for 9 effective bits; reference reading, 4 LSB of 3192 at 5 V; clamp leakage, 2 µA in 2.35 kΩ × 2; divider tracking, 200 ppm/K at 5 V. Worst sum at 5 V. A semitone border is 41.67 mV away from the note
+- **Event rise** · 1.604 × 1.1 = 1.7644 V. Tip voltage, collector low
+- **Event fall** · 1.604 × 1.099 − 3.208 × 0.099 = 1.44519 V. Collector pulled to 3V2 through 10 kΩ
+- **Event threshold shift** · 2 µA × 100 kΩ × 1010 kΩ / 1110 kΩ = 0.18198 V. Hot limit of the clamp leakage, lowers both levels. Low ≤0.8 V and high ≥2.2 V stay valid
+- **Converter pins** · 8 − 5 = 3.0 spare. GP12 HIT, GP16 CLKQ, GP17 WRITEQ, GP18 RESETQ, GP19 MINOR, GP40 INadc, GP41 LENGTHadc, GP42 MOVEadc, GP43 ROOTadc, GP44 VREFadc
+- **Positive rail** · 6 + 1.46 + 27.89 + 2 + 6 = 43.34756 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 6 + 3 = 9.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 52.65244 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded
+
+### P158-A
+
+Flip REV in the middle of a stamped bar. The phrase turns round on the next clock and walks back through the notes just heard.
+
+Flip REV in the middle of the bar and go on playing MOVE.
+
+Compact. After stamping only MOVE is played, and it has the best place. It saves 5 HP. Take Play if two hands are free.
+
+[Compact · 7 HP](/prototype-data/P158-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P158-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P158-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P158-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P158-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P158-A-Play-plugged.svg) · [Cutouts](/prototype-data/P158-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P158-A-Play-print.svg)
+
+Preferred front · Compact. 154 proposed fitted parts. [Expanded CSV](/prototype-data/P158-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P158-A.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · As Core with a reading direction. The first slot of a backward loop is slot LENGTH.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P158-A with the other versions](/docs/prototype/p158/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Turning round in the middle of a bar needs a RESET that finds the right end.
+
+**Risk** · Reversal may lose the bar line if RESET lands on the wrong end.
+
+**Cable path** · Jacks in the order IN CLK WRITE RESET HIT OUT. Cables hang straight down and cover no control name. They cover 0% of the module name at the bottom.
+
+**Next rehearsal** · Flip REV with the thumb while a finger rests on MOVE. Reject if MOVE changes the zone.
+
+#### P158-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, LENGTHwip, MOVEwip, ROOTwip<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, WRITEQ, RESETQ, MINOR, REV<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · mixed</small></span><span>VREFfar<small>reference copy</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>INadc LENGTHadc MOVEadc ROOTadc VREFadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.INbuf | scan.INbuf | INbuf | voltage |
+| hands.LENGTHwip | scan.LENGTHwip | LENGTHwip | voltage |
+| hands.MOVEwip | scan.MOVEwip | MOVEwip | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.CLKQ | brain.CLKQ | CLKQ | 3.2 V state |
+| hands.WRITEQ | brain.WRITEQ | WRITEQ | 3.2 V state |
+| hands.RESETQ | brain.RESETQ | RESETQ | 3.2 V state |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| hands.REV | brain.REV | REV | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| send.VREFfar | scan.VREFfar | VREFfar | reference copy |
+| scan.INadc LENGTHadc MOVEadc ROOTadc VREFadc | brain.INadc LENGTHadc MOVEadc ROOTadc VREFadc | INadc LENGTHadc MOVEadc ROOTadc VREFadc | 0…3.2 V |
+
+#### P158-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 6.1 V. Lowest 0 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.305 + 0.430 + 0.540 + 0.100 + 0.100 + 0.500 = 2.20388 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.204 mV × 1.2 = 2.64466 cent. Worst sum within ±10 °C of the calibration, 0…6.1 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Note choice error** · 6.27 + 6.27 + 9.40 + 5.00 = 26.93125 mV. converter, 4 LSB for 9 effective bits; reference reading, 4 LSB of 3192 at 5 V; clamp leakage, 2 µA in 2.35 kΩ × 2; divider tracking, 200 ppm/K at 5 V. Worst sum at 5 V. A semitone border is 41.67 mV away from the note
+- **Event rise** · 1.604 × 1.1 = 1.7644 V. Tip voltage, collector low
+- **Event fall** · 1.604 × 1.099 − 3.208 × 0.099 = 1.44519 V. Collector pulled to 3V2 through 10 kΩ
+- **Event threshold shift** · 2 µA × 100 kΩ × 1010 kΩ / 1110 kΩ = 0.18198 V. Hot limit of the clamp leakage, lowers both levels. Low ≤0.8 V and high ≥2.2 V stay valid
+- **Converter pins** · 8 − 5 = 3.0 spare. GP12 HIT, GP16 CLKQ, GP17 WRITEQ, GP18 RESETQ, GP19 MINOR, GP20 REV, GP40 INadc, GP41 LENGTHadc, GP42 MOVEadc, GP43 ROOTadc, GP44 VREFadc
+- **Positive rail** · 6 + 1.46 + 27.89 + 2 + 6 = 43.34756 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 6 + 3 = 9.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 52.65244 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded
+
+### P158-B
+
+Patch a slow sequencer to M-CV so the same phrase walks through the chords. WRAP clocks that sequencer once per loop.
+
+Let M-CV walk through the chords and use MOVE only for the odd bar.
+
+Compact. After stamping only MOVE is played, and it has the best place. It saves 5 HP. Take Play if two hands are free.
+
+[Compact · 7 HP](/prototype-data/P158-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P158-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P158-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P158-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P158-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P158-B-Play-plugged.svg) · [Cutouts](/prototype-data/P158-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P158-B-Play-print.svg)
+
+Preferred front · Compact. 169 proposed fitted parts. [Expanded CSV](/prototype-data/P158-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P158-B.json)
+
+- **Protect both rails** · Polarity, overload and storage
+- **Read cables and hands** · Clamp, buffer and compare next to the jack
+- **Make volts from the chosen note** · Update OUT, wait, then raise the triggers
+- **Choose the note and the moment** · M-CV moves MOVE by up to seven degrees each way. WRAP marks the first slot.
+- **Fit every voltage to 0…3.2 V** · Continuous dividers, one converter pin each
+
+[Compare P158-B with the other versions](/docs/prototype/p158/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · A sequencer that WRAP clocks answers one note late, so try the loop before patching both.
+
+**Risk** · WRAP into the sequencer and back into M-CV arrives after the first note is chosen.
+
+**Cable path** · Jacks in the order IN CLK WRITE RESET WRAP HIT OUT M-CV. Cables hang straight down and cover no control name. They cover 26% of the module name at the bottom.
+
+**Next rehearsal** · Follow the M-CV cable to its jack with every jack in use. Reject if it lies across the MINOR lever.
+
+#### P158-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND 3V2<small>supply</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>3V2 GND<small>logic supply</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, LENGTHwip, MOVEwip, ROOTwip, M-CVbuf<small>voltage</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, WRITEQ, RESETQ, MINOR<small>3.2 V state</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>TX, DCLK, SYNC<small>serial pitch</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · logic</small></span><span>HIT, WRAP<small>3.2 V event</small></span><span><strong>send</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>send</strong><small>front · mixed</small></span><span>VREFfar<small>reference copy</small></span><span><strong>scan</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>scan</strong><small>engine · mixed</small></span><span>INadc LENGTHadc MOVEadc ROOTadc M-CVadc VREFadc<small>0…3.2 V</small></span><span><strong>brain</strong><small>engine · logic</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | brain.VCC GND | VCC GND | supply |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND 3V2 | send.VCC VEE GND 3V2 | VCC VEE GND 3V2 | supply |
+| brain.3V2 | hands.3V2 | 3V2 | logic supply |
+| brain.GND | hands.GND | GND | logic supply |
+| brain.3V2 GND | scan.3V2 GND | 3V2 GND | logic supply |
+| hands.INbuf | scan.INbuf | INbuf | voltage |
+| hands.LENGTHwip | scan.LENGTHwip | LENGTHwip | voltage |
+| hands.MOVEwip | scan.MOVEwip | MOVEwip | voltage |
+| hands.ROOTwip | scan.ROOTwip | ROOTwip | voltage |
+| hands.M-CVbuf | scan.M-CVbuf | M-CVbuf | voltage |
+| hands.CLKQ | brain.CLKQ | CLKQ | 3.2 V state |
+| hands.WRITEQ | brain.WRITEQ | WRITEQ | 3.2 V state |
+| hands.RESETQ | brain.RESETQ | RESETQ | 3.2 V state |
+| hands.MINOR | brain.MINOR | MINOR | 3.2 V state |
+| brain.TX | send.TX | TX | serial pitch |
+| brain.DCLK | send.DCLK | DCLK | serial pitch |
+| brain.SYNC | send.SYNC | SYNC | serial pitch |
+| brain.HIT | send.HIT | HIT | 3.2 V event |
+| brain.WRAP | send.WRAP | WRAP | 3.2 V event |
+| send.VREFfar | scan.VREFfar | VREFfar | reference copy |
+| scan.INadc LENGTHadc MOVEadc ROOTadc M-CVadc VREFadc | brain.INadc LENGTHadc MOVEadc ROOTadc M-CVadc VREFadc | INadc LENGTHadc MOVEadc ROOTadc M-CVadc VREFadc | 0…3.2 V |
+
+#### P158-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Output law** · 4 × DACA − VREF, highest note = 7.1 V. Lowest −1 V. DAC full scale 2.5 V gives −2.5…+7.5 V. Array pins 1-8 feedback, 2-7 and 3-6 ground, 4-5 VREF
+- **Pitch error sum** · 0.153 + 0.076 + 0.355 + 0.480 + 0.540 + 0.100 + 0.100 + 0.500 = 2.30388 mV. converter INL, 1 LSB × 4; code rounding, half LSB × 4; reference drift, 5 ppm/K; array tracking, 5 ppm/K each; DAC gain and offset drift, 3 × typical; amplifier drift, 2.5 µV/K × 4; bias current, 1 nA × 100 kΩ; calibration meter
+- **Pitch error in cents** · 2.304 mV × 1.2 = 2.76466 cent. Worst sum within ±10 °C of the calibration, −1…7.1 V. Limit ±3. Ageing excluded, recalibrate yearly
+- **Settling left at the trigger** · 5 V × exp(−1.5 ms / 105 µs) = 0.00312 mV. 100 kΩ × 1 nF +5%. OUT is written 1.5 ms before HIT rises
+- **Trigger level** · 3.208 × 37.4/47.4 × 2 = 5.06241 V. No load. 4.99 V into 100 kΩ behind 1.5 kΩ
+- **Note choice error** · 6.27 + 6.27 + 9.40 + 5.00 = 26.93125 mV. converter, 4 LSB for 9 effective bits; reference reading, 4 LSB of 3192 at 5 V; clamp leakage, 2 µA in 2.35 kΩ × 2; divider tracking, 200 ppm/K at 5 V. Worst sum at 5 V. A semitone border is 41.67 mV away from the note
+- **Event rise** · 1.604 × 1.1 = 1.7644 V. Tip voltage, collector low
+- **Event fall** · 1.604 × 1.099 − 3.208 × 0.099 = 1.44519 V. Collector pulled to 3V2 through 10 kΩ
+- **Event threshold shift** · 2 µA × 100 kΩ × 1010 kΩ / 1110 kΩ = 0.18198 V. Hot limit of the clamp leakage, lowers both levels. Low ≤0.8 V and high ≥2.2 V stay valid
+- **Converter pins** · 8 − 6 = 2.0 spare. GP12 HIT, GP13 WRAP, GP16 CLKQ, GP17 WRITEQ, GP18 RESETQ, GP19 MINOR, GP40 INadc, GP41 LENGTHadc, GP42 MOVEadc, GP43 ROOTadc, GP44 M-CVadc, GP45 VREFadc
+- **Positive rail** · 12 + 1.46 + 27.89 + 2 + 6 = 49.34756 mA. Amplifiers 1.5 mA per section, lamps at full travel, 50 mA at 4.5 V through an 80% buck, comparators, cable drive
+- **Negative rail** · 12 + 3 = 15.0 mA. Amplifiers and cable drive
+- **Hot margin** · 96 − larger rail = 46.65244 mA. PTC hold 120 mA at 50 °C, 80% used. Inrush and shorts excluded

@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "product": "p155-a",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "LEAD and MATE to the ADC",
+   "parts": [
+    "in:ilead-load",
+    "in:ilead-series",
+    "in:leadtop",
+    "in:leadfoot",
+    "in:leadstop",
+    "in:adc1store",
+    "in:imate-load",
+    "in:imate-series",
+    "in:matetop",
+    "in:matefoot",
+    "in:matestop",
+    "in:adc2store",
+    "in:tp-ilead-t",
+    "in:tp-ilead-amp",
+    "in:tp-ilead-clamp",
+    "in:tp-ilead-s",
+    "in:tp-lead-front",
+    "in:tp-lead-half",
+    "in:tp-lead-buf",
+    "in:tp-adc1",
+    "in:tp-adc1-clamp",
+    "in:tp-imate-t",
+    "in:tp-imate-amp",
+    "in:tp-imate-clamp",
+    "in:tp-imate-s",
+    "in:tp-mate-front",
+    "in:tp-mate-half",
+    "in:tp-mate-buf",
+    "in:tp-adc2",
+    "in:tp-adc2-clamp"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "TWO from the DAC to the jack",
+   "parts": [
+    "out:twosmooth",
+    "out:twozero",
+    "out:twohush",
+    "out:twocalm",
+    "out:otwo-limit",
+    "out:otwo-fast",
+    "out:otwo-sense",
+    "out:tp-two-dac",
+    "out:tp-two-plus",
+    "out:tp-two-out",
+    "out:tp-two-minus",
+    "out:tp-gain-4",
+    "out:tp-two-mate",
+    "out:tp-gain-8",
+    "out:tp-gain-1",
+    "out:tp-otwo-drv",
+    "out:tp-otwo-t",
+    "out:tp-otwo-minus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "BELOW switch",
+   "parts": [
+    "own:tbelow-pull",
+    "own:tbelow-series",
+    "own:tp-v33-ldo",
+    "own:tp-below-2",
+    "own:tp-gpio"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

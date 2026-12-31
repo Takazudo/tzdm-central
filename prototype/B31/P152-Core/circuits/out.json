@@ -1,0 +1,361 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "outsmooth",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "outzero",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "outhush",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "outcalm",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "oout-limit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "oout-fast",
+   "ref": "C3",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "oout-sense",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-out-dac",
+   "ref": "TP1",
+   "value": "OUT.dac",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-plus",
+   "ref": "TP2",
+   "value": "OUT.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-out",
+   "ref": "TP3",
+   "value": "OUT.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-minus",
+   "ref": "TP4",
+   "value": "OUT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-4",
+   "ref": "TP5",
+   "value": "gain.4",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-mate",
+   "ref": "TP6",
+   "value": "OUT.mate",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-8",
+   "ref": "TP7",
+   "value": "gain.8",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gain-1",
+   "ref": "TP8",
+   "value": "gain.1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oout-drv",
+   "ref": "TP9",
+   "value": "oOUT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oout-t",
+   "ref": "TP10",
+   "value": "oOUT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oout-minus",
+   "ref": "TP11",
+   "value": "oOUT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "outzero",
+     "pin": "b"
+    },
+    {
+     "component": "outhush",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gain-1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "name": "OUT",
+   "terminals": [
+    {
+     "component": "outcalm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-out-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-gain-4",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-out-mate",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "out-dac",
+   "name": "OUT_DAC",
+   "terminals": [
+    {
+     "component": "outsmooth",
+     "pin": "a"
+    },
+    {
+     "component": "tp-out-dac",
+     "pin": "tip"
+    },
+    {
+     "component": "outzero",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-ref",
+   "name": "OUT_REF",
+   "terminals": [
+    {
+     "component": "outsmooth",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "outhush",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-sum",
+   "name": "OUT_SUM",
+   "terminals": [
+    {
+     "component": "outcalm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-gain-8",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "out-d",
+   "name": "OUT_D",
+   "terminals": [
+    {
+     "component": "tp-oout-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "oout-limit",
+     "pin": "a"
+    },
+    {
+     "component": "oout-fast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-t",
+   "name": "OUT_T",
+   "terminals": [
+    {
+     "component": "oout-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oout-t",
+     "pin": "tip"
+    },
+    {
+     "component": "oout-sense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-m",
+   "name": "OUT_M",
+   "terminals": [
+    {
+     "component": "oout-fast",
+     "pin": "b"
+    },
+    {
+     "component": "oout-sense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oout-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

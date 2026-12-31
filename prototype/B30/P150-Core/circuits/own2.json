@@ -1,0 +1,386 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "warpr",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "warpc",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "warpup",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "warplow",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "warplimit",
+   "ref": "R4",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "warpfast",
+   "ref": "C2",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "warpsense",
+   "ref": "R5",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "warplow2",
+   "ref": "R6",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "warplift",
+   "ref": "R7",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-db",
+   "ref": "TP1",
+   "value": "DB",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-warpv-plus",
+   "ref": "TP2",
+   "value": "WARPv.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-warpv-out",
+   "ref": "TP3",
+   "value": "WARPv.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-warpd-plus",
+   "ref": "TP4",
+   "value": "WARPd.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-warp-drive",
+   "ref": "TP5",
+   "value": "WARP.drive",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-warp-t",
+   "ref": "TP6",
+   "value": "WARP.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-warp-minus",
+   "ref": "TP7",
+   "value": "WARP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-warp-s",
+   "ref": "TP8",
+   "value": "WARP.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-warpn",
+   "ref": "TP9",
+   "value": "WARPn",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP10",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "warpc",
+     "pin": "b"
+    },
+    {
+     "component": "warplow",
+     "pin": "b"
+    },
+    {
+     "component": "tp-warp-s",
+     "pin": "tip"
+    },
+    {
+     "component": "warplow2",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "warpv",
+   "name": "WARPV",
+   "terminals": [
+    {
+     "component": "warpup",
+     "pin": "a"
+    },
+    {
+     "component": "tp-warpv-out",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-warpd-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "warpn",
+   "name": "WARPN",
+   "terminals": [
+    {
+     "component": "warpup",
+     "pin": "b"
+    },
+    {
+     "component": "warplow",
+     "pin": "a"
+    },
+    {
+     "component": "tp-warpn",
+     "pin": "tip"
+    },
+    {
+     "component": "warplow2",
+     "pin": "a"
+    },
+    {
+     "component": "warplift",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "name": "DB",
+   "terminals": [
+    {
+     "component": "warpr",
+     "pin": "a"
+    },
+    {
+     "component": "tp-db",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "dbf",
+   "name": "DBF",
+   "terminals": [
+    {
+     "component": "warpr",
+     "pin": "b"
+    },
+    {
+     "component": "warpc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-warpv-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "warpd",
+   "name": "WARPD",
+   "terminals": [
+    {
+     "component": "warplimit",
+     "pin": "a"
+    },
+    {
+     "component": "warpfast",
+     "pin": "a"
+    },
+    {
+     "component": "tp-warp-drive",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "warpt",
+   "name": "WARPT",
+   "terminals": [
+    {
+     "component": "warplimit",
+     "pin": "b"
+    },
+    {
+     "component": "warpsense",
+     "pin": "a"
+    },
+    {
+     "component": "tp-warp-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "warpm",
+   "name": "WARPM",
+   "terminals": [
+    {
+     "component": "warpfast",
+     "pin": "b"
+    },
+    {
+     "component": "warpsense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-warp-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "warplift",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

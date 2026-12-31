@@ -1,0 +1,217 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "sevenarm",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sevenup",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "deg6goidle",
+   "ref": "R3",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "deg7goidle",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-seven-common",
+   "ref": "TP1",
+   "value": "SEVEN.common",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-seven-out",
+   "ref": "TP2",
+   "value": "SEVEN.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP3",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-deg6go-sel",
+   "ref": "TP4",
+   "value": "DEG6go.sel",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-deg7go-sel",
+   "ref": "TP5",
+   "value": "DEG7go.sel",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-seven-gnd",
+   "ref": "TP6",
+   "value": "SEVEN.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "deg6goidle",
+     "pin": "b"
+    },
+    {
+     "component": "deg7goidle",
+     "pin": "b"
+    },
+    {
+     "component": "tp-seven-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3v2",
+   "name": "V3V2",
+   "terminals": [
+    {
+     "component": "sevenup",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sevenc",
+   "name": "SEVENC",
+   "terminals": [
+    {
+     "component": "sevenarm",
+     "pin": "a"
+    },
+    {
+     "component": "sevenup",
+     "pin": "b"
+    },
+    {
+     "component": "tp-seven-common",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sevenq",
+   "name": "SEVENQ",
+   "terminals": [
+    {
+     "component": "sevenarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-seven-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "deg6go",
+   "name": "DEG6GO",
+   "terminals": [
+    {
+     "component": "deg6goidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-deg6go-sel",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "deg7go",
+   "name": "DEG7GO",
+   "terminals": [
+    {
+     "component": "deg7goidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-deg7go-sel",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

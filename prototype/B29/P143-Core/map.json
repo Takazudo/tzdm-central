@@ -1,0 +1,663 @@
+{
+ "key": "P143-Core",
+ "circuit": "44bd1e4ceb8945d985ef35ca0b8b82d4f2858b1435710ba7f0440164d343b3fa",
+ "csv": "07ef59be992bfd515e6a19a4213f51aa6a8f542c55483ed8fab97b59429e2c9c",
+ "fitted": 155,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "note": "The load, the series resistor and the clamp stand in front of the follower. A matched array, which is not drawn, makes the mean of IN and the reference. The last resistor and 1 nF feed the converter.",
+   "size": [
+    21,
+    20
+   ],
+   "parts": [
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0048",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "inseries",
+     "instance": "INseries",
+     "line": "L0049",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "meanpole",
+     "instance": "meanPole",
+     "line": "L0071",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "MEAN",
+      "GND"
+     ]
+    },
+    {
+     "id": "adcseries",
+     "instance": "adcSeries",
+     "line": "L0072",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "ADC_D",
+      "ADC_IN"
+     ]
+    },
+    {
+     "id": "adcbucket",
+     "instance": "adcBucket",
+     "line": "L0073",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "ADC_IN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "handsamp1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-array-8",
+     "instance": "inArray",
+     "pin": "8",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-mean-plus",
+     "instance": "pitchamp1",
+     "pin": "3",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-adc-drv",
+     "instance": "pitchamp1",
+     "pin": "1",
+     "net": "ADC_D"
+    },
+    {
+     "id": "tp-adc-in",
+     "instance": "adc",
+     "pin": "3",
+     "net": "ADC_IN"
+    },
+    {
+     "id": "tp-adc-gnd",
+     "instance": "adc",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "tipIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "senseIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "MEAN",
+     "ends": [
+      "mean"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_D",
+     "ends": [
+      "adcDrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_IN",
+     "ends": [
+      "adcIn"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT",
+   "note": "OUT senses the tip behind the 1.5 kΩ limit, so the limit costs no pitch. 1 nF goes straight across the amplifier.",
+   "size": [
+    20,
+    9.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0052",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0054",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0053",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "handsamp2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "handsamp2",
+     "pin": "2",
+     "net": "OUT_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "driveOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "tipOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "minusOUT"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "UP and DOWN outputs",
+   "note": "Two equal drivers, one pulse for each direction. A resistor keeps each pulse low while the processor starts.",
+   "size": [
+    20,
+    20
+   ],
+   "parts": [
+    {
+     "id": "uplimit",
+     "instance": "UPlimit",
+     "line": "L0059",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_UP",
+      "T_UP"
+     ]
+    },
+    {
+     "id": "uptop",
+     "instance": "UPtop",
+     "line": "L0057",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_UP",
+      "F_UP"
+     ]
+    },
+    {
+     "id": "upfoot",
+     "instance": "UPfoot",
+     "line": "L0058",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_UP",
+      "GND"
+     ]
+    },
+    {
+     "id": "upoff",
+     "instance": "UPoff",
+     "line": "L0056",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_UP",
+      "GND"
+     ]
+    },
+    {
+     "id": "downlimit",
+     "instance": "DOWNlimit",
+     "line": "L0064",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_DOWN",
+      "T_DOWN"
+     ]
+    },
+    {
+     "id": "downtop",
+     "instance": "DOWNtop",
+     "line": "L0062",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_DOWN",
+      "F_DOWN"
+     ]
+    },
+    {
+     "id": "downfoot",
+     "instance": "DOWNfoot",
+     "line": "L0063",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_DOWN",
+      "GND"
+     ]
+    },
+    {
+     "id": "downoff",
+     "instance": "DOWNoff",
+     "line": "L0061",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_DOWN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-up-drv",
+     "instance": "handsamp2",
+     "pin": "7",
+     "net": "D_UP"
+    },
+    {
+     "id": "tp-up-t",
+     "instance": "jackUP",
+     "pin": "T",
+     "net": "T_UP"
+    },
+    {
+     "id": "tp-up-minus",
+     "instance": "handsamp2",
+     "pin": "6",
+     "net": "F_UP"
+    },
+    {
+     "id": "tp-up-plus",
+     "instance": "handsamp2",
+     "pin": "5",
+     "net": "G_UP"
+    },
+    {
+     "id": "tp-up-s",
+     "instance": "jackUP",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-down-drv",
+     "instance": "handsamp2",
+     "pin": "8",
+     "net": "D_DOWN"
+    },
+    {
+     "id": "tp-down-t",
+     "instance": "jackDOWN",
+     "pin": "T",
+     "net": "T_DOWN"
+    },
+    {
+     "id": "tp-down-minus",
+     "instance": "handsamp2",
+     "pin": "9",
+     "net": "F_DOWN"
+    },
+    {
+     "id": "tp-down-plus",
+     "instance": "handsamp2",
+     "pin": "10",
+     "net": "G_DOWN"
+    },
+    {
+     "id": "tp-down-s",
+     "instance": "jackDOWN",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_UP",
+     "ends": [
+      "gUP"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_UP",
+     "ends": [
+      "driveUP"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_UP",
+     "ends": [
+      "gainUP"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_UP",
+     "ends": [
+      "tipUP"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_DOWN",
+     "ends": [
+      "gDOWN"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_DOWN",
+     "ends": [
+      "driveDOWN"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_DOWN",
+     "ends": [
+      "gainDOWN"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_DOWN",
+     "ends": [
+      "tipDOWN"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "ownlean",
+   "title": "LEAN and HYST to the processor",
+   "note": "The two controls of the hand. LEAN moves the line, HYST widens the band around it.",
+   "size": [
+    20,
+    15.4
+   ],
+   "parts": [
+    {
+     "id": "leanfeed",
+     "instance": "LEANfeed",
+     "line": "L0097",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "LEAN",
+      "GP40"
+     ]
+    },
+    {
+     "id": "leanfoot",
+     "instance": "LEANfoot",
+     "line": "L0098",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "leanbucket",
+     "instance": "LEANbucket",
+     "line": "L0099",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP40",
+      "GND"
+     ]
+    },
+    {
+     "id": "leanlamp",
+     "instance": "LEANlamp",
+     "line": "L0043",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "LEAN",
+      "GND"
+     ]
+    },
+    {
+     "id": "hystfeed",
+     "instance": "HYSTfeed",
+     "line": "L0101",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "HYST",
+      "GP41"
+     ]
+    },
+    {
+     "id": "hystfoot",
+     "instance": "HYSTfoot",
+     "line": "L0102",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    },
+    {
+     "id": "hystbucket",
+     "instance": "HYSTbucket",
+     "line": "L0103",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP41",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-lean-e",
+     "instance": "faderLEAN",
+     "pin": "E",
+     "net": "LEAN"
+    },
+    {
+     "id": "tp-gp40",
+     "instance": "cpu.processor",
+     "pin": "GP40",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-lean-lim",
+     "instance": "LEANlimit",
+     "pin": "3",
+     "net": "GP40"
+    },
+    {
+     "id": "tp-lean-gnd",
+     "instance": "LEANlimit",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-hyst-out",
+     "instance": "handsamp1",
+     "pin": "7",
+     "net": "HYST"
+    },
+    {
+     "id": "tp-gp41",
+     "instance": "cpu.processor",
+     "pin": "GP41",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-hyst-lim",
+     "instance": "HYSTlimit",
+     "pin": "3",
+     "net": "GP41"
+    },
+    {
+     "id": "tp-hyst-gnd",
+     "instance": "HYSTlimit",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAN",
+     "ends": [
+      "LEAN"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP40",
+     "ends": [
+      "GP40"
+     ],
+     "because": null
+    },
+    {
+     "name": "HYST",
+     "ends": [
+      "HYST"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP41",
+     "ends": [
+      "GP41"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

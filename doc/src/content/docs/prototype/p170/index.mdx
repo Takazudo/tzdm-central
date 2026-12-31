@@ -1,0 +1,348 @@
+---
+title: "P170 · Scale Sweep"
+description: "Noise or a chord into IN, LFO into F-CV, PITCH to an oscillator. The sweep plays a tune and the oscillator plays along."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P036 · Harmonic Extractor](/docs/prototype/p036/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P170-Core
+
+Noise or a chord into IN, LFO into F-CV, PITCH to an oscillator. The sweep plays a tune and the oscillator plays along.
+
+Sweep over two octaves while the second finger raises RING.
+
+Compact, 7 HP. It saves 5 HP. Core has two levers that sound at once, and a key that is set before.
+
+[Compact · 7 HP](/prototype-data/P170-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P170-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P170-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P170-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P170-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P170-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P170-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P170-Core-Play-print.svg)
+
+Preferred front · Compact. 198 proposed fitted parts. [Expanded CSV](/prototype-data/P170-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P170-Core.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Ring at the frequency of the note** · Two integrators and one summing stage form a band-pass. RING sets the loss of the loop and the feed of IN together, so the peak stays as loud as IN.
+- **Snap the sweep to the scale and steer the filter** · Every 1 ms: add SWEEP and F-CV, take the nearest note of the scale, write PITCH, look up the filter code for that note in a table of 61 points.
+
+[Compare P170-Core with the other versions](/docs/prototype/p170/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · The sweep plays a tune if the filter stays with PITCH and RING does not howl.
+
+**Risk** · The filter may drift away from PITCH, or the loop may start to howl with RING at the top.
+
+**Cable path** · IN, F-CV, OUT, PITCH. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if RING cannot be held at a chosen height during a full SWEEP.
+
+#### P170-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>3V2, GND<small>lever supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWEEP, ROOT, F-CV<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, RING<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>3V2 lever</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA DB<small>note and frequency</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PITCHLEVEL<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>BP<small>filtered audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF | path.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | brain.VCC GND +REF | VCC GND +REF | supply |
+| brain.3V2 | hands.3V2 | 3V2 | lever supply |
+| brain.GND | hands.GND | GND | lever supply |
+| hands.SWEEP | brain.SWEEP | SWEEP | setting or voltage |
+| hands.ROOT | brain.ROOT | ROOT | setting or voltage |
+| hands.F-CV | brain.F-CV | F-CV | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| hands.RING | path.RING | RING | signal |
+| hands.MINOR | brain.MINOR | MINOR | 3V2 lever |
+| brain.DA DB | path.DA DB | DA DB | note and frequency |
+| path.PITCHLEVEL | send.PITCHLEVEL | PITCHLEVEL | pitch |
+| path.BP | send.BP | BP | filtered audio |
+
+#### P170-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Pitch step** · 2.5 V / 65536 × 2.0861 × 1200 = 0.09549 cent. One DAC code at the tip. The finest correction the calibration can make
+- **Pitch error, worst sum** · 0.10 + 0.05 + 0.31 + 0.06 + 0.05 + 0.09 + 1.60 + 0.34 = 2.59665 cent. At 5 V, 10 K from the calibration temperature. INL, rounding, DAC reference, gain, offset, amplifiers, resistor tracking, pedestal. Every term at its limit and with the same sign
+- **Pitch error, root sum square** · √Σ term² = 1.67565 cent. Same terms taken as independent. Typical values stand where the maker gives no limit
+- **Pitch range** · 2.5 × 2.0861 − 0.135 = 5.08025 V. Top code. The highest note used is 5 V, so 80 mV remain for gain calibration
+- **Settling before an event** · 100 µs × ln(6000 / 1) = 0.86995 ms. 100 kΩ and 1 nF at the tip, a 5 V jump down to one cent. Events wait 1 ms
+- **Frequency at 0 V control** · 1/(2π × 51 kΩ × 1 nF) = 3120.68516 Hz. Both cells at unity gain. The range ends below it
+- **Control per octave** · 33 mV/dB × 6.02 dB = 198.6798 mV. At VCF. 0.166 mV is one cent
+- **Control at the lowest note** · 33 mV × 20 log10(3121/65.41) = 1.10788 V. 0 V at PITCH is C2, 65.41 Hz. 5 V is C7, 2093 Hz
+- **Filter step** · 2.5/65536 × 1300/6020 × 151/51 / 0.1987 × 1200 = 0.14731 cent. One code of DB
+- **Filter drift, compensated** · 6692 cent × (3300 − 3161 ± 308) ppm/K = 2.9915 cent/K. Worst case at C2. At C7 it is 0.31
+- **Resistor share of the drift** · 6692 cent × 100 ppm/K = 0.66924 cent/K. Four 25 ppm/K parts in the control path, all against each other, at C2
+- **PTC self-heating** · (0.33 mA)² × 1 kΩ × 250 K/W × 0.41%/K × 6692 cent = 0.74702 cent. At C2. It comes and goes within seconds after a jump between far notes
+- **Filter drift without the PTC** · 6692 cent × 3300 ppm/K = 22.08492 cent/K. At C2, for comparison
+- **Smallest loss** · 51/3000 + 0.004 = 0.0213 1/Q. RING fully up: 0.0170 from three 1 MΩ and 0.0043 from the cell at 47 dB. Nominal Q 47
+- **Phase margin of the loss** · 0.0213 − 2π × 2093 × 0.5 µs = 0.01472 1/Q. At C7 with 0.5 µs of delay that the two 1 kΩ leads do not cancel. Above zero the ring dies away
+- **Packages on both rails** · 6 × 5 + 8 × 1 + 0.05 × 0 = 38.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 1 + 1.25 × 0 + 2.5 = 3.813 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 38.00 + 4.62 + 3.81 + 1.2 + 0.00 + 25.40 + 0 + 6 = 79.03344 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 38.00 + 1.25 × 0 + 8 = 46.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 16.96656 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P170-A
+
+Clock into HIT, sequence into F-CV. No oscillator needed: the filter is a marimba in the chosen key.
+
+Clock HIT, then play a tune with SWEEP alone.
+
+Compact, 7 HP. It saves 5 HP. HIT is the only addition. A struck filter needs no other control than RING.
+
+[Compact · 7 HP](/prototype-data/P170-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P170-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P170-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P170-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P170-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P170-A-Play-plugged.svg) · [Cutouts](/prototype-data/P170-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P170-A-Play-print.svg)
+
+Preferred front · Compact. 226 proposed fitted parts. [Expanded CSV](/prototype-data/P170-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P170-A.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Ring at the frequency of the note** · Two integrators and one summing stage form a band-pass. RING sets the loss of the loop and the feed of IN together, so the peak stays as loud as IN.
+- **Snap the sweep to the scale and steer the filter** · Every 1 ms: add SWEEP and F-CV, take the nearest note of the scale, write PITCH, look up the filter code for that note in a table of 61 points.
+
+[Compare P170-A with the other versions](/docs/prototype/p170/?variant=A&compare=variants&view=plugged)
+
+**Combine** · Compare the struck filter with the marimba bar of P046 before spending the tuning effort.
+
+**Risk** · The strike comes while F-CV is still settling, and the first wave has the old pitch.
+
+**Cable path** · IN, F-CV, HIT, OUT, PITCH. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if the lead in HIT touches the hand at the low end of SWEEP.
+
+#### P170-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, 5V, GND, CREF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>3V2, GND<small>lever supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWEEP, ROOT, F-CV<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, RING<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>3V2 lever</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HIT<small>5 V gate</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA DB<small>note and frequency</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PITCHLEVEL<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>BP<small>filtered audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>PING<small>strike length</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.5V | hands.5V | 5V | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.CREF | hands.CREF | CREF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| brain.3V2 | hands.3V2 | 3V2 | lever supply |
+| brain.GND | hands.GND | GND | lever supply |
+| hands.SWEEP | brain.SWEEP | SWEEP | setting or voltage |
+| hands.ROOT | brain.ROOT | ROOT | setting or voltage |
+| hands.F-CV | brain.F-CV | F-CV | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| hands.RING | path.RING | RING | signal |
+| hands.MINOR | brain.MINOR | MINOR | 3V2 lever |
+| hands.HIT | brain.HIT | HIT | 5 V gate |
+| brain.DA DB | path.DA DB | DA DB | note and frequency |
+| path.PITCHLEVEL | send.PITCHLEVEL | PITCHLEVEL | pitch |
+| path.BP | send.BP | BP | filtered audio |
+| brain.PING | path.PING | PING | strike length |
+
+#### P170-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Pitch step** · 2.5 V / 65536 × 2.0861 × 1200 = 0.09549 cent. One DAC code at the tip. The finest correction the calibration can make
+- **Pitch error, worst sum** · 0.10 + 0.05 + 0.31 + 0.06 + 0.05 + 0.09 + 1.60 + 0.34 = 2.59665 cent. At 5 V, 10 K from the calibration temperature. INL, rounding, DAC reference, gain, offset, amplifiers, resistor tracking, pedestal. Every term at its limit and with the same sign
+- **Pitch error, root sum square** · √Σ term² = 1.67565 cent. Same terms taken as independent. Typical values stand where the maker gives no limit
+- **Pitch range** · 2.5 × 2.0861 − 0.135 = 5.08025 V. Top code. The highest note used is 5 V, so 80 mV remain for gain calibration
+- **Settling before an event** · 100 µs × ln(6000 / 1) = 0.86995 ms. 100 kΩ and 1 nF at the tip, a 5 V jump down to one cent. Events wait 1 ms
+- **HIT logic high** · 5 × 30/(4.7 + 20 + 30) = 2.74223 V. At the GPIO, from the collector pull-up. The RP2350 needs 0.625 × 3.208 = 2.0 V
+- **Strike level** · 2 × 5 V × 51/100 = 5.1 V. Peak of the ring right after a strike of half a period, before losses. Same at every note
+- **Strike length** · 1000 / (2 × 65.41 Hz) = 7.64409 ms. At the lowest note. The highest needs 0.24 ms. A fixed 0.26 ms would be 24 dB quieter at the bottom
+- **Frequency at 0 V control** · 1/(2π × 51 kΩ × 1 nF) = 3120.68516 Hz. Both cells at unity gain. The range ends below it
+- **Control per octave** · 33 mV/dB × 6.02 dB = 198.6798 mV. At VCF. 0.166 mV is one cent
+- **Control at the lowest note** · 33 mV × 20 log10(3121/65.41) = 1.10788 V. 0 V at PITCH is C2, 65.41 Hz. 5 V is C7, 2093 Hz
+- **Filter step** · 2.5/65536 × 1300/6020 × 151/51 / 0.1987 × 1200 = 0.14731 cent. One code of DB
+- **Filter drift, compensated** · 6692 cent × (3300 − 3161 ± 308) ppm/K = 2.9915 cent/K. Worst case at C2. At C7 it is 0.31
+- **Resistor share of the drift** · 6692 cent × 100 ppm/K = 0.66924 cent/K. Four 25 ppm/K parts in the control path, all against each other, at C2
+- **PTC self-heating** · (0.33 mA)² × 1 kΩ × 250 K/W × 0.41%/K × 6692 cent = 0.74702 cent. At C2. It comes and goes within seconds after a jump between far notes
+- **Filter drift without the PTC** · 6692 cent × 3300 ppm/K = 22.08492 cent/K. At C2, for comparison
+- **Smallest loss** · 51/3000 + 0.004 = 0.0213 1/Q. RING fully up: 0.0170 from three 1 MΩ and 0.0043 from the cell at 47 dB. Nominal Q 47
+- **Phase margin of the loss** · 0.0213 − 2π × 2093 × 0.5 µs = 0.01472 1/Q. At C7 with 0.5 µs of delay that the two 1 kΩ leads do not cancel. Above zero the ring dies away
+- **Packages on both rails** · 6 × 5 + 8 × 1 + 0.05 × 1 = 38.05 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 1 + 1.25 × 0 + 2.5 = 3.813 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 0 = 9.0 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 38.05 + 4.62 + 3.81 + 1.2 + 9.00 + 25.40 + 1 + 6 = 89.08344 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 38.05 + 1.25 × 0 + 8 = 46.05 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 6.91656 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included
+
+### P170-B
+
+LFO into F-CV, GLIDE in the middle, MOVE to an envelope on PITCH's oscillator. It speaks only when the slide has landed.
+
+Turn GLIDE from short to long between two leaps of SWEEP.
+
+Compact, 7 HP. It saves 5 HP. GLIDE stands on the way from the lever to the landing pulse at MOVE.
+
+[Compact · 7 HP](/prototype-data/P170-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P170-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P170-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P170-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P170-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P170-B-Play-plugged.svg) · [Cutouts](/prototype-data/P170-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P170-B-Play-print.svg)
+
+Preferred front · Compact. 223 proposed fitted parts. [Expanded CSV](/prototype-data/P170-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P170-B.json)
+
+- **Protect the bus and make the references** · Both rails rise through a Schottky and a PTC. The 5 V reference feeds every track and every decision level
+- **Read what the player touches and patches** · Each wiper has its own follower beside it. Tips are clamped before anything else sees them
+- **Drive the cables** · Every output has its own driver behind 1.5 kΩ
+- **Ring at the frequency of the note** · Two integrators and one summing stage form a band-pass. RING sets the loss of the loop and the feed of IN together, so the peak stays as loud as IN.
+- **Snap the sweep to the scale and steer the filter** · Every 1 ms: add SWEEP and F-CV, take the nearest note of the scale, write PITCH, look up the filter code for that note in a table of 61 points.
+
+[Compare P170-B with the other versions](/docs/prototype/p170/?variant=B&compare=variants&view=plugged)
+
+**Hold** · The +12 V sum is 95.6 of 96 mA, so the slide has to wait for a smaller power budget.
+
+**Risk** · A new note during a slide could fire MOVE for a note that was never reached.
+
+**Cable path** · IN, F-CV, OUT, PITCH, MOVE. Hanging leads hide no name of a control and 0% of the module name at the foot. A lead that leans sideways can hide more.
+
+**Next rehearsal** · Reject it if GLIDE is out of reach while SWEEP is held, or if MOVE is hidden by the lead from PITCH.
+
+#### P170-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF 5V<small>supply</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF 5V CREF<small>supply</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>3V2, GND<small>lever supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SWEEP, ROOT, F-CV, GLIDE<small>setting or voltage</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN, RING<small>signal</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>MINOR<small>3V2 lever</small></span><span><strong>brain</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>DA DB<small>note and frequency</small></span><span><strong>path</strong><small>engine · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>PITCHLEVEL<small>pitch</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · analog</small></span><span>BP<small>filtered audio</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>brain</strong><small>engine · mixed</small></span><span>MOVE<small>0/5 V event</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| rack.VCC VEE GND +REF 5V | path.VCC VEE GND +REF 5V | VCC VEE GND +REF 5V | supply |
+| rack.VCC GND +REF 5V CREF | brain.VCC GND +REF 5V CREF | VCC GND +REF 5V CREF | supply |
+| brain.3V2 | hands.3V2 | 3V2 | lever supply |
+| brain.GND | hands.GND | GND | lever supply |
+| hands.SWEEP | brain.SWEEP | SWEEP | setting or voltage |
+| hands.ROOT | brain.ROOT | ROOT | setting or voltage |
+| hands.F-CV | brain.F-CV | F-CV | setting or voltage |
+| hands.GLIDE | brain.GLIDE | GLIDE | setting or voltage |
+| hands.IN | path.IN | IN | signal |
+| hands.RING | path.RING | RING | signal |
+| hands.MINOR | brain.MINOR | MINOR | 3V2 lever |
+| brain.DA DB | path.DA DB | DA DB | note and frequency |
+| path.PITCHLEVEL | send.PITCHLEVEL | PITCHLEVEL | pitch |
+| path.BP | send.BP | BP | filtered audio |
+| brain.MOVE | send.MOVE | MOVE | 0/5 V event |
+
+#### P170-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Setting resolution** · 3208 mV / 4096 × 4.2 = 3.28945 mV. One internal converter step at a ±5 V source. Tracks use half of the 3.2 V span and are twice as fine
+- **Track settling** · 5 kΩ × 10 nF × ln(8192) = 0.45054 ms. Down to half a step after a full jump. Shorter than the 1 ms frame that reads it
+- **Pitch step** · 2.5 V / 65536 × 2.0861 × 1200 = 0.09549 cent. One DAC code at the tip. The finest correction the calibration can make
+- **Pitch error, worst sum** · 0.10 + 0.05 + 0.31 + 0.06 + 0.05 + 0.09 + 1.60 + 0.34 = 2.59665 cent. At 5 V, 10 K from the calibration temperature. INL, rounding, DAC reference, gain, offset, amplifiers, resistor tracking, pedestal. Every term at its limit and with the same sign
+- **Pitch error, root sum square** · √Σ term² = 1.67565 cent. Same terms taken as independent. Typical values stand where the maker gives no limit
+- **Pitch range** · 2.5 × 2.0861 − 0.135 = 5.08025 V. Top code. The highest note used is 5 V, so 80 mV remain for gain calibration
+- **Settling before an event** · 100 µs × ln(6000 / 1) = 0.86995 ms. 100 kΩ and 1 nF at the tip, a 5 V jump down to one cent. Events wait 1 ms
+- **Frequency at 0 V control** · 1/(2π × 51 kΩ × 1 nF) = 3120.68516 Hz. Both cells at unity gain. The range ends below it
+- **Control per octave** · 33 mV/dB × 6.02 dB = 198.6798 mV. At VCF. 0.166 mV is one cent
+- **Control at the lowest note** · 33 mV × 20 log10(3121/65.41) = 1.10788 V. 0 V at PITCH is C2, 65.41 Hz. 5 V is C7, 2093 Hz
+- **Filter step** · 2.5/65536 × 1300/6020 × 151/51 / 0.1987 × 1200 = 0.14731 cent. One code of DB
+- **Filter drift, compensated** · 6692 cent × (3300 − 3161 ± 308) ppm/K = 2.9915 cent/K. Worst case at C2. At C7 it is 0.31
+- **Resistor share of the drift** · 6692 cent × 100 ppm/K = 0.66924 cent/K. Four 25 ppm/K parts in the control path, all against each other, at C2
+- **PTC self-heating** · (0.33 mA)² × 1 kΩ × 250 K/W × 0.41%/K × 6692 cent = 0.74702 cent. At C2. It comes and goes within seconds after a jump between far notes
+- **Filter drift without the PTC** · 6692 cent × 3300 ppm/K = 22.08492 cent/K. At C2, for comparison
+- **Smallest loss** · 51/3000 + 0.004 = 0.0213 1/Q. RING fully up: 0.0170 from three 1 MΩ and 0.0043 from the cell at 47 dB. Nominal Q 47
+- **Phase margin of the loss** · 0.0213 − 2π × 2093 × 0.5 µs = 0.01472 1/Q. At C7 with 0.5 µs of delay that the two 1 kΩ leads do not cancel. Above zero the ring dies away
+- **Packages on both rails** · 6 × 6 + 8 × 1 + 0.05 × 0 = 44.0 mA. Quad op amps at 1.5 mA per section, gain cells at their maximum, switches
+- **Fader lamps** · 2 × 2.31 = 4.62 mA. All levers at the top
+- **Reference load** · 0.625 × 2 + 0.063 × 2 + 1.25 × 0 + 2.5 = 3.876 mA. Tracks 20% low, dividers, inverter. The REF5050 may give 10 mA
+- **5 V load** · 9 + 0.54 × 1 = 9.54 mA. Regulator, logic and every 10 kΩ pull-up low at once
+- **Processor feed from +12 V** · 4.5 × 45/(11.3 × 0.8) + 3 = 25.40044 mA. 45 mA at the converter output for processor and converters, 80% efficiency, 3 mA reserve
+- **Positive rail** · 44.00 + 4.62 + 3.88 + 1.2 + 9.54 + 25.40 + 1 + 6 = 95.63644 mA. Everything above plus reference chip, comparators and 6 mA for cables
+- **Negative rail** · 44.00 + 1.25 × 0 + 8 = 52.0 mA. Packages, negative track end, cables
+- **Margin on the worse rail** · 96 − rail = 0.36356 mA. 96 mA is 80% of the PTC hold current at 50 °C. Start-up current is not included

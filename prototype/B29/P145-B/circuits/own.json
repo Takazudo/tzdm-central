@@ -1,0 +1,364 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "idxone",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "idxtwo",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "idxonec",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "idxtwoc",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "idxtop",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "idxfoot",
+   "ref": "R4",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "indexlimit",
+   "ref": "R5",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "indexfast",
+   "ref": "C3",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "indexsense",
+   "ref": "R6",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-pwm",
+   "ref": "TP1",
+   "value": "PWM",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-index-plus",
+   "ref": "TP2",
+   "value": "INDEX.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-cpu-gnd",
+   "ref": "TP3",
+   "value": "cpu.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-index-out",
+   "ref": "TP4",
+   "value": "INDEX.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-index-fb",
+   "ref": "TP5",
+   "value": "INDEX.fb",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-index-drv",
+   "ref": "TP6",
+   "value": "INDEX.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-index-t",
+   "ref": "TP7",
+   "value": "INDEX.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-index-minus",
+   "ref": "TP8",
+   "value": "INDEX.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "pwm",
+   "name": "PWM",
+   "terminals": [
+    {
+     "component": "tp-pwm",
+     "pin": "tip"
+    },
+    {
+     "component": "idxone",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "idx-a",
+   "name": "IDX_A",
+   "terminals": [
+    {
+     "component": "idxone",
+     "pin": "b"
+    },
+    {
+     "component": "idxtwo",
+     "pin": "a"
+    },
+    {
+     "component": "idxonec",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "idx-b",
+   "name": "IDX_B",
+   "terminals": [
+    {
+     "component": "idxtwo",
+     "pin": "b"
+    },
+    {
+     "component": "tp-index-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "idxtwoc",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "index",
+   "name": "INDEX",
+   "terminals": [
+    {
+     "component": "tp-index-out",
+     "pin": "tip"
+    },
+    {
+     "component": "idxtop",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "idx-m",
+   "name": "IDX_M",
+   "terminals": [
+    {
+     "component": "idxtop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-index-fb",
+     "pin": "tip"
+    },
+    {
+     "component": "idxfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "idxonec",
+     "pin": "b"
+    },
+    {
+     "component": "idxtwoc",
+     "pin": "b"
+    },
+    {
+     "component": "tp-cpu-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "idxfoot",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "index-d",
+   "name": "INDEX_D",
+   "terminals": [
+    {
+     "component": "tp-index-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "indexlimit",
+     "pin": "a"
+    },
+    {
+     "component": "indexfast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "index-t",
+   "name": "INDEX_T",
+   "terminals": [
+    {
+     "component": "indexlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-index-t",
+     "pin": "tip"
+    },
+    {
+     "component": "indexsense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "index-m",
+   "name": "INDEX_M",
+   "terminals": [
+    {
+     "component": "indexfast",
+     "pin": "b"
+    },
+    {
+     "component": "indexsense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-index-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "product": "p153-a",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "CHORD to the ADC",
+   "parts": [
+    "in:ichord-load",
+    "in:ichord-series",
+    "in:chordtop",
+    "in:chordfoot",
+    "in:chordstop",
+    "in:adc1store",
+    "in:tp-ichord-t",
+    "in:tp-ichord-amp",
+    "in:tp-ichord-clamp",
+    "in:tp-ichord-s",
+    "in:tp-chord-front",
+    "in:tp-chord-half",
+    "in:tp-chord-buf",
+    "in:tp-adc1",
+    "in:tp-adc1-clamp"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "V1 from the DAC to the jack",
+   "parts": [
+    "out:v1smooth",
+    "out:v1zero",
+    "out:v1hush",
+    "out:v1calm",
+    "out:ov1-limit",
+    "out:ov1-fast",
+    "out:ov1-sense",
+    "out:tp-v1-dac",
+    "out:tp-v1-plus",
+    "out:tp-v1-out",
+    "out:tp-v1-minus",
+    "out:tp-gain-4",
+    "out:tp-v1-mate",
+    "out:tp-gain-8",
+    "out:tp-gain-1",
+    "out:tp-ov1-drv",
+    "out:tp-ov1-t",
+    "out:tp-ov1-minus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "RESET gate",
+   "parts": [
+    "own:ireset-load",
+    "own:ireset-series",
+    "own:ireset-hyst",
+    "own:ireset-pull",
+    "own:resetdrop",
+    "own:resetfoot",
+    "own:tp-ireset-t",
+    "own:tp-ireset-plus",
+    "own:tp-ireset-out",
+    "own:tp-ireset-s",
+    "own:tp-v5-ic",
+    "own:tp-reset-mate",
+    "own:tp-gp17"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "fadefeed",
+   "ref": "R1",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "fadehold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-fade-out",
+   "ref": "TP1",
+   "value": "FADE.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dial-1",
+   "ref": "TP2",
+   "value": "dial.1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "fadehold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-dial-1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "fadeb",
+   "name": "FADEB",
+   "terminals": [
+    {
+     "component": "fadefeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-fade-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "afade",
+   "name": "AFADE",
+   "terminals": [
+    {
+     "component": "fadefeed",
+     "pin": "b"
+    },
+    {
+     "component": "fadehold",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

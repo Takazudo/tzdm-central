@@ -1,0 +1,314 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "acvload",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "acvarm",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "acvfeed",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "acvlift",
+   "ref": "R4",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "acvdown",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "acvtrim",
+   "ref": "R6",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "acvhold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-acv-t",
+   "ref": "TP1",
+   "value": "ACV.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-acv-plus",
+   "ref": "TP2",
+   "value": "ACV.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-acv-guard",
+   "ref": "TP3",
+   "value": "ACV.guard",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-acv-s",
+   "ref": "TP4",
+   "value": "ACV.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-acv-out",
+   "ref": "TP5",
+   "value": "ACV.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ref",
+   "ref": "TP6",
+   "value": "REF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-acv-clamp",
+   "ref": "TP7",
+   "value": "ACV.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-acv-clampg",
+   "ref": "TP8",
+   "value": "ACV.clampG",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "acvload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-acv-s",
+     "pin": "tip"
+    },
+    {
+     "component": "acvtrim",
+     "pin": "b"
+    },
+    {
+     "component": "acvhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-acv-clampg",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "acv",
+   "name": "ACV",
+   "terminals": [
+    {
+     "component": "tp-acv-t",
+     "pin": "tip"
+    },
+    {
+     "component": "acvload",
+     "pin": "a"
+    },
+    {
+     "component": "acvarm",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "acvs",
+   "name": "ACVS",
+   "terminals": [
+    {
+     "component": "acvarm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-acv-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-acv-guard",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "acvb",
+   "name": "ACVB",
+   "terminals": [
+    {
+     "component": "acvfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-acv-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "aacv",
+   "name": "AACV",
+   "terminals": [
+    {
+     "component": "acvfeed",
+     "pin": "b"
+    },
+    {
+     "component": "acvlift",
+     "pin": "b"
+    },
+    {
+     "component": "acvdown",
+     "pin": "a"
+    },
+    {
+     "component": "acvhold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-acv-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "acvz",
+   "name": "ACVZ",
+   "terminals": [
+    {
+     "component": "acvdown",
+     "pin": "b"
+    },
+    {
+     "component": "acvtrim",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "acvlift",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ref",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

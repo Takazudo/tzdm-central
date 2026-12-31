@@ -1,0 +1,428 @@
+{
+ "key": "P166-Core",
+ "circuit": "d0fcf68e6559b8b107ad41d82b8ed8bd6fa0bcf61b812a92f6cbccd9353c2abc",
+ "csv": "3cc0be6ce296660f24d0e73f195480eb927a79849e06d41981de9dd2ba83accc",
+ "fitted": 176,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0055",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0056",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and EDGE outputs",
+   "note": "OUT senses the tip behind 1.5 kΩ. EDGE does not need to.",
+   "size": [
+    20,
+    16.5
+   ],
+   "parts": [
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0061",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "oout-fast",
+     "instance": "frontoOUT.fast",
+     "line": "L0063",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "oout-sense",
+     "instance": "frontoOUT.sense",
+     "line": "L0062",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "oedge-limit",
+     "instance": "frontoEDGE.limit",
+     "line": "L0061",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "EDGE_D",
+      "EDGE_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-oout-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "6",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-oedge-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "EDGE_D"
+    },
+    {
+     "id": "tp-oedge-t",
+     "instance": "frontoEDGE.panel",
+     "pin": "T",
+     "net": "EDGE_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "frontoOUT/minus"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE_D",
+     "ends": [
+      "frontoEDGE/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE_T",
+     "ends": [
+      "frontoEDGE/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Stair level and its switch",
+   "note": "Four equal arms make OUT = 4 DA − 5 V. The switch lets it pass once ARM is high. Until then 1 MΩ holds 0 V.",
+   "size": [
+    27,
+    29
+   ],
+   "parts": [
+    {
+     "id": "levelrf",
+     "instance": "levelRF",
+     "line": "L0107",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DA",
+      "PLUS"
+     ]
+    },
+    {
+     "id": "levelrfc",
+     "instance": "levelRFc",
+     "line": "L0108",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "PLUS",
+      "GND"
+     ]
+    },
+    {
+     "id": "levelg1",
+     "instance": "levelG1",
+     "line": "L0109",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "GND",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "levelg2",
+     "instance": "levelG2",
+     "line": "L0110",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "GND",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "levelref",
+     "instance": "levelRef",
+     "line": "L0111",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "REF",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "levelback",
+     "instance": "levelBack",
+     "line": "L0112",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "LEVEL",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "armrest",
+     "instance": "armRest",
+     "line": "L0113",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "ARM",
+      "GND"
+     ]
+    },
+    {
+     "id": "mute",
+     "instance": "mute",
+     "line": "L0115",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "STAIR",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-dac-a",
+     "instance": "pair",
+     "pin": "2",
+     "net": "DA"
+    },
+    {
+     "id": "tp-level-plus",
+     "instance": "pathamp1",
+     "pin": "3",
+     "net": "PLUS"
+    },
+    {
+     "id": "tp-level-minus",
+     "instance": "pathamp1",
+     "pin": "2",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-level-out",
+     "instance": "pathamp1",
+     "pin": "1",
+     "net": "LEVEL"
+    },
+    {
+     "id": "tp-vref",
+     "instance": "reference.ic",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-arm",
+     "instance": "pathmux1",
+     "pin": "1",
+     "net": "ARM"
+    },
+    {
+     "id": "tp-stair",
+     "instance": "pathmux1",
+     "pin": "2",
+     "net": "STAIR"
+    },
+    {
+     "id": "tp-outb-plus",
+     "instance": "pathamp1",
+     "pin": "5",
+     "net": "STAIR"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "DA",
+     "ends": [
+      "DA"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLUS",
+     "ends": [
+      "levelPlus"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "levelMinus"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEVEL",
+     "ends": [
+      "LEVEL"
+     ],
+     "because": null
+    },
+    {
+     "name": "ARM",
+     "ends": [
+      "ARM"
+     ],
+     "because": null
+    },
+    {
+     "name": "STAIR",
+     "ends": [
+      "STAIR"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

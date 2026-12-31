@@ -6,7 +6,7 @@ import re
 
 from prototype.site.compiler import BASE, DATA, static_version, text
 from .procedures import PROCEDURES
-from . import drums
+from . import drums, quantizers
 
 PARTS = "/docs/research/prototype-parts/"
 GUIDE = BASE + "first-picks/"
@@ -42,9 +42,11 @@ def collection(studies):
     return page("Prototype", f"Try {len(studies)} gestures across {len(families)} families of proposed 3U instruments.", f"""
 Start with [one fader]({BASE}p061/) or [compare three shortlists]({GUIDE}). Core, A and B change what you can play. Compact and Play change where your hands land.
 
-{NAV} · [Trace the drum studies and sources](#from-a-dry-hit-to-a-delayed-swell)
+{NAV} · [Start with the quantizers](#from-a-loose-voltage-to-a-chosen-note) · [Trace the drum studies and sources](#from-a-dry-hit-to-a-delayed-swell)
 
 <PrototypeViewer />
+
+{quantizers.START}
 
 {drums.REHEARSAL}
 
@@ -154,7 +156,7 @@ def research(candidates):
 
 Open an example to see its grouped bill of materials filtered to one line. Expand that line to check instance IDs, tolerance, rating, assembly rationale, unresolved fields and dated evidence. Choose the MPN to search across versions. A search includes partial matches. Use the exact route and the quantity in its version column for accounting.
 
-{STATUS} These {len(candidates)} manufacturer, package and supplier combinations cover 120 full ordering strings. Of those, 57 appear in both the inventory and current designs, 34 only in current designs and 29 in neither. Even a familiar part can have an unresolved assembly route. No stock, price or substitution is assumed.
+{STATUS} These {len(candidates)} manufacturer, package and supplier combinations cover 130 full ordering strings. Of those, 57 appear in both the inventory and current designs, 37 only in current designs, one only in the inventory and 35 in neither. Even a familiar part can have an unresolved assembly route. No stock, price or substitution is assumed.
 
 [Candidate details]({DATA}candidates.csv) · [Exact quantities per option]({DATA}where-used.csv) · [Open fields and next checks]({DATA}gaps.csv) · [Reuse by study]({DATA}reuse.csv)
 
@@ -164,6 +166,7 @@ Open an example to see its grouped bill of materials filtered to one line. Expan
 - **PLL capture.** Check the capture range of [CD4046BPWR in P012-Core · L0051]({address('P012-Core', '&part=L0051')}) independently of DAC settling.
 - **Missing code.** SSI2164S-TU in [P026]({BASE}p026/) still needs an exact tube label, supplier code and service decision. Retain the counted packages. A different 2164 designation cannot resolve those fields.
 - **Installed device and socket.** In [P038]({BASE}p038/) check the programmed NOISE2 label, insertion direction and power-up current separately from the socket. A service that fits the socket leaves the installation question open.
+- **A DAC that stays at 0 V.** The quantizers use DAC80501, DAC80502, DAC80504 and DAC80508 with their internal 2.5 V reference. On a 3.2 V supply this works only with REF-DIV and BUFF-GAIN set to 1. See [P151-Core]({address('P151-Core', '&part=DAC80504RTET')}).
 - **A branch changes the research.** [P011-B]({address('P011-B', '&part=AD734ANZ')}) introduces AD734ANZ. Confirm the N-14 package and supplier reference before evaluating divider error.
 
 ## Candidate register

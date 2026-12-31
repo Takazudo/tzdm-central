@@ -53,11 +53,13 @@ def overlay(panel, numbered=False):
     return "".join(items)
 
 
-def views(panel, warnings, sector_ink=None, *, counts=False, span=False):
+def views(panel, warnings, sector_ink=None, *, counts=False, span=False, zones=False):
     front = art.svg(panel)
     cut = front.split('<path id="print"')[0] + '</svg>\n'
     if sector_ink is not None:
-        if span:
+        if zones:
+            description = "Provisional zone marks. Travel, pointer and zone borders unverified."
+        elif span:
             description = "Provisional SPAN centres at three, four and five."
         elif counts:
             description = "Proposed count sectors. Verify after calibration."
@@ -68,7 +70,7 @@ def views(panel, warnings, sector_ink=None, *, counts=False, span=False):
                  f'<path id="print" fill="{art.WHITE}" fill-rule="evenodd" d="{art._path(sector_ink)}"/>\n</svg>\n')
     message = escape(", ".join(warnings))
     desc = f'<desc id="cable-warning">{message}</desc>'
-    plugged = front.replace("</svg>", desc+overlay(panel, sector_ink is not None and not counts)+"</svg>")
+    plugged = front.replace("</svg>", desc+overlay(panel, sector_ink is not None and not counts and not zones)+"</svg>")
     w = max(60., panel.w+10)
     paths = front.split(">", 1)[1].rsplit("</svg>", 1)[0]
     paper = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="150mm" viewBox="0 0 {w} 150">'
@@ -106,7 +108,8 @@ def render(circuit, hp, placements, study):
         require(not report.failures(), str(report.failures()))
         return report.margins(), views(panel_art, report.warnings, ink if spec else None,
                                        counts=bool(spec and "bank" in spec),
-                                       span=bool(spec and spec.get("control") == "kSPAN"))
+                                       span=bool(spec and spec.get("control") == "kSPAN"),
+                                       zones=bool(spec and "zones" in spec))
     except KeyError as exc:
         raise ValueError(f"unsupported glyph or control {exc}") from exc
     finally:

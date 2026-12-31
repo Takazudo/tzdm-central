@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "product": "p144-a",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  },
+  {
+   "id": "ownwait",
+   "file": "circuits/ownwait.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  },
+  {
+   "id": "ownwait",
+   "circuit": "ownwait",
+   "board": "ownwait"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "parts": [
+    "in:inload",
+    "in:inseries",
+    "in:meanpole",
+    "in:adcseries",
+    "in:adcbucket",
+    "in:tp-in-t",
+    "in:tp-in-plus",
+    "in:tp-in-clamp",
+    "in:tp-in-s",
+    "in:tp-array-8",
+    "in:tp-mean-plus",
+    "in:tp-adc-drv",
+    "in:tp-adc-in",
+    "in:tp-adc-gnd"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and NEW",
+   "parts": [
+    "out:outlimit",
+    "out:outfast",
+    "out:outsense",
+    "out:newlimit",
+    "out:newtop",
+    "out:newfoot",
+    "out:newoff",
+    "out:tp-out-drv",
+    "out:tp-out-t",
+    "out:tp-out-minus",
+    "out:tp-new-drv",
+    "out:tp-new-t",
+    "out:tp-new-minus",
+    "out:tp-new-plus",
+    "out:tp-new-s"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "NOW gate input",
+   "parts": [
+    "own:nowload",
+    "own:nowseries",
+    "own:nowhyst",
+    "own:nowpull",
+    "own:triptop",
+    "own:tripfoot",
+    "own:tripstore",
+    "own:tp-now-t",
+    "own:tp-3v2",
+    "own:tp-now-plus",
+    "own:tp-now-clamp",
+    "own:tp-now-out",
+    "own:tp-now-s",
+    "own:tp-ref",
+    "own:tp-trip-minus",
+    "own:tp-cmp-4"
+   ]
+  },
+  {
+   "id": "ownwait",
+   "title": "WAIT output",
+   "parts": [
+    "ownwait:waitlimit",
+    "ownwait:waittop",
+    "ownwait:waitfoot",
+    "ownwait:waitoff",
+    "ownwait:tp-wait-drv",
+    "ownwait:tp-wait-t",
+    "ownwait:tp-wait-minus",
+    "ownwait:tp-wait-plus",
+    "ownwait:tp-wait-s"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  },
+  {
+   "id": "ownwait",
+   "file": "boards/ownwait/board.json"
+  }
+ ]
+}

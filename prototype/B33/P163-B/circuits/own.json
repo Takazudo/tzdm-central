@@ -1,0 +1,218 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "thinshine",
+   "ref": "R1",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "thinfeed",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "thinhalf",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "thinhold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-thin-sense",
+   "ref": "TP1",
+   "value": "THIN.sense",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-thin-levere",
+   "ref": "TP2",
+   "value": "THIN.leverE",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-thin-amp",
+   "ref": "TP3",
+   "value": "THIN.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-thin-catch3",
+   "ref": "TP4",
+   "value": "THIN.catch3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-thin-catch1",
+   "ref": "TP5",
+   "value": "THIN.catch1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "thinshine",
+     "pin": "b"
+    },
+    {
+     "component": "thinhalf",
+     "pin": "b"
+    },
+    {
+     "component": "thinhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-thin-catch1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "thin-l",
+   "name": "THIN_L",
+   "terminals": [
+    {
+     "component": "thinshine",
+     "pin": "a"
+    },
+    {
+     "component": "tp-thin-sense",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-thin-levere",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "thin",
+   "name": "THIN",
+   "terminals": [
+    {
+     "component": "thinfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-thin-amp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "thin-a",
+   "name": "THIN_A",
+   "terminals": [
+    {
+     "component": "thinfeed",
+     "pin": "b"
+    },
+    {
+     "component": "thinhalf",
+     "pin": "a"
+    },
+    {
+     "component": "thinhold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-thin-catch3",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

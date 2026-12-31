@@ -1,0 +1,278 @@
+---
+title: "P165 · Length Ruler"
+description: "Play a bass line by hand. CLK is the eighth note. OUT goes to the envelope and every release now falls on the beat although the attacks stay human. Raise MIN for held notes, lower MAX for staccato."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P014 · Gate Tailor](/docs/prototype/p014/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P165-Core
+
+Play a bass line by hand. CLK is the eighth note. OUT goes to the envelope and every release now falls on the beat although the attacks stay human. Raise MIN for held notes, lower MAX for staccato.
+
+Hold ROUND at the top for exact ends and pull it down for one loose bar. MIN keeps the short notes audible.
+
+Compact is the choice because it needs 6 HP instead of 11 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P165-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P165-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P165-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P165-Core-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P165-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P165-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P165-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P165-Core-Play-print.svg)
+
+Preferred front · Compact. 130 proposed fitted parts. [Expanded CSV](/prototype-data/P165-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P165-Core.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · The played length is known when the key is released. From that moment the end can only move later, up to the next whole clock from the start.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P165-Core with the other versions](/docs/prototype/p165/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Attacks stay human and only the releases fall on whole clocks.
+
+**Risk** · The end is counted from the start of the note, not from the clock. A player who starts 40 ms late also ends 40 ms late and may expect the grid.
+
+**Cable path** · From the top: GATE → CLK → EXTRA → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, EXTRA, OUT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Set MIN to 4 and MAX to 2 by the printed numbers alone. Reject the front if the two dials are mixed up.
+
+#### P165-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, CLKQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROUND, MIN, MAX<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, EXTRAcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.GATEQ | clock.GATEQ | GATEQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.ROUND | path.ROUND | ROUND | buffered controls |
+| hands.MIN | path.MIN | MIN | buffered controls |
+| hands.MAX | path.MAX | MAX | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.EXTRAcmd | send.EXTRAcmd | EXTRAcmd | 3.2 V logic |
+
+#### P165-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Longest rounding** · 500 − 200 = 300 ms. A 200 ms note at ROUND 100 %. The most is one clock.
+- **Slack above a whole clock** · 500 / 16 = 31.25 ms. A note this little over a whole length keeps its length.
+- **Longest note after a lost clock** · 2.5 × 500 = 1250 ms. Counted from the last clock. Then OUT copies GATE.
+- **ROUND step** · 500 / 512 = 0.97656 ms. Nine effective converter bits over one clock.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 3.00 + 2.07 + 2.31 + 25.22 + 0.30 + 1 = 33.89791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 3.00 + 1 = 4.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 33.90 = 62.10209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P165-A
+
+Play short notes with ROUND at the top. In CUT each new key restarts the envelope. In TIE overlapping notes join to one long phrase, and the player bows instead of plucks.
+
+Flip TIE up for a legato phrase and down to CUT on the last note.
+
+Compact is the choice because it needs 6 HP instead of 11 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P165-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P165-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P165-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P165-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P165-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P165-A-Play-plugged.svg) · [Cutouts](/prototype-data/P165-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P165-A-Play-print.svg)
+
+Preferred front · Compact. 133 proposed fitted parts. [Expanded CSV](/prototype-data/P165-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P165-A.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · TIE keeps OUT high when a new gate falls into added time. The length goes on counting from the first start.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P165-A with the other versions](/docs/prototype/p165/?variant=A&compare=variants&view=plugged)
+
+**Advance** · TIE joins overlapping notes to one phrase, so the hand bows where it used to pluck.
+
+**Risk** · A gate that arrives on the same tick as the end of the added time must be either a new note or a tie. Both at once gives a 0.1 ms gap that no envelope sees.
+
+**Cable path** · From the top: GATE → CLK → EXTRA → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, EXTRA, OUT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Flip TIE while holding ROUND at the top. Reject the front if the lever drops or MIN turns.
+
+#### P165-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, CLKQ, TIE<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROUND, MIN, MAX<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, EXTRAcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.GATEQ | clock.GATEQ | GATEQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.TIE | clock.TIE | TIE | events and switch |
+| hands.ROUND | path.ROUND | ROUND | buffered controls |
+| hands.MIN | path.MIN | MIN | buffered controls |
+| hands.MAX | path.MAX | MAX | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.EXTRAcmd | send.EXTRAcmd | EXTRAcmd | 3.2 V logic |
+
+#### P165-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Longest rounding** · 500 − 200 = 300 ms. A 200 ms note at ROUND 100 %. The most is one clock.
+- **Slack above a whole clock** · 500 / 16 = 31.25 ms. A note this little over a whole length keeps its length.
+- **Longest note after a lost clock** · 2.5 × 500 = 1250 ms. Counted from the last clock. Then OUT copies GATE.
+- **ROUND step** · 500 / 512 = 0.97656 ms. Nine effective converter bits over one clock.
+- **Gap in CUT** · 20 ticks × 0.1 = 2 ms. Seen by gate inputs that need 1 ms low.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 3.00 + 2.07 + 2.31 + 25.22 + 0.30 + 1 = 33.89791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 3.00 + 1 = 4.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 33.90 = 62.10209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.
+
+### P165-B
+
+Send an envelope or a bar-long ramp to R-CV: the verse is loose and the chorus ends exactly. SHORT fires a closed hat whenever a held key is stopped by MAX.
+
+Set the loosest feel with ROUND and let R-CV close it in the chorus.
+
+Compact is the choice because it needs 6 HP instead of 11 HP. Take Play when two hands work at the same time.
+
+[Compact · 6 HP](/prototype-data/P165-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P165-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P165-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P165-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P165-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P165-B-Play-plugged.svg) · [Cutouts](/prototype-data/P165-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P165-B-Play-print.svg)
+
+Preferred front · Compact. 148 proposed fitted parts. [Expanded CSV](/prototype-data/P165-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P165-B.json)
+
+- **Protect both rails and make the 5 V reference** · Fuse, diode and reservoir per rail. +REF feeds the pots, the gate threshold.
+- **Run the timing rule** · R-CV moves ROUND while a note is sounding. SHORT marks only notes that MAX ended against the finger.
+- **Bring the hands into the processor** · Halve each buffered 0…5 V, filter it and clamp it to 3V2.
+- **Receive cables and hands** · Compare every event with 1.67 V and buffer every wiper.
+- **Drive one cable per section** · Raise 3.2 V logic to 5 V. All tips stay low while the processor pins float.
+
+[Compare P165-B with the other versions](/docs/prototype/p165/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Loose verse and exact chorus are worth hearing if a falling ROUND ends no note in the past.
+
+**Risk** · If ROUND falls while a note is in its added time, its end may already be in the past.
+
+**Cable path** · From the top: GATE → CLK → R-CV → SHORT → EXTRA → OUT. Leads that hang straight down hide no control name or number and 0 % of the module name. They hang over the plugs of CLK, R-CV, EXTRA, OUT, SHORT. Plug from the bottom up and lead the upper cables to the left. A lead that leans to the right can hide a name. This was not measured.
+
+**Next rehearsal** · Pull the lead of SHORT during a held note. Reject the front if EXTRA or R-CV comes out with it.
+
+#### P165-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>scan voltages<small>0…2.7 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND<small>power</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>+REF, GND<small>reference</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>logic supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, CLKQ<small>events and switch</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>ROUND, MIN, MAX, R-CV<small>buffered controls</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>OUTcmd, EXTRAcmd, SHORTcmd<small>3.2 V logic</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 | path.3V2 | 3V2 | power |
+| path.scan voltages | clock.scan voltages | scan voltages | 0…2.7 V |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC | hands.VCC | VCC | power |
+| rack.VEE | hands.VEE | VEE | power |
+| rack.GND | hands.GND | GND | power |
+| rack.+REF | hands.+REF | +REF | reference |
+| rack.GND | hands.GND | GND | reference |
+| clock.3V2 | hands.3V2 | 3V2 | logic supply |
+| clock.GND | hands.GND | GND | logic supply |
+| hands.GATEQ | clock.GATEQ | GATEQ | events and switch |
+| hands.CLKQ | clock.CLKQ | CLKQ | events and switch |
+| hands.ROUND | path.ROUND | ROUND | buffered controls |
+| hands.MIN | path.MIN | MIN | buffered controls |
+| hands.MAX | path.MAX | MAX | buffered controls |
+| hands.R-CV | path.R-CV | R-CV | buffered controls |
+| clock.OUTcmd | send.OUTcmd | OUTcmd | 3.2 V logic |
+| clock.EXTRAcmd | send.EXTRAcmd | EXTRAcmd | 3.2 V logic |
+| clock.SHORTcmd | send.SHORTcmd | SHORTcmd | 3.2 V logic |
+
+#### P165-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Longest rounding** · 500 − 200 = 300 ms. A 200 ms note at ROUND 100 %. The most is one clock.
+- **Slack above a whole clock** · 500 / 16 = 31.25 ms. A note this little over a whole length keeps its length.
+- **Longest note after a lost clock** · 2.5 × 500 = 1250 ms. Counted from the last clock. Then OUT copies GATE.
+- **ROUND step** · 500 / 512 = 0.97656 ms. Nine effective converter bits over one clock.
+- **R-CV depth** · 100 / 5 = 20 points per volt. 5 V moves ROUND from one end to the other.
+- **Input delay** · 2 agreeing samples + 1 output tick, 0.1 ms each = 0.3 ms. Largest delay of an edge. The smallest is 0.2 ms. It is the same for every input, so relations between inputs stay within one tick.
+- **+12 V load** · 3.00 + 2.07 + 2.31 + 25.22 + 0.45 + 1 = 34.04791 mA. Amplifiers and comparators, reference with pots, lamps at full travel, processor, gates, 1 mA reserve. Processor side assumed 48 mA at 4.75 V through a buck at 80 %. Not measured.
+- **−12 V load** · 3.00 + 1 = 4.0 mA. Quad amplifiers and 1 mA reserve.
+- **Fuse margin** · 0.80 × 120 − 34.05 = 61.95209 mA. 120 mA hold current derated to 50 °C. Start-up surge not included.

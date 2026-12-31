@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "product": "p154-a",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN to the ADC",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:intop",
+    "in:infoot",
+    "in:instop",
+    "in:adc1store",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s",
+    "in:tp-in-front",
+    "in:tp-in-half",
+    "in:tp-in-buf",
+    "in:tp-adc1",
+    "in:tp-adc1-clamp"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "V1 from the DAC to the jack",
+   "parts": [
+    "out:v1smooth",
+    "out:v1zero",
+    "out:v1hush",
+    "out:v1calm",
+    "out:ov1-limit",
+    "out:ov1-fast",
+    "out:ov1-sense",
+    "out:tp-v1-dac",
+    "out:tp-v1-plus",
+    "out:tp-v1-out",
+    "out:tp-v1-minus",
+    "out:tp-gain-4",
+    "out:tp-v1-mate",
+    "out:tp-gain-8",
+    "out:tp-gain-1",
+    "out:tp-ov1-drv",
+    "out:tp-ov1-t",
+    "out:tp-ov1-minus"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "LATCH gate",
+   "parts": [
+    "own:ilatch-load",
+    "own:ilatch-series",
+    "own:ilatch-hyst",
+    "own:ilatch-pull",
+    "own:latchdrop",
+    "own:latchfoot",
+    "own:tp-ilatch-t",
+    "own:tp-ilatch-plus",
+    "own:tp-ilatch-out",
+    "own:tp-ilatch-s",
+    "own:tp-v5-ic",
+    "own:tp-latch-mate",
+    "own:tp-gp17"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

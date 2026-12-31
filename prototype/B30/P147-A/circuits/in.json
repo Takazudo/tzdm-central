@@ -1,0 +1,261 @@
+{
+ "version": "1",
+ "project": "in",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "hearload",
+   "ref": "R1",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "heararm",
+   "ref": "R2",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hearfeed",
+   "ref": "R3",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "heardown",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hearhold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-hear-t",
+   "ref": "TP1",
+   "value": "HEAR.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hear-plus",
+   "ref": "TP2",
+   "value": "HEAR.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hear-guard",
+   "ref": "TP3",
+   "value": "HEAR.guard",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hear-s",
+   "ref": "TP4",
+   "value": "HEAR.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hear-out",
+   "ref": "TP5",
+   "value": "HEAR.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hear-clamp",
+   "ref": "TP6",
+   "value": "HEAR.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hear-clampg",
+   "ref": "TP7",
+   "value": "HEAR.clampG",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "hearload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hear-s",
+     "pin": "tip"
+    },
+    {
+     "component": "heardown",
+     "pin": "b"
+    },
+    {
+     "component": "hearhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hear-clampg",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "hear",
+   "name": "HEAR",
+   "terminals": [
+    {
+     "component": "tp-hear-t",
+     "pin": "tip"
+    },
+    {
+     "component": "hearload",
+     "pin": "a"
+    },
+    {
+     "component": "heararm",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "hears",
+   "name": "HEARS",
+   "terminals": [
+    {
+     "component": "heararm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hear-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-hear-guard",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "hearb",
+   "name": "HEARB",
+   "terminals": [
+    {
+     "component": "hearfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-hear-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ahear",
+   "name": "AHEAR",
+   "terminals": [
+    {
+     "component": "hearfeed",
+     "pin": "b"
+    },
+    {
+     "component": "heardown",
+     "pin": "a"
+    },
+    {
+     "component": "hearhold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-hear-clamp",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

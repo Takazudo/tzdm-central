@@ -1,0 +1,308 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "pullshine",
+   "ref": "R1",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pullfeed",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pullhalf",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pullhold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "divfeed",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "divhalf",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "divhold",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-pull-sense",
+   "ref": "TP1",
+   "value": "PULL.sense",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pull-levere",
+   "ref": "TP2",
+   "value": "PULL.leverE",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pull-amp",
+   "ref": "TP3",
+   "value": "PULL.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pull-catch3",
+   "ref": "TP4",
+   "value": "PULL.catch3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pull-catch1",
+   "ref": "TP5",
+   "value": "PULL.catch1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-div-amp",
+   "ref": "TP6",
+   "value": "DIV.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-div-catch3",
+   "ref": "TP7",
+   "value": "DIV.catch3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-div-catch1",
+   "ref": "TP8",
+   "value": "DIV.catch1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "pullshine",
+     "pin": "b"
+    },
+    {
+     "component": "pullhalf",
+     "pin": "b"
+    },
+    {
+     "component": "pullhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-pull-catch1",
+     "pin": "tip"
+    },
+    {
+     "component": "divhalf",
+     "pin": "b"
+    },
+    {
+     "component": "divhold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-div-catch1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "pull-l",
+   "name": "PULL_L",
+   "terminals": [
+    {
+     "component": "pullshine",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pull-sense",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-pull-levere",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "name": "PULL",
+   "terminals": [
+    {
+     "component": "pullfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pull-amp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "pull-a",
+   "name": "PULL_A",
+   "terminals": [
+    {
+     "component": "pullfeed",
+     "pin": "b"
+    },
+    {
+     "component": "pullhalf",
+     "pin": "a"
+    },
+    {
+     "component": "pullhold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pull-catch3",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "div",
+   "name": "DIV",
+   "terminals": [
+    {
+     "component": "divfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-div-amp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "div-a",
+   "name": "DIV_A",
+   "terminals": [
+    {
+     "component": "divfeed",
+     "pin": "b"
+    },
+    {
+     "component": "divhalf",
+     "pin": "a"
+    },
+    {
+     "component": "divhold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-div-catch3",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

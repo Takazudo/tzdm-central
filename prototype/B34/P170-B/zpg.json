@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "product": "p170-b",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "PITCH and OUT outputs",
+   "parts": [
+    "out:opitch-limit",
+    "out:opitch-fast",
+    "out:opitch-sense",
+    "out:oout-limit",
+    "out:tp-opitch-drv",
+    "out:tp-opitch-t",
+    "out:tp-opitch-minus",
+    "out:tp-oout-drv",
+    "out:tp-oout-t"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "MOVE gate",
+   "parts": [
+    "own:omove-limit",
+    "own:movepull",
+    "own:moverest",
+    "own:tp-omove-drv",
+    "own:tp-omove-t",
+    "own:tp-v5",
+    "own:tp-move-out",
+    "own:tp-send-plus",
+    "own:tp-gp12",
+    "own:tp-gnd"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}
