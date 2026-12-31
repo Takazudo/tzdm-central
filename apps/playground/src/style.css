@@ -361,6 +361,9 @@ input { width: 100%; font-size: 16px; }
       flex-direction: row; max-width: round(down, 100%, 44px); margin: 0; padding: 0; border: 0;
       overflow-x: auto; scroll-snap-type: x mandatory;
     }
+    /* Do not let a swipe in progress scroll keyboard focus out of view. */
+    #tools button:focus-visible { position: sticky; inset-inline: 0; z-index: 1; }
+    #tools button:focus-visible:not([aria-pressed=true]) { background: var(--paper); }
     #tools button { flex: none; min-width: 44px; scroll-snap-align: start; padding-inline: 3px; }
     &:has(> #empty:not([hidden])) { --action-space: min(70%, 210px); }
     #empty {
