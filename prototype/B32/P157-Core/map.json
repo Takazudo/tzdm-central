@@ -1,0 +1,916 @@
+{
+ "key": "P157-Core",
+ "circuit": "537c420da614e903352ad0098a6c877212ab8019d3a89dffe4297ffd72d155ef",
+ "csv": "2ab4b732201a333e989fa5b0b1efd08b324d6acc347eacda0731e050eb5b3880",
+ "fitted": 128,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "CLK and RESET",
+   "note": "Nothing but time comes in. Both comparators switch at half of 3V2, and 1 MΩ keeps a slow edge from chattering.",
+   "size": [
+    34.9,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "clkarm",
+     "instance": "CLKarm",
+     "line": "L0054",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK_T",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0055",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0056",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0053",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "resetarm",
+     "instance": "RESETarm",
+     "line": "L0060",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "RESET_T",
+      "RESET_P"
+     ]
+    },
+    {
+     "id": "resethyst",
+     "instance": "RESEThyst",
+     "line": "L0061",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "RESET_Q",
+      "RESET_P"
+     ]
+    },
+    {
+     "id": "resetpull",
+     "instance": "RESETpull",
+     "line": "L0062",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "RESET_Q"
+     ]
+    },
+    {
+     "id": "resetload",
+     "instance": "RESETload",
+     "line": "L0059",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "RESET_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "triptop",
+     "instance": "tripTop",
+     "line": "L0042",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "TRIP"
+     ]
+    },
+    {
+     "id": "tripfoot",
+     "instance": "tripFoot",
+     "line": "L0043",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "TRIP",
+      "GND"
+     ]
+    },
+    {
+     "id": "tripstore",
+     "instance": "tripStore",
+     "line": "L0044",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "TRIP",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-clk-t",
+     "instance": "jackCLK",
+     "pin": "T",
+     "net": "CLK_T"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "pair1",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-clamp",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-q",
+     "instance": "pair1",
+     "pin": "1",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "jackCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-reset-t",
+     "instance": "jackRESET",
+     "pin": "T",
+     "net": "RESET_T"
+    },
+    {
+     "id": "tp-reset-plus",
+     "instance": "pair1",
+     "pin": "5",
+     "net": "RESET_P"
+    },
+    {
+     "id": "tp-reset-clamp",
+     "instance": "RESETclamp",
+     "pin": "3",
+     "net": "RESET_P"
+    },
+    {
+     "id": "tp-reset-q",
+     "instance": "pair1",
+     "pin": "7",
+     "net": "RESET_Q"
+    },
+    {
+     "id": "tp-reset-s",
+     "instance": "jackRESET",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-trip-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3"
+    },
+    {
+     "id": "tp-clk-minus",
+     "instance": "pair1",
+     "pin": "2",
+     "net": "TRIP"
+    },
+    {
+     "id": "tp-reset-minus",
+     "instance": "pair1",
+     "pin": "6",
+     "net": "TRIP"
+    },
+    {
+     "id": "tp-pair-gnd",
+     "instance": "pair1",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_T",
+     "ends": [
+      "CLKtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "RESET_T",
+     "ends": [
+      "RESETtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "RESET_P",
+     "ends": [
+      "RESETplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "RESET_Q",
+     "ends": [
+      "RESETQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIP",
+     "ends": [
+      "TRIP"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "Every note is made here from a number, up to 4.92 V. No pitch input exists, so the reference stays on this board.",
+   "size": [
+    34.9,
+    21.2
+   ],
+   "parts": [
+    {
+     "id": "feeddac",
+     "instance": "feedDAC",
+     "line": "L0065",
+     "mpn": "RC0603FR-0710RL",
+     "value": "10",
+     "nets": [
+      "V3",
+      "VDAC"
+     ]
+    },
+    {
+     "id": "holdsync",
+     "instance": "holdSYNC",
+     "line": "L0070",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SYNC"
+     ]
+    },
+    {
+     "id": "neardac",
+     "instance": "nearDAC",
+     "line": "L0066",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "VDAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "bulkdac",
+     "instance": "bulkDAC",
+     "line": "L0067",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VDAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "storeref",
+     "instance": "storeREF",
+     "line": "L0068",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VREF",
+      "GND"
+     ]
+    },
+    {
+     "id": "dacfoot",
+     "instance": "DACfoot",
+     "line": "L0071",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "DACA",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0074",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "DRIVE",
+      "TIP"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0073",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "DRIVE",
+      "MINUS"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3"
+    },
+    {
+     "id": "tp-dac-sync",
+     "instance": "pitchDAC",
+     "pin": "7",
+     "net": "SYNC"
+    },
+    {
+     "id": "tp-dac-vdd",
+     "instance": "pitchDAC",
+     "pin": "1",
+     "net": "VDAC"
+    },
+    {
+     "id": "tp-dac-vref",
+     "instance": "pitchDAC",
+     "pin": "10",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-ratio-4",
+     "instance": "ratio",
+     "pin": "4",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-dac-gnd",
+     "instance": "pitchDAC",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-dac-zero",
+     "instance": "pitchDAC",
+     "pin": "3",
+     "net": "GND"
+    },
+    {
+     "id": "tp-dac-a",
+     "instance": "pitchDAC",
+     "pin": "2",
+     "net": "DACA"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "quad1",
+     "pin": "10",
+     "net": "DACA"
+    },
+    {
+     "id": "tp-out-drv",
+     "instance": "quad1",
+     "pin": "8",
+     "net": "DRIVE"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "TIP"
+    },
+    {
+     "id": "tp-ratio-1",
+     "instance": "ratio",
+     "pin": "1",
+     "net": "TIP"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "quad1",
+     "pin": "9",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-8",
+     "instance": "ratio",
+     "pin": "8",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-7",
+     "instance": "ratio",
+     "pin": "7",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-6",
+     "instance": "ratio",
+     "pin": "6",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-5",
+     "instance": "ratio",
+     "pin": "5",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "jackOUT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ratio-2",
+     "instance": "ratio",
+     "pin": "2",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ratio-3",
+     "instance": "ratio",
+     "pin": "3",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "VDAC",
+     "ends": [
+      "VDAC"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "VREF"
+     ],
+     "because": null
+    },
+    {
+     "name": "SYNC",
+     "ends": [
+      "SYNC"
+     ],
+     "because": null
+    },
+    {
+     "name": "DACA",
+     "ends": [
+      "DACA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DRIVE",
+     "ends": [
+      "OUTdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "MINUS"
+     ],
+     "because": null
+    },
+    {
+     "name": "TIP",
+     "ends": [
+      "OUTtip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "hit",
+   "title": "HIT",
+   "note": "One pulse for each clock, also when the walk stays on its note.",
+   "size": [
+    26.6,
+    8.5
+   ],
+   "parts": [
+    {
+     "id": "hittop",
+     "instance": "HITtop",
+     "line": "L0076",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "HIT",
+      "HIT_D"
+     ]
+    },
+    {
+     "id": "hitlimit",
+     "instance": "HITlimit",
+     "line": "L0080",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "HIT_O",
+      "HIT_T"
+     ]
+    },
+    {
+     "id": "hitfoot",
+     "instance": "HITfoot",
+     "line": "L0077",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "HIT_D",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitgain",
+     "instance": "HITgain",
+     "line": "L0078",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_O",
+      "HIT_F"
+     ]
+    },
+    {
+     "id": "hitbase",
+     "instance": "HITbase",
+     "line": "L0079",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_F",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hit-logic",
+     "instance": "cpu.processor",
+     "pin": "HIT",
+     "net": "HIT"
+    },
+    {
+     "id": "tp-hit-plus",
+     "instance": "quad1",
+     "pin": "12",
+     "net": "HIT_D"
+    },
+    {
+     "id": "tp-hit-drv",
+     "instance": "quad1",
+     "pin": "14",
+     "net": "HIT_O"
+    },
+    {
+     "id": "tp-hit-t",
+     "instance": "jackHIT",
+     "pin": "T",
+     "net": "HIT_T"
+    },
+    {
+     "id": "tp-hit-minus",
+     "instance": "quad1",
+     "pin": "13",
+     "net": "HIT_F"
+    },
+    {
+     "id": "tp-hit-s",
+     "instance": "jackHIT",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT",
+     "ends": [
+      "HIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_D",
+     "ends": [
+      "HITdiv"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_O",
+     "ends": [
+      "HITdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_F",
+     "ends": [
+      "HITfb"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_T",
+     "ends": [
+      "HITtip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "LEAP and HOME",
+   "note": "Two equal faders pull against each other: the size of the leap, and the pull back to the root. Each lamp current follows its wiper.",
+   "size": [
+    34.9,
+    17.0
+   ],
+   "parts": [
+    {
+     "id": "leapiso",
+     "instance": "LEAPiso",
+     "line": "L0081",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "LEAP_W",
+      "LEAP_A"
+     ]
+    },
+    {
+     "id": "leapstore",
+     "instance": "LEAPstore",
+     "line": "L0082",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "LEAP_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "leapglow",
+     "instance": "LEAPglow",
+     "line": "L0046",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "LEAP_L",
+      "GND"
+     ]
+    },
+    {
+     "id": "homeiso",
+     "instance": "HOMEiso",
+     "line": "L0083",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "HOME_W",
+      "HOME_A"
+     ]
+    },
+    {
+     "id": "homestore",
+     "instance": "HOMEstore",
+     "line": "L0084",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "HOME_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "homeglow",
+     "instance": "HOMEglow",
+     "line": "L0049",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "HOME_L",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-leap-in",
+     "instance": "trackLEAP",
+     "pin": "2",
+     "net": "LEAP_W"
+    },
+    {
+     "id": "tp-leap-adc",
+     "instance": "cpu.processor",
+     "pin": "LEAPadc",
+     "net": "LEAP_A"
+    },
+    {
+     "id": "tp-leap-gnd",
+     "instance": "trackLEAP",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-leap-e",
+     "instance": "trackLEAP",
+     "pin": "E",
+     "net": "LEAP_L"
+    },
+    {
+     "id": "tp-leap-minus",
+     "instance": "quad1",
+     "pin": "2",
+     "net": "LEAP_L"
+    },
+    {
+     "id": "tp-home-in",
+     "instance": "trackHOME",
+     "pin": "2",
+     "net": "HOME_W"
+    },
+    {
+     "id": "tp-home-adc",
+     "instance": "cpu.processor",
+     "pin": "HOMEadc",
+     "net": "HOME_A"
+    },
+    {
+     "id": "tp-home-gnd",
+     "instance": "trackHOME",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-home-e",
+     "instance": "trackHOME",
+     "pin": "E",
+     "net": "HOME_L"
+    },
+    {
+     "id": "tp-home-minus",
+     "instance": "quad1",
+     "pin": "6",
+     "net": "HOME_L"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAP_W",
+     "ends": [
+      "LEAPwip"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAP_A",
+     "ends": [
+      "LEAPadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "LEAP_L",
+     "ends": [
+      "LEAPlamp"
+     ],
+     "because": null
+    },
+    {
+     "name": "HOME_W",
+     "ends": [
+      "HOMEwip"
+     ],
+     "because": null
+    },
+    {
+     "name": "HOME_A",
+     "ends": [
+      "HOMEadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "HOME_L",
+     "ends": [
+      "HOMElamp"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "writearm",
+   "ref": "R1",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "writehyst",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "writepull",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "writeload",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "triptop",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripfoot",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tripstore",
+   "ref": "C1",
+   "value": "100n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-write-t",
+   "ref": "TP1",
+   "value": "WRITE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-write-plus",
+   "ref": "TP2",
+   "value": "WRITE.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-write-clamp",
+   "ref": "TP3",
+   "value": "WRITE.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-write-q",
+   "ref": "TP4",
+   "value": "WRITE.Q",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-write-s",
+   "ref": "TP5",
+   "value": "WRITE.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-trip-3v2",
+   "ref": "TP6",
+   "value": "TRIP.3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-write-minus",
+   "ref": "TP7",
+   "value": "WRITE.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-minus",
+   "ref": "TP8",
+   "value": "CLK.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-reset-minus",
+   "ref": "TP9",
+   "value": "RESET.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pair-gnd",
+   "ref": "TP10",
+   "value": "pair.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "writeload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-write-s",
+     "pin": "tip"
+    },
+    {
+     "component": "tripfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tripstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-pair-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "writepull",
+     "pin": "a"
+    },
+    {
+     "component": "triptop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-trip-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "write-t",
+   "name": "WRITE_T",
+   "terminals": [
+    {
+     "component": "writearm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-write-t",
+     "pin": "tip"
+    },
+    {
+     "component": "writeload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "write-p",
+   "name": "WRITE_P",
+   "terminals": [
+    {
+     "component": "writearm",
+     "pin": "b"
+    },
+    {
+     "component": "writehyst",
+     "pin": "b"
+    },
+    {
+     "component": "tp-write-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-write-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "write-q",
+   "name": "WRITE_Q",
+   "terminals": [
+    {
+     "component": "writehyst",
+     "pin": "a"
+    },
+    {
+     "component": "writepull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-write-q",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "TRIP",
+   "terminals": [
+    {
+     "component": "triptop",
+     "pin": "b"
+    },
+    {
+     "component": "tripfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tripstore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-write-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-clk-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-reset-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

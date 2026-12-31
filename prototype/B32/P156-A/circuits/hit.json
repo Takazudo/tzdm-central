@@ -1,0 +1,411 @@
+{
+ "version": "1",
+ "project": "hit",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "hittop",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hitlimit",
+   "ref": "R2",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "hitfoot",
+   "ref": "R3",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hitgain",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hitbase",
+   "ref": "R5",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "turntop",
+   "ref": "R6",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "turnlimit",
+   "ref": "R7",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "turnfoot",
+   "ref": "R8",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "turngain",
+   "ref": "R9",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "turnbase",
+   "ref": "R10",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-hit-logic",
+   "ref": "TP1",
+   "value": "HIT.logic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hit-plus",
+   "ref": "TP2",
+   "value": "HIT.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hit-drv",
+   "ref": "TP3",
+   "value": "HIT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hit-t",
+   "ref": "TP4",
+   "value": "HIT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hit-minus",
+   "ref": "TP5",
+   "value": "HIT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-hit-s",
+   "ref": "TP6",
+   "value": "HIT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turn-logic",
+   "ref": "TP7",
+   "value": "TURN.logic",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turn-plus",
+   "ref": "TP8",
+   "value": "TURN.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turn-drv",
+   "ref": "TP9",
+   "value": "TURN.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turn-t",
+   "ref": "TP10",
+   "value": "TURN.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turn-minus",
+   "ref": "TP11",
+   "value": "TURN.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turn-s",
+   "ref": "TP12",
+   "value": "TURN.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "hitfoot",
+     "pin": "b"
+    },
+    {
+     "component": "hitbase",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hit-s",
+     "pin": "tip"
+    },
+    {
+     "component": "turnfoot",
+     "pin": "b"
+    },
+    {
+     "component": "turnbase",
+     "pin": "b"
+    },
+    {
+     "component": "tp-turn-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "hit",
+   "name": "HIT",
+   "terminals": [
+    {
+     "component": "hittop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-hit-logic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "hit-d",
+   "name": "HIT_D",
+   "terminals": [
+    {
+     "component": "hittop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hit-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "hitfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "hit-o",
+   "name": "HIT_O",
+   "terminals": [
+    {
+     "component": "hitlimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-hit-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "hitgain",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "hit-f",
+   "name": "HIT_F",
+   "terminals": [
+    {
+     "component": "hitgain",
+     "pin": "b"
+    },
+    {
+     "component": "hitbase",
+     "pin": "a"
+    },
+    {
+     "component": "tp-hit-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "hit-t",
+   "name": "HIT_T",
+   "terminals": [
+    {
+     "component": "hitlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-hit-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "name": "TURN",
+   "terminals": [
+    {
+     "component": "turntop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-turn-logic",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "turn-d",
+   "name": "TURN_D",
+   "terminals": [
+    {
+     "component": "turntop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-turn-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "turnfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "turn-o",
+   "name": "TURN_O",
+   "terminals": [
+    {
+     "component": "turnlimit",
+     "pin": "a"
+    },
+    {
+     "component": "tp-turn-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "turngain",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "turn-f",
+   "name": "TURN_F",
+   "terminals": [
+    {
+     "component": "turngain",
+     "pin": "b"
+    },
+    {
+     "component": "turnbase",
+     "pin": "a"
+    },
+    {
+     "component": "tp-turn-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "turn-t",
+   "name": "TURN_T",
+   "terminals": [
+    {
+     "component": "turnlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-turn-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

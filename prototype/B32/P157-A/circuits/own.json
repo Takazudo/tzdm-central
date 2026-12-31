@@ -1,0 +1,310 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "sourcearm",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sourceload",
+   "ref": "R2",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sourcetop",
+   "ref": "R3",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sourcefoot",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sourcestore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "probesource",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-source-t",
+   "ref": "TP1",
+   "value": "SOURCE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-source-plus",
+   "ref": "TP2",
+   "value": "SOURCE.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-source-clamp",
+   "ref": "TP3",
+   "value": "SOURCE.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-source-s",
+   "ref": "TP4",
+   "value": "SOURCE.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-source-buf",
+   "ref": "TP5",
+   "value": "SOURCE.buf",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-source-adc",
+   "ref": "TP6",
+   "value": "SOURCE.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-probe-pin",
+   "ref": "TP7",
+   "value": "PROBE.pin",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-probe-clamp",
+   "ref": "TP8",
+   "value": "PROBE.clamp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-source-tn",
+   "ref": "TP9",
+   "value": "SOURCE.TN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "sourceload",
+     "pin": "b"
+    },
+    {
+     "component": "tp-source-s",
+     "pin": "tip"
+    },
+    {
+     "component": "sourcefoot",
+     "pin": "b"
+    },
+    {
+     "component": "sourcestore",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "source-t",
+   "name": "SOURCE_T",
+   "terminals": [
+    {
+     "component": "sourcearm",
+     "pin": "a"
+    },
+    {
+     "component": "tp-source-t",
+     "pin": "tip"
+    },
+    {
+     "component": "sourceload",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "source-s",
+   "name": "SOURCE_S",
+   "terminals": [
+    {
+     "component": "sourcearm",
+     "pin": "b"
+    },
+    {
+     "component": "tp-source-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-source-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "source-f",
+   "name": "SOURCE_F",
+   "terminals": [
+    {
+     "component": "sourcetop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-source-buf",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "source-a",
+   "name": "SOURCE_A",
+   "terminals": [
+    {
+     "component": "sourcetop",
+     "pin": "b"
+    },
+    {
+     "component": "sourcefoot",
+     "pin": "a"
+    },
+    {
+     "component": "sourcestore",
+     "pin": "a"
+    },
+    {
+     "component": "tp-source-adc",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "probe",
+   "name": "PROBE",
+   "terminals": [
+    {
+     "component": "probesource",
+     "pin": "a"
+    },
+    {
+     "component": "tp-probe-pin",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-probe-clamp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "source-n",
+   "name": "SOURCE_N",
+   "terminals": [
+    {
+     "component": "probesource",
+     "pin": "b"
+    },
+    {
+     "component": "tp-source-tn",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

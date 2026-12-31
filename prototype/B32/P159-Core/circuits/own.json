@@ -1,0 +1,342 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "rateiso",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ratestore",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "rateglow",
+   "ref": "R2",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "turnsiso",
+   "ref": "R3",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "turnsstore",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "rootiso",
+   "ref": "R4",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootstore",
+   "ref": "C3",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-rate-in",
+   "ref": "TP1",
+   "value": "RATE.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rate-adc",
+   "ref": "TP2",
+   "value": "RATE.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rate-gnd",
+   "ref": "TP3",
+   "value": "RATE.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rate-e",
+   "ref": "TP4",
+   "value": "RATE.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-rate-minus",
+   "ref": "TP5",
+   "value": "RATE.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turns-in",
+   "ref": "TP6",
+   "value": "TURNS.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turns-adc",
+   "ref": "TP7",
+   "value": "TURNS.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-turns-gnd",
+   "ref": "TP8",
+   "value": "TURNS.GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-in",
+   "ref": "TP9",
+   "value": "ROOT.in",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-adc",
+   "ref": "TP10",
+   "value": "ROOT.adc",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "ratestore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-rate-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "rateglow",
+     "pin": "b"
+    },
+    {
+     "component": "turnsstore",
+     "pin": "b"
+    },
+    {
+     "component": "tp-turns-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "rootstore",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "rate-w",
+   "name": "RATE_W",
+   "terminals": [
+    {
+     "component": "rateiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-rate-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "rate-a",
+   "name": "RATE_A",
+   "terminals": [
+    {
+     "component": "rateiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-rate-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "ratestore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "rate-l",
+   "name": "RATE_L",
+   "terminals": [
+    {
+     "component": "tp-rate-e",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-rate-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "rateglow",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "turns-w",
+   "name": "TURNS_W",
+   "terminals": [
+    {
+     "component": "turnsiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-turns-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "turns-a",
+   "name": "TURNS_A",
+   "terminals": [
+    {
+     "component": "turnsiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-turns-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "turnsstore",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "root-w",
+   "name": "ROOT_W",
+   "terminals": [
+    {
+     "component": "rootiso",
+     "pin": "a"
+    },
+    {
+     "component": "tp-root-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "root-a",
+   "name": "ROOT_A",
+   "terminals": [
+    {
+     "component": "rootiso",
+     "pin": "b"
+    },
+    {
+     "component": "tp-root-adc",
+     "pin": "tip"
+    },
+    {
+     "component": "rootstore",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
