@@ -1,7 +1,7 @@
 // The neutral config loads this hook by name. Only the build host needs Node.
 import { execFileSync } from "node:child_process";
 import { existsSync, realpathSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
 function assemble({ projectRoot, logger }, target) {
@@ -16,14 +16,37 @@ function assemble({ projectRoot, logger }, target) {
   logger.info(output.trim());
 }
 
+// The host shares a lifecycle deadline with the search and text generators.
+// Build in a fresh private directory before rendering. Only transfer the two
+// reviewed outputs after both checks and the site render have succeeded.
+let prepared;
 export default {
   name: "prototype",
-  postBuild(ctx) {
-    assemble(ctx, ctx.outDir);
+  async preBuild(ctx) {
+    await mkdir(ctx.scratchDir, { recursive: true });
+    const target = await mkdtemp(join(ctx.scratchDir, "prototype-"));
+    assemble(ctx, target);
+    prepared = target;
+  },
+  async postBuild(ctx) {
+    if (!prepared) throw Error("Missing verified prototype outputs");
+    for (const name of ["prototype-data", "prototype-pcb"]) {
+      const from = join(prepared, name);
+      const to = join(ctx.outDir, name);
+      if (existsSync(to)) throw Error("Unexpected prototype output " + name);
+      try {
+        await rename(from, to);
+      } catch (error) {
+        if (error.code !== "EXDEV") throw error;
+        await cp(from, to, { recursive: true, force: false, errorOnExist: true });
+      }
+    }
+    await rm(prepared, { recursive: true });
+    prepared = undefined;
   },
   devMiddleware(ctx) {
-    const target = join(ctx.scratchDir, "prototype");
-    assemble(ctx, target);
+    if (!prepared) throw Error("Missing verified prototype outputs");
+    const target = prepared;
     ctx.register("/prototype-pcb", async ({ url }) => {
       const path = new URL(url, "http://localhost").pathname;
       const match = /^\/prototype-pcb\/v1\/(index\.json|[a-f0-9]{64}\/(?:mount\.js|viewer\.css|LICENSE\.zfb\.txt|view\.json)?)$/.exec(path);
