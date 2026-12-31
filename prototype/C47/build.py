@@ -12,9 +12,9 @@ from .studies import STUDIES
 ROOT = Path(__file__).resolve().parent
 
 
-def record(i):
+def record(i, studies=STUDIES):
     k = i["key"]
-    spec = STUDIES[int(k[1:4])]
+    spec = studies[int(k[1:4])]
     b = assemble(i, spec)
     task, decision, risk, procedure, criterion = spec.cases[b.v]
     controls = i["controls"]
@@ -77,21 +77,21 @@ def record(i):
     return row,b.plan,route
 
 
-def generate(check=False):
+def generate(check=False, root=ROOT, studies=STUDIES, expected=116):
     def save(name,body):
         data=body.encode("utf-8")
         if check:
-            if (ROOT/name).read_bytes()!=data:
+            if (root/name).read_bytes()!=data:
                 raise ValueError(f"{name} drift")
         else:
-            (ROOT/name).write_bytes(data)
+            (root/name).write_bytes(data)
 
     names,ids = catalog()
     rows,plans,interfaces,digests,summary = [],{},{},{},[]
     for k,i in ids.items():
-        if i["circuit_group"]!=ROOT.name:
+        if i["circuit_group"]!=root.name:
             continue
-        row,plans[k],flow_text = record(i)
+        row,plans[k],flow_text = record(i,studies)
         rows.append(row)
         digests[k]=digest(row)
         parts={c:l for l in row["population"]["lines"] for c in l["controls"]}
@@ -100,27 +100,28 @@ def generate(check=False):
         save(k+"-bom.md",API["table"](row))
         save(k+".md",report(row,names[k[:4]],flow_text))
         summary.append([f"[{k}]({k}.md)",names[k[:4]]]+counts(row))
-    assert len(rows)==15 and sum(len(row["controls"]) for row in rows)==116
+    assert len(rows)==15 and sum(len(row["controls"]) for row in rows)==expected
     for file,data in [("recipes",plans),("records",rows),("interfaces",interfaces),("digests",digests)]:
         save(file+".json",json.dumps(data,ensure_ascii=False,indent=1)+"\n")
+    group=root.name
     save("README.md","# "+rows[0]["family"].replace("-"," ").title()+"""
 
 **Proposals only. Physical hold. Hardware, bench and listening NOT RUN.** Read one row per instrument. Both variations start from Core. Open counts identities with gaps beyond assembly. Route counts instances missing process approval. Rails are estimates in mA.
 
-"""+table(["Key","Study","Front","Fitted","IC","Used","Parked","Pairs","Open","Route","+12","−12"],summary)+"""
+"""+table(["Key","Study","Front","Fitted","IC","Used","Parked","Pairs","Open","Route","+12","−12"],summary)+f"""
 
 [Application receipts](receipts.json) · [Actions and sources](traces.md) · [Calculations](engineering.md) · [Contracts](interfaces.json) · [Digest map](digests.json) · [Records](records.json) · [Recipes](recipes.json) · [Numerical checks](test.py)
 
 Run from root with the pinned interpreter. Use build without the flag only to regenerate.
 
 ```sh
-python3 -B -m prototype.C47.build --check
-python3 -B -m prototype.C47.test
-python3 prototype/shared/check.py --circuit C47
+python3 -B -m prototype.{group}.build --check
+python3 -B -m prototype.{group}.test
+python3 prototype/shared/check.py --circuit {group}
 ```
 """)
     sections=[]
-    for n,spec in STUDIES.items():
+    for n,spec in studies.items():
         window,hop,batch,sample,op,live=spec.work
         sections.extend([f"## P{n}",spec.question,spec.algorithm,spec.peer,
             f"Window {window} and hop {hop} frames. At 46,875 frames/s the update rate is {FS/hop:.3f} Hz. "
@@ -128,8 +129,8 @@ python3 prototype/shared/check.py --circuit C47
             f"Reserve {spec.memory[0]} KiB in stripe A and {spec.memory[1]} KiB in stripe B. "
             f"See the option tables for scheduling margin and single-update latency.",
             table(["Choice","Patch change","Curation","Required result"],[[key,case[0],case[1],case[4]] for key,case in spec.cases.items()])])
-    save("engineering.md",(ROOT/"platform.md").read_text()+"\n"+"\n\n".join(sections)+"\n")
-    print(ROOT.name,"15 real versions", "verified" if check else "generated")
+    save("engineering.md",(root/"platform.md").read_text()+"\n"+"\n\n".join(sections)+"\n")
+    print(root.name,"15 real versions", "verified" if check else "generated")
 
 
 if __name__=="__main__":

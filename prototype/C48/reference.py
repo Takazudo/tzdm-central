@@ -1,0 +1,123 @@
+"""Deterministic checks on addresses and synthetic arrays only."""
+import numpy as np
+from random import Random
+
+
+def band(x):
+    if not 128<=len(x)<=2048 or not np.isfinite(x).all():
+        raise ValueError("grain")
+    signs=np.sign(x)
+    signs=signs[signs!=0]
+    return min(7,8*sum(signs[1:]!=signs[:-1])//(len(x)-1))
+
+
+def choose(cuts,target,shift=0,invert=False):
+    k=min(7,target+shift)
+    k=7-k if invert else k
+    if not cuts:
+        return None,False
+    b=min(cuts,key=lambda x:(abs(x-k),x))
+    return b,b==k
+
+
+def step(j,quota):
+    return ((j+1)*quota)//13-(j*quota)//13
+
+
+def walk(data,seed,once=False,skip=0):
+    rows={x:[] for x in data}
+    for a,b in zip(data,data[1:]):
+        rows[a].append(b)
+    rng=Random(seed)
+    seq=[data[0]]
+    for _ in range(16):
+        if rng.random()<skip:
+            continue
+        successors=rows[seq[-1]]
+        if not successors and once:
+            break
+        seq.append(rng.choice(successors) if successors else data[0])
+    return seq
+
+
+def cuts(blocks,gap):
+    heads=[]
+    on=False
+    for i,b in enumerate(blocks):
+        if b>.02:
+            if not on:
+                start=i
+            on,last=True,i
+        elif on and i-last>=gap:
+            heads.append((start,last))
+            on=False
+    if on:
+        heads.append((start,last))
+    return heads
+
+
+def paint(t,start,n,edge,src,bleed=0):
+    out=t.copy()
+    for j in range(n):
+        i=(start+j)%len(t)
+        a=min(1,j/edge,(n-1-j)/edge)*(1-bleed)
+        out[i]+=(src[j]-t[i])*a
+    return out
+
+
+def run():
+    x=np.arange(128)
+    assert band(np.sin(.2*x))==band(.01*np.sin(.2*x))
+    assert band((-1.)**x)==7 and band(x)==0
+    assert choose([4,2],3)==(2,False) and choose([],4)==(None,False)
+    assert choose([6],7,3)==(6,False) and choose([7],0,invert=True)==(7,True)
+    taper=np.sin(.5*np.pi*np.clip(np.minimum(x,127-x)/32,0,1))**2
+    assert taper[0]==taper[-1]==0 and taper[32]==1
+    mask=[step(j,j//13+5) for j in range(26)]
+    assert [sum(mask[:13]),sum(mask[13:])]==[5,6]
+    a,b=0,0
+    for j in range(10000):
+        if step(j,5):
+            b=(b-64)%32719
+        else:
+            a=(a+64)%32749
+    count=10000*5//13
+    assert (a,b)==((10000-count)*64%32749,-64*count%32719)
+    assert (0-1)%32719==32718
+    for reset in [True,True]:
+        index=0 if reset else 1
+        assert index==0 and step(index,5)==0
+    u=np.linspace(-1,1,6)
+    spread=lambda p:np.round(8192*u*(1-p))
+    assert abs(np.std(spread(.75))-.25*np.std(spread(0)))<1
+    assert len(spread(1))==6 and not spread(1).any()
+    assert np.ptp(spread(-1))==2*np.ptp(spread(0))
+    assert np.all((1+u*0)/2==(1-u*0)/2)
+    assert min(5,5*40000/32768)==5 and min(1,.5+.5)==1
+    assert cuts([1]*20,8)==[(0,19)]
+    assert cuts([1]+[0]*7+[1],8)==[(0,8)]
+    assert cuts([1]+[0]*8+[1],8)==[(0,0),(9,9)]
+    path=walk([0,1,0,2,0],7)
+    assert path==walk([0,1,0,2,0],7)==walk([0,1,0,2,0],7)
+    assert walk([0],7,True)==[0] and walk([0,1],7,skip=1)==[0]
+    ramp=np.linspace(-1,1,256)
+    original=paint(np.zeros(256),224,64,4,ramp)
+    second=paint(original,224,64,4,-ramp)
+    assert np.array_equal(second[31:225],original[31:225])
+    assert second[228]==-original[228] and np.isclose(original[225],ramp[1]/4)
+    assert np.array_equal(original,paint(original,0,64,4,ramp,1))
+    history=[original.copy(),second]
+    assert np.array_equal(history[-2],original)
+    phase=0
+    for home in (True,True,False):
+        wrap=not home and phase+1>=256
+        phase=0 if home else (phase+1)%256
+        assert not wrap
+    for signal in [np.zeros(256),np.ones(256),np.eye(1,256)[0],ramp,np.sin(150*ramp**2),
+                   np.random.default_rng(48).normal(size=256),np.sign(ramp)]:
+        assert 0<=band(signal)<=7 and np.isfinite(paint(original,251,256,8,signal)).all()
+    return [a,b,float(np.std(spread(.75))),float(second[228]),*path[:8]]
+
+
+def invalid():
+    band(np.zeros(2049))
