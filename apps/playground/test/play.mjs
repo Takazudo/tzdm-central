@@ -250,6 +250,85 @@ export async function pickerFocus(browser, url) {
   } finally { await p.close() }
 }
 
+export async function compactFeedback(browser, url, capture) {
+  for (const colorScheme of ['light', 'dark']) {
+    const p = await browser.newPage({ viewport: { width: 320, height: 320 }, hasTouch: true, deviceScaleFactor: 2, colorScheme })
+    const errors = []
+    p.on('pageerror', error => errors.push(error.message))
+    p.setDefaultTimeout(6000)
+    try {
+      const cdp = await p.context().newCDPSession(p)
+      const sizes = [[320, 320], [320, 390], [510, 320], [320, 510], [680, 390], [640, 320], [390, 844]]
+      async function check(state, expected, cases = sizes) {
+        for (const [width, height] of cases) {
+          await p.setViewportSize({ width, height })
+          await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 })
+          await p.waitForFunction(() => visualViewport.scale === 2 &&
+            document.body.clientWidth === innerWidth / 2 && document.body.clientHeight === innerHeight / 2)
+          const name = 'PLAY-feedback-' + [width, height, colorScheme, state].join('-')
+          const status = p.locator('#message[role=status]')
+          assert.match(await status.innerText(), expected)
+          await capture(p, name)
+          const visible = await status.evaluate(el => {
+            const range = document.createRange()
+            range.selectNodeContents(el)
+            const lines = [...range.getClientRects()]
+            const tools = document.querySelector('#tools').getBoundingClientRect()
+            return lines.length > 0 && lines.every(r => r.left >= 0 && r.right <= visualViewport.width &&
+              r.top >= 0 && r.bottom <= visualViewport.height &&
+              (r.bottom <= tools.top || r.right <= tools.left) &&
+              [r.left + 1, r.right - 1, r.x + r.width / 2].every(x =>
+                el.contains(document.elementFromPoint(x, r.top + r.height / 2))))
+          })
+          assert(visible, name + ' status clipped or obscured')
+          const targets = await p.locator('#panic, #begin:visible, #try:visible, #fine, #inspect:visible').evaluateAll(
+            buttons => buttons.every(button => {
+              const r = button.getBoundingClientRect()
+              return r.width >= 44 && r.height >= 44 && [r.left + 4, r.right - 4].every(x =>
+                [r.top + 4, r.bottom - 4].every(y => button.contains(document.elementFromPoint(x, y))))
+            }))
+          assert(targets, name + ' control clipped or obscured')
+          if (state === 'invalid') {
+            const { x, y } = await centre(p.locator('#begin'))
+            await p.touchscreen.tap(x, y)
+            assert(await p.getByRole('searchbox').evaluate(el => el === document.activeElement))
+            await p.keyboard.press('Escape')
+            assert(await p.locator('#begin:focus').count())
+          }
+          assert.deepEqual(await p.evaluate(() => [scrollX, scrollY]), [0, 0])
+        }
+      }
+      await p.goto(url + '?lesson=03')
+      await check('invalid', /Invalid lesson link.*01 or 02/)
+      assert.equal(await saved(p), null)
+      await p.goto(url + '?lesson=01')
+      const save = async () => {
+        await p.tap('#menu')
+        await action(p, 'Save locally').press('Enter')
+        await p.locator('#sheet').waitFor({ state: 'hidden' })
+      }
+      await save()
+      await check('saved', /^Saved$/)
+      const original = await saved(p)
+      assert.deepEqual(original.sound, initial.sound)
+      await p.evaluate(key => {
+        const write = Storage.prototype.setItem
+        Storage.prototype.setItem = function (k, value) {
+          if (k === key) throw new DOMException('Full', 'QuotaExceededError')
+          return write.call(this, k, value)
+        }
+      }, storageKey)
+      await save()
+      await check('failed', /Unsaved.*Save failed.*Download JSON/)
+      await p.press('[data-param="tone.fold"]', 'ArrowUp')
+      await check('unsaved', /Unsaved.*Download JSON.*Fold/i, [[320, 390], [510, 320]])
+      assert.deepEqual(await saved(p), original)
+      assert.equal(await p.innerText('#power'), 'Start')
+      assert.deepEqual(errors, [])
+    } finally { await p.close() }
+  }
+}
+
 export async function pageZoom(browser, url, capture) {
   // Page scale halves the visible CSS dimensions, independently of DPR.
   // Tab through each compact header layout before opening the picker and starter.
@@ -352,6 +431,7 @@ export async function playTests(browser, url, wasm, capture) {
   await backToGuest(browser, url, JSON.stringify(voiceLesson.patch))
   await pickerFocus(browser, url)
   await pageZoom(browser, url, capture)
+  await compactFeedback(browser, url, capture)
   await cancelAndRecover(browser, url, capture)
   const errors = []
   for (const mode of ['mouse', 'keyboard', 'touch']) {
