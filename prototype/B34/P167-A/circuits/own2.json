@@ -1,0 +1,222 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "gp42feed",
+   "ref": "R1",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gp42bias",
+   "ref": "R2",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gp42guard",
+   "ref": "R3",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gp42load",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gp42hold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-f-cv",
+   "ref": "TP1",
+   "value": "F-CV",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref",
+   "ref": "TP2",
+   "value": "VREF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp42",
+   "ref": "TP3",
+   "value": "GP42",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP4",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "gp42load",
+     "pin": "b"
+    },
+    {
+     "component": "gp42hold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "gp42bias",
+     "pin": "a"
+    },
+    {
+     "component": "gp42guard",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "fcv",
+   "name": "FCV",
+   "terminals": [
+    {
+     "component": "gp42feed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-f-cv",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "gp42",
+   "name": "GP42",
+   "terminals": [
+    {
+     "component": "gp42feed",
+     "pin": "b"
+    },
+    {
+     "component": "gp42bias",
+     "pin": "b"
+    },
+    {
+     "component": "gp42guard",
+     "pin": "b"
+    },
+    {
+     "component": "gp42load",
+     "pin": "a"
+    },
+    {
+     "component": "gp42hold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-gp42",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

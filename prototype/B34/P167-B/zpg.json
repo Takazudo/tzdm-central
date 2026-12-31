@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "product": "p167-b",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Note and winner outputs",
+   "parts": [
+    "out:oout-limit",
+    "out:oout-fast",
+    "out:oout-sense",
+    "out:oupper-limit",
+    "out:olower-limit",
+    "out:tp-oout-drv",
+    "out:tp-oout-t",
+    "out:tp-oout-minus",
+    "out:tp-oupper-drv",
+    "out:tp-oupper-t",
+    "out:tp-olower-drv",
+    "out:tp-olower-t"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "FAIR switch",
+   "parts": [
+    "own:tfair-pull",
+    "own:tfair-series",
+    "own:tp-3v2",
+    "own:tp-fair",
+    "own:tp-gpio"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

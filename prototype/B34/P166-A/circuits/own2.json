@@ -1,0 +1,221 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "probefeed",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "proberest",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "clkdrop",
+   "ref": "R3",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "clkfoot",
+   "ref": "R4",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "clkfoot2",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-gp14",
+   "ref": "TP1",
+   "value": "GP14",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-tn",
+   "ref": "TP2",
+   "value": "CLK.TN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-clk-out",
+   "ref": "TP3",
+   "value": "CLK.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp8",
+   "ref": "TP4",
+   "value": "GP8",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP5",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "proberest",
+     "pin": "b"
+    },
+    {
+     "component": "clkfoot2",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "gp14",
+   "name": "GP14",
+   "terminals": [
+    {
+     "component": "probefeed",
+     "pin": "a"
+    },
+    {
+     "component": "proberest",
+     "pin": "a"
+    },
+    {
+     "component": "tp-gp14",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "probe",
+   "name": "PROBE",
+   "terminals": [
+    {
+     "component": "probefeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-clk-tn",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "logic",
+   "name": "LOGIC",
+   "terminals": [
+    {
+     "component": "clkdrop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-clk-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "gp8",
+   "name": "GP8",
+   "terminals": [
+    {
+     "component": "clkdrop",
+     "pin": "b"
+    },
+    {
+     "component": "clkfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-gp8",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "low",
+   "name": "LOW",
+   "terminals": [
+    {
+     "component": "clkfoot",
+     "pin": "b"
+    },
+    {
+     "component": "clkfoot2",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

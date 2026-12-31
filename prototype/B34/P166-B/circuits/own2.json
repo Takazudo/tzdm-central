@@ -1,0 +1,183 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "orest-limit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "orest-fast",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "orest-sense",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-orest-drv",
+   "ref": "TP1",
+   "value": "oREST.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-orest-t",
+   "ref": "TP2",
+   "value": "oREST.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-orest-minus",
+   "ref": "TP3",
+   "value": "oREST.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "rest-d",
+   "name": "REST_D",
+   "terminals": [
+    {
+     "component": "tp-orest-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "orest-limit",
+     "pin": "a"
+    },
+    {
+     "component": "orest-fast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "rest-t",
+   "name": "REST_T",
+   "terminals": [
+    {
+     "component": "orest-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-orest-t",
+     "pin": "tip"
+    },
+    {
+     "component": "orest-sense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "rest-m",
+   "name": "REST_M",
+   "terminals": [
+    {
+     "component": "orest-fast",
+     "pin": "b"
+    },
+    {
+     "component": "orest-sense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-orest-minus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

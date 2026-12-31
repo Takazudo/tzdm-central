@@ -1,0 +1,319 @@
+{
+ "version": "1",
+ "project": "own1",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "bias1",
+   "ref": "R1",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "bias2",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "bias3",
+   "ref": "R3",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "biasfoot",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "vcin",
+   "ref": "R5",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "vcback2",
+   "ref": "R6",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "vcback1",
+   "ref": "R7",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "vcslow",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-vref",
+   "ref": "TP1",
+   "value": "VREF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vc-plus",
+   "ref": "TP2",
+   "value": "VC.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP3",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dac-a",
+   "ref": "TP4",
+   "value": "DAC.A",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vc-minus",
+   "ref": "TP5",
+   "value": "VC.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vc-out",
+   "ref": "TP6",
+   "value": "VC.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "biasfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "bias1",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "biasa",
+   "name": "BIASA",
+   "terminals": [
+    {
+     "component": "bias1",
+     "pin": "b"
+    },
+    {
+     "component": "bias2",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "biasb",
+   "name": "BIASB",
+   "terminals": [
+    {
+     "component": "bias2",
+     "pin": "b"
+    },
+    {
+     "component": "bias3",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "plus",
+   "name": "PLUS",
+   "terminals": [
+    {
+     "component": "bias3",
+     "pin": "b"
+    },
+    {
+     "component": "biasfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vc-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "da",
+   "name": "DA",
+   "terminals": [
+    {
+     "component": "vcin",
+     "pin": "a"
+    },
+    {
+     "component": "tp-dac-a",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "name": "MINUS",
+   "terminals": [
+    {
+     "component": "vcin",
+     "pin": "b"
+    },
+    {
+     "component": "vcback2",
+     "pin": "b"
+    },
+    {
+     "component": "vcslow",
+     "pin": "b"
+    },
+    {
+     "component": "tp-vc-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mid",
+   "name": "MID",
+   "terminals": [
+    {
+     "component": "vcback2",
+     "pin": "a"
+    },
+    {
+     "component": "vcback1",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "vc",
+   "name": "VC",
+   "terminals": [
+    {
+     "component": "vcback1",
+     "pin": "a"
+    },
+    {
+     "component": "vcslow",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vc-out",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

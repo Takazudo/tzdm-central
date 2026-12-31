@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "product": "p167-core",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own1",
+   "file": "circuits/own1.json"
+  },
+  {
+   "id": "own2",
+   "file": "circuits/own2.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own1",
+   "circuit": "own1",
+   "board": "own1"
+  },
+  {
+   "id": "own2",
+   "circuit": "own2",
+   "board": "own2"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "parts": [
+    "in:iin-load",
+    "in:iin-series",
+    "in:tp-iin-t",
+    "in:tp-iin-amp",
+    "in:tp-iin-clamp",
+    "in:tp-iin-s"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Note and winner outputs",
+   "parts": [
+    "out:oout-limit",
+    "out:oout-fast",
+    "out:oout-sense",
+    "out:oupper-limit",
+    "out:olower-limit",
+    "out:tp-oout-drv",
+    "out:tp-oout-t",
+    "out:tp-oout-minus",
+    "out:tp-oupper-drv",
+    "out:tp-oupper-t",
+    "out:tp-olower-drv",
+    "out:tp-olower-t"
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "Average in front of the converter",
+   "parts": [
+    "own1:average1",
+    "own1:average2",
+    "own1:average3",
+    "own1:average4",
+    "own1:average5",
+    "own1:average6",
+    "own1:average7",
+    "own1:average8",
+    "own1:ref1",
+    "own1:ref2",
+    "own1:ref3",
+    "own1:ref4",
+    "own1:ref5",
+    "own1:reffeed",
+    "own1:tp-in",
+    "own1:tp-vref",
+    "own1:tp-mean-plus",
+    "own1:tp-gnd",
+    "own1:tp-ref4b-plus",
+    "own1:tp-ref4b-out",
+    "own1:tp-sar-ref"
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "Pitch output stage",
+   "parts": [
+    "own2:pitchrf",
+    "own2:pitchrfc",
+    "own2:pitchfoot",
+    "own2:pitchadd",
+    "own2:pitchtop",
+    "own2:pedestal1",
+    "own2:pedestal2",
+    "own2:tp-dac-a",
+    "own2:tp-pitch-plus",
+    "own2:tp-pitch-minus",
+    "own2:tp-pitch-out",
+    "own2:tp-vref",
+    "own2:tp-gnd"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own1",
+   "file": "boards/own1/board.json"
+  },
+  {
+   "id": "own2",
+   "file": "boards/own2/board.json"
+  }
+ ]
+}

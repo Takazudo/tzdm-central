@@ -1,0 +1,317 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "zeroin",
+   "ref": "R1",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "zerolift",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "zeromid1",
+   "ref": "R3",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "zeromid2",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "crosspull",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "crossdrop",
+   "ref": "R6",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "crossfoot",
+   "ref": "R7",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "crossfoot2",
+   "ref": "R8",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-in",
+   "ref": "TP1",
+   "value": "IN",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-zero-plus",
+   "ref": "TP2",
+   "value": "ZERO.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref",
+   "ref": "TP3",
+   "value": "VREF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-zero-minus",
+   "ref": "TP4",
+   "value": "ZERO.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP5",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-v5",
+   "ref": "TP6",
+   "value": "V5",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-cross",
+   "ref": "TP7",
+   "value": "CROSS",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp9",
+   "ref": "TP8",
+   "value": "GP9",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "zeromid2",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "crossfoot2",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "zerolift",
+     "pin": "a"
+    },
+    {
+     "component": "zeromid1",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "name": "IN",
+   "terminals": [
+    {
+     "component": "zeroin",
+     "pin": "a"
+    },
+    {
+     "component": "tp-in",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "plus",
+   "name": "PLUS",
+   "terminals": [
+    {
+     "component": "zeroin",
+     "pin": "b"
+    },
+    {
+     "component": "zerolift",
+     "pin": "b"
+    },
+    {
+     "component": "tp-zero-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "name": "MINUS",
+   "terminals": [
+    {
+     "component": "zeromid1",
+     "pin": "b"
+    },
+    {
+     "component": "zeromid2",
+     "pin": "a"
+    },
+    {
+     "component": "tp-zero-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v5",
+   "name": "V5",
+   "terminals": [
+    {
+     "component": "crosspull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v5",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "cross",
+   "name": "CROSS",
+   "terminals": [
+    {
+     "component": "crosspull",
+     "pin": "b"
+    },
+    {
+     "component": "crossdrop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-cross",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "gp9",
+   "name": "GP9",
+   "terminals": [
+    {
+     "component": "crossdrop",
+     "pin": "b"
+    },
+    {
+     "component": "crossfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-gp9",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "low",
+   "name": "LOW",
+   "terminals": [
+    {
+     "component": "crossfoot",
+     "pin": "b"
+    },
+    {
+     "component": "crossfoot2",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

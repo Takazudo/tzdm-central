@@ -1,0 +1,281 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "oout-limit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "oout-fast",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "oout-sense",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "oupper-limit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "olower-limit",
+   "ref": "R4",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "tp-oout-drv",
+   "ref": "TP1",
+   "value": "oOUT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oout-t",
+   "ref": "TP2",
+   "value": "oOUT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oout-minus",
+   "ref": "TP3",
+   "value": "oOUT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oupper-drv",
+   "ref": "TP4",
+   "value": "oUPPER.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-oupper-t",
+   "ref": "TP5",
+   "value": "oUPPER.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-olower-drv",
+   "ref": "TP6",
+   "value": "oLOWER.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-olower-t",
+   "ref": "TP7",
+   "value": "oLOWER.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "out-d",
+   "name": "OUT_D",
+   "terminals": [
+    {
+     "component": "tp-oout-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "oout-limit",
+     "pin": "a"
+    },
+    {
+     "component": "oout-fast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-t",
+   "name": "OUT_T",
+   "terminals": [
+    {
+     "component": "oout-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oout-t",
+     "pin": "tip"
+    },
+    {
+     "component": "oout-sense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-m",
+   "name": "OUT_M",
+   "terminals": [
+    {
+     "component": "oout-fast",
+     "pin": "b"
+    },
+    {
+     "component": "oout-sense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oout-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "upper-d",
+   "name": "UPPER_D",
+   "terminals": [
+    {
+     "component": "tp-oupper-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "oupper-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "upper-t",
+   "name": "UPPER_T",
+   "terminals": [
+    {
+     "component": "oupper-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-oupper-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lower-d",
+   "name": "LOWER_D",
+   "terminals": [
+    {
+     "component": "tp-olower-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "olower-limit",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "lower-t",
+   "name": "LOWER_T",
+   "terminals": [
+    {
+     "component": "olower-limit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-olower-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}
