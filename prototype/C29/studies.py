@@ -3,7 +3,7 @@
 NAMES = ["C", "CS", "D", "DS", "E", "F", "FS", "G", "GS", "A", "AS", "B"]
 LABEL = {"CS": "C#", "DS": "D#", "FS": "F#", "GS": "G#", "AS": "A#"}
 DOOR = ["ON", "OFF"]
-STATES = {"MINOR": ["MAJOR", "MINOR"], "SKIP": ["ALL", "ODD"]}
+STATES = {"MINOR": ["MINOR", "MAJOR"], "SKIP": ["ALL", "ODD"]}
 ROOT = "12 zones, C to B clockwise"
 
 ROLE = {
@@ -12,7 +12,7 @@ ROLE = {
         "OUT": ("The chosen note", "−2…+6 V, 1 V/oct, 0 V is C"),
         "MOVE": ("One pulse when OUT has reached another note", "0/5 V, 2 ms"),
         "ROOT": ("Name of the first note of the scale", ROOT),
-        "MINOR": ("Major or natural minor", "Two scales"),
+        "MINOR": ("Natural minor or major", "Two scales"),
         "FINE": ("Shift OUT after the choice", "±50 cents"),
     },
     141: {
@@ -24,7 +24,7 @@ ROLE = {
     142: {
         "SPARSE": ("Take notes away in a fixed order", "6 zones: 12, 7, 5, 3, 2 or 1 notes per octave, fewer upwards"),
         "S-CV": ("Added to SPARSE", "±5 V, 5 V is the whole fader"),
-        "MINOR": ("Lower the third, sixth and seventh of the order", "Major or minor order"),
+        "MINOR": ("Lower the third, sixth and seventh of the order", "Minor or major order"),
         "ERROR": ("OUT minus IN, FINE included", "±8 V, near ±0.5 V at most with one note per octave"),
     },
     143: {

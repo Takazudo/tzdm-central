@@ -13,7 +13,7 @@ The line between two notes sits where LEAN puts it. The note goes up above line 
 | sLEAN | LEAN | Move the decision line between two neighbours | 22…78 % of the way up, 50 % in the middle | Up increases | 10 kΩ track | live | Red follows the wiper, dark at the bottom |
 | kHYST | HYST | Widen the band around the line | 8 cents to 16 % of the gap, each way | Clockwise increases, no click | 100 kΩ track, buffered | secondary | — |
 | kROOT | ROOT | Name of the first note of the scale | 12 zones, C to B clockwise | Clockwise increases, no click | 100 kΩ track, buffered | secondary | — |
-| tMINOR | MINOR | Major or natural minor | Two scales | MAJOR up is the open contact, MINOR down the grounded one | 10 kΩ pull-up to 3V2 | setup | MAJOR / MINOR |
+| tMINOR | MINOR | Natural minor or major | Two scales | MINOR up is the open contact, MAJOR down the grounded one | 10 kΩ pull-up to 3V2 | setup | MINOR / MAJOR |
 | iIN | IN | Voltage that chooses the note | −2…+6 V in use, reads −10…+10 V | 0 V | 1 MΩ, then 4.7 kΩ | patch | — |
 | oOUT | OUT | The chosen note | −2…+6 V, 1 V/oct, 0 V is C | Switch contact open | 100 kΩ or more, up to 10 nF, tip sensed | patch | — |
 | oUP | UP | One pulse for a step to a higher note | 0/5 V, 2 ms | Switch contact open | 100 kΩ or more, 1.5 kΩ in series | patch | — |

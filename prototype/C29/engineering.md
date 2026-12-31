@@ -136,7 +136,7 @@ On B, ROOT comes through the slow converter. An error of a few cents must not re
 
 ```text
 zone = SPARSE + S-CV in six parts, with 15 % band
-allowed = set[MAJOR or MINOR][zone] turned by ROOT
+allowed = set[MINOR or MAJOR][zone] turned by ROOT
 note = settle(x, held)
 OUT = note + FINE, ERROR = OUT − IN      (B)
 ```
