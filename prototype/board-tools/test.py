@@ -66,7 +66,8 @@ def authoring(pop):
     reject("no straight track", lambda: t.track(pads.a, (7, 9)))
     reject("duplicate", lambda: t.part("ref0", 15, 5))
     reject("two terminals", t.resources)
-    print("PASS rejected 9 authoring errors")
+    reject("generator refuses", lambda: T.Tile("own", "ERROR, the distance", 20, 13, pop, ""))
+    print("PASS rejected 10 authoring errors")
 
 
 def write(folder, files):

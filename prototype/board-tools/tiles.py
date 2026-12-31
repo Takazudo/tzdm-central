@@ -50,6 +50,9 @@ def number(n):
 class Tile:
     def __init__(self, ident, title, width, height, population, note):
         require(re.fullmatch("[a-z][a-z0-9]{0,7}", ident), "tile ID")
+        # The pinned generator's rule for a sheet title. Its own message does not name the field.
+        require(re.fullmatch("[A-Za-z0-9][A-Za-z0-9 _.()-]{0,63}", title), f"{ident}: title {title!r} has a character "
+                "that the generator refuses, use letters, digits, space and _ . ( ) -")
         self.id, self.title, self.size, self.pop, self.note = ident, title, (width, height), population, note
         self.nets, self.names, self.parts, self.points = {}, {}, [], []
         self.placements, self.segments, self.vias, self.count = [], [], [], {}
