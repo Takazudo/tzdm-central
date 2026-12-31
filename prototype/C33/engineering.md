@@ -51,6 +51,7 @@ PULL works on the way to the line, not on a stored time. The tests cover PULL at
 **PITCH and HELD on B.** The note must survive a wait of up to sixteen clocks, so it is kept as a number. PITCH and HELD go through one switch, one follower, one resistor network and one converter in turn. The converter does not have to be right, it only has to read both alike.
 
 ```text
+once at the start:           DAC register 4 = 0103h, then 0 V at HELD
 1 ms after a gate rises:     wanted = average of 16 readings of PITCH
 when the note starts:        word = last good word for this pitch
 twice:                       wait 120 µs, read HELD 16 times, word += (wanted - reading) in DAC steps
@@ -103,7 +104,8 @@ locked:    error = p/q * phase - own phase, folded to -0.5…0.5
 free:      speed = RATE
 TRUE rises when |error| < 0.02 and falls when |error| > 0.04
 RESET:     own phase = 0 and wait for the next clock. Without a clock start at once
-B, 1 ms before each turn: RATIO = 2 V + log2(ratio that runs)
+B, once at the start: DAC register 4 = 0103h
+B, 1 ms before each turn: DAC = (2 V + log2(ratio that runs)) / 2, the send doubles it
 ```
 
 The speed is never negative and never jumps, so entering a lock cannot give two beats or skip one. RATIO is read ahead of the turn, so the pitch rests before the envelope starts. The nearest two ratios are 0.415 octave apart and two half zones need at most 0.40, so there is never a choice. The tests cover all nine ratios from 5 % beside, twelve random entries, a rate that shakes on the border, RESET between two clocks and without a clock, a tempo step, and a slow walk through all ratios.
@@ -111,7 +113,7 @@ The speed is never negative and never jumps, so entering a lock cannot give two 
 ## P165
 
 ```text
-on rise: OUT high, start = phase. If added time still runs: CUT waits 2 ms low, TIE keeps OUT and the old start
+on rise: OUT high, start = phase. If added time still runs: TIE keeps OUT and the old start, CUT waits 2 ms low
 on fall: played = phase - start
          whole = played, rounded up, unless it is less than 1/16 clock over a whole clock
          end = max(played + ROUND * (whole - played), MIN), then at most MAX
@@ -140,6 +142,16 @@ Two equal samples 0.1 ms apart count as an edge, and the answer leaves on the ne
 
 **Controls.** Pots sit between +REF and ground and are followed by an OPA4191 section. A 10 kΩ pair halves the voltage for the converter, 10 nF filters it and BAT54S clamps it. Bipolar inputs use 20 kΩ from the jack, 20 kΩ beside 100 kΩ from +REF and 10 kΩ to ground, so −5…+5 V becomes 0.24…2.62 V. The fader lamp follows the lever: an amplifier section drives the lamp until the voltage over 2.2 kΩ equals the wiper, 2.3 mA at the top.
 
+**Switches.** The upper position is the one that the name says. It opens the contact, 10 kΩ pull the pin to 3V2 and the processor reads 1. The lower position joins the pin to ground and reads 0. A broken wire therefore reads as the upper position.
+
+| Switch | Up, contact open, pin 1 | Down, contact closed, pin 0 |
+| --- | --- | --- |
+| DROP on P161-A | DROP | KEEP |
+| LATE on P162-B | LATE | DROP |
+| OVER on P163-A | ADD | PLAY |
+| TRIP on P164-B | TRIPLE | EVEN |
+| TIE on P165-A | TIE | CUT |
+
 **Scan time.** Dials and switches are read 1000 times per second. A switch or a zone counts after eight equal readings, so its answer takes 8 to 9 ms. Levels of faders are smoothed over 5 ms.
 
 **Start.** All sends stay low for 100 ms. Inputs that are high at that moment count only after they have been low. A watchdog of 100 ms restarts a stopped processor.
@@ -157,10 +169,17 @@ The ADS8866IDGSR and DAC80502DRXT were chosen before in [C14](../C14/README.md).
 | Part | Read in | Used values |
 | --- | --- | --- |
 | ADS8866 | SBAS614C, pages 4 and 6 to 8 | ±2 steps nonlinearity, 0.5 step noise, 8.8 µs longest conversion, 10 µF or more at REF |
-| DAC80502 | SBAS793A, pages 3, 5, 6 and 31 | ±1 step nonlinearity, ±0.1 % of range, reference 5 ppm per °C, gain 2 after reset |
+| DAC80502 | SBAS793A, pages 3, 5, 6, 7, 21 and 31 | ±1 step nonlinearity, ±0.1 % of range, reference 2.4975…2.5025 V and 5 ppm per °C, supply 2.6 mA or less, register 4 is 0003h after reset |
 | TMUX6112 | SCDS383F, pages 4 and 6 | 2.0 V logic high, 6 Ω largest mismatch at 25 °C |
 
-After reset the DAC80502 has gain 2 and, with RSTSEL at ground, output 0 V. P161-B must switch it to gain 1 before the first word, because its supply is 3.2 V. P164-B keeps gain 2 and runs from +REF.
+**Both converters get 0103h in register 4 before the first word: REF-DIV = 1 and BUFF-GAIN = 1.** After reset the DAC80502 has REF-DIV = 0 and, with RSTSEL at ground, output 0 V. REF-DIV = 0 is allowed only while the reference is below half of the supply, and below half of VDD − 0.2 V under 3.3 V (page 5). A wrong setting raises the reference alarm, which holds the output at 0 V (page 21). REF-DIV = 1 halves the internal 2.5 V and BUFF-GAIN = 1 doubles it again, so the output is 0…2.5 V.
+
+| Version | Supply of the DAC | Allowed with REF-DIV = 0 | Allowed with REF-DIV = 1 | Internal reference | At the jack |
+| --- | --- | --- | --- | --- | --- |
+| P161-B | 3V2 through 33 Ω, at least 3.013 V | 1.407 V | 2.813 V | 2.4975…2.5025 V | HELD = 4 × DAC − 2.5 V |
+| P164-B | +REF through 33 Ω, at least 4.908 V | 2.454 V | 4.908 V | 2.4975…2.5025 V | RATIO = 2 × DAC |
+
+P164-B doubles in the amplifier that drives the jack, with two 51 kΩ 0.1 % resistors. The two stored readings remove their error at 25 °C. Their drift against each other stays and is the largest term in the [error sum](P164-B.md#numbers).
 
 ## Rejected for the whole group
 

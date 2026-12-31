@@ -6889,14 +6889,14 @@
     "role": "two-state toggle",
     "role_alias": null,
     "reason": null,
-    "function": "Queue a second gate for the following line, or ignore it",
+    "function": "Ignore a second gate, or queue it for the following line",
     "priority": "setup",
-    "range": "KEEP or DROP",
-    "normal": "KEEP with the contact open",
+    "range": "DROP or KEEP",
+    "normal": "DROP with the contact open",
     "load": "10 kΩ pull-up, active low",
     "states": [
-     "KEEP",
-     "DROP"
+     "DROP",
+     "KEEP"
     ],
     "lamp": null,
     "centre_zero": false,
@@ -14470,7 +14470,28 @@
     "formula": "2500 / 65536 × 4",
     "result": 0.15259,
     "units": "mV",
-    "assumptions": "DAC80502 at gain 1, amplifier gain 4."
+    "assumptions": "DAC80502 with REF-DIV 1 and BUFF-GAIN 1, so 0…2.5 V. Amplifier gain 4."
+   },
+   {
+    "subject": "Lowest converter supply",
+    "formula": "3.1 − 33 × 1.01 × 0.0026",
+    "result": 3.01334,
+    "units": "V",
+    "assumptions": "3V2 at 3.1 V, 33 Ω and the largest current of the DAC80502."
+   },
+   {
+    "subject": "Reference limit undivided",
+    "formula": "(3.01334 − 0.2) / 2",
+    "result": 1.40667,
+    "units": "V",
+    "assumptions": "With REF-DIV 0. The internal reference has 2.4975…2.5025 V, so the alarm would hold the output at 0 V."
+   },
+   {
+    "subject": "Reference margin",
+    "formula": "3.01334 − 0.2 − 2.5025",
+    "result": 0.31084,
+    "units": "V",
+    "assumptions": "With REF-DIV 1 the reference may reach the supply minus 0.2 V."
    },
    {
     "subject": "Conversion range",
@@ -23014,7 +23035,7 @@
     "authority": "manufacturer",
     "url": "https://www.ti.com/lit/ds/symlink/dac80502.pdf",
     "revision": "SBAS793A",
-    "locator": "DRX pin functions p3, electrical characteristics p5-7, GAIN register p31 and ordering addendum",
+    "locator": "DRX pin functions p3, reference limits p5, electrical characteristics p6-7, GAIN register p31 and ordering addendum",
     "date": "2026-12-31",
     "conditions": "manufacturer=Texas Instruments · mpn=DAC80502DRXT · package=WSON-10 DRX · suffix=DAC80502DRXT · value_spec=Dual 16 bit DAC · tolerance=See conditioned INL and offset limits · rating=2.7…5.5 V supply",
     "verdict": "PASS - primary-source confirmed"
@@ -52377,14 +52398,14 @@
     "role": "two-state toggle",
     "role_alias": null,
     "reason": null,
-    "function": "Ignore hits after recording, or add them",
+    "function": "Add hits after recording, or ignore them",
     "priority": "setup",
-    "range": "PLAY or ADD",
-    "normal": "PLAY with the contact open",
+    "range": "ADD or PLAY",
+    "normal": "ADD with the contact open",
     "load": "10 kΩ pull-up, active low",
     "states": [
-     "PLAY",
-     "ADD"
+     "ADD",
+     "PLAY"
     ],
     "lamp": null,
     "centre_zero": false,
@@ -81493,14 +81514,14 @@
     "role": "two-state toggle",
     "role_alias": null,
     "reason": null,
-    "function": "Offer even ratios or triplet ratios",
+    "function": "Offer triplet ratios or even ratios",
     "priority": "live",
-    "range": "EVEN or TRIPLE",
-    "normal": "EVEN with the contact open",
+    "range": "TRIPLE or EVEN",
+    "normal": "TRIPLE with the contact open",
     "load": "10 kΩ pull-up, active low",
     "states": [
-     "EVEN",
-     "TRIPLE"
+     "TRIPLE",
+     "EVEN"
     ],
     "lamp": null,
     "centre_zero": false,
@@ -81527,7 +81548,7 @@
   ],
   "supplemental": [],
   "behavior": {
-   "timing": "BEAT follows its own phase. In a lock it sits within 0.04 turn of the ratio while TRUE is high. RATIO is written 1 ms before each BEAT, settles in 0.12 ms and rests for the whole turn.",
+   "timing": "BEAT follows its own phase. In a lock it sits within 0.04 turn of the ratio while TRUE is high. RATIO is written 1 ms before each BEAT, settles in 0.55 ms and rests for the whole turn.",
    "startup": "The beat runs free from phase 0 and TRUE is low. An input that is high at power-up counts only after it has been low.",
    "reset": "RESET stops the phase at 0. RAMP rests at 0 V and BEAT fires with the next clock, or at once without a clock.",
    "simultaneous": "RESET with a clock starts the turn on that clock. A change of TRIP keeps the phase and searches the other set.",
@@ -81731,6 +81752,7 @@
       "partoRATIO",
       "RATIOlimit",
       "RATIOremote",
+      "RATIOfoot",
       "RATIOfast",
       "frontQuad2VCC",
       "frontQuad2VEE",
@@ -81743,7 +81765,7 @@
      "domain": "mixed",
      "purpose": "Give the ratio as a pitch",
      "behavior": "One volt per octave of ratio, 2 V at 1/1.",
-     "topology": "DAC80502 at gain 2 from +REF, one 1 kΩ and 10 nF pole",
+     "topology": "DAC80502 on +REF with REF-DIV 1 and BUFF-GAIN 1, one 1 kΩ and 10 nF pole, doubled in the send",
      "instances": [
       "mate22.plug",
       "dacDamp",
@@ -81958,18 +81980,18 @@
     {
      "source": "pitch",
      "destination": "send",
-     "signal": "RATIO",
+     "signal": "HALF",
      "kind": "pitch",
      "link": "mate22",
-     "output": "pitch.RATIO",
-     "input": "send.RATIO"
+     "output": "pitch.HALF",
+     "input": "send.HALF"
     }
    ]
   },
   "experiment": {
    "risk": "RATIO is a pitch. The converter may be off by 0.1 % of its range, 6 cents, before two stored numbers correct it, and a wrong correction would be heard on every fifth.",
    "procedure": "Store the readings at 0.4 and 4 V. Lock to all nine ratios at 25 °C and after 30 minutes with the fader lamp at full light. Read RATIO at the jack into 100 kΩ.",
-   "criterion": "Within 2.0 mV of 2 V + log2(ratio) at all nine places. BEAT rises at least 0.6 ms after RATIO has settled, and RATIO rests until the next turn. TRIP never offers a ratio of the other set."
+   "criterion": "Within 2.0 mV of 2 V + log2(ratio) at all nine places. BEAT rises at least 0.4 ms after RATIO has settled, and RATIO rests until the next turn. TRIP never offers a ratio of the other set."
   },
   "calculations": [
    {
@@ -82019,33 +82041,61 @@
     "formula": "0.1 % × 5000",
     "result": 5,
     "units": "mV",
-    "assumptions": "DAC80502 total unadjusted error, 6 cents. Too much, so two readings per unit are stored."
+    "assumptions": "DAC80502 total unadjusted error, 6 cents. The two 0.1 % resistors can add 5 mV more. Too much, so two readings per unit are stored."
+   },
+   {
+    "subject": "Lowest converter supply",
+    "formula": "5 × 0.999 − 33 × 1.01 × 0.0026",
+    "result": 4.90834,
+    "units": "V",
+    "assumptions": "REF5050 at its lower limit, 33 Ω and the largest current of the DAC80502."
+   },
+   {
+    "subject": "Reference limit undivided",
+    "formula": "4.90834 / 2",
+    "result": 2.45417,
+    "units": "V",
+    "assumptions": "With REF-DIV 0. The internal reference has 2.4975…2.5025 V, so this setting is refused."
+   },
+   {
+    "subject": "Reference margin",
+    "formula": "4.90834 − 2.5025",
+    "result": 2.40584,
+    "units": "V",
+    "assumptions": "With REF-DIV 1 the whole supply is allowed. BUFF-GAIN 1 gives 0…2.5 V and the send doubles it."
    },
    {
     "subject": "RATIO step",
-    "formula": "5000 / 65536",
+    "formula": "2500 / 65536 × 2",
     "result": 0.07629,
     "units": "mV",
-    "assumptions": "0.09 cent."
+    "assumptions": "0.09 cent at the jack."
    },
    {
     "subject": "Headroom",
-    "formula": "5 − 0.3 − 4.6",
-    "result": 0.1,
+    "formula": "4.90834 − 0.3 − 4.6 / 2",
+    "result": 2.30834,
     "units": "V",
-    "assumptions": "From +REF at the 10 mA headroom limit. The real load is below 0.1 mA."
+    "assumptions": "Below the supply of the converter at the 10 mA headroom limit. The real load is below 0.1 mA."
+   },
+   {
+    "subject": "RATIO settles",
+    "formula": "0.051 × 1.05 × ln(2000 / 0.1 × 51 / 41)",
+    "result": 0.5421,
+    "units": "ms",
+    "assumptions": "51 kΩ and 1 nF of the send after the 10 µs filter, to 0.1 mV after a step from 0 to 4 V. It is written 1 ms before BEAT."
    },
    {
     "subject": "RATIO error",
-    "formula": "0.076 + 0.038 + 0.3 + 0.2 + 0.07 + 0.05 + 0.008",
-    "result": 0.742,
+    "formula": "0.076 + 0.038 + 0.3 + 0.2 + 0.07 + 0.1 + 0.016 + 1",
+    "result": 1.8,
     "units": "mV",
-    "assumptions": "Added without any averaging: one step of nonlinearity 0.076, half a step 0.038, meter used for the two readings 0.3, reference drift over 10 °C at 4 V 0.2, scale and zero drift 0.07, front amplifier 0.05, its drift 0.008. With the two stored readings."
+    "assumptions": "Added without any averaging: one step of nonlinearity 0.076, half a step 0.038, meter used for the two readings 0.3, reference drift over 10 °C at 4 V 0.2, scale and zero drift 0.07, front amplifier × 2 0.1, its drift × 2 0.016, two 51 kΩ, 25 ppm per °C against each other, 10 °C at 4 V 1. With the two stored readings."
    },
    {
     "subject": "RATIO error in cents",
-    "formula": "0.742 / 0.8333",
-    "result": 0.8904,
+    "formula": "1.800 / 0.8333",
+    "result": 2.16,
     "units": "cents",
     "assumptions": "Limit ±3 cents. Calculated, not measured."
    },
@@ -82624,14 +82674,14 @@
      "block": "pitch",
      "kind": "mate",
      "role": "plug",
-     "terminals": "RATIO / NC / NC"
+     "terminals": "HALF / NC / NC"
     },
     {
      "id": "mate22.socket",
      "block": "send",
      "kind": "mate",
      "role": "socket",
-     "terminals": "RATIO / NC / NC"
+     "terminals": "HALF / NC / NC"
     },
     {
      "id": "standarddec0",
@@ -82974,7 +83024,14 @@
      "block": "send",
      "kind": "passive",
      "role": "RATIOtip to RATIOneg",
-     "terminals": "RATIOtip to RATIOneg · screened at 24 V, 0.00576577 W at Rmin"
+     "terminals": "RATIOtip to RATIOneg · screened at 24 V, 0.0113054 W at Rmin"
+    },
+    {
+     "id": "RATIOfoot",
+     "block": "send",
+     "kind": "passive",
+     "role": "RATIOneg to GND",
+     "terminals": "RATIOneg to GND · screened at 6 V, 0.000706589 W at Rmin"
     },
     {
      "id": "RATIOfast",
@@ -83022,15 +83079,15 @@
      "id": "rawR",
      "block": "pitch",
      "kind": "passive",
-     "role": "raw to RATIO",
-     "terminals": "raw to RATIO · screened at 6 V, 0.036036 W at Rmin"
+     "role": "raw to HALF",
+     "terminals": "raw to HALF · screened at 6 V, 0.036036 W at Rmin"
     },
     {
      "id": "rawC",
      "block": "pitch",
      "kind": "passive",
-     "role": "RATIO to GND",
-     "terminals": "RATIO to GND · screened at 6 V"
+     "role": "HALF to GND",
+     "terminals": "HALF to GND · screened at 6 V"
     },
     {
      "id": "RATEfeed",
@@ -83228,7 +83285,7 @@
      "used": [
       {
        "slot": "1",
-       "function": "Write RATIO, channel B parked"
+       "function": "Write half of RATIO, channel B parked"
       }
      ],
      "bypass": [
@@ -83277,7 +83334,7 @@
       },
       {
        "slot": "8/9/10",
-       "function": "send: RATIOdrive from + RATIO and − RATIOneg"
+       "function": "send: RATIOdrive from + HALF and − RATIOneg"
       }
      ],
      "unused": [
@@ -83380,7 +83437,7 @@
      "first": "mate22.plug",
      "second": "mate22.socket",
      "signals": [
-      "RATIO"
+      "HALF"
      ]
     }
    ],
@@ -86553,31 +86610,64 @@
      "controls": [],
      "qty": 1,
      "evidence": [
-      "src-rt0603brd07100kl-ds",
-      "src-rt0603brd07100kl-jlcpcb",
-      "design-C122538"
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
      ],
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
+     "value_spec": "51k 0.1%",
      "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     {
      "id": "L0091",
+     "board_role": "front",
+     "description": "RATIOneg to GND",
+     "instances": [
+      "RATIOfoot"
+     ],
+     "controls": [],
+     "qty": 1,
+     "evidence": [
+      "src-rt0603brd0751kl-ds",
+      "src-rt0603brd0751kl-jlcpcb",
+      "design-C861458"
+     ],
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    {
+     "id": "L0092",
      "board_role": "front",
      "description": "RATIOdrive to RATIOneg",
      "instances": [
@@ -86610,7 +86700,7 @@
      ]
     },
     {
-     "id": "L0092",
+     "id": "L0093",
      "board_role": "engine",
      "description": "+REF to VDD",
      "instances": [
@@ -86643,7 +86733,7 @@
      ]
     },
     {
-     "id": "L0093",
+     "id": "L0094",
      "board_role": "engine",
      "description": "VDD to GND · at pair",
      "instances": [
@@ -86676,7 +86766,7 @@
      ]
     },
     {
-     "id": "L0094",
+     "id": "L0095",
      "board_role": "engine",
      "description": "VREFIO to GND · at pair",
      "instances": [
@@ -86709,7 +86799,7 @@
      ]
     },
     {
-     "id": "L0095",
+     "id": "L0096",
      "board_role": "engine",
      "description": "Dual 16 bit DAC",
      "instances": [
@@ -86731,7 +86821,7 @@
      "tolerance": "See conditioned INL and offset limits",
      "rating": "2.7…5.5 V supply",
      "assembly": "unresolved",
-     "rationale": "Write RATIO, channel B parked",
+     "rationale": "Write half of RATIO, channel B parked",
      "gaps": [
       {
        "field": "assembly",
@@ -86746,7 +86836,7 @@
      ]
     },
     {
-     "id": "L0096",
+     "id": "L0097",
      "board_role": "engine",
      "description": "SYNC to 3V2",
      "instances": [
@@ -86779,9 +86869,9 @@
      ]
     },
     {
-     "id": "L0097",
+     "id": "L0098",
      "board_role": "engine",
-     "description": "raw to RATIO",
+     "description": "raw to HALF",
      "instances": [
       "rawR"
      ],
@@ -86812,9 +86902,9 @@
      ]
     },
     {
-     "id": "L0098",
+     "id": "L0099",
      "board_role": "engine",
-     "description": "RATIO to GND",
+     "description": "HALF to GND",
      "instances": [
       "rawC"
      ],
@@ -86845,7 +86935,7 @@
      ]
     },
     {
-     "id": "L0099",
+     "id": "L0100",
      "board_role": "engine",
      "description": "RATE to RATEadc",
      "instances": [
@@ -86878,7 +86968,7 @@
      ]
     },
     {
-     "id": "L0100",
+     "id": "L0101",
      "board_role": "engine",
      "description": "RATEadc to GND",
      "instances": [
@@ -86911,7 +87001,7 @@
      ]
     },
     {
-     "id": "L0101",
+     "id": "L0102",
      "board_role": "engine",
      "description": "RATEadc to GND",
      "instances": [
@@ -86944,7 +87034,7 @@
      ]
     },
     {
-     "id": "L0102",
+     "id": "L0103",
      "board_role": "engine",
      "description": "Limit the converter pin",
      "instances": [
@@ -86982,7 +87072,7 @@
      ]
     },
     {
-     "id": "L0103",
+     "id": "L0104",
      "board_role": "engine",
      "description": "CATCH to CATCHadc",
      "instances": [
@@ -87015,7 +87105,7 @@
      ]
     },
     {
-     "id": "L0104",
+     "id": "L0105",
      "board_role": "engine",
      "description": "CATCHadc to GND",
      "instances": [
@@ -87048,7 +87138,7 @@
      ]
     },
     {
-     "id": "L0105",
+     "id": "L0106",
      "board_role": "engine",
      "description": "CATCHadc to GND",
      "instances": [
@@ -87081,7 +87171,7 @@
      ]
     },
     {
-     "id": "L0106",
+     "id": "L0107",
      "board_role": "engine",
      "description": "Limit the converter pin",
      "instances": [
@@ -87119,7 +87209,7 @@
      ]
     },
     {
-     "id": "L0107",
+     "id": "L0108",
      "board_role": "front",
      "description": "VCC to GND · at frontQuad1",
      "instances": [
@@ -87152,7 +87242,7 @@
      ]
     },
     {
-     "id": "L0108",
+     "id": "L0109",
      "board_role": "front",
      "description": "VEE to GND · at frontQuad1",
      "instances": [
@@ -87185,7 +87275,7 @@
      ]
     },
     {
-     "id": "L0109",
+     "id": "L0110",
      "board_role": "front",
      "description": "Followers and drivers",
      "instances": [
@@ -87222,7 +87312,7 @@
      ]
     },
     {
-     "id": "L0110",
+     "id": "L0111",
      "board_role": "front",
      "description": "VCC to GND · at frontQuad2",
      "instances": [
@@ -87255,7 +87345,7 @@
      ]
     },
     {
-     "id": "L0111",
+     "id": "L0112",
      "board_role": "front",
      "description": "VEE to GND · at frontQuad2",
      "instances": [
@@ -87288,7 +87378,7 @@
      ]
     },
     {
-     "id": "L0112",
+     "id": "L0113",
      "board_role": "front",
      "description": "Followers and drivers",
      "instances": [
@@ -87325,7 +87415,7 @@
      ]
     },
     {
-     "id": "L0113",
+     "id": "L0114",
      "board_role": "front",
      "description": "VCC to GND · at events1",
      "instances": [
@@ -87358,7 +87448,7 @@
      ]
     },
     {
-     "id": "L0114",
+     "id": "L0115",
      "board_role": "front",
      "description": "Event comparators",
      "instances": [
@@ -87391,7 +87481,7 @@
      ]
     }
    ],
-   "fitted": 152,
+   "fitted": 153,
    "extras": [
     {
      "id": "knobs",
@@ -88963,6 +89053,36 @@
     "verdict": "NEEDS BENCH"
    },
    {
+    "id": "src-rt0603brd0751kl-ds",
+    "authority": "manufacturer",
+    "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+    "revision": "RT series Product specification V.17",
+    "date": "2026-12-19",
+    "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+    "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+    "verdict": "PASS - primary-source confirmed"
+   },
+   {
+    "id": "src-rt0603brd0751kl-jlcpcb",
+    "authority": "supplier",
+    "url": "https://jlcpcb.com/partdetail/C861458",
+    "revision": "C861458 live listing read 2026-12-23",
+    "date": "2026-12-23",
+    "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+    "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+    "verdict": "CONFIRMED - distributor identity only"
+   },
+   {
+    "id": "design-C861458",
+    "authority": "project",
+    "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+    "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+    "locator": "R2 / RT0603BRD0751KL / C861458",
+    "date": "2026-12-26",
+    "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+    "verdict": "NEEDS BENCH"
+   },
+   {
     "id": "src-cl10c102jb8nnnc-spec",
     "authority": "manufacturer",
     "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10C102JB8NNN&type=specsheet",
@@ -88997,7 +89117,7 @@
     "authority": "manufacturer",
     "url": "https://www.ti.com/lit/ds/symlink/dac80502.pdf",
     "revision": "SBAS793A",
-    "locator": "DRX pin functions p3, electrical characteristics p5-7, GAIN register p31 and ordering addendum",
+    "locator": "DRX pin functions p3, reference limits p5, electrical characteristics p6-7, GAIN register p31 and ordering addendum",
     "date": "2026-12-31",
     "conditions": "manufacturer=Texas Instruments · mpn=DAC80502DRXT · package=WSON-10 DRX · suffix=DAC80502DRXT · value_spec=Dual 16 bit DAC · tolerance=See conditioned INL and offset limits · rating=2.7…5.5 V supply",
     "verdict": "PASS - primary-source confirmed"
@@ -95800,14 +95920,14 @@
     "role": "two-state toggle",
     "role_alias": null,
     "reason": null,
-    "function": "Break or join when a new gate meets added time",
+    "function": "Join or break when a new gate meets added time",
     "priority": "live",
-    "range": "CUT or TIE",
-    "normal": "CUT with the contact open",
+    "range": "TIE or CUT",
+    "normal": "TIE with the contact open",
     "load": "10 kΩ pull-up, active low",
     "states": [
-     "CUT",
-     "TIE"
+     "TIE",
+     "CUT"
     ],
     "lamp": null,
     "centre_zero": false,

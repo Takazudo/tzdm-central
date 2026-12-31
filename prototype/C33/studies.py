@@ -1,7 +1,8 @@
 """What each version does, how it is patched, how it can fail and which numbers decide it."""
 
-CONTACTS = {"DROP": ["KEEP", "DROP"], "LATE": ["LATE", "DROP"], "OVER": ["PLAY", "ADD"],
-            "TRIP": ["EVEN", "TRIPLE"], "TIE": ["CUT", "TIE"]}
+# Upper position first. It opens the contact and is the one that the name of the switch says.
+CONTACTS = {"DROP": ["DROP", "KEEP"], "LATE": ["LATE", "DROP"], "OVER": ["ADD", "PLAY"],
+            "TRIP": ["TRIPLE", "EVEN"], "TIE": ["TIE", "CUT"]}
 
 TITLE = {
     161: ("Grid Pull", "Hold a gate until the chosen share of its way to the next line has passed, then play it at full length."),
@@ -22,7 +23,7 @@ CONTROLS = {
         "kDIV": ("Choose how many lines fall in one clock", "6 zones: 1/4, 1/2, 1, 2, 3, 4", "secondary"),
         "oOUT": ("Play the moved gate at its original length", GATE, "patch"),
         "oWAIT": ("Show that a gate is waiting", GATE, "patch"),
-        "tDROP": ("Queue a second gate for the following line, or ignore it", "KEEP or DROP", "setup"),
+        "tDROP": ("Ignore a second gate, or queue it for the following line", "DROP or KEEP", "setup"),
         "iPITCH": ("Pitch of the note, read 1 ms after its gate rises", "−2…+7 V, 1 V per octave", "patch"),
         "oHELD": ("Pitch of the note now on OUT", "−2…+7 V, 1 V per octave", "patch"),
     },
@@ -48,7 +49,7 @@ CONTROLS = {
         "kBARS": ("Choose the loop length for the next pass", "4 zones: 1, 2, 3, 4 bars", "secondary"),
         "oPLAY": ("Fire for live hits and for recorded hits", GATE + ", 10 ms", "patch"),
         "oDOWN": ("Fire on the first line of the loop", GATE + ", 10 ms", "patch"),
-        "tOVER": ("Ignore hits after recording, or add them", "PLAY or ADD", "setup"),
+        "tOVER": ("Add hits after recording, or ignore them", "ADD or PLAY", "setup"),
         "sTHIN": ("Silence hits, the weakest places first", "0…100 %, one hit always stays", "live"),
         "oLOST": ("Fire where a silenced hit would have played", GATE + ", 5 ms", "patch"),
     },
@@ -61,7 +62,7 @@ CONTROLS = {
         "oRAMP": ("Give the phase as a rising voltage", "0…5 V", "patch"),
         "oTRUE": ("Stay high while locked and in phase", GATE, "patch"),
         "iR-CV": ("Add to RATE before the catch zones", "−5…+5 V, 1 octave per volt", "patch"),
-        "tTRIP": ("Offer even ratios or triplet ratios", "EVEN or TRIPLE", "live"),
+        "tTRIP": ("Offer triplet ratios or even ratios", "TRIPLE or EVEN", "live"),
         "oRATIO": ("Give the running ratio as a pitch", "0…4 V, 2 V at 1/1, 1 V per octave", "patch"),
     },
     165: {
@@ -72,7 +73,7 @@ CONTROLS = {
         "kMAX": ("End every note at this length", "6 zones: 1, 2, 3, 4, 8 clocks, OFF", "secondary"),
         "oOUT": ("Play the note with its new length", GATE, "patch"),
         "oEXTRA": ("Show the time that was added after the key", GATE, "patch"),
-        "tTIE": ("Break or join when a new gate meets added time", "CUT or TIE", "live"),
+        "tTIE": ("Join or break when a new gate meets added time", "TIE or CUT", "live"),
         "iR-CV": ("Add to ROUND", "−5…+5 V moves it by −100…+100 points", "patch"),
         "oSHORT": ("Fire when MAX ends a note that is still held", GATE + ", 5 ms", "patch"),
     },
@@ -169,7 +170,7 @@ CASES = {
     "TRIP splits the nine ratios into 1/4, 1/2, 1, 2, 4 and 1/3, 2/3, 3/2, 3. RATIO takes the ratio that really runs once per turn, 1 ms before BEAT.",
     "RATIO is a pitch. The converter may be off by 0.1 % of its range, 6 cents, before two stored numbers correct it, and a wrong correction would be heard on every fifth.",
     "Store the readings at 0.4 and 4 V. Lock to all nine ratios at 25 °C and after 30 minutes with the fader lamp at full light. Read RATIO at the jack into 100 kΩ.",
-    "Within 2.0 mV of 2 V + log2(ratio) at all nine places. BEAT rises at least 0.6 ms after RATIO has settled, and RATIO rests until the next turn. TRIP never offers a ratio of the other set.",
+    "Within 2.0 mV of 2 V + log2(ratio) at all nine places. BEAT rises at least 0.4 ms after RATIO has settled, and RATIO rests until the next turn. TRIP never offers a ratio of the other set.",
     "The filtered pulses that make RAMP step by 9.7 mV, 11.6 cents, and follow the 3.2 V supply. Good for a ramp, not for a pitch."),
 "P165-Core": (
     "Play a bass line by hand. CLK is the eighth note. OUT goes to the envelope and every release now falls on the beat although the attacks stay human. Raise MIN for held notes, lower MAX for staccato.",
@@ -207,7 +208,7 @@ def states(b):
     }[i]
     timing += {"P161-B": " HELD changes on the line and OUT rises 1 ms later. A gate that is on the line already leaves after 2.3 ms, because its pitch is read first.",
                "P162-B": " MISS comes at the moment of the hit.", "P163-A": " An added hit gets its place at the next clock.",
-               "P164-B": " RATIO is written 1 ms before each BEAT, settles in 0.12 ms and rests for the whole turn.",
+               "P164-B": " RATIO is written 1 ms before each BEAT, settles in 0.55 ms and rests for the whole turn.",
                "P165-B": " SHORT comes with the end that MAX forces."}.get(b.ident["key"], "")
     startup = {
         161: "All sends low for 100 ms. Gates pass without delay until two clocks have given a period.",
@@ -343,7 +344,10 @@ def add_up(b, name, terms, limit, note):
 
 def pitch_hold(b):
     b.number("Comparison step", "4000 / 65536 × 4", .24414, "mV", "One ADS8866 step at the PITCH jack after the four-to-one network.")
-    b.number("HELD step", "2500 / 65536 × 4", .15259, "mV", "DAC80502 at gain 1, amplifier gain 4.")
+    b.number("HELD step", "2500 / 65536 × 4", .15259, "mV", "DAC80502 with REF-DIV 1 and BUFF-GAIN 1, so 0…2.5 V. Amplifier gain 4.")
+    b.number("Lowest converter supply", "3.1 − 33 × 1.01 × 0.0026", 3.01334, "V", "3V2 at 3.1 V, 33 Ω and the largest current of the DAC80502.")
+    b.number("Reference limit undivided", "(3.01334 − 0.2) / 2", 1.40667, "V", "With REF-DIV 0. The internal reference has 2.4975…2.5025 V, so the alarm would hold the output at 0 V.")
+    b.number("Reference margin", "3.01334 − 0.2 − 2.5025", .31084, "V", "With REF-DIV 1 the reference may reach the supply minus 0.2 V.")
     b.number("Conversion range", "4 × 4 − 5", 11, "V", "Upper end. The lower end is −5 V. HELD itself reaches −2.5…+7.5 V.")
     b.number("Time to copy", "2 × (120 + 50 + 16 × 11.5)", 708, "µs",
              "Two rounds of DAC filter to 6 ppm, switch and network, 16 conversions with their 6 MHz read-out. A PITCH reading that comes in between adds 234 µs. OUT waits 1000 µs.")
@@ -356,9 +360,14 @@ def pitch_hold(b):
 
 def ratio_pitch(b):
     b.number("RATIO at 3/2", "2 + log2(1.5)", 2.58496, "V", "2/3 gives 1.41504 V, 1/4 gives 0 V, 4 gives 4 V.")
-    b.number("Uncorrected error", "0.1 % × 5000", 5, "mV", "DAC80502 total unadjusted error, 6 cents. Too much, so two readings per unit are stored.")
-    b.number("RATIO step", "5000 / 65536", .07629, "mV", "0.09 cent.")
-    b.number("Headroom", "5 − 0.3 − 4.6", .1, "V", "From +REF at the 10 mA headroom limit. The real load is below 0.1 mA.")
+    b.number("Uncorrected error", "0.1 % × 5000", 5, "mV", "DAC80502 total unadjusted error, 6 cents. The two 0.1 % resistors can add 5 mV more. Too much, so two readings per unit are stored.")
+    b.number("Lowest converter supply", "5 × 0.999 − 33 × 1.01 × 0.0026", 4.90834, "V", "REF5050 at its lower limit, 33 Ω and the largest current of the DAC80502.")
+    b.number("Reference limit undivided", "4.90834 / 2", 2.45417, "V", "With REF-DIV 0. The internal reference has 2.4975…2.5025 V, so this setting is refused.")
+    b.number("Reference margin", "4.90834 − 2.5025", 2.40584, "V", "With REF-DIV 1 the whole supply is allowed. BUFF-GAIN 1 gives 0…2.5 V and the send doubles it.")
+    b.number("RATIO step", "2500 / 65536 × 2", .07629, "mV", "0.09 cent at the jack.")
+    b.number("Headroom", "4.90834 − 0.3 − 4.6 / 2", 2.30834, "V", "Below the supply of the converter at the 10 mA headroom limit. The real load is below 0.1 mA.")
+    b.number("RATIO settles", "0.051 × 1.05 × ln(2000 / 0.1 × 51 / 41)", .5421, "ms",
+             "51 kΩ and 1 nF of the send after the 10 µs filter, to 0.1 mV after a step from 0 to 4 V. It is written 1 ms before BEAT.")
     add_up(b, "RATIO error", [("one step of nonlinearity", .076), ("half a step", .038), ("meter used for the two readings", .3),
-           ("reference drift over 10 °C at 4 V", .2), ("scale and zero drift", .07), ("front amplifier", .05),
-           ("its drift", .008)], 3, "With the two stored readings.")
+           ("reference drift over 10 °C at 4 V", .2), ("scale and zero drift", .07), ("front amplifier × 2", .1),
+           ("its drift × 2", .016), ("two 51 kΩ, 25 ppm per °C against each other, 10 °C at 4 V", 1)], 3, "With the two stored readings.")

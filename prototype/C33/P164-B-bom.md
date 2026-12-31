@@ -93,15 +93,16 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | TRUEdrive to TRUEtip | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | TRUElimit | assembly |
 | front | output | PJ301CM | See limits, no nominal passive tolerance | 30 V DC 0.5 A drawing, model link open | HOAUC | HYCW-PJ301CM-146B | 3.5 mm mono panel jack with switch, threaded bushing, 3 PCB terminals (THT) | C56407603 | unresolved | 1 | partoRATIO | assembly, manufacturer evidence, model |
 | front | RATIOdrive to RATIOtip | 1.5k 1% 0.5W | 1% | 0.5 W, 200 V ceiling | YAGEO | RC1206FR-7W1K5L | 1206 | C4049550 | unresolved | 1 | RATIOlimit | assembly |
-| front | RATIOtip to RATIOneg | 100k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD07100KL | 0603 | C122538 | unresolved | 1 | RATIOremote | assembly |
+| front | RATIOtip to RATIOneg | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | RATIOremote | assembly |
+| front | RATIOneg to GND | 51k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD0751KL | 0603 | C861458 | unresolved | 1 | RATIOfoot | assembly |
 | front | RATIOdrive to RATIOneg | 1n 50V C0G | 5% | 50 V | Samsung Electro-Mechanics | CL10C102JB8NNNC | 0603 | C163508 | unresolved | 1 | RATIOfast | assembly |
 | engine | +REF to VDD | 33 1% | 1% | 0.0625 W, 50 V ceiling | YAGEO | RC0402FR-0733RL | 0402 | C138002 | unresolved | 1 | dacDamp | assembly |
 | engine | VDD to GND · at pair | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | pairVDD | assembly |
 | engine | VREFIO to GND · at pair | 1u 50V X5R | 10% | 50 V | Samsung Electro-Mechanics | CL10A105KB8NNNC | 0603 | C15849 | unresolved | 1 | pairVREFIO | assembly |
 | engine | Dual 16 bit DAC | Dual 16 bit DAC | See conditioned INL and offset limits | 2.7…5.5 V supply | Texas Instruments | DAC80502DRXT | WSON-10 DRX | 296-DAC80502DRXTTR-ND | unresolved | 1 | pair | assembly, supplier evidence date |
 | engine | SYNC to 3V2 | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | syncIdle | assembly |
-| engine | raw to RATIO | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | rawR | assembly |
-| engine | RATIO to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | rawC | assembly |
+| engine | raw to HALF | 1k 0.1% | 0.1% | 0.1 W, 75 V ceiling | YAGEO | RT0603BRD071KL | 0603 | C110776 | unresolved | 1 | rawR | assembly |
+| engine | HALF to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | rawC | assembly |
 | engine | RATE to RATEadc | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | RATEfeed | assembly |
 | engine | RATEadc to GND | 10k 1% | 1% | 0.1 W, 75 V ceiling | YAGEO | RC0603FR-0710KL | 0603 | C98220 | unresolved | 1 | RATEhalf | assembly |
 | engine | RATEadc to GND | 10n 50V C0G | 5% | 50 V | Murata | GRM1885C1H103JA01D | 0603 | C85973 | unresolved | 1 | RATEhold | assembly |
@@ -119,7 +120,7 @@ Physical hold. Hardware tests NOT RUN. One instrument, either front.
 | front | VCC to GND · at events1 | 100n 50V X7R | 10% | 50 V | YAGEO | CC0603KRX7R9BB104 | 0603 | C14663 | unresolved | 1 | events1VCC | assembly |
 | front | Event comparators | LM393BIPWR | See limits, no nominal passive tolerance | 36 V supply limit, common mode ≤ VCC minus 2 V over temperature | Texas Instruments | LM393BIPWR | TSSOP-8 (PW) | C2869777 | unresolved | 1 | events1 | assembly |
 
-Proposed fitted total 152
+Proposed fitted total 153
 
 - Separate finish · 1 × Jtung LS10125ZW D shaft knobs, verify insert and pointer
 - Separate finish · 2 × Black jack nuts

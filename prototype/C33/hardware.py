@@ -16,7 +16,7 @@ EVENT_PINS, SWITCH_PIN, SEND_PINS, ADC_PIN = range(12, 16), 16, range(20, 24), 4
 PINS = {"sar": "1 REF4, 2 AVDD, 3 code, 4 GND, 5 GND, 6 CONV, 7 RX, 8 SCK, 9 3V2, 10 3V2",
         "pair": "1 VDD, 2 raw, 3 GND, 4 GND, 5 GND, 6 SCK, 7 SYNC, 8 TX, 9 open, 10 VREFIO"}
 SOURCES = {"sar": ("SBAS614C", "Pin functions p4, electrical characteristics p6-8, 3-wire CS mode and ordering addendum"),
-           "pair": ("SBAS793A", "DRX pin functions p3, electrical characteristics p5-7, GAIN register p31 and ordering addendum")}
+           "pair": ("SBAS793A", "DRX pin functions p3, reference limits p5, electrical characteristics p6-7, GAIN register p31 and ordering addendum")}
 
 
 class Timing(Instrument):
@@ -118,11 +118,13 @@ class Timing(Instrument):
         self.rc(n + "limit", "R15", f"{n}drive to {n}tip", 24, "send")
         self.amp(n + "drive", cmd, n + "neg", "send")
 
-    def voltage_out(self, control, n, source):
-        """Pitch send. DC is sensed at the tip, fast feedback stays at the driver."""
+    def voltage_out(self, control, n, source, double=False):
+        """Pitch send. DC is sensed at the tip, fast feedback stays at the driver. Two equal resistors double it."""
         self.front(control, "C56407603", f"T {n}tip, S GND, TN open", "send")
         self.rc(n + "limit", "R15", f"{n}drive to {n}tip", 24, "send")
-        self.rc(n + "remote", "R100", f"{n}tip to {n}neg", 24, "send")
+        self.rc(n + "remote", "R51" if double else "R100", f"{n}tip to {n}neg", 24, "send")
+        if double:
+            self.rc(n + "foot", "R51", n + "neg to GND", 6, "send")
         self.rc(n + "fast", "C1", f"{n}drive to {n}neg", 24, "send")
         self.amp(n + "drive", source, n + "neg", "send")
 
@@ -227,17 +229,17 @@ class Timing(Instrument):
         self.amp("HELD", "rawdc", "sum", "pitch")
 
     def ratio_pitch(self):
-        """One DAC channel on the 5 V reference. Its own output range is the RATIO range."""
+        """One DAC channel on the 5 V reference. It gives half of RATIO, because undivided its reference is over the limit at 5 V."""
         self.block("pitch", "engine", "mixed", "Give the ratio as a pitch", "One volt per octave of ratio, 2 V at 1/1.",
-                   "DAC80502 at gain 2 from +REF, one 1 kΩ and 10 nF pole")
+                   "DAC80502 on +REF with REF-DIV 1 and BUFF-GAIN 1, one 1 kΩ and 10 nF pole, doubled in the send")
         self.edge("clock", "pitch", "SCK TX SYNC", "3.2 V SPI")
         self.edge("rack", "pitch", "+REF GND", "power")
-        self.cross("pitch", "send", "pitch", ["RATIO"])
+        self.cross("pitch", "send", "pitch", ["HALF"])
         self.raw("dacDamp", "C138002", "+REF to VDD", .2, "pitch")
-        self.convert("pair", "Write RATIO, channel B parked")
+        self.convert("pair", "Write half of RATIO, channel B parked")
         self.resistor("syncIdle", 10, "SYNC", "3V2", 4, "pitch")
-        self.rc("rawR", "R1", "raw to RATIO", 6, "pitch")
-        self.rc("rawC", "C10", "RATIO to GND", 6, "pitch")
+        self.rc("rawR", "R1", "raw to HALF", 6, "pitch")
+        self.rc("rawC", "C10", "HALF to GND", 6, "pitch")
 
     def surface(self):
         ids = self.ident["controls"]
@@ -260,7 +262,7 @@ class Timing(Instrument):
             elif p == "o":
                 block, normal, load = "send", "Low until fired", "1.5 kΩ, for 100 kΩ or more"
                 if n in ("HELD", "RATIO"):
-                    self.voltage_out(c, n, n)
+                    self.voltage_out(c, n, "HALF" if n == "RATIO" else n, n == "RATIO")
                     normal, load = "Last value", "1.5 kΩ inside the loop, 10 kΩ or more, up to 10 nF"
                 elif n == "RAMP":
                     self.smooth(n)

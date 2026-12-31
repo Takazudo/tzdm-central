@@ -14995,7 +14995,7 @@
       "authority": "manufacturer",
       "url": "https://www.ti.com/lit/ds/symlink/dac80502.pdf",
       "revision": "SBAS793A",
-      "locator": "DRX pin functions p3, electrical characteristics p5-7, GAIN register p31 and ordering addendum",
+      "locator": "DRX pin functions p3, reference limits p5, electrical characteristics p6-7, GAIN register p31 and ordering addendum",
       "date": "2026-12-31",
       "conditions": "manufacturer=Texas Instruments · mpn=DAC80502DRXT · package=WSON-10 DRX · suffix=DAC80502DRXT · value_spec=Dual 16 bit DAC · tolerance=See conditioned INL and offset limits · rating=2.7…5.5 V supply",
       "verdict": "PASS - primary-source confirmed"
@@ -59913,7 +59913,7 @@
     "id": "mate22",
     "other": "send",
     "signals": [
-     "RATIO"
+     "HALF"
     ]
    }
   ],
@@ -63393,59 +63393,130 @@
     },
     "selection": {
      "manufacturer": "YAGEO",
-     "mpn": "RT0603BRD07100KL",
+     "mpn": "RT0603BRD0751KL",
      "package": "0603",
-     "value_spec": "100k 0.1%",
+     "value_spec": "51k 0.1%",
      "tolerance": "0.1%",
      "rating": "0.1 W, 75 V ceiling",
-     "suffix": "RT0603BRD07100KL",
+     "suffix": "RT0603BRD0751KL",
      "supplier": "JLCPCB",
-     "order_code": "C122538",
+     "order_code": "C861458",
      "assembly": "unresolved",
      "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
      "gaps": [
       {
        "field": "assembly",
-       "consequence": "No assembly commitment for RT0603BRD07100KL",
-       "resolve": "Confirm exact package, process and service for C122538 before route selection"
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
       }
      ]
     },
     "sources": [
      {
-      "id": "src-rt0603brd07100kl-ds",
+      "id": "src-rt0603brd0751kl-ds",
       "authority": "manufacturer",
       "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
       "revision": "RT series Product specification V.17",
       "date": "2026-12-19",
       "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
-      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-manufacturer, fact-rt0603brd07100kl-orderable-identity, fact-rt0603brd07100kl-ratings, fact-rt0603brd07100kl-tolerance-tcr, fact-rt0603brd07100kl-stability, fact-rt0603brd07100kl-dimensions, fact-rt0603brd07100kl-resistance",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
       "verdict": "PASS - primary-source confirmed"
      },
      {
-      "id": "src-rt0603brd07100kl-jlcpcb",
+      "id": "src-rt0603brd0751kl-jlcpcb",
       "authority": "supplier",
-      "url": "https://jlcpcb.com/partdetail/C122538",
-      "revision": "C122538 live listing read 2026-12-23",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
       "date": "2026-12-23",
-      "locator": "index 0, label web listing · Section: public parts search row of C122538, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
-      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD07100KL · C122538 · fact-rt0603brd07100kl-lcsc-identity",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
       "verdict": "CONFIRMED - distributor identity only"
      },
      {
-      "id": "design-C122538",
+      "id": "design-C861458",
       "authority": "project",
-      "revision": "924f8f98da7cef77defb708403d6263d37a05cd1",
-      "url": "https://github.com/Takazudo/tzdm-sel-v/blob/924f8f98da7cef77defb708403d6263d37a05cd1/hardware/tzdm-sel-v-3u/cad/fab/tzdm-sel-v-3u-bom.csv",
-      "locator": "R101 / RT0603BRD07100KL / C122538",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
       "date": "2026-12-26",
-      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd07100kl",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
       "verdict": "NEEDS BENCH"
      }
     ],
     "stress": 24,
     "limits": {
-     "ohm": 100000,
+     "ohm": 51000,
+     "pct": 0.1,
+     "W": 0.1,
+     "V": 75
+    }
+   },
+   {
+    "id": "RATIOfoot",
+    "reason": "RATIOneg to GND requires RATIOneg to GND",
+    "test": "Verify RATIOfoot terminal function and stress during the stated transition and reset",
+    "need": {
+     "id": "RATIOfoot",
+     "block": "send",
+     "role": "RATIOneg to GND",
+     "kind": "passive",
+     "terminals": "RATIOneg to GND"
+    },
+    "selection": {
+     "manufacturer": "YAGEO",
+     "mpn": "RT0603BRD0751KL",
+     "package": "0603",
+     "value_spec": "51k 0.1%",
+     "tolerance": "0.1%",
+     "rating": "0.1 W, 75 V ceiling",
+     "suffix": "RT0603BRD0751KL",
+     "supplier": "JLCPCB",
+     "order_code": "C861458",
+     "assembly": "unresolved",
+     "rationale": "Try JLCPCB standard, Global Sourcing, then consignment",
+     "gaps": [
+      {
+       "field": "assembly",
+       "consequence": "No assembly commitment for RT0603BRD0751KL",
+       "resolve": "Confirm exact package, process and service for C861458 before route selection"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "id": "src-rt0603brd0751kl-ds",
+      "authority": "manufacturer",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "revision": "RT series Product specification V.17",
+      "date": "2026-12-19",
+      "locator": "index 4, label 5 · Table 2 Electrical Characteristics RT0603 rows (index 4, printed 5); ORDERING INFORMATION (index 1, printed 2); Table 1 dimensions (index 3, printed 4); tests and requirements (index 6-7, printed 7-8)",
+      "conditions": "MANUFACTURER_PRIMARY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-manufacturer, fact-rt0603brd0751kl-orderable-identity, fact-rt0603brd0751kl-ratings, fact-rt0603brd0751kl-tolerance-tcr, fact-rt0603brd0751kl-stability, fact-rt0603brd0751kl-dimensions, fact-rt0603brd0751kl-resistance",
+      "verdict": "PASS - primary-source confirmed"
+     },
+     {
+      "id": "src-rt0603brd0751kl-jlcpcb",
+      "authority": "supplier",
+      "url": "https://jlcpcb.com/partdetail/C861458",
+      "revision": "C861458 live listing read 2026-12-23",
+      "date": "2026-12-23",
+      "locator": "index 0, label web listing · Section: own record of C861458 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "conditions": "DISTRIBUTOR_IDENTITY / AVAILABLE · RT0603BRD0751KL · C861458 · fact-rt0603brd0751kl-lcsc-identity",
+      "verdict": "CONFIRMED - distributor identity only"
+     },
+     {
+      "id": "design-C861458",
+      "authority": "project",
+      "revision": "15f1b52fbbfab224eea35e2113ea3c004e3ee043",
+      "url": "https://github.com/Takazudo/tzdm-vcf/blob/15f1b52fbbfab224eea35e2113ea3c004e3ee043/hardware/tzdm-vcf-3u/cad/fab/tzdm-vcf-3u-bom.csv",
+      "locator": "R2 / RT0603BRD0751KL / C861458",
+      "date": "2026-12-26",
+      "conditions": "Reference BOM only. Owner tzdm-central/component-yageo-rt-precision-resistors / rec-rt0603brd0751kl",
+      "verdict": "NEEDS BENCH"
+     }
+    ],
+    "stress": 6,
+    "limits": {
+     "ohm": 51000,
      "pct": 0.1,
      "W": 0.1,
      "V": 75
@@ -63728,7 +63799,7 @@
    },
    {
     "id": "pair",
-    "reason": "Write RATIO, channel B parked",
+    "reason": "Write half of RATIO, channel B parked",
     "test": "Log code error over range, temperature and lamp steps",
     "need": {
      "id": "pair",
@@ -63748,7 +63819,7 @@
      "tolerance": "See conditioned INL and offset limits",
      "rating": "2.7…5.5 V supply",
      "assembly": "unresolved",
-     "rationale": "Write RATIO, channel B parked",
+     "rationale": "Write half of RATIO, channel B parked",
      "gaps": [
       {
        "field": "assembly",
@@ -63768,7 +63839,7 @@
       "authority": "manufacturer",
       "url": "https://www.ti.com/lit/ds/symlink/dac80502.pdf",
       "revision": "SBAS793A",
-      "locator": "DRX pin functions p3, electrical characteristics p5-7, GAIN register p31 and ordering addendum",
+      "locator": "DRX pin functions p3, reference limits p5, electrical characteristics p6-7, GAIN register p31 and ordering addendum",
       "date": "2026-12-31",
       "conditions": "manufacturer=Texas Instruments · mpn=DAC80502DRXT · package=WSON-10 DRX · suffix=DAC80502DRXT · value_spec=Dual 16 bit DAC · tolerance=See conditioned INL and offset limits · rating=2.7…5.5 V supply",
       "verdict": "PASS - primary-source confirmed"
@@ -63796,7 +63867,7 @@
      "used": [
       {
        "slot": "1",
-       "function": "Write RATIO, channel B parked"
+       "function": "Write half of RATIO, channel B parked"
       }
      ],
      "bypass": [
@@ -63878,14 +63949,14 @@
    },
    {
     "id": "rawR",
-    "reason": "raw to RATIO requires raw to RATIO",
+    "reason": "raw to HALF requires raw to HALF",
     "test": "Verify rawR terminal function and stress during the stated transition and reset",
     "need": {
      "id": "rawR",
      "block": "pitch",
-     "role": "raw to RATIO",
+     "role": "raw to HALF",
      "kind": "passive",
-     "terminals": "raw to RATIO"
+     "terminals": "raw to HALF"
     },
     "selection": {
      "manufacturer": "YAGEO",
@@ -63949,14 +64020,14 @@
    },
    {
     "id": "rawC",
-    "reason": "RATIO to GND requires RATIO to GND",
+    "reason": "HALF to GND requires HALF to GND",
     "test": "Verify rawC terminal function and stress during the stated transition and reset",
     "need": {
      "id": "rawC",
      "block": "pitch",
-     "role": "RATIO to GND",
+     "role": "HALF to GND",
      "kind": "passive",
-     "terminals": "RATIO to GND"
+     "terminals": "HALF to GND"
     },
     "selection": {
      "manufacturer": "Murata",
@@ -65013,7 +65084,7 @@
       },
       {
        "slot": "8/9/10",
-       "function": "send: RATIOdrive from + RATIO and − RATIOneg"
+       "function": "send: RATIOdrive from + HALF and − RATIOneg"
       }
      ],
      "unused": [

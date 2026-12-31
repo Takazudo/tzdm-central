@@ -624,6 +624,51 @@ class Records(unittest.TestCase):
             self.assertAlmostEqual(node(5), 11 / 4.2)
             self.assertLess((node(11.3) - 3.5) / (1 / g["feed"]), .001)
 
+    def test_dac_reference_has_room(self):
+        """SBAS793A p5: undivided the reference needs twice its voltage as supply, divided only once, plus 0.2 V under 3.3 V."""
+        most, least = 2.5025, 2.4975
+        for key, rail in (("P161-B", 3.1), ("P164-B", 5 * .999)):
+            n = {x["subject"]: x["result"] for x in self.rows[key]["calculations"]}
+            vdd = rail - self.ohm(key, "dacDamp") * 1.01 * .0026
+            limit = vdd - (.2 if vdd < 3.3 else 0)
+            self.assertGreater(limit - most, .3)
+            self.assertLess(limit / 2, least)                    # the setting after reset is refused in both versions
+            self.assertAlmostEqual(n["Lowest converter supply"], vdd, places=4)
+            self.assertAlmostEqual(n["Reference limit undivided"], limit / 2, places=4)
+            self.assertAlmostEqual(n["Reference margin"], limit - most, places=4)
+        text = (ROOT / "engineering.md").read_text("utf-8")
+        self.assertEqual(text.count("DAC register 4 = 0103h"), 2)
+        self.assertEqual((0x0103 >> 8 & 1, 0x0103 & 1), (1, 1))  # REF-DIV, BUFF-A-GAIN
+
+    def test_upper_position_is_the_name(self):
+        up = {"DROP": "DROP", "LATE": "LATE", "OVER": "ADD", "TRIP": "TRIPLE", "TIE": "TIE"}
+        text, found = (ROOT / "engineering.md").read_text("utf-8"), {}
+        for key, row in self.rows.items():
+            for c in (c for c in row["controls"] if c["id"][0] == "t"):
+                top, low = c["states"]
+                found[c["label"]] = top
+                self.assertEqual((c["normal"], c["range"]), (top + " with the contact open", f"{top} or {low}"))
+                self.assertIn(f"| {c['label']} on {key} | {top} | {low} |", text)
+                switch = next(n for n in row["population"]["needs"] if n["id"] == f"sw{c['label']}.panel")
+                self.assertIn("1 ground", switch["terminals"])
+        self.assertEqual(found, up)
+
+    def test_ratio_send(self):
+        key = "P164-B"
+        gain = 1 + self.ohm(key, "RATIOremote") / self.ohm(key, "RATIOfoot")
+        self.assertEqual(gain, 2)
+        for p, q in r.RATIOS.values():
+            self.assertTrue(0 <= (2 + r.log2(p / q)) / gain < 2.4975)
+        n = {x["subject"]: x["result"] for x in self.rows[key]["calculations"]}
+        slow, quick, dt = self.ohm(key, "RATIOremote") * 1.05e-9, self.ohm(key, "rawR") * 1e-8, 1e-7
+        half = state = t = 0
+        while 4 - (half + state) > 1e-4:                         # jack = plus input, and plus input again through R and C
+            half += (2 - half) * dt / quick
+            state += (half - state) * dt / slow
+            t += dt
+        self.assertAlmostEqual(t * 1e3, n["RATIO settles"], delta=.01)
+        self.assertLess(n["RATIO settles"], .6)
+
     def test_ratio_budget(self):
         numbers = {x["subject"]: x["result"] for x in self.rows["P164-B"]["calculations"]}
         self.assertLess(numbers["RATIO error in cents"], 3)
