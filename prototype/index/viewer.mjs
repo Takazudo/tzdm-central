@@ -524,13 +524,16 @@ async function resetAfterGrowth() {
       assert.equal(await figures.count(), 20);
       await page.evaluate(() => { window.delayEnd = false; window.lateEnd(); });
     }
+    // End follows the growing document. Return to the real tools in the same
+    // frame as card 40, before a round trip can leave us several batches behind.
+    await page.waitForFunction(() => {
+      if (!document.querySelectorAll(".pv [data-front]")[39]) return false;
+      document.querySelector(".pv .pv-tools").scrollIntoView({ block: "center", behavior: "instant" });
+      return true;
+    });
     await figures.nth(39).waitFor();
     assert.equal(await figures.nth(39).getAttribute("data-front"), cards[39].id);
-
-    // End can keep following a growing document long after card 40 mounts.
-    // Return to the tools before checking the actual Reset button's actionability.
     const reset = byName("Reset");
-    await reset.evaluate(b => b.scrollIntoView({ block: "center", behavior: "instant" }));
     await reset.click({ trial: true });
     const extent = await figures.count();
     assert(extent >= 40);
