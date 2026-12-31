@@ -1,6 +1,10 @@
 """Deterministic timing, amplitude and address examples. No audio output."""
+from itertools import product
 from math import cos, sin, pi, exp, isclose, isfinite
-from prototype.C41.checks import FS, controls, quarter, track, clip, blend, reject, records, unit
+from prototype.C41.checks import (
+    FS, NS, MIN_QUARTER, MAX_QUARTER, within_two_percent,
+    controls, quarter, track, clip, blend, reject, records, unit,
+)
 
 
 def punch(block, incoming, gate, over, reset=False):
@@ -70,20 +74,46 @@ def walk(count,steps,change,stride=1,bounce=False,rst=-1):
 
 
 def capture(edges,period):
-    # Predict the four post-downbeat deadlines. Ignore fast doublets.
-    j=0
-    previous=0.
-    for t in edges:
-        # Debounce from the last real edge. Keep deadlines on the bar grid.
-        if t-previous < .3-1e-12:
+    # Keep the four deadlines on the locked grid, but debounce against the
+    # most recent accepted edge. An ignored doublet cannot shift either.
+    step = round(period * NS)
+    if not MIN_QUARTER <= step <= MAX_QUARTER:
+        return False
+    previous = 0
+    deadline = step
+    for stamp in edges:
+        t = round(stamp * NS)
+        if t - previous < MIN_QUARTER:
             continue
-        if abs(t-(j+1)*period)>.02*period:
+        if not within_two_percent(t - deadline, step):
             return False
-        previous=t
-        j+=1
-        if j==4:
+        if deadline == 4 * step:
             return True
+        previous = t
+        deadline += step
     return False
+
+
+def capture_boundaries():
+    # Oracle uses integer microseconds and all four required edges. With
+    # exactly four inputs a dropped edge necessarily makes the bar incomplete.
+    assert capture([.306,.606,.906,1.206],.3)
+    assert not capture([.306001,.606001,.906001,1.206001],.3)
+    valid = invalid = 0
+    for us in (750000,500000,400000,300000):
+        radius = us // 50
+        offsets = (-radius-1,-radius,-radius+1,0,radius-1,radius,radius+1)
+        for shifts in product(offsets, repeat=4):
+            times = [i*us+shift for i,shift in enumerate(shifts,1)]
+            on_grid = all(-radius<=shift<=radius for shift in shifts)
+            spaced = all(t-prev>=300000 for t,prev in zip(times,[0]+times[:-1],strict=True))
+            expected = on_grid and spaced
+            actual = capture([t/1000000 for t in times], us/1000000)
+            assert actual==expected, (us,shifts,expected,actual)
+            valid += expected
+            invalid += not expected
+    assert (valid,invalid)==(1890,7714)
+    print("P230 boundary sweep",valid,"accepted,",invalid,"rejected")
 
 
 def ticket(program,ret,limit=.25,swap=False,trail=False,delay=0,fade=80,clock=True):
@@ -110,6 +140,7 @@ def ticket(program,ret,limit=.25,swap=False,trail=False,delay=0,fade=80,clock=Tr
 
 
 def numeric():
+    capture_boundaries()
     x=controls()
     assert not capture([.305,.600,.900,1.200],.3)
     assert not capture([.305,.604999,.905,1.205],.3)

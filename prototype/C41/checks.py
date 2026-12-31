@@ -35,23 +35,36 @@ def quarter(bpm):
     return 60/bpm
 
 
+# Numeric witnesses use integer nanoseconds. Resolve each absolute timestamp
+# before subtraction so a decimal edge at the inclusive limit stays there.
+# This is arithmetic precision, not a hardware timing claim.
+NS = 1_000_000_000
+MIN_QUARTER = 300_000_000
+MAX_QUARTER = 750_000_000
+
+
+def within_two_percent(error, reference):
+    return 50 * abs(error) <= reference
+
+
 def track(stamps):
     last, pending, period = None, None, .4
-    for t in stamps:
+    for stamp in stamps:
+        t = round(stamp * NS)
         if last is None:
             last = t
             continue
-        dt=t-last
-        if dt < .3-1e-12:
+        dt = t - last
+        if dt < MIN_QUARTER:
             continue
-        last=t
-        if dt > .750001:
-            pending=None
-        elif pending and abs(dt-pending) <= .02*pending:
-            period=max(.3,min(.75,(dt+pending)/2))
-            pending=dt
-        else:
-            pending=dt
+        last = t
+        if dt > MAX_QUARTER:
+            pending = None
+            continue
+        if pending is not None and within_two_percent(dt - pending, pending):
+            # Both candidates are already inside the inclusive capture range.
+            period = (dt + pending) / (2 * NS)
+        pending = dt
     return period
 
 

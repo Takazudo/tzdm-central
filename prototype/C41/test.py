@@ -52,7 +52,28 @@ def expiry(life,cv,time):
     return max(1,min(6,life+round(cv)))*time+80
 
 
+def interval_boundaries():
+    # Independent oracle in microseconds, with both sides of each tolerance.
+    assert track([0,.5,1.01]) == .505
+    assert track([0,.750001,1.490001]) == .4
+    assert track([0,.75,1.485]) == .7425
+    assert track([0,.300,.606]) == .303
+    assert track([0,.299999,.300,.600]) == .300
+    # An overlong interval breaks the pending pair without erasing prior lock.
+    assert track([0,.5,1.,1.750001,2.49]) == .5
+    assert track([0,.5,1.,1.750001,2.49,3.23]) == .7399995
+    for first in (300000,300001,400000,500000,749999,750000,750001):
+        low = max(300000,(98*first+99)//100)
+        high = min(750000,102*first//100)
+        for limit in (low,high):
+            for second in range(limit-1,limit+2):
+                expected = (first+second)/2000000 if first<=750000 and low<=second<=high else .4
+                actual = track([0,first/1000000,(first+second)/1000000])
+                assert actual==expected, (first,second,actual,expected)
+
+
 def numeric():
+    interval_boundaries()
     burst=controls()
     assert [i+1 for i,(_,l,r,_) in enumerate(side(1)) if r>l]==[3,6]
     assert side(0)[2][3] and side(0)[2][2]==0
