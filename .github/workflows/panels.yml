@@ -1,5 +1,7 @@
 name: Panel generator
 on:
+  push:
+    branches: [verification/331-da1a35b4]
   pull_request:
     branches: [main]
     paths: ['panels/**', 'prototype/index/**', 'prototype/panel-tools/**', 'doc/src/content/docs/architecture/panels.mdx', '.github/workflows/panels.yml']
@@ -7,6 +9,7 @@ permissions:
   contents: read
 jobs:
   test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -16,3 +19,165 @@ jobs:
       - run: python3 -m pip install --break-system-packages numpy==2.5.3 contourpy==1.4.0 shapely==2.2.0 fonttools==4.69.1 trimesh==5.2.6
       - run: python3 panels/test.py
       - run: python3 -B -m prototype.index.fronts
+
+  panels-331:
+    if: &admit >-
+      github.repository == 'Takazudo/tzdm-central' &&
+      github.repository_id == '1497992179' &&
+      github.event_name == 'push' && github.event.created == true &&
+      github.ref == 'refs/heads/verification/331-da1a35b4' &&
+      github.event.after == github.sha && github.run_attempt == '1'
+    concurrency: &serial
+      group: verify-331-da1a35b4
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          show-progress: false
+      - &guard
+        name: Verify wrapper and live review refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          product=da1a35b4dfa3c2423c7fc51f2434c7ec334fb3ec
+          base=eddbbc9457422ffc209d0b07aa47e7fd2b2b4f7c
+          preview=2820509f2d33265511f9a5695eed4ccf75af209a
+          branch=refs/heads/verification/331-da1a35b4
+          test "$GITHUB_REPOSITORY" = Takazudo/tzdm-central
+          test "$GITHUB_REPOSITORY_ID" = 1497992179
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF" = "$branch"
+          jq -e --arg sha "$GITHUB_SHA" '.created == true and .deleted == false and .forced == false and .after == $sha and .head_commit.id == $sha' "$GITHUB_EVENT_PATH" >/dev/null
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git log -1 --format=%P)" = "$product"
+          test "$(git diff --no-renames --name-status "$product" HEAD)" = $'M\t.github/workflows/panels.yml'
+          test "$(git rev-parse "$product^{tree}")" = e19b580c32a1159d303054dd9926c078519e236e
+          test "$(git rev-parse "$base^{tree}")" = 9a8a0d8b3254f9cf41cbed1eb132cd8477cace95
+          git merge-base --is-ancestor "$base" "$product"
+          # Public refs only. Never run the merge preview or the wrapper checkout.
+          live=$(git ls-remote --refs https://github.com/Takazudo/tzdm-central.git "$branch" refs/heads/main refs/heads/prototype/90-j1-315-r2 refs/pull/331/head refs/pull/331/merge)
+          check_ref() { grep -Fxq "$1"$'\t'"$2" <<<"$live"; }
+          check_ref "$GITHUB_SHA" "$branch"
+          check_ref "$base" refs/heads/main
+          check_ref "$product" refs/heads/prototype/90-j1-315-r2
+          check_ref "$product" refs/pull/331/head
+          check_ref "$preview" refs/pull/331/merge
+          git worktree add --quiet --detach "$RUNNER_TEMP/product" "$product"
+          test "$(git -C "$RUNNER_TEMP/product" rev-parse HEAD)" = "$product"
+          echo "Verified wrapper $GITHUB_SHA product $product base $base preview $preview"
+      - &python
+        name: Pin panel dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12)'
+          python3 -m pip install --no-cache-dir --break-system-packages numpy==2.5.3 contourpy==1.4.0 shapely==2.2.0 fonttools==4.69.1 trimesh==5.2.6 >/dev/null 2>&1
+      - name: Verify exact product panels
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/product"
+          python3 panels/test.py >"$RUNNER_TEMP/panel.log" 2>&1
+          grep -q 'PASS panel generator: 17 sample panels, six faulty panels rejected' "$RUNNER_TEMP/panel.log"
+          echo 'PASS 17 panels and six negative cases'
+          python3 -B -m prototype.index.fronts >"$RUNNER_TEMP/fronts.log" 2>&1
+          grep -q '^1560 Counter(' "$RUNNER_TEMP/fronts.log"
+          echo 'PASS 1560 fronts'
+
+  browser-331:
+    needs: panels-331
+    if: *admit
+    concurrency: *serial
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - *guard
+      - *python
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.24.0'
+      - name: Prepare pinned toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          test "$(node -v)" = v24.24.0
+          npm install -g pnpm@11.5.2 >/dev/null 2>&1
+          test "$(pnpm -v)" = 11.5.2
+          archive=zig-x86_64-linux-0.14.1.tar.xz
+          curl -fsSL "https://ziglang.org/download/0.14.1/$archive" -o "$archive"
+          echo "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c  $archive" | sha256sum -c -
+          tar -xf "$archive"
+          zig="$RUNNER_TEMP/zig-x86_64-linux-0.14.1/zig"
+          test "$("$zig" version)" = 0.14.1
+          echo "ZIG=$zig" >> "$GITHUB_ENV"
+          cd product
+          pnpm install --frozen-lockfile >/dev/null 2>&1
+          pnpm exec playwright install --with-deps chromium >/dev/null 2>&1
+          chrome=$(node -p "require('playwright').chromium.executablePath()")
+          [[ "$chrome" == */chromium-1259/* ]]
+          CHROMIUM="$chrome" node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+          try {
+            if (browser.version() !== '160.0.8195.19') process.exitCode = 1;
+          } finally {
+            await browser.close();
+          }
+          JS
+          echo "CHROMIUM=$chrome" >> "$GITHUB_ENV"
+      - name: Verify clean baseline then candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=eddbbc9457422ffc209d0b07aa47e7fd2b2b4f7c
+          git worktree add --quiet --detach "$RUNNER_TEMP/base" "$base"
+          test "$(git -C "$RUNNER_TEMP/base" rev-parse HEAD)" = "$base"
+          # Independent shells keep errexit active and retain either leg's failure.
+          cat > "$RUNNER_TEMP/check-331.sh" <<'CHECK'
+          set -euo pipefail
+          target=$1
+          cd "$RUNNER_TEMP/$target"
+          check() {
+            echo "$target $1"
+            shift
+            "$@" >/dev/null 2>&1
+          }
+          test -z "$(git status --porcelain)"
+          check install pnpm install --frozen-lockfile
+          test "$(pnpm exec playwright --version)" = 'Version 1.66.0'
+          check circuit pnpm circuit:check
+          check check pnpm check
+          check build pnpm build
+          check site pnpm check:site
+          check projection python3 -B -m prototype.index.build --check doc/dist
+          check navigation node prototype/index/navigation.mjs
+          check viewer node prototype/index/viewer.mjs
+          check prototype-ui node scripts/prototype-ui.mjs
+          if [[ "$target" == product ]]; then
+            echo 'PASS stale/503/partial retry and both malformed/draw recovery paths'
+          fi
+          check pcb python3 -B -m prototype.pcb.check --all
+          check pcb-browser node prototype/pcb/browser.mjs --dist doc/dist
+          check publication node scripts/publication.mjs
+          git diff --quiet HEAD
+          echo "PASS $target"
+          CHECK
+          failed=0
+          for target in base product; do
+            if ! bash "$RUNNER_TEMP/check-331.sh" "$target"; then
+              echo "FAIL $target"
+              failed=1
+            fi
+            if [[ "$target" == base ]]; then
+              git worktree remove "$RUNNER_TEMP/base" || failed=1
+            fi
+          done
+          exit "$failed"
