@@ -9,10 +9,15 @@ from typing import Literal, get_args, get_origin, is_typeddict
 
 from .schema import Identity, Instrument
 
-LOCK = "adf0856a9243117321a63341cb8ac5df45f3e5f261a41da42a2272a164d2b185"
+PREFIXES = (
+    (140, 32502, "adf0856a9243117321a63341cb8ac5df45f3e5f261a41da42a2272a164d2b185"),
+    (170, 38819, "3c0efae1ee552aff8ea634a2a980e4f740ad76315eee9cef9c5ead977c47618b"),
+)
+LOCK = "f0a258e54f919efeba12146c51d2c242fa5561ff28e19aec2a6ad16b637959f2"
 ROLES = {"s": "unipolar fader", "b": "centre click", "k": "continuous",
          "i": "input", "o": "output", "t": "two-state toggle"}
-GROUPS = tuple(f"{n:02}" for n in range(1, 29))
+GROUPS = tuple(f"{n:02}" for n in range(1, 53))
+STUDIES = tuple(f"P{n:03}" for n in range(1, 261))
 
 
 def require(ok, detail):
@@ -75,6 +80,7 @@ def digest(record):
 def expand(study: Instrument) -> list[Identity]:
     key = study["id"]
     typed(study, Instrument, key)
+    require(key in STUDIES, f"{key}: study out of range")
     core = unique(study["Core"], key)
     group = GROUPS[(int(key[1:]) - 1) // 5]
     result = []
@@ -100,11 +106,15 @@ def catalog():
 
 
 def parse_register(raw: bytes):
-    require(hashlib.sha256(raw).hexdigest() == LOCK, "v1 instrument lock changed")
+    for last, size, expected in PREFIXES:
+        require(hashlib.sha256(raw[:size]).hexdigest() == expected,
+                f"v1 instrument lock changed through P{last}")
+    require(len(raw) == 57385 and hashlib.sha256(raw).hexdigest() == LOCK,
+            "v1 instrument lock changed")
     rows = [decode(line) for line in raw.decode().splitlines()]
-    require([r["id"] for r in rows] == [f"P{i:03}" for i in range(1, 141)], "study sequence")
-    require(len({r["family"] for r in rows}) == 22, "family count")
+    require(tuple(r["id"] for r in rows) == STUDIES, "study sequence")
+    require(len({r["family"] for r in rows}) == 45, "family count")
     versions = {v["key"]: v for r in rows for v in expand(r)}
-    require(len(versions) == 420, "version count")
-    require(sum(len(v["controls"]) for v in versions.values()) == 5086, "control count")
+    require(len(versions) == 780, "version count")
+    require(sum(len(v["controls"]) for v in versions.values()) == 8185, "control count")
     return {r["id"]: r["name"] for r in rows}, versions
