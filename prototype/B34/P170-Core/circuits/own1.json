@@ -1,0 +1,317 @@
+{
+ "version": "1",
+ "project": "own1",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "tunea",
+   "ref": "R1",
+   "value": "3.01k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tuneb",
+   "ref": "R2",
+   "value": "3.01k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tunepad",
+   "ref": "R3",
+   "value": "300",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tuneptc",
+   "ref": "R4",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tunepole",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "scalein",
+   "ref": "R5",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "scaleb",
+   "ref": "R6",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "scalea",
+   "ref": "R7",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "scalepole",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-dac-b",
+   "ref": "TP1",
+   "value": "DAC.B",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-law-out",
+   "ref": "TP2",
+   "value": "LAW.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-law-minus",
+   "ref": "TP3",
+   "value": "LAW.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vcf-minus",
+   "ref": "TP4",
+   "value": "VCF.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vcf-out",
+   "ref": "TP5",
+   "value": "VCF.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "db",
+   "name": "DB",
+   "terminals": [
+    {
+     "component": "tunea",
+     "pin": "a"
+    },
+    {
+     "component": "tp-dac-b",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "tap",
+   "name": "TAP",
+   "terminals": [
+    {
+     "component": "tunea",
+     "pin": "b"
+    },
+    {
+     "component": "tuneb",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "name": "MINUS",
+   "terminals": [
+    {
+     "component": "tuneb",
+     "pin": "b"
+    },
+    {
+     "component": "tunepad",
+     "pin": "b"
+    },
+    {
+     "component": "tunepole",
+     "pin": "b"
+    },
+    {
+     "component": "tp-law-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mid",
+   "name": "MID",
+   "terminals": [
+    {
+     "component": "tunepad",
+     "pin": "a"
+    },
+    {
+     "component": "tuneptc",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "name": "LAW",
+   "terminals": [
+    {
+     "component": "tuneptc",
+     "pin": "a"
+    },
+    {
+     "component": "tunepole",
+     "pin": "a"
+    },
+    {
+     "component": "tp-law-out",
+     "pin": "tip"
+    },
+    {
+     "component": "scalein",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "name": "SUM",
+   "terminals": [
+    {
+     "component": "scalein",
+     "pin": "b"
+    },
+    {
+     "component": "scaleb",
+     "pin": "b"
+    },
+    {
+     "component": "scalepole",
+     "pin": "b"
+    },
+    {
+     "component": "tp-vcf-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "name": "HALF",
+   "terminals": [
+    {
+     "component": "scaleb",
+     "pin": "a"
+    },
+    {
+     "component": "scalea",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "vcf",
+   "name": "VCF",
+   "terminals": [
+    {
+     "component": "scalea",
+     "pin": "a"
+    },
+    {
+     "component": "scalepole",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vcf-out",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

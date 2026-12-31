@@ -1,0 +1,298 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "pitchrf",
+   "ref": "R1",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pitchrfc",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "pitchfoot",
+   "ref": "R2",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pitchadd",
+   "ref": "R3",
+   "value": "3.01k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pitchtop",
+   "ref": "R4",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pedestal1",
+   "ref": "R5",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "pedestal2",
+   "ref": "R6",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-dac-a",
+   "ref": "TP1",
+   "value": "DAC.A",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pitch-plus",
+   "ref": "TP2",
+   "value": "PITCH.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pitch-minus",
+   "ref": "TP3",
+   "value": "PITCH.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-pitch-out",
+   "ref": "TP4",
+   "value": "PITCH.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref",
+   "ref": "TP5",
+   "value": "VREF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP6",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "pitchrfc",
+     "pin": "b"
+    },
+    {
+     "component": "pitchfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "pedestal1",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "da",
+   "name": "DA",
+   "terminals": [
+    {
+     "component": "pitchrf",
+     "pin": "a"
+    },
+    {
+     "component": "tp-dac-a",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "plus",
+   "name": "PLUS",
+   "terminals": [
+    {
+     "component": "pitchrf",
+     "pin": "b"
+    },
+    {
+     "component": "pitchrfc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pitch-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "name": "MINUS",
+   "terminals": [
+    {
+     "component": "pitchfoot",
+     "pin": "a"
+    },
+    {
+     "component": "pitchadd",
+     "pin": "b"
+    },
+    {
+     "component": "tp-pitch-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "pedestal2",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "name": "TRIM",
+   "terminals": [
+    {
+     "component": "pitchadd",
+     "pin": "a"
+    },
+    {
+     "component": "pitchtop",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "level",
+   "name": "LEVEL",
+   "terminals": [
+    {
+     "component": "pitchtop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-pitch-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "lift",
+   "name": "LIFT",
+   "terminals": [
+    {
+     "component": "pedestal1",
+     "pin": "b"
+    },
+    {
+     "component": "pedestal2",
+     "pin": "a"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

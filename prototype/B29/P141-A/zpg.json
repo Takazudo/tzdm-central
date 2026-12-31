@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "product": "p141-a",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "parts": [
+    "in:inload",
+    "in:inseries",
+    "in:meanpole",
+    "in:adcseries",
+    "in:adcbucket",
+    "in:tp-in-t",
+    "in:tp-in-plus",
+    "in:tp-in-clamp",
+    "in:tp-in-s",
+    "in:tp-array-8",
+    "in:tp-mean-plus",
+    "in:tp-adc-drv",
+    "in:tp-adc-in",
+    "in:tp-adc-gnd"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE",
+   "parts": [
+    "out:outlimit",
+    "out:outfast",
+    "out:outsense",
+    "out:movelimit",
+    "out:movetop",
+    "out:movefoot",
+    "out:moveoff",
+    "out:tp-out-drv",
+    "out:tp-out-t",
+    "out:tp-out-minus",
+    "out:tp-move-drv",
+    "out:tp-move-t",
+    "out:tp-move-minus",
+    "out:tp-move-plus",
+    "out:tp-move-s"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "HOLD gate input",
+   "parts": [
+    "own:holdload",
+    "own:holdseries",
+    "own:holdhyst",
+    "own:holdpull",
+    "own:triptop",
+    "own:tripfoot",
+    "own:tripstore",
+    "own:tp-hold-t",
+    "own:tp-3v2",
+    "own:tp-hold-plus",
+    "own:tp-hold-clamp",
+    "own:tp-hold-out",
+    "own:tp-hold-s",
+    "own:tp-ref",
+    "own:tp-trip-minus",
+    "own:tp-cmp-4"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

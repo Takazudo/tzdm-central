@@ -1,0 +1,585 @@
+{
+ "key": "P153-Core",
+ "circuit": "534a21ba637c2c5cb8e23e242d2fb988a6f941f5d972b7dddfca36f5802cae21",
+ "csv": "d654bb4bfd95235c1eea88f5fe0dfd5b96c7ec30bc9cb1e68491678595a086a9",
+ "fitted": 203,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "CHORD to the ADC",
+   "note": "Only the chord root is measured. The three voices never feed back into this path.",
+   "size": [
+    22,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "ichord-load",
+     "instance": "frontiCHORD.load",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CHORD_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "ichord-series",
+     "instance": "frontiCHORD.series",
+     "line": "L0052",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "CHORD_T",
+      "CHORD_S"
+     ]
+    },
+    {
+     "id": "chordtop",
+     "instance": "CHORDtop",
+     "line": "L0082",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "CHORD",
+      "CHORD_HALF"
+     ]
+    },
+    {
+     "id": "chordfoot",
+     "instance": "CHORDfoot",
+     "line": "L0083",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "CHORD_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "chordstop",
+     "instance": "CHORDstop",
+     "line": "L0084",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "CHORD_BUF",
+      "CHORD_ADC"
+     ]
+    },
+    {
+     "id": "adc1store",
+     "instance": "ADC1store",
+     "line": "L0085",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "CHORD_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ichord-t",
+     "instance": "frontiCHORD.panel",
+     "pin": "T",
+     "net": "CHORD_T"
+    },
+    {
+     "id": "tp-ichord-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "3",
+     "net": "CHORD_S"
+    },
+    {
+     "id": "tp-ichord-clamp",
+     "instance": "frontiCHORD.clamp",
+     "pin": "sense",
+     "net": "CHORD_S"
+    },
+    {
+     "id": "tp-ichord-s",
+     "instance": "frontiCHORD.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-chord-front",
+     "instance": "pool.front.amp.1",
+     "pin": "1",
+     "net": "CHORD"
+    },
+    {
+     "id": "tp-chord-half",
+     "instance": "pathQuad1",
+     "pin": "5",
+     "net": "CHORD_HALF"
+    },
+    {
+     "id": "tp-chord-buf",
+     "instance": "pathQuad1",
+     "pin": "7",
+     "net": "CHORD_BUF"
+    },
+    {
+     "id": "tp-adc1",
+     "instance": "cpu.processor",
+     "pin": "ADC1",
+     "net": "CHORD_ADC"
+    },
+    {
+     "id": "tp-adc1-clamp",
+     "instance": "ADC1clamp",
+     "pin": "3",
+     "net": "CHORD_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_T",
+     "ends": [
+      "frontiCHORD/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_S",
+     "ends": [
+      "frontiCHORD/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD",
+     "ends": [
+      "CHORD"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_HALF",
+     "ends": [
+      "CHORDhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_BUF",
+     "ends": [
+      "CHORDbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "CHORD_ADC",
+     "ends": [
+      "ADC1"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "V1 from the DAC to the jack",
+   "note": "V1 moves by REACH semitones at most, so its steps are small and offset is easier to hear than settling.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "v1smooth",
+     "instance": "V1smooth",
+     "line": "L0114",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "V1_DAC",
+      "V1_REF"
+     ]
+    },
+    {
+     "id": "v1zero",
+     "instance": "V1zero",
+     "line": "L0113",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "V1_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "v1hush",
+     "instance": "V1hush",
+     "line": "L0115",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "V1_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "v1calm",
+     "instance": "V1calm",
+     "line": "L0117",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "V1",
+      "V1_SUM"
+     ]
+    },
+    {
+     "id": "ov1-limit",
+     "instance": "frontoV1.limit",
+     "line": "L0067",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "V1_D",
+      "V1_T"
+     ]
+    },
+    {
+     "id": "ov1-fast",
+     "instance": "frontoV1.fast",
+     "line": "L0069",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "V1_D",
+      "V1_M"
+     ]
+    },
+    {
+     "id": "ov1-sense",
+     "instance": "frontoV1.sense",
+     "line": "L0068",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "V1_T",
+      "V1_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-v1-dac",
+     "instance": "dac",
+     "pin": "2",
+     "net": "V1_DAC"
+    },
+    {
+     "id": "tp-v1-plus",
+     "instance": "pathQuad1",
+     "pin": "10",
+     "net": "V1_REF"
+    },
+    {
+     "id": "tp-v1-out",
+     "instance": "pathQuad1",
+     "pin": "8",
+     "net": "V1"
+    },
+    {
+     "id": "tp-v1-minus",
+     "instance": "pathQuad1",
+     "pin": "9",
+     "net": "V1_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "V1gain",
+     "pin": "4",
+     "net": "V1"
+    },
+    {
+     "id": "tp-v1-mate",
+     "instance": "mate16.socket",
+     "pin": "V1",
+     "net": "V1"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "V1gain",
+     "pin": "8",
+     "net": "V1_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "V1gain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ov1-drv",
+     "instance": "pool.front.amp.1",
+     "pin": "14",
+     "net": "V1_D"
+    },
+    {
+     "id": "tp-ov1-t",
+     "instance": "frontoV1.panel",
+     "pin": "T",
+     "net": "V1_T"
+    },
+    {
+     "id": "tp-ov1-minus",
+     "instance": "pool.front.amp.1",
+     "pin": "13",
+     "net": "V1_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1",
+     "ends": [
+      "V1"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_DAC",
+     "ends": [
+      "V1dac"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_REF",
+     "ends": [
+      "V1ref"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_SUM",
+     "ends": [
+      "V1sum"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_D",
+     "ends": [
+      "frontoV1/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_T",
+     "ends": [
+      "frontoV1/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "V1_M",
+     "ends": [
+      "frontoV1/minus"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "MOVED pulse",
+   "note": "5 ms when at least one voice has changed. A trigger that repeats the chord gives no pulse.",
+   "size": [
+    19,
+    29
+   ],
+   "parts": [
+    {
+     "id": "movedidle",
+     "instance": "MOVEDidle",
+     "line": "L0128",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MOVED_IO",
+      "GND"
+     ]
+    },
+    {
+     "id": "movedrise",
+     "instance": "MOVEDrise",
+     "line": "L0129",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "MOVED",
+      "MOVED_SUM"
+     ]
+    },
+    {
+     "id": "movedfoot",
+     "instance": "MOVEDfoot",
+     "line": "L0130",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "MOVED_SUM",
+      "GND"
+     ]
+    },
+    {
+     "id": "omoved-limit",
+     "instance": "frontoMOVED.limit",
+     "line": "L0067",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVED_D",
+      "MOVED_T"
+     ]
+    },
+    {
+     "id": "omoved-fast",
+     "instance": "frontoMOVED.fast",
+     "line": "L0069",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "MOVED_D",
+      "MOVED_M"
+     ]
+    },
+    {
+     "id": "omoved-sense",
+     "instance": "frontoMOVED.sense",
+     "line": "L0068",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "MOVED_T",
+      "MOVED_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-gp18",
+     "instance": "cpu.processor",
+     "pin": "GP18",
+     "net": "MOVED_IO"
+    },
+    {
+     "id": "tp-moved-plus",
+     "instance": "pathQuad2",
+     "pin": "5",
+     "net": "MOVED_IO"
+    },
+    {
+     "id": "tp-moved-out",
+     "instance": "pathQuad2",
+     "pin": "7",
+     "net": "MOVED"
+    },
+    {
+     "id": "tp-moved-mate",
+     "instance": "mate19.socket",
+     "pin": "MOVED",
+     "net": "MOVED"
+    },
+    {
+     "id": "tp-moved-minus",
+     "instance": "pathQuad2",
+     "pin": "6",
+     "net": "MOVED_SUM"
+    },
+    {
+     "id": "tp-omoved-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "MOVED_D"
+    },
+    {
+     "id": "tp-omoved-t",
+     "instance": "frontoMOVED.panel",
+     "pin": "T",
+     "net": "MOVED_T"
+    },
+    {
+     "id": "tp-omoved-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "9",
+     "net": "MOVED_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED",
+     "ends": [
+      "MOVED"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED_IO",
+     "ends": [
+      "GP18"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED_SUM",
+     "ends": [
+      "MOVEDsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED_D",
+     "ends": [
+      "frontoMOVED/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED_T",
+     "ends": [
+      "frontoMOVED/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED_M",
+     "ends": [
+      "frontoMOVED/minus"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

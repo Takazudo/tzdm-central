@@ -1,0 +1,302 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "sparsefeed",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sparsefoot",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "sparsebucket",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "sparselamp",
+   "ref": "R3",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootfeed",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootfoot",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "rootbucket",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-sparse-e",
+   "ref": "TP1",
+   "value": "SPARSE.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp40",
+   "ref": "TP2",
+   "value": "GP40",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sparse-lim",
+   "ref": "TP3",
+   "value": "SPARSE.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-sparse-gnd",
+   "ref": "TP4",
+   "value": "SPARSE.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-out",
+   "ref": "TP5",
+   "value": "ROOT.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp41",
+   "ref": "TP6",
+   "value": "GP41",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-lim",
+   "ref": "TP7",
+   "value": "ROOT.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-root-gnd",
+   "ref": "TP8",
+   "value": "ROOT.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "sparsefoot",
+     "pin": "b"
+    },
+    {
+     "component": "sparsebucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-sparse-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "sparselamp",
+     "pin": "b"
+    },
+    {
+     "component": "rootfoot",
+     "pin": "b"
+    },
+    {
+     "component": "rootbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-root-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sparse",
+   "name": "SPARSE",
+   "terminals": [
+    {
+     "component": "tp-sparse-e",
+     "pin": "tip"
+    },
+    {
+     "component": "sparsefeed",
+     "pin": "a"
+    },
+    {
+     "component": "sparselamp",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp40",
+   "name": "GP40",
+   "terminals": [
+    {
+     "component": "sparsefeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp40",
+     "pin": "tip"
+    },
+    {
+     "component": "sparsefoot",
+     "pin": "a"
+    },
+    {
+     "component": "sparsebucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-sparse-lim",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "root",
+   "name": "ROOT",
+   "terminals": [
+    {
+     "component": "tp-root-out",
+     "pin": "tip"
+    },
+    {
+     "component": "rootfeed",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp41",
+   "name": "GP41",
+   "terminals": [
+    {
+     "component": "rootfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp41",
+     "pin": "tip"
+    },
+    {
+     "component": "rootfoot",
+     "pin": "a"
+    },
+    {
+     "component": "rootbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-root-lim",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

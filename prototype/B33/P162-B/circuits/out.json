@@ -1,0 +1,423 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "outlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "outgain",
+   "ref": "R2",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "outlead",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "outfoot",
+   "ref": "R3",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "outidle",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gridlimit",
+   "ref": "R5",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "gridgain",
+   "ref": "R6",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "gridlead",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "gridfoot",
+   "ref": "R7",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "grididle",
+   "ref": "R8",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-out-drv",
+   "ref": "TP1",
+   "value": "OUT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-t",
+   "ref": "TP2",
+   "value": "OUT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-minus",
+   "ref": "TP3",
+   "value": "OUT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-s",
+   "ref": "TP4",
+   "value": "OUT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-cmd",
+   "ref": "TP5",
+   "value": "OUT.cmd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-plus",
+   "ref": "TP6",
+   "value": "OUT.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-grid-drv",
+   "ref": "TP7",
+   "value": "GRID.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-grid-t",
+   "ref": "TP8",
+   "value": "GRID.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-grid-minus",
+   "ref": "TP9",
+   "value": "GRID.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-grid-s",
+   "ref": "TP10",
+   "value": "GRID.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-grid-cmd",
+   "ref": "TP11",
+   "value": "GRID.cmd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-grid-plus",
+   "ref": "TP12",
+   "value": "GRID.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "outfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-s",
+     "pin": "tip"
+    },
+    {
+     "component": "outidle",
+     "pin": "b"
+    },
+    {
+     "component": "gridfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-grid-s",
+     "pin": "tip"
+    },
+    {
+     "component": "grididle",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "out-d",
+   "name": "OUT_D",
+   "terminals": [
+    {
+     "component": "tp-out-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "outlimit",
+     "pin": "a"
+    },
+    {
+     "component": "outgain",
+     "pin": "a"
+    },
+    {
+     "component": "outlead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-m",
+   "name": "OUT_M",
+   "terminals": [
+    {
+     "component": "outgain",
+     "pin": "b"
+    },
+    {
+     "component": "outlead",
+     "pin": "b"
+    },
+    {
+     "component": "outfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-out-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "out-t",
+   "name": "OUT_T",
+   "terminals": [
+    {
+     "component": "outlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "out-c",
+   "name": "OUT_C",
+   "terminals": [
+    {
+     "component": "tp-out-cmd",
+     "pin": "tip"
+    },
+    {
+     "component": "outidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-out-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "grid-d",
+   "name": "GRID_D",
+   "terminals": [
+    {
+     "component": "tp-grid-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "gridlimit",
+     "pin": "a"
+    },
+    {
+     "component": "gridgain",
+     "pin": "a"
+    },
+    {
+     "component": "gridlead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "grid-m",
+   "name": "GRID_M",
+   "terminals": [
+    {
+     "component": "gridgain",
+     "pin": "b"
+    },
+    {
+     "component": "gridlead",
+     "pin": "b"
+    },
+    {
+     "component": "gridfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-grid-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "grid-t",
+   "name": "GRID_T",
+   "terminals": [
+    {
+     "component": "gridlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-grid-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "grid-c",
+   "name": "GRID_C",
+   "terminals": [
+    {
+     "component": "tp-grid-cmd",
+     "pin": "tip"
+    },
+    {
+     "component": "grididle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-grid-plus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

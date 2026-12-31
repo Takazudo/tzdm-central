@@ -1,0 +1,302 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "divfeed",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "divfoot",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "divbucket",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "stretchfeed",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "stretchfoot",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "stretchbucket",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "stretchlamp",
+   "ref": "R5",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-div-out",
+   "ref": "TP1",
+   "value": "DIV.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp40",
+   "ref": "TP2",
+   "value": "GP40",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-div-lim",
+   "ref": "TP3",
+   "value": "DIV.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-div-gnd",
+   "ref": "TP4",
+   "value": "DIV.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-stretch-e",
+   "ref": "TP5",
+   "value": "STRETCH.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp41",
+   "ref": "TP6",
+   "value": "GP41",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-stretch-lim",
+   "ref": "TP7",
+   "value": "STRETCH.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-stretch-gnd",
+   "ref": "TP8",
+   "value": "STRETCH.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "divfoot",
+     "pin": "b"
+    },
+    {
+     "component": "divbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-div-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "stretchfoot",
+     "pin": "b"
+    },
+    {
+     "component": "stretchbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-stretch-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "stretchlamp",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "div",
+   "name": "DIV",
+   "terminals": [
+    {
+     "component": "tp-div-out",
+     "pin": "tip"
+    },
+    {
+     "component": "divfeed",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp40",
+   "name": "GP40",
+   "terminals": [
+    {
+     "component": "divfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp40",
+     "pin": "tip"
+    },
+    {
+     "component": "divfoot",
+     "pin": "a"
+    },
+    {
+     "component": "divbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-div-lim",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "stretch",
+   "name": "STRETCH",
+   "terminals": [
+    {
+     "component": "tp-stretch-e",
+     "pin": "tip"
+    },
+    {
+     "component": "stretchfeed",
+     "pin": "a"
+    },
+    {
+     "component": "stretchlamp",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp41",
+   "name": "GP41",
+   "terminals": [
+    {
+     "component": "stretchfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp41",
+     "pin": "tip"
+    },
+    {
+     "component": "stretchfoot",
+     "pin": "a"
+    },
+    {
+     "component": "stretchbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-stretch-lim",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

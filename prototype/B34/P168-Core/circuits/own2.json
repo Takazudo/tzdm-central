@@ -1,0 +1,377 @@
+{
+ "version": "1",
+ "project": "own2",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "hysttop",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hystmin",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "hystfoot",
+   "ref": "R3",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "slicetop",
+   "ref": "R4",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "slicefoot",
+   "ref": "R5",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lane1in",
+   "ref": "R6",
+   "value": "51k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lane1back",
+   "ref": "R7",
+   "value": "1M",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lane1band",
+   "ref": "R8",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "lane1pull",
+   "ref": "R9",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-hyst",
+   "ref": "TP1",
+   "value": "HYST",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-band-plus",
+   "ref": "TP2",
+   "value": "BAND.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-vref",
+   "ref": "TP3",
+   "value": "VREF",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-slice",
+   "ref": "TP4",
+   "value": "SLICE",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gnd",
+   "ref": "TP5",
+   "value": "GND",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-inb",
+   "ref": "TP6",
+   "value": "INB",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-p1",
+   "ref": "TP7",
+   "value": "P1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-h1",
+   "ref": "TP8",
+   "value": "H1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-band-out",
+   "ref": "TP9",
+   "value": "BAND.out",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-v5",
+   "ref": "TP10",
+   "value": "V5",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-on1",
+   "ref": "TP11",
+   "value": "ON1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "hystfoot",
+     "pin": "b"
+    },
+    {
+     "component": "slicefoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gnd",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ref",
+   "name": "REF",
+   "terminals": [
+    {
+     "component": "hystmin",
+     "pin": "a"
+    },
+    {
+     "component": "slicetop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-vref",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "hyst",
+   "name": "HYST",
+   "terminals": [
+    {
+     "component": "hysttop",
+     "pin": "a"
+    },
+    {
+     "component": "tp-hyst",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "tap",
+   "name": "TAP",
+   "terminals": [
+    {
+     "component": "hysttop",
+     "pin": "b"
+    },
+    {
+     "component": "hystmin",
+     "pin": "b"
+    },
+    {
+     "component": "hystfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-band-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "slice",
+   "name": "SLICE",
+   "terminals": [
+    {
+     "component": "slicetop",
+     "pin": "b"
+    },
+    {
+     "component": "slicefoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-slice",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "inb",
+   "name": "INB",
+   "terminals": [
+    {
+     "component": "lane1in",
+     "pin": "a"
+    },
+    {
+     "component": "tp-inb",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "name": "P1",
+   "terminals": [
+    {
+     "component": "lane1in",
+     "pin": "b"
+    },
+    {
+     "component": "lane1back",
+     "pin": "b"
+    },
+    {
+     "component": "tp-p1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "name": "H1",
+   "terminals": [
+    {
+     "component": "lane1back",
+     "pin": "a"
+    },
+    {
+     "component": "lane1band",
+     "pin": "b"
+    },
+    {
+     "component": "tp-h1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "band",
+   "name": "BAND",
+   "terminals": [
+    {
+     "component": "lane1band",
+     "pin": "a"
+    },
+    {
+     "component": "tp-band-out",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "v5",
+   "name": "V5",
+   "terminals": [
+    {
+     "component": "lane1pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-v5",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "on1",
+   "name": "ON1",
+   "terminals": [
+    {
+     "component": "lane1pull",
+     "pin": "b"
+    },
+    {
+     "component": "tp-on1",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

@@ -23,7 +23,7 @@ if (captures) {
   await mkdir(captures);
 }
 const index = JSON.parse(await readFile(directory + "/prototype-data/index.json"));
-assert.equal(index.versions.length, pilots ? 30 : 420);
+assert.equal(index.versions.length, pilots ? 30 : 510);
 const refs = JSON.parse(await readFile("doc/src/components/panels.json")).filter(p => p.units === 3);
 assert.equal(refs.length, 15);
 const mime = { ".html":"text/html", ".js":"text/javascript", ".mjs":"text/javascript", ".css":"text/css",
@@ -102,7 +102,7 @@ async function run(width, height, colorScheme) {
   await navigate(base);
   assert.deepEqual(await shot("index"), tokens);
   assert.deepEqual(downloads, ["index.json"]);
-  assert.equal(await pt.locator(".pt-study").count(), pilots ? 10 : 140);
+  assert.equal(await pt.locator(".pt-study").count(), pilots ? 10 : 170);
   const field = text => pt.getByRole(text.includes(" or ") ? "searchbox" : "combobox", {name:text, exact:true});
   const click = text => pt.getByRole("button", {name:text, exact:true}).click();
   const pick = id => pt.locator('[data-pick="' + id + '"]').click();
@@ -258,7 +258,7 @@ async function run(width, height, colorScheme) {
   assert.deepEqual(errors, []);
   await page.close();
 }
-async function drumStudies() {
+async function studies(first, last, section, examples, sources) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   page.setDefaultTimeout(10000);
   const errors = [];
@@ -268,21 +268,23 @@ async function drumStudies() {
   const field = name => page.getByRole("combobox", { name, exact: true });
   const button = name => page.getByRole("button", { name, exact: true });
   await page.goto(origin + base);
-  const rehearsal = page.locator("#from-a-dry-hit-to-a-delayed-swell");
+  const rehearsal = page.locator(section);
   await rehearsal.waitFor();
-  for (const id of [131, 132, 139, 140]) {
+  for (const id of examples) {
     assert(await page.locator('p a[href="' + base + 'p' + id + '/"]').count());
   }
   const selected = [];
-  for (let n = 131; n <= 140; n++) {
+  for (let n = first; n <= last; n++) {
     const path = base + "p" + n + "/";
     // A fresh direct visit starts its own set. Follow the real collection
     // link to carry the previous choices through the next study.
     await button("Reset filters").click();
     await page.locator('.pt-study h2 a[href^="' + path + '?"]').click();
     await page.waitForURL(u => u.pathname === path);
-    await page.locator("#source-and-proposed-controls").waitFor();
-    assert.match(await page.locator("h1").first().innerText(), /study/i);
+    if (sources) {
+      await page.locator("#source-and-proposed-controls").waitFor();
+      assert.match(await page.locator("h1").first().innerText(), /study/i);
+    }
     await field("Drawing").selectOption("plugged");
     for (const version of ["Core", "A", "B"]) {
       const key = "P" + n + "-" + version;
@@ -328,13 +330,13 @@ async function drumStudies() {
       assert.deepEqual(JSON.parse(body).map(r => [r.key, r.layout, r.hp, r.fitted, r.hold]),
         selected.map(r => [r.key, "Play", r.panels.Play.hp, r.fitted, true]));
     } else {
-      assert.equal(body.trim().split(/\r?\n/).length, 11);
+      assert.equal(body.trim().split(/\r?\n/).length, selected.length + 1);
       for (const r of selected) assert(body.includes('"' + r.key + '","Play","' + r.panels.Play.hp + '","' + r.fitted + '"'));
     }
   }
   assert.deepEqual(errors, []);
   await page.close();
-  console.log("P131–P140, 60 plugged layouts, parts, replacement and both exports passed");
+  console.log(`P${first}–P${last}, ${selected.length * 6} plugged layouts, parts, replacement and both exports passed`);
 }
 
 async function plainDownloads(page) {
@@ -408,7 +410,10 @@ async function fallbacks() {
   }
 }
 try {
-  if (!regressionsOnly && !pilots) await drumStudies();
+  if (!regressionsOnly && !pilots) {
+    await studies(131, 140, "#from-a-dry-hit-to-a-delayed-swell", [131, 132, 139, 140], true);
+    await studies(141, 170, "#from-a-loose-voltage-to-a-chosen-note", [141, 151, 156, 161, 169], false);
+  }
   await plainGuide(true);
   await regressions(browser, origin, base, inspect);
   if (!regressionsOnly) {

@@ -1,0 +1,328 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "outlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "outfast",
+   "ref": "C1",
+   "value": "1n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "outsense",
+   "ref": "R2",
+   "value": "100k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "newlimit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "newtop",
+   "ref": "R4",
+   "value": "20k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "newfoot",
+   "ref": "R5",
+   "value": "37.4k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "newoff",
+   "ref": "R6",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-out-drv",
+   "ref": "TP1",
+   "value": "OUT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-t",
+   "ref": "TP2",
+   "value": "OUT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-out-minus",
+   "ref": "TP3",
+   "value": "OUT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-new-drv",
+   "ref": "TP4",
+   "value": "NEW.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-new-t",
+   "ref": "TP5",
+   "value": "NEW.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-new-minus",
+   "ref": "TP6",
+   "value": "NEW.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-new-plus",
+   "ref": "TP7",
+   "value": "NEW.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-new-s",
+   "ref": "TP8",
+   "value": "NEW.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "out-d",
+   "name": "OUT_D",
+   "terminals": [
+    {
+     "component": "tp-out-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "outlimit",
+     "pin": "a"
+    },
+    {
+     "component": "outfast",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-t",
+   "name": "OUT_T",
+   "terminals": [
+    {
+     "component": "outlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-t",
+     "pin": "tip"
+    },
+    {
+     "component": "outsense",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "out-m",
+   "name": "OUT_M",
+   "terminals": [
+    {
+     "component": "outfast",
+     "pin": "b"
+    },
+    {
+     "component": "outsense",
+     "pin": "b"
+    },
+    {
+     "component": "tp-out-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "newfoot",
+     "pin": "b"
+    },
+    {
+     "component": "newoff",
+     "pin": "b"
+    },
+    {
+     "component": "tp-new-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "g-new",
+   "name": "G_NEW",
+   "terminals": [
+    {
+     "component": "tp-new-plus",
+     "pin": "tip"
+    },
+    {
+     "component": "newoff",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "d-new",
+   "name": "D_NEW",
+   "terminals": [
+    {
+     "component": "tp-new-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "newlimit",
+     "pin": "a"
+    },
+    {
+     "component": "newtop",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "f-new",
+   "name": "F_NEW",
+   "terminals": [
+    {
+     "component": "newtop",
+     "pin": "b"
+    },
+    {
+     "component": "tp-new-minus",
+     "pin": "tip"
+    },
+    {
+     "component": "newfoot",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "t-new",
+   "name": "T_NEW",
+   "terminals": [
+    {
+     "component": "newlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-new-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

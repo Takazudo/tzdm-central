@@ -1,0 +1,325 @@
+---
+title: "P145 · Octave Tiles"
+description: "Slow ramp or arpeggio to IN, OUT to a pure waveform. Start with DIV at 12, turn to 7 or 19, then lift STRETCH until the octaves beat."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P148 · Bent Degrees](/docs/prototype/p148/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P145-Core
+
+Slow ramp or arpeggio to IN, OUT to a pure waveform. Start with DIV at 12, turn to 7 or 19, then lift STRETCH until the octaves beat. Turn DIV to 7 and lock the pattern. Then lift STRETCH slowly until the octave beats.
+
+Build Compact first at 6 HP. It saves 6 HP. Take Play if this move is the centre of the set. Left hand turns DIV, right hand lifts STRETCH beside it at the same time.
+
+[Compact · 6 HP](/prototype-data/P145-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P145-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P145-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P145-Core-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P145-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P145-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P145-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P145-Core-Play-print.svg)
+
+Preferred front · Compact. 163 proposed fitted parts. [Expanded CSV](/prototype-data/P145-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P145-Core.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Choose the nearest tile** · The interval of 1.00 to 1.10 V is cut into DIV equal tiles from 0 V in both directions. The nearest tile wins and leaves 8 cents past the middle. DIV cuts the interval, STRETCH pulls it wider, FINE tunes the result.
+
+[Compare P145-Core with the other versions](/docs/prototype/p145/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Turning from 12 to 7 or 19 changes the whole tuning while the gesture at IN stays.
+
+**Risk** · Moving DIV gives every step a new meaning. Remembering the old step number would jump by octaves.
+
+**Cable path** · IN → D-CV → OUT → MOVE. Cables hang straight down. They cover no control name and 25 % of the module name at the foot.
+
+**Next rehearsal** · Set 5, 7, 12 and 19 by eye. Reject if one of them is missed twice in ten tries.
+
+#### P145-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveMOVE<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV, STRETCH, FINE, D-CV<small>buffered setting</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gMOVE<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveMOVE | send.driveOUT driveMOVE | driveOUT driveMOVE | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 | pitch.CONV SCLK SYNC DCLK TX 3V2 | CONV SCLK SYNC DCLK TX 3V2 | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| hands.DIV | mind.DIV | DIV | buffered setting |
+| hands.STRETCH | mind.STRETCH | STRETCH | buffered setting |
+| hands.FINE | mind.FINE | FINE | buffered setting |
+| hands.D-CV | mind.D-CV | D-CV | buffered setting |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| mind.gMOVE | send.gMOVE | gMOVE | level |
+
+#### P145-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Setting recovery** · 5 kΩ × 10.5 nF × ln(4096) = 436.68272 µs. Internal converter, DIV on GP40, STRETCH on GP41, FINE on GP42, D-CV on GP43
+- **Band past the line** · 8 − decision error = 4.07795 cents. Reserve of the 8 cent band against the worst case reading error at 5 V
+- **Smallest tile** · 1200 / 24 = 50.0 cents. Half a tile is 25 cents, the band uses 8
+- **DIV zone** · 280° / 20 = 14.0 degrees. Nominal travel. A zone is left after 2.1° more
+- **Rounding of a tile** · 0.5 / 100 = 0.005 cents. Positions are kept in hundredths of a cent
+- **Amplifier packages** · 4 × 5.2 = 20.8 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 28.0 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 20.8 + 2.31 + 4.11 + 14.94 + 3 + 0 = 45.15805 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 20.8 + 4.2 = 25.0 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 50.84195 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush
+
+### P145-A
+
+As Core with DIV at 24 and SKIP at ODD, then DIV at 14. ODD drops every other tile, so two moods sit on one lever. Set 14 steps and change between ALL and ODD. The same knob position gives two related scales.
+
+Build Compact first at 6 HP. It saves 6 HP. Take Play if this move is the centre of the set. Left hand turns DIV, right hand lifts STRETCH beside it at the same time.
+
+[Compact · 6 HP](/prototype-data/P145-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P145-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P145-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P145-A-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P145-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P145-A-Play-plugged.svg) · [Cutouts](/prototype-data/P145-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P145-A-Play-print.svg)
+
+Preferred front · Compact. 170 proposed fitted parts. [Expanded CSV](/prototype-data/P145-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P145-A.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Choose the nearest tile** · The interval of 1.00 to 1.10 V is cut into DIV equal tiles from 0 V in both directions. The nearest tile wins and leaves 8 cents past the middle. SKIP keeps steps 1, 3, 5 … of each interval.
+
+[Compare P145-A with the other versions](/docs/prototype/p145/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Odd tiles make two moods, but an odd DIV leaves two neighbours at the octave seam.
+
+**Risk** · With an odd DIV the last and the first step of an interval are both odd, so two neighbours stay.
+
+**Cable path** · IN → D-CV → OUT → MOVE. Cables hang straight down. They cover no control name and 26 % of the module name at the foot.
+
+**Next rehearsal** · Flip SKIP while the other hand holds DIV. Reject if DIV leaves its zone.
+
+#### P145-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveMOVE<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV, STRETCH, FINE, D-CV<small>buffered setting</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>3V2, GND<small>contact supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>SKIP<small>contact</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gMOVE<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveMOVE | send.driveOUT driveMOVE | driveOUT driveMOVE | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 | pitch.CONV SCLK SYNC DCLK TX 3V2 | CONV SCLK SYNC DCLK TX 3V2 | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| hands.DIV | mind.DIV | DIV | buffered setting |
+| hands.STRETCH | mind.STRETCH | STRETCH | buffered setting |
+| hands.FINE | mind.FINE | FINE | buffered setting |
+| hands.D-CV | mind.D-CV | D-CV | buffered setting |
+| mind.3V2 | hands.3V2 | 3V2 | contact supply |
+| mind.GND | hands.GND | GND | contact supply |
+| hands.SKIP | mind.SKIP | SKIP | contact |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| mind.gMOVE | send.gMOVE | gMOVE | level |
+
+#### P145-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Setting recovery** · 5 kΩ × 10.5 nF × ln(4096) = 436.68272 µs. Internal converter, DIV on GP40, STRETCH on GP41, FINE on GP42, D-CV on GP43
+- **Band past the line** · 8 − decision error = 4.07795 cents. Reserve of the 8 cent band against the worst case reading error at 5 V
+- **Smallest tile** · 1200 / 24 = 50.0 cents. Half a tile is 25 cents, the band uses 8
+- **DIV zone** · 280° / 20 = 14.0 degrees. Nominal travel. A zone is left after 2.1° more
+- **Rounding of a tile** · 0.5 / 100 = 0.005 cents. Positions are kept in hundredths of a cent
+- **Amplifier packages** · 4 × 5.2 = 20.8 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 28.35 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 20.8 + 2.31 + 4.11 + 15.11 + 3 + 0 = 45.33228 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 20.8 + 4.2 = 25.0 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 50.66772 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush
+
+### P145-B
+
+As Core with INDEX to a wavetable position or to a second voice. The same colour returns with the same step in every octave, also when DIV is 5 or 19. Send INDEX to a filter or a drum decay, so each step of the scale gets its own colour.
+
+Build Compact first at 6 HP. It saves 6 HP. Take Play if this move is the centre of the set. Left hand turns DIV, right hand lifts STRETCH beside it at the same time.
+
+[Compact · 6 HP](/prototype-data/P145-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P145-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P145-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P145-B-Compact-print.svg)
+
+[Play · 12 HP](/prototype-data/P145-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P145-B-Play-plugged.svg) · [Cutouts](/prototype-data/P145-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P145-B-Play-print.svg)
+
+Preferred front · Compact. 173 proposed fitted parts. [Expanded CSV](/prototype-data/P145-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P145-B.json)
+
+- **Protect the bus and make +5 V** · Both rails pass a Schottky diode and a resettable fuse. +REF starts with VCC.
+- **Turn jacks, faders, dials and levers into clean signals** · Every wiper and tip is buffered beside its part.
+- **Drive one cable per output** · Pitch outputs feel the tip. Level outputs give 0 or about 4.9 V.
+- **Measure IN and make PITCH** · One matched array scales each converter. No trimmer.
+- **Choose the nearest tile** · The interval of 1.00 to 1.10 V is cut into DIV equal tiles from 0 V in both directions. The nearest tile wins and leaves 8 cents past the middle. INDEX gives the step number at 0.2 V per step.
+
+[Compare P145-B with the other versions](/docs/prototype/p145/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · INDEX can colour each step only if half a step of supply error never names the wrong tile.
+
+**Risk** · INDEX hangs on the 3.2 V supply. An error of half a step would name the wrong tile.
+
+**Cable path** · IN → D-CV → OUT → MOVE → INDEX. Cables hang straight down. They cover no control name and 25 % of the module name at the foot.
+
+**Next rehearsal** · Patch OUT and INDEX in the dark. Reject if they are mixed up once in ten tries.
+
+#### P145-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, GND, -REF<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>supply</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>driveOUT driveMOVE driveINDEX<small>amplifier to limit</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND +REF<small>supply</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND +REF<small>supply</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>RX<small>serial</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>CONV SCLK SYNC DCLK TX 3V2 idxB<small>serial</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>IN<small>buffered pitch</small></span><span><strong>pitch</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>DIV, STRETCH, FINE, D-CV<small>buffered setting</small></span><span><strong>mind</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>pitch</strong><small>engine · mixed</small></span><span>PITCH, INDEX<small>voltage</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>mind</strong><small>engine · logic</small></span><span>gMOVE<small>level</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | supply |
+| hands.driveOUT driveMOVE driveINDEX | send.driveOUT driveMOVE driveINDEX | driveOUT driveMOVE driveINDEX | amplifier to limit |
+| rack.VCC VEE GND +REF | pitch.VCC VEE GND +REF | VCC VEE GND +REF | supply |
+| rack.VCC GND +REF | mind.VCC GND +REF | VCC GND +REF | supply |
+| pitch.RX | mind.RX | RX | serial |
+| mind.CONV SCLK SYNC DCLK TX 3V2 idxB | pitch.CONV SCLK SYNC DCLK TX 3V2 idxB | CONV SCLK SYNC DCLK TX 3V2 idxB | serial |
+| hands.IN | pitch.IN | IN | buffered pitch |
+| hands.DIV | mind.DIV | DIV | buffered setting |
+| hands.STRETCH | mind.STRETCH | STRETCH | buffered setting |
+| hands.FINE | mind.FINE | FINE | buffered setting |
+| hands.D-CV | mind.D-CV | D-CV | buffered setting |
+| pitch.PITCH | send.PITCH | PITCH | voltage |
+| pitch.INDEX | send.INDEX | INDEX | voltage |
+| mind.gMOVE | send.gMOVE | gMOVE | level |
+
+#### P145-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Input step** · 20 V / 65536 = 0.30518 mV. IN −10…+10 V over the full converter, 0.37 cent
+- **Output step** · 4 × 2.5 V / 65536 = 0.15259 mV. 0.18 cent. Settings REF-DIV 1 and BUFF-GAIN 1 keep the DAC at 0…2.5 V from 3V2
+- **OUT error at 0 V** · Sum of ten lines, see engineering notes = 1.76726 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 5 V** · Sum of ten lines, see engineering notes = 2.73476 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **OUT error at 6 V** · Sum of ten lines, see engineering notes = 2.95076 cents. Worst case sum, not a statistical one. Calibrated at −2 V and +6 V, ±15 °C, target 3 cents
+- **Decision error at 5 V** · Sum of seven lines, see engineering notes = 3.92205 cents. Moves the place where the note changes, never the note itself
+- **OUT settled** · 1.5 ms after a step of 8 V into 10 nF and 100 kΩ = 0.05338 millicents. Ideal amplifier with 1.5 kΩ, 100 kΩ and 1 nF
+- **IN to trigger** · 0.5 + 0.125 + 1.5 = 2.125 ms. Mean of four readings, one scan, settling wait
+- **Trigger level** · 3.208 × (1 + 20 / 37.4) × 100 / 101.5 = 4.85075 V. Into 100 kΩ, nominal 3V2
+- **Converter input after a fault** · (11.3 − 0) / 2.2 = 5.13636 mA. Driver stuck at VCC with the converter unpowered. The part allows 10 mA
+- **Converter input recovery** · 2.2 kΩ × 1.06 nF × ln(65536) = 25.86271 µs. The scan leaves 110 µs between two conversions
+- **Setting recovery** · 5 kΩ × 10.5 nF × ln(4096) = 436.68272 µs. Internal converter, DIV on GP40, STRETCH on GP41, FINE on GP42, D-CV on GP43
+- **Band past the line** · 8 − decision error = 4.07795 cents. Reserve of the 8 cent band against the worst case reading error at 5 V
+- **Smallest tile** · 1200 / 24 = 50.0 cents. Half a tile is 25 cents, the band uses 8
+- **DIV zone** · 280° / 20 = 14.0 degrees. Nominal travel. A zone is left after 2.1° more
+- **Rounding of a tile** · 0.5 / 100 = 0.005 cents. Positions are kept in hundredths of a cent
+- **INDEX at step 24** · 23 × 0.2 = 4.6 V. Pulse width 0.934 of 4.92 V full scale
+- **INDEX drift** · 4.6 × 1 % = 46.0 mV. Allowance for the 3V2 supply between 20 and 45 °C. Half a step is 100 mV
+- **Amplifier packages** · 4 × 5.2 = 20.8 mA. 1.3 mA maximum per channel, both rails
+- **Logic on 3V2** · 24 + 2 + 2 + 0.35 per lever or gate = 28.0 mA. Processor allowance, DAC maximum 2 mA, ADC and pull-ups
+- **Positive rail** · 20.8 + 2.31 + 4.11 + 14.94 + 4 + 0 = 46.15805 mA. Amplifiers, lamps, +REF, logic through the buck, outputs, comparators
+- **Negative rail** · 20.8 + 5.2 = 26.0 mA. Amplifiers, outputs and −REF loads
+- **Hot margin** · 0.80 × 120 − larger rail = 49.84195 mA. Fuse holds 120 mA at 50 °C. Continuous estimate without inrush

@@ -1,0 +1,741 @@
+{
+ "key": "P161-Core",
+ "circuit": "073ea6f7d94bd665185434163710ae92a802d21349aaedc8422ea1121fd856e2",
+ "csv": "6d501173dc5042065247175e40aec7ff071d094d95c759a82522ed8fb359aa17",
+ "fitted": 133,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "GATE and CLK inputs with one threshold",
+   "note": "Both rows have the same delay and the same limit, so the wait that the module measures is the wait of the player.",
+   "size": [
+    26.5,
+    25
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0045",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0046",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0047",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "gateload",
+     "instance": "GATEload",
+     "line": "L0049",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GATE",
+      "GND"
+     ]
+    },
+    {
+     "id": "gatesense",
+     "instance": "GATEsense",
+     "line": "L0050",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "GATE",
+      "GATE_P"
+     ]
+    },
+    {
+     "id": "gatehyst",
+     "instance": "GATEhyst",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "GATE_Q",
+      "GATE_P"
+     ]
+    },
+    {
+     "id": "gatepull",
+     "instance": "GATEpull",
+     "line": "L0052",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "GATE_Q"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0055",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "GND"
+     ]
+    },
+    {
+     "id": "clksense",
+     "instance": "CLKsense",
+     "line": "L0056",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0057",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0058",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-gate-t",
+     "instance": "tipGATE",
+     "pin": "T",
+     "net": "GATE"
+    },
+    {
+     "id": "tp-gate-clamp3",
+     "instance": "GATEclamp",
+     "pin": "3",
+     "net": "GATE_P"
+    },
+    {
+     "id": "tp-gate-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "GATE_P"
+    },
+    {
+     "id": "tp-gate-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "GATE_Q"
+    },
+    {
+     "id": "tp-gate-s",
+     "instance": "tipGATE",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-clk-t",
+     "instance": "tipCLK",
+     "pin": "T",
+     "net": "CLK"
+    },
+    {
+     "id": "tp-clk-clamp3",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "events1",
+     "pin": "5",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "events1",
+     "pin": "7",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "tipCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE",
+     "ends": [
+      "GATE"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE_P",
+     "ends": [
+      "GATEplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "GATE_Q",
+     "ends": [
+      "GATEQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK",
+     "ends": [
+      "CLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and WAIT gate outputs",
+   "note": "OUT and WAIT are 5 V gates behind 1.5 kΩ. The 4.7 kΩ at the command keeps both low while the processor starts.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0075",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outgain",
+     "instance": "OUTgain",
+     "line": "L0072",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outlead",
+     "instance": "OUTlead",
+     "line": "L0074",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outfoot",
+     "instance": "OUTfoot",
+     "line": "L0073",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "OUT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "outidle",
+     "instance": "OUTidle",
+     "line": "L0071",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "OUT_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "waitlimit",
+     "instance": "WAITlimit",
+     "line": "L0081",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "WAIT_D",
+      "WAIT_T"
+     ]
+    },
+    {
+     "id": "waitgain",
+     "instance": "WAITgain",
+     "line": "L0078",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "WAIT_D",
+      "WAIT_M"
+     ]
+    },
+    {
+     "id": "waitlead",
+     "instance": "WAITlead",
+     "line": "L0080",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "WAIT_D",
+      "WAIT_M"
+     ]
+    },
+    {
+     "id": "waitfoot",
+     "instance": "WAITfoot",
+     "line": "L0079",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "WAIT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "waitidle",
+     "instance": "WAITidle",
+     "line": "L0077",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "WAIT_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "frontQuad1",
+     "pin": "14",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "frontQuad1",
+     "pin": "13",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-out-cmd",
+     "instance": "mate16.socket",
+     "pin": "OUTcmd",
+     "net": "OUT_C"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "frontQuad1",
+     "pin": "12",
+     "net": "OUT_C"
+    },
+    {
+     "id": "tp-wait-drv",
+     "instance": "frontQuad2",
+     "pin": "1",
+     "net": "WAIT_D"
+    },
+    {
+     "id": "tp-wait-t",
+     "instance": "partoWAIT",
+     "pin": "T",
+     "net": "WAIT_T"
+    },
+    {
+     "id": "tp-wait-minus",
+     "instance": "frontQuad2",
+     "pin": "2",
+     "net": "WAIT_M"
+    },
+    {
+     "id": "tp-wait-s",
+     "instance": "partoWAIT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-wait-cmd",
+     "instance": "mate16.socket",
+     "pin": "WAITcmd",
+     "net": "WAIT_C"
+    },
+    {
+     "id": "tp-wait-plus",
+     "instance": "frontQuad2",
+     "pin": "3",
+     "net": "WAIT_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "OUTdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "OUTneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "OUTtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_C",
+     "ends": [
+      "OUTcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "WAIT_D",
+     "ends": [
+      "WAITdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "WAIT_M",
+     "ends": [
+      "WAITneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "WAIT_T",
+     "ends": [
+      "WAITtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "WAIT_C",
+     "ends": [
+      "WAITcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Converter inputs (PULL DIV)",
+   "note": "PULL is read all the time. Its lamp current returns through 2.2 kΩ and not through the divider that reads the fader.",
+   "size": [
+    23.2,
+    20
+   ],
+   "parts": [
+    {
+     "id": "pullshine",
+     "instance": "PULLshine",
+     "line": "L0067",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "PULL_L",
+      "GND"
+     ]
+    },
+    {
+     "id": "pullfeed",
+     "instance": "PULLfeed",
+     "line": "L0082",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "PULL",
+      "PULL_A"
+     ]
+    },
+    {
+     "id": "pullhalf",
+     "instance": "PULLhalf",
+     "line": "L0083",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "PULL_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "pullhold",
+     "instance": "PULLhold",
+     "line": "L0084",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "PULL_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "divfeed",
+     "instance": "DIVfeed",
+     "line": "L0086",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "DIV",
+      "DIV_A"
+     ]
+    },
+    {
+     "id": "divhalf",
+     "instance": "DIVhalf",
+     "line": "L0087",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "DIV_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "divhold",
+     "instance": "DIVhold",
+     "line": "L0088",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DIV_A",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-pull-sense",
+     "instance": "frontQuad1",
+     "pin": "2",
+     "net": "PULL_L"
+    },
+    {
+     "id": "tp-pull-levere",
+     "instance": "partsPULL",
+     "pin": "E",
+     "net": "PULL_L"
+    },
+    {
+     "id": "tp-pull-amp",
+     "instance": "frontQuad1",
+     "pin": "7",
+     "net": "PULL"
+    },
+    {
+     "id": "tp-pull-catch3",
+     "instance": "PULLcatch",
+     "pin": "3",
+     "net": "PULL_A"
+    },
+    {
+     "id": "tp-pull-catch1",
+     "instance": "PULLcatch",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-div-amp",
+     "instance": "frontQuad1",
+     "pin": "8",
+     "net": "DIV"
+    },
+    {
+     "id": "tp-div-catch3",
+     "instance": "DIVcatch",
+     "pin": "3",
+     "net": "DIV_A"
+    },
+    {
+     "id": "tp-div-catch1",
+     "instance": "DIVcatch",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "PULL_L",
+     "ends": [
+      "PULLlamp"
+     ],
+     "because": null
+    },
+    {
+     "name": "PULL",
+     "ends": [
+      "PULL"
+     ],
+     "because": null
+    },
+    {
+     "name": "PULL_A",
+     "ends": [
+      "PULLadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "DIV",
+     "ends": [
+      "DIV"
+     ],
+     "because": null
+    },
+    {
+     "name": "DIV_A",
+     "ends": [
+      "DIVadc"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

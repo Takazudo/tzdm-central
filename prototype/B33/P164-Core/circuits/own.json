@@ -1,0 +1,326 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "rampone",
+   "ref": "R1",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ramptwo",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ramponec",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "ramptwoc",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "ramplimit",
+   "ref": "R3",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "rampgain",
+   "ref": "R4",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "ramplead",
+   "ref": "C3",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "rampfoot",
+   "ref": "R5",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-cpu-pwm",
+   "ref": "TP1",
+   "value": "cpu.pwm",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ramp-plug",
+   "ref": "TP2",
+   "value": "RAMP.plug",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ramp-plus",
+   "ref": "TP3",
+   "value": "RAMP.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ramp-drv",
+   "ref": "TP4",
+   "value": "RAMP.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ramp-t",
+   "ref": "TP5",
+   "value": "RAMP.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ramp-minus",
+   "ref": "TP6",
+   "value": "RAMP.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-ramp-s",
+   "ref": "TP7",
+   "value": "RAMP.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "ramponec",
+     "pin": "b"
+    },
+    {
+     "component": "ramptwoc",
+     "pin": "b"
+    },
+    {
+     "component": "rampfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ramp-s",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "pwm",
+   "name": "PWM",
+   "terminals": [
+    {
+     "component": "rampone",
+     "pin": "a"
+    },
+    {
+     "component": "tp-cpu-pwm",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "mid",
+   "name": "MID",
+   "terminals": [
+    {
+     "component": "rampone",
+     "pin": "b"
+    },
+    {
+     "component": "ramptwo",
+     "pin": "a"
+    },
+    {
+     "component": "ramponec",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "dc",
+   "name": "DC",
+   "terminals": [
+    {
+     "component": "ramptwo",
+     "pin": "b"
+    },
+    {
+     "component": "ramptwoc",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ramp-plug",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-ramp-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ramp-d",
+   "name": "RAMP_D",
+   "terminals": [
+    {
+     "component": "tp-ramp-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "ramplimit",
+     "pin": "a"
+    },
+    {
+     "component": "rampgain",
+     "pin": "a"
+    },
+    {
+     "component": "ramplead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "ramp-m",
+   "name": "RAMP_M",
+   "terminals": [
+    {
+     "component": "rampgain",
+     "pin": "b"
+    },
+    {
+     "component": "ramplead",
+     "pin": "b"
+    },
+    {
+     "component": "rampfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-ramp-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "ramp-t",
+   "name": "RAMP_T",
+   "terminals": [
+    {
+     "component": "ramplimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-ramp-t",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

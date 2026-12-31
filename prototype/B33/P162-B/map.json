@@ -1,0 +1,777 @@
+{
+ "key": "P162-B",
+ "circuit": "7552262b01fab44a69bb4452c3a0fa358dde736120dea93e4ae2f1ec1fc198d5",
+ "csv": "168ca5797eae45e5b65db7e356557feb5d48f87f8c6bfc4f5e125d6268a5a2b7",
+ "fitted": 149,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "HIT and CLK inputs with one threshold",
+   "note": "A hit on the line and the clock of that line often come together. Two equal rows keep their order.",
+   "size": [
+    26.5,
+    25
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0048",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0049",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0050",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitload",
+     "instance": "HITload",
+     "line": "L0052",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitsense",
+     "instance": "HITsense",
+     "line": "L0053",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT",
+      "HIT_P"
+     ]
+    },
+    {
+     "id": "hithyst",
+     "instance": "HIThyst",
+     "line": "L0054",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "HIT_Q",
+      "HIT_P"
+     ]
+    },
+    {
+     "id": "hitpull",
+     "instance": "HITpull",
+     "line": "L0055",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "HIT_Q"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0058",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "GND"
+     ]
+    },
+    {
+     "id": "clksense",
+     "instance": "CLKsense",
+     "line": "L0059",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0060",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0061",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-hit-t",
+     "instance": "tipHIT",
+     "pin": "T",
+     "net": "HIT"
+    },
+    {
+     "id": "tp-hit-clamp3",
+     "instance": "HITclamp",
+     "pin": "3",
+     "net": "HIT_P"
+    },
+    {
+     "id": "tp-hit-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "HIT_P"
+    },
+    {
+     "id": "tp-hit-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "HIT_Q"
+    },
+    {
+     "id": "tp-hit-s",
+     "instance": "tipHIT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-clk-t",
+     "instance": "tipCLK",
+     "pin": "T",
+     "net": "CLK"
+    },
+    {
+     "id": "tp-clk-clamp3",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "events1",
+     "pin": "5",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-out",
+     "instance": "events1",
+     "pin": "7",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "tipCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT",
+     "ends": [
+      "HIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_P",
+     "ends": [
+      "HITplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_Q",
+     "ends": [
+      "HITQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK",
+     "ends": [
+      "CLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and GRID gate outputs",
+   "note": "OUT and GRID rise in the same instant for the same line. Equal parts keep them together at the jacks.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0079",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outgain",
+     "instance": "OUTgain",
+     "line": "L0076",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outlead",
+     "instance": "OUTlead",
+     "line": "L0078",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outfoot",
+     "instance": "OUTfoot",
+     "line": "L0077",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "OUT_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "outidle",
+     "instance": "OUTidle",
+     "line": "L0075",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "OUT_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "gridlimit",
+     "instance": "GRIDlimit",
+     "line": "L0085",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "GRID_D",
+      "GRID_T"
+     ]
+    },
+    {
+     "id": "gridgain",
+     "instance": "GRIDgain",
+     "line": "L0082",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "GRID_D",
+      "GRID_M"
+     ]
+    },
+    {
+     "id": "gridlead",
+     "instance": "GRIDlead",
+     "line": "L0084",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "GRID_D",
+      "GRID_M"
+     ]
+    },
+    {
+     "id": "gridfoot",
+     "instance": "GRIDfoot",
+     "line": "L0083",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "GRID_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "grididle",
+     "instance": "GRIDidle",
+     "line": "L0081",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "GRID_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "frontQuad2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "frontQuad2",
+     "pin": "2",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-out-cmd",
+     "instance": "mate18.socket",
+     "pin": "OUTcmd",
+     "net": "OUT_C"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "frontQuad2",
+     "pin": "3",
+     "net": "OUT_C"
+    },
+    {
+     "id": "tp-grid-drv",
+     "instance": "frontQuad2",
+     "pin": "7",
+     "net": "GRID_D"
+    },
+    {
+     "id": "tp-grid-t",
+     "instance": "partoGRID",
+     "pin": "T",
+     "net": "GRID_T"
+    },
+    {
+     "id": "tp-grid-minus",
+     "instance": "frontQuad2",
+     "pin": "6",
+     "net": "GRID_M"
+    },
+    {
+     "id": "tp-grid-s",
+     "instance": "partoGRID",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-grid-cmd",
+     "instance": "mate18.socket",
+     "pin": "GRIDcmd",
+     "net": "GRID_C"
+    },
+    {
+     "id": "tp-grid-plus",
+     "instance": "frontQuad2",
+     "pin": "5",
+     "net": "GRID_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "OUTdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "OUTneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "OUTtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_C",
+     "ends": [
+      "OUTcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "GRID_D",
+     "ends": [
+      "GRIDdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "GRID_M",
+     "ends": [
+      "GRIDneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "GRID_T",
+     "ends": [
+      "GRIDtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "GRID_C",
+     "ends": [
+      "GRIDcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "MISS gate output",
+   "note": "MISS answers a hit that came too late. Core has no such output.",
+   "size": [
+    29.2,
+    11.5
+   ],
+   "parts": [
+    {
+     "id": "misslimit",
+     "instance": "MISSlimit",
+     "line": "L0091",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MISS_D",
+      "MISS_T"
+     ]
+    },
+    {
+     "id": "missgain",
+     "instance": "MISSgain",
+     "line": "L0088",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "MISS_D",
+      "MISS_M"
+     ]
+    },
+    {
+     "id": "misslead",
+     "instance": "MISSlead",
+     "line": "L0090",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "MISS_D",
+      "MISS_M"
+     ]
+    },
+    {
+     "id": "missfoot",
+     "instance": "MISSfoot",
+     "line": "L0089",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "MISS_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "missidle",
+     "instance": "MISSidle",
+     "line": "L0087",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "MISS_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-miss-drv",
+     "instance": "frontQuad2",
+     "pin": "8",
+     "net": "MISS_D"
+    },
+    {
+     "id": "tp-miss-t",
+     "instance": "partoMISS",
+     "pin": "T",
+     "net": "MISS_T"
+    },
+    {
+     "id": "tp-miss-minus",
+     "instance": "frontQuad2",
+     "pin": "9",
+     "net": "MISS_M"
+    },
+    {
+     "id": "tp-miss-s",
+     "instance": "partoMISS",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-miss-cmd",
+     "instance": "mate18.socket",
+     "pin": "MISScmd",
+     "net": "MISS_C"
+    },
+    {
+     "id": "tp-miss-plus",
+     "instance": "frontQuad2",
+     "pin": "10",
+     "net": "MISS_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "MISS_D",
+     "ends": [
+      "MISSdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "MISS_M",
+     "ends": [
+      "MISSneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "MISS_T",
+     "ends": [
+      "MISStip"
+     ],
+     "because": null
+    },
+    {
+     "name": "MISS_C",
+     "ends": [
+      "MISScmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "owna",
+   "title": "LATE switch",
+   "note": "LATE sends a late hit to the next line or drops it. The switch is read before the next hit.",
+   "size": [
+    23,
+    4
+   ],
+   "parts": [
+    {
+     "id": "swlate-pull",
+     "instance": "swLATE.pull",
+     "line": "L0038",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SENSE"
+     ]
+    },
+    {
+     "id": "swlate-series",
+     "instance": "swLATE.series",
+     "line": "L0039",
+     "mpn": "RC0402FR-071KL",
+     "value": "1k",
+     "nets": [
+      "SENSE",
+      "LATE"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    },
+    {
+     "id": "tp-late-pin2",
+     "instance": "swLATE.panel",
+     "pin": "2",
+     "net": "SENSE"
+    },
+    {
+     "id": "tp-late-plug",
+     "instance": "mate14.plug",
+     "pin": "LATE",
+     "net": "LATE"
+    }
+   ],
+   "nets": [
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "SENSE",
+     "ends": [
+      "swLATE/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "LATE",
+     "ends": [
+      "swLATE/GPIO",
+      "LATE"
+     ],
+     "because": "The far end of the series resistor is the wire that the board plug calls LATE."
+    }
+   ]
+  }
+ ]
+}

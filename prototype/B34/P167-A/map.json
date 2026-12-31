@@ -1,0 +1,456 @@
+{
+ "key": "P167-A",
+ "circuit": "82a1eb836a669a5eb007bd6417df4e3f4ea3e3c82cdf7a81bb7f9a82d992aa5f",
+ "csv": "7bc9703ad1e7ec416839b81b2422003398f357647dc85f643ac5273784270d31",
+ "fitted": 214,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "10",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Note and winner outputs",
+   "note": "OUT must hold its cents into any load, so it senses the tip.",
+   "size": [
+    20,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "oout-fast",
+     "instance": "frontoOUT.fast",
+     "line": "L0071",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "oout-sense",
+     "instance": "frontoOUT.sense",
+     "line": "L0070",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "oupper-limit",
+     "instance": "frontoUPPER.limit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "UPPER_D",
+      "UPPER_T"
+     ]
+    },
+    {
+     "id": "olower-limit",
+     "instance": "frontoLOWER.limit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "LOWER_D",
+      "LOWER_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-oout-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "2",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-oupper-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "UPPER_D"
+    },
+    {
+     "id": "tp-oupper-t",
+     "instance": "frontoUPPER.panel",
+     "pin": "T",
+     "net": "UPPER_T"
+    },
+    {
+     "id": "tp-olower-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "LOWER_D"
+    },
+    {
+     "id": "tp-olower-t",
+     "instance": "frontoLOWER.panel",
+     "pin": "T",
+     "net": "LOWER_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "frontoOUT/minus"
+     ],
+     "because": null
+    },
+    {
+     "name": "UPPER_D",
+     "ends": [
+      "frontoUPPER/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "UPPER_T",
+     "ends": [
+      "frontoUPPER/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOWER_D",
+     "ends": [
+      "frontoLOWER/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOWER_T",
+     "ends": [
+      "frontoLOWER/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "F-CV input",
+   "note": "Same front end as IN.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "if-cv-load",
+     "instance": "frontiF-CV.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "FCV_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "if-cv-series",
+     "instance": "frontiF-CV.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "FCV_T",
+      "FCV_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-if-cv-t",
+     "instance": "frontiF-CV.panel",
+     "pin": "T",
+     "net": "FCV_T"
+    },
+    {
+     "id": "tp-if-cv-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "FCV_S"
+    },
+    {
+     "id": "tp-if-cv-clamp",
+     "instance": "frontiF-CV.clamp",
+     "pin": "sense",
+     "net": "FCV_S"
+    },
+    {
+     "id": "tp-if-cv-s",
+     "instance": "frontiF-CV.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "FCV_T",
+     "ends": [
+      "frontiF-CV/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "FCV_S",
+     "ends": [
+      "frontiF-CV/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "F-CV on its way to the processor",
+   "note": "Four arms fold ±5 V into 0.2…2.2 V. Without a cable GP42 rests in the middle.",
+   "size": [
+    21,
+    12
+   ],
+   "parts": [
+    {
+     "id": "gp42feed",
+     "instance": "GP42feed",
+     "line": "L0104",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "FCV",
+      "GP42"
+     ]
+    },
+    {
+     "id": "gp42bias",
+     "instance": "GP42bias",
+     "line": "L0105",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "REF",
+      "GP42"
+     ]
+    },
+    {
+     "id": "gp42guard",
+     "instance": "GP42guard",
+     "line": "L0106",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "REF",
+      "GP42"
+     ]
+    },
+    {
+     "id": "gp42load",
+     "instance": "GP42load",
+     "line": "L0107",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "GP42",
+      "GND"
+     ]
+    },
+    {
+     "id": "gp42hold",
+     "instance": "GP42hold",
+     "line": "L0108",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "GP42",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-f-cv",
+     "instance": "pool.front.amp.1",
+     "pin": "14",
+     "net": "FCV"
+    },
+    {
+     "id": "tp-vref",
+     "instance": "reference.ic",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-gp42",
+     "instance": "cpu.processor",
+     "pin": "GP42",
+     "net": "GP42"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "FCV",
+     "ends": [
+      "F-CV"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP42",
+     "ends": [
+      "GP42"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

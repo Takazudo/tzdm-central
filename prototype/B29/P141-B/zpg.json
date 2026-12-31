@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "product": "p141-b",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  },
+  {
+   "id": "ownshift",
+   "file": "circuits/ownshift.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  },
+  {
+   "id": "ownshift",
+   "circuit": "ownshift",
+   "board": "ownshift"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "parts": [
+    "in:inload",
+    "in:inseries",
+    "in:meanpole",
+    "in:adcseries",
+    "in:adcbucket",
+    "in:tp-in-t",
+    "in:tp-in-plus",
+    "in:tp-in-clamp",
+    "in:tp-in-s",
+    "in:tp-array-8",
+    "in:tp-mean-plus",
+    "in:tp-adc-drv",
+    "in:tp-adc-in",
+    "in:tp-adc-gnd"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE",
+   "parts": [
+    "out:outlimit",
+    "out:outfast",
+    "out:outsense",
+    "out:movelimit",
+    "out:movetop",
+    "out:movefoot",
+    "out:moveoff",
+    "out:tp-out-drv",
+    "out:tp-out-t",
+    "out:tp-out-minus",
+    "out:tp-move-drv",
+    "out:tp-move-t",
+    "out:tp-move-minus",
+    "out:tp-move-plus",
+    "out:tp-move-s"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "ROOT from the jack to the processor",
+   "parts": [
+    "own:rootload",
+    "own:rootseries",
+    "own:rootfeed",
+    "own:rootfoot",
+    "own:rootbucket",
+    "own:rootlift",
+    "own:rootguard",
+    "own:tp-root-t",
+    "own:tp-root-plus",
+    "own:tp-root-clamp",
+    "own:tp-root-s",
+    "own:tp-root-out",
+    "own:tp-gp40",
+    "own:tp-root-lim",
+    "own:tp-root-gnd",
+    "own:tp-root-ref"
+   ]
+  },
+  {
+   "id": "ownshift",
+   "title": "SHIFT and its negative reference",
+   "parts": [
+    "ownshift:negarm",
+    "ownshift:negback",
+    "ownshift:negpole",
+    "ownshift:shiftfeed",
+    "ownshift:shiftfoot",
+    "ownshift:shiftbucket",
+    "ownshift:shiftlift",
+    "ownshift:shiftguard",
+    "ownshift:tp-ref",
+    "ownshift:tp-zero",
+    "ownshift:tp-nref-out",
+    "ownshift:tp-shift-1",
+    "ownshift:tp-shift-out",
+    "ownshift:tp-gp41",
+    "ownshift:tp-shift-lim",
+    "ownshift:tp-shift-gnd",
+    "ownshift:tp-shift-ref"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  },
+  {
+   "id": "ownshift",
+   "file": "boards/ownshift/board.json"
+  }
+ ]
+}

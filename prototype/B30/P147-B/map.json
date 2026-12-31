@@ -1,0 +1,602 @@
+{
+ "key": "P147-B",
+ "circuit": "134d9e0bcd40f22ad161d7df666672419898bbe54609a052fca72877ae36c20d",
+ "csv": "81ddfa71e13d1702fd4841f7aeb1f611dad00a9d8afc079c3002f890dad42c3a",
+ "fitted": 175,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "HEAR input",
+   "note": "The voice that teaches. Its own path, so that IN can play something else.",
+   "size": [
+    20,
+    15.5
+   ],
+   "parts": [
+    {
+     "id": "hearload",
+     "instance": "HEARload",
+     "line": "L0049",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "HEAR",
+      "GND"
+     ]
+    },
+    {
+     "id": "heararm",
+     "instance": "HEARarm",
+     "line": "L0050",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "HEAR",
+      "HEARS"
+     ]
+    },
+    {
+     "id": "hearfeed",
+     "instance": "HEARfeed",
+     "line": "L0108",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "HEARB",
+      "AHEAR"
+     ]
+    },
+    {
+     "id": "heardown",
+     "instance": "HEARdown",
+     "line": "L0109",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "AHEAR",
+      "GND"
+     ]
+    },
+    {
+     "id": "hearhold",
+     "instance": "HEARhold",
+     "line": "L0110",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "AHEAR",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hear-t",
+     "instance": "jackHEAR",
+     "pin": "T",
+     "net": "HEAR"
+    },
+    {
+     "id": "tp-hear-plus",
+     "instance": "handsamp1",
+     "pin": "3",
+     "net": "HEARS"
+    },
+    {
+     "id": "tp-hear-guard",
+     "instance": "HEARguard",
+     "pin": "3",
+     "net": "HEARS"
+    },
+    {
+     "id": "tp-hear-s",
+     "instance": "jackHEAR",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-hear-out",
+     "instance": "handsamp1",
+     "pin": "1",
+     "net": "HEARB"
+    },
+    {
+     "id": "tp-hear-clamp",
+     "instance": "HEARclamp",
+     "pin": "3",
+     "net": "AHEAR"
+    },
+    {
+     "id": "tp-hear-clampg",
+     "instance": "HEARclamp",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "HEAR",
+     "ends": [
+      "HEAR"
+     ],
+     "because": null
+    },
+    {
+     "name": "HEARS",
+     "ends": [
+      "HEARs"
+     ],
+     "because": null
+    },
+    {
+     "name": "HEARB",
+     "ends": [
+      "HEARb"
+     ],
+     "because": null
+    },
+    {
+     "name": "AHEAR",
+     "ends": [
+      "AHEAR"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "Converter, filter, scaling with 0.1 % resistors, and the driver that senses the plug. The switch at the left chooses this note or the untouched input.",
+   "size": [
+    25,
+    30.5
+   ],
+   "parts": [
+    {
+     "id": "noter",
+     "instance": "noteR",
+     "line": "L0096",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DA",
+      "DAF"
+     ]
+    },
+    {
+     "id": "notec",
+     "instance": "noteC",
+     "line": "L0097",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DAF",
+      "GND"
+     ]
+    },
+    {
+     "id": "noteup",
+     "instance": "noteUp",
+     "line": "L0098",
+     "mpn": "RT0603BRD073K01L",
+     "value": "3.01k",
+     "nets": [
+      "OUTR",
+      "OUTN"
+     ]
+    },
+    {
+     "id": "notelift",
+     "instance": "noteLift",
+     "line": "L0099",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "OUTN",
+      "REF"
+     ]
+    },
+    {
+     "id": "notelow1",
+     "instance": "noteLow1",
+     "line": "L0100",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTN",
+      "OUTZ"
+     ]
+    },
+    {
+     "id": "notelow2",
+     "instance": "noteLow2",
+     "line": "L0101",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTZ",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0072",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUTD",
+      "OUTT"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0074",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUTD",
+      "OUTM"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0073",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUTT",
+      "OUTM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-da",
+     "instance": "pair",
+     "pin": "2",
+     "net": "DA"
+    },
+    {
+     "id": "tp-outr-plus",
+     "instance": "pathamp1",
+     "pin": "5",
+     "net": "DAF"
+    },
+    {
+     "id": "tp-outr-out",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "OUTR"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-outn",
+     "instance": "pathamp1",
+     "pin": "6",
+     "net": "OUTN"
+    },
+    {
+     "id": "tp-outv-mux",
+     "instance": "pathmux1",
+     "pin": "15",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-outd-plus",
+     "instance": "sendamp1",
+     "pin": "3",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-out-drive",
+     "instance": "sendamp1",
+     "pin": "1",
+     "net": "OUTD"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUTT"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "sendamp1",
+     "pin": "2",
+     "net": "OUTM"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTR",
+     "ends": [
+      "OUTr"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTN",
+     "ends": [
+      "OUTn"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTZ",
+     "ends": [
+      "OUTz"
+     ],
+     "because": null
+    },
+    {
+     "name": "DA",
+     "ends": [
+      "DA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DAF",
+     "ends": [
+      "DAf"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTV",
+     "ends": [
+      "OUTv"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTD",
+     "ends": [
+      "OUTd"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTT",
+     "ends": [
+      "OUTt"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTM",
+     "ends": [
+      "OUTm"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "title": "MOVE output",
+   "note": "A pulse for every new note. The reference sets its height, not a logic pin.",
+   "size": [
+    17,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "movegoidle",
+     "instance": "MOVEgoidle",
+     "line": "L0120",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "MOVEGO",
+      "GND"
+     ]
+    },
+    {
+     "id": "moverest",
+     "instance": "MOVErest",
+     "line": "L0121",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MOVEV",
+      "GND"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0076",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVED",
+      "MOVET"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-move-sel",
+     "instance": "pathmux1",
+     "pin": "1",
+     "net": "MOVEGO"
+    },
+    {
+     "id": "tp-move-d",
+     "instance": "pathmux1",
+     "pin": "2",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "sendamp1",
+     "pin": "5",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-drive",
+     "instance": "sendamp1",
+     "pin": "7",
+     "net": "MOVED"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "partoMOVE",
+     "pin": "T",
+     "net": "MOVET"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "partoMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEGO",
+     "ends": [
+      "MOVEgo"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEV",
+     "ends": [
+      "MOVEv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED",
+     "ends": [
+      "MOVEd"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVET",
+     "ends": [
+      "MOVEt"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "FADE dial",
+   "note": "Two parts are all that FADE adds to the board. The rest is the note memory.",
+   "size": [
+    18,
+    6.8
+   ],
+   "parts": [
+    {
+     "id": "fadefeed",
+     "instance": "FADEfeed",
+     "line": "L0118",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "FADEB",
+      "AFADE"
+     ]
+    },
+    {
+     "id": "fadehold",
+     "instance": "FADEhold",
+     "line": "L0119",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "AFADE",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-fade-out",
+     "instance": "handsamp1",
+     "pin": "14",
+     "net": "FADEB"
+    },
+    {
+     "id": "tp-dial-1",
+     "instance": "partkFADE",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "FADEB",
+     "ends": [
+      "FADEb"
+     ],
+     "because": null
+    },
+    {
+     "name": "AFADE",
+     "ends": [
+      "AFADE"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "product": "p144-b",
+ "circuits": [
+  {
+   "id": "in",
+   "file": "circuits/in.json"
+  },
+  {
+   "id": "out",
+   "file": "circuits/out.json"
+  },
+  {
+   "id": "own",
+   "file": "circuits/own.json"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "in",
+   "circuit": "in",
+   "board": "in"
+  },
+  {
+   "id": "out",
+   "circuit": "out",
+   "board": "out"
+  },
+  {
+   "id": "own",
+   "circuit": "own",
+   "board": "own"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "parts": [
+    "in:inload",
+    "in:inseries",
+    "in:meanpole",
+    "in:adcseries",
+    "in:adcbucket",
+    "in:tp-in-t",
+    "in:tp-in-plus",
+    "in:tp-in-clamp",
+    "in:tp-in-s",
+    "in:tp-array-8",
+    "in:tp-mean-plus",
+    "in:tp-adc-drv",
+    "in:tp-adc-in",
+    "in:tp-adc-gnd"
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and NEW",
+   "parts": [
+    "out:outlimit",
+    "out:outfast",
+    "out:outsense",
+    "out:newlimit",
+    "out:newtop",
+    "out:newfoot",
+    "out:newoff",
+    "out:tp-out-drv",
+    "out:tp-out-t",
+    "out:tp-out-minus",
+    "out:tp-new-drv",
+    "out:tp-new-t",
+    "out:tp-new-minus",
+    "out:tp-new-plus",
+    "out:tp-new-s"
+   ]
+  },
+  {
+   "id": "own",
+   "title": "D-CV from the jack to the processor",
+   "parts": [
+    "own:d-cvload",
+    "own:d-cvseries",
+    "own:d-cvfeed",
+    "own:d-cvfoot",
+    "own:d-cvbucket",
+    "own:d-cvlift",
+    "own:d-cvguard",
+    "own:tp-d-cv-t",
+    "own:tp-d-cv-plus",
+    "own:tp-d-cv-clamp",
+    "own:tp-d-cv-s",
+    "own:tp-d-cv-out",
+    "own:tp-gp43",
+    "own:tp-d-cv-lim",
+    "own:tp-d-cv-gnd",
+    "own:tp-d-cv-ref"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "in",
+   "file": "boards/in/board.json"
+  },
+  {
+   "id": "out",
+   "file": "boards/out/board.json"
+  },
+  {
+   "id": "own",
+   "file": "boards/own/board.json"
+  }
+ ]
+}

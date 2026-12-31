@@ -36,9 +36,11 @@ def editorial(names, rows):
             reasons.add(reason)
             decisions[variant] = dict(decision=row[version], reason=reason, relative=peer)
     for left, right in (("P006", "P106"), ("P007", "P111"), ("P008", "P126"),
-                        ("P131", "P132"), ("P133", "P134"), ("P136", "P137"), ("P139", "P140")):
+                        ("P131", "P132"), ("P133", "P134"), ("P136", "P137"), ("P139", "P140"),
+                        ("P141", "P147"), ("P151", "P154"), ("P161", "P163")):
         require(by_id[left]["compare"] == right and by_id[right]["compare"] == left, left + " pair")
-    for study, peer in (("P135", "P136"), ("P138", "P137")):
+    for study, peer in (("P135", "P136"), ("P138", "P137"),
+                        ("P156", "P159"), ("P169", "P166")):
         require(by_id[study]["compare"] == peer, study + " comparison")
     return decisions
 

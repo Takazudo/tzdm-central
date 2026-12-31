@@ -1,0 +1,394 @@
+{
+ "key": "P169-A",
+ "circuit": "12689621891a1407dedf77bb2161ea75d1d638de40c91afcdea9110dd82dc308",
+ "csv": "9f6974064ab4b80a000eaa5c73d3435ba632353baf99201ddbf77dd82cfe5ad8",
+ "fitted": 192,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0052",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and MOVE outputs",
+   "note": "Audio needs no sense line. 1.5 kΩ limit a short to ground.",
+   "size": [
+    20,
+    8.5
+   ],
+   "parts": [
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0064",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "omove-limit",
+     "instance": "frontoMOVE.limit",
+     "line": "L0064",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVE_D",
+      "MOVE_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-omove-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "MOVE_D"
+    },
+    {
+     "id": "tp-omove-t",
+     "instance": "frontoMOVE.panel",
+     "pin": "T",
+     "net": "MOVE_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_D",
+     "ends": [
+      "frontoMOVE/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVE_T",
+     "ends": [
+      "frontoMOVE/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Where IN crosses 0 V",
+   "note": "Both sides of the comparator sit at half of 5 V, so a single-supply part can see a crossing at 0 V. CROSS then steps down to 3 V logic.",
+   "size": [
+    26,
+    21
+   ],
+   "parts": [
+    {
+     "id": "zeroin",
+     "instance": "zeroIn",
+     "line": "L0119",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN",
+      "PLUS"
+     ]
+    },
+    {
+     "id": "zerolift",
+     "instance": "zeroLift",
+     "line": "L0120",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "REF",
+      "PLUS"
+     ]
+    },
+    {
+     "id": "zeromid1",
+     "instance": "zeroMid1",
+     "line": "L0122",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "REF",
+      "MINUS"
+     ]
+    },
+    {
+     "id": "zeromid2",
+     "instance": "zeroMid2",
+     "line": "L0123",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "MINUS",
+      "GND"
+     ]
+    },
+    {
+     "id": "crosspull",
+     "instance": "CROSSpull",
+     "line": "L0124",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V5",
+      "CROSS"
+     ]
+    },
+    {
+     "id": "crossdrop",
+     "instance": "CROSSdrop",
+     "line": "L0125",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "CROSS",
+      "GP9"
+     ]
+    },
+    {
+     "id": "crossfoot",
+     "instance": "CROSSfoot",
+     "line": "L0126",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "GP9",
+      "LOW"
+     ]
+    },
+    {
+     "id": "crossfoot2",
+     "instance": "CROSSfoot2",
+     "line": "L0127",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "LOW",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in",
+     "instance": "pool.front.amp.1",
+     "pin": "1",
+     "net": "IN"
+    },
+    {
+     "id": "tp-zero-plus",
+     "instance": "pathcmp1",
+     "pin": "3",
+     "net": "PLUS"
+    },
+    {
+     "id": "tp-vref",
+     "instance": "reference.ic",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-zero-minus",
+     "instance": "pathcmp1",
+     "pin": "2",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-v5",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    },
+    {
+     "id": "tp-cross",
+     "instance": "pathcmp1",
+     "pin": "1",
+     "net": "CROSS"
+    },
+    {
+     "id": "tp-gp9",
+     "instance": "cpu.processor",
+     "pin": "GP9",
+     "net": "GP9"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLUS",
+     "ends": [
+      "zeroPlus"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "zeroMinus"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "CROSS",
+     "ends": [
+      "CROSS"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP9",
+     "ends": [
+      "GP9"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOW",
+     "ends": [
+      "CROSSlow"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

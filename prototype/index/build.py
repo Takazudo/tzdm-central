@@ -37,7 +37,7 @@ def check_downloads(target, keys):
         allowed.update((key + ".json", key + ".csv"))
         allowed.update(f"{key}-{layout}-{view}.svg" for layout in ("Compact", "Play") for view in VIEWS)
     require({p.name for p in target.iterdir()} == allowed | {"fronts.json"}, "unexpected or missing downloads")
-    require(len(allowed) == 4205, "download count")
+    require(len(allowed) == 5105, "download count")
     hashes = []
     total = largest = 0
     for name in sorted(allowed):
@@ -62,7 +62,7 @@ def render(target):
     names, identities = catalog()
     candidates = table("candidates.csv")
     matrix = {r["route"]: r for r in table("where-used.csv")}
-    require(len(candidates) == len(matrix) == 150 and {r["route"] for r in candidates} == matrix.keys(),
+    require(len(candidates) == len(matrix) == 162 and {r["route"] for r in candidates} == matrix.keys(),
             "incorrect research routes")
     for name in REGISTER:
         shutil.copyfile(owned(SOURCE / "parts", name), target / name)
@@ -106,9 +106,9 @@ def render(target):
         row["parts"] = [terms.setdefault(t, len(terms)) for t in row["parts"]]
         studies[key[:4]].append((row, choice, pages.engineering(circuit, choice)))
 
-    require(list(versions) == list(identities) and len(versions) == 420 and len(studies) == 140
-            and len({r["family"] for r in versions.values()}) == 22, "collection coverage")
-    require((controls, lines, fitted) == (5086, 67205, 87078), "proposal ledger changed")
+    require(list(versions) == list(identities) and len(versions) == 510 and len(studies) == 170
+            and len({r["family"] for r in versions.values()}) == 27, "collection coverage")
+    require((controls, lines, fitted) == (5917, 78293, 102259), "proposal ledger changed")
     sets = decode(owned(SOURCE / "curation", "sets.json").read_text())
     validate_sets(list(decisions.values()), sets)
     for group in sets:
@@ -126,7 +126,7 @@ def render(target):
     for study, group in studies.items():
         # static_version consumes the diagram blocks before serializing the small search index.
         content["prototype/" + study.lower()] = pages.detail(group, names)
-    write_json(target / "fronts.json", panels)
+    write_json(target / "fronts.json", fronts.pack(panels))
     write_json(target / "index.json", dict(versions=list(versions.values()), terms=list(terms)))
     return content, check_downloads(target, versions)
 

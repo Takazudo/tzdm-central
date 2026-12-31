@@ -1,0 +1,308 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "tightshine",
+   "ref": "R1",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tightfeed",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tighthalf",
+   "ref": "R3",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tighthold",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "barsfeed",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "barshalf",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "barshold",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "tp-tight-sense",
+   "ref": "TP1",
+   "value": "TIGHT.sense",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-tight-levere",
+   "ref": "TP2",
+   "value": "TIGHT.leverE",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-tight-amp",
+   "ref": "TP3",
+   "value": "TIGHT.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-tight-catch3",
+   "ref": "TP4",
+   "value": "TIGHT.catch3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-tight-catch1",
+   "ref": "TP5",
+   "value": "TIGHT.catch1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-bars-amp",
+   "ref": "TP6",
+   "value": "BARS.amp",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-bars-catch3",
+   "ref": "TP7",
+   "value": "BARS.catch3",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-bars-catch1",
+   "ref": "TP8",
+   "value": "BARS.catch1",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "tightshine",
+     "pin": "b"
+    },
+    {
+     "component": "tighthalf",
+     "pin": "b"
+    },
+    {
+     "component": "tighthold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-tight-catch1",
+     "pin": "tip"
+    },
+    {
+     "component": "barshalf",
+     "pin": "b"
+    },
+    {
+     "component": "barshold",
+     "pin": "b"
+    },
+    {
+     "component": "tp-bars-catch1",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "tight-l",
+   "name": "TIGHT_L",
+   "terminals": [
+    {
+     "component": "tightshine",
+     "pin": "a"
+    },
+    {
+     "component": "tp-tight-sense",
+     "pin": "tip"
+    },
+    {
+     "component": "tp-tight-levere",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "tight",
+   "name": "TIGHT",
+   "terminals": [
+    {
+     "component": "tightfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-tight-amp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "tight-a",
+   "name": "TIGHT_A",
+   "terminals": [
+    {
+     "component": "tightfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tighthalf",
+     "pin": "a"
+    },
+    {
+     "component": "tighthold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-tight-catch3",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "bars",
+   "name": "BARS",
+   "terminals": [
+    {
+     "component": "barsfeed",
+     "pin": "a"
+    },
+    {
+     "component": "tp-bars-amp",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "bars-a",
+   "name": "BARS_A",
+   "terminals": [
+    {
+     "component": "barsfeed",
+     "pin": "b"
+    },
+    {
+     "component": "barshalf",
+     "pin": "a"
+    },
+    {
+     "component": "barshold",
+     "pin": "a"
+    },
+    {
+     "component": "tp-bars-catch3",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

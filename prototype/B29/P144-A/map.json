@@ -1,0 +1,690 @@
+{
+ "key": "P144-A",
+ "circuit": "695f3c690352e88cd9a378b9a0273253a00c6376ff8592bd9b2c21acbe820732",
+ "csv": "09e21109f5cee8520183f100962fea3b6032bb998c07020d6c09cc734c1758d6",
+ "fitted": 168,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN from the jack to the pitch converter",
+   "note": "The load, the series resistor and the clamp stand in front of the follower. A matched array, which is not drawn, makes the mean of IN and the reference. The last resistor and 1 nF feed the converter.",
+   "size": [
+    21,
+    20
+   ],
+   "parts": [
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0050",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "inseries",
+     "instance": "INseries",
+     "line": "L0051",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "meanpole",
+     "instance": "meanPole",
+     "line": "L0082",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "MEAN",
+      "GND"
+     ]
+    },
+    {
+     "id": "adcseries",
+     "instance": "adcSeries",
+     "line": "L0083",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "ADC_D",
+      "ADC_IN"
+     ]
+    },
+    {
+     "id": "adcbucket",
+     "instance": "adcBucket",
+     "line": "L0084",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "ADC_IN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "handsamp1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "3",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-array-8",
+     "instance": "inArray",
+     "pin": "8",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-mean-plus",
+     "instance": "pitchamp1",
+     "pin": "3",
+     "net": "MEAN"
+    },
+    {
+     "id": "tp-adc-drv",
+     "instance": "pitchamp1",
+     "pin": "1",
+     "net": "ADC_D"
+    },
+    {
+     "id": "tp-adc-in",
+     "instance": "adc",
+     "pin": "3",
+     "net": "ADC_IN"
+    },
+    {
+     "id": "tp-adc-gnd",
+     "instance": "adc",
+     "pin": "5",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "tipIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "senseIN"
+     ],
+     "because": null
+    },
+    {
+     "name": "MEAN",
+     "ends": [
+      "mean"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_D",
+     "ends": [
+      "adcDrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "ADC_IN",
+     "ends": [
+      "adcIn"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "OUT and NEW",
+   "note": "OUT senses the tip behind the 1.5 kΩ limit, so the limit costs no pitch. 1 nF goes straight across the amplifier. NEW gains 3.2 V up to 5 V. Its 4.7 kΩ resistor keeps the pulse low while the processor starts.",
+   "size": [
+    20,
+    19.5
+   ],
+   "parts": [
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0054",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0056",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUT_D",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0055",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUT_T",
+      "OUT_M"
+     ]
+    },
+    {
+     "id": "newlimit",
+     "instance": "NEWlimit",
+     "line": "L0061",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_NEW",
+      "T_NEW"
+     ]
+    },
+    {
+     "id": "newtop",
+     "instance": "NEWtop",
+     "line": "L0059",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_NEW",
+      "F_NEW"
+     ]
+    },
+    {
+     "id": "newfoot",
+     "instance": "NEWfoot",
+     "line": "L0060",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_NEW",
+      "GND"
+     ]
+    },
+    {
+     "id": "newoff",
+     "instance": "NEWoff",
+     "line": "L0058",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_NEW",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-out-drv",
+     "instance": "handsamp2",
+     "pin": "1",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "OUT_T"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "handsamp2",
+     "pin": "2",
+     "net": "OUT_M"
+    },
+    {
+     "id": "tp-new-drv",
+     "instance": "handsamp2",
+     "pin": "7",
+     "net": "D_NEW"
+    },
+    {
+     "id": "tp-new-t",
+     "instance": "jackNEW",
+     "pin": "T",
+     "net": "T_NEW"
+    },
+    {
+     "id": "tp-new-minus",
+     "instance": "handsamp2",
+     "pin": "6",
+     "net": "F_NEW"
+    },
+    {
+     "id": "tp-new-plus",
+     "instance": "handsamp2",
+     "pin": "5",
+     "net": "G_NEW"
+    },
+    {
+     "id": "tp-new-s",
+     "instance": "jackNEW",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "OUT_D",
+     "ends": [
+      "driveOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "tipOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_M",
+     "ends": [
+      "minusOUT"
+     ],
+     "because": null
+    },
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_NEW",
+     "ends": [
+      "gNEW"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_NEW",
+     "ends": [
+      "driveNEW"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_NEW",
+     "ends": [
+      "gainNEW"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_NEW",
+     "ends": [
+      "tipNEW"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "NOW gate input",
+   "note": "100 kΩ in series and a clamp protect the comparator. The 1 MΩ resistor separates the two switching levels of NOW. 20 kΩ and 10 kΩ set the middle at 1.67 V.",
+   "size": [
+    27,
+    16.5
+   ],
+   "parts": [
+    {
+     "id": "nowload",
+     "instance": "NOWload",
+     "line": "L0066",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "T_NOW",
+      "GND"
+     ]
+    },
+    {
+     "id": "nowseries",
+     "instance": "NOWseries",
+     "line": "L0067",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "T_NOW",
+      "P_NOW"
+     ]
+    },
+    {
+     "id": "nowhyst",
+     "instance": "NOWhyst",
+     "line": "L0068",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "Q_NOW",
+      "P_NOW"
+     ]
+    },
+    {
+     "id": "nowpull",
+     "instance": "NOWpull",
+     "line": "L0069",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "P3V3",
+      "Q_NOW"
+     ]
+    },
+    {
+     "id": "triptop",
+     "instance": "tripTop",
+     "line": "L0062",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "TRIP"
+     ]
+    },
+    {
+     "id": "tripfoot",
+     "instance": "tripFoot",
+     "line": "L0063",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "TRIP",
+      "GND"
+     ]
+    },
+    {
+     "id": "tripstore",
+     "instance": "tripStore",
+     "line": "L0064",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "TRIP",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-now-t",
+     "instance": "jackNOW",
+     "pin": "T",
+     "net": "T_NOW"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "P3V3"
+    },
+    {
+     "id": "tp-now-plus",
+     "instance": "handscmp1",
+     "pin": "3",
+     "net": "P_NOW"
+    },
+    {
+     "id": "tp-now-clamp",
+     "instance": "NOWclamp",
+     "pin": "3",
+     "net": "P_NOW"
+    },
+    {
+     "id": "tp-now-out",
+     "instance": "handscmp1",
+     "pin": "1",
+     "net": "Q_NOW"
+    },
+    {
+     "id": "tp-now-s",
+     "instance": "jackNOW",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-trip-minus",
+     "instance": "handscmp1",
+     "pin": "2",
+     "net": "TRIP"
+    },
+    {
+     "id": "tp-cmp-4",
+     "instance": "handscmp1",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_NOW",
+     "ends": [
+      "tipNOW"
+     ],
+     "because": null
+    },
+    {
+     "name": "P_NOW",
+     "ends": [
+      "plusNOW"
+     ],
+     "because": null
+    },
+    {
+     "name": "Q_NOW",
+     "ends": [
+      "NOW"
+     ],
+     "because": null
+    },
+    {
+     "name": "P3V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIP",
+     "ends": [
+      "TRIP"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "ownwait",
+   "title": "WAIT output",
+   "note": "WAIT is high while a note is waiting. It has the same driver as NEW.",
+   "size": [
+    20,
+    10.5
+   ],
+   "parts": [
+    {
+     "id": "waitlimit",
+     "instance": "WAITlimit",
+     "line": "L0075",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "D_WAIT",
+      "T_WAIT"
+     ]
+    },
+    {
+     "id": "waittop",
+     "instance": "WAITtop",
+     "line": "L0073",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "D_WAIT",
+      "F_WAIT"
+     ]
+    },
+    {
+     "id": "waitfoot",
+     "instance": "WAITfoot",
+     "line": "L0074",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "F_WAIT",
+      "GND"
+     ]
+    },
+    {
+     "id": "waitoff",
+     "instance": "WAIToff",
+     "line": "L0072",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "G_WAIT",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-wait-drv",
+     "instance": "handsamp2",
+     "pin": "8",
+     "net": "D_WAIT"
+    },
+    {
+     "id": "tp-wait-t",
+     "instance": "jackWAIT",
+     "pin": "T",
+     "net": "T_WAIT"
+    },
+    {
+     "id": "tp-wait-minus",
+     "instance": "handsamp2",
+     "pin": "9",
+     "net": "F_WAIT"
+    },
+    {
+     "id": "tp-wait-plus",
+     "instance": "handsamp2",
+     "pin": "10",
+     "net": "G_WAIT"
+    },
+    {
+     "id": "tp-wait-s",
+     "instance": "jackWAIT",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "G_WAIT",
+     "ends": [
+      "gWAIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "D_WAIT",
+     "ends": [
+      "driveWAIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "F_WAIT",
+     "ends": [
+      "gainWAIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "T_WAIT",
+     "ends": [
+      "tipWAIT"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

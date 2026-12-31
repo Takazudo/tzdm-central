@@ -1,0 +1,621 @@
+{
+ "key": "P151-A",
+ "circuit": "0bf8ca94ea9a0c442006afb726bdafed54caba21d0ed7908b4f618357b1ac076",
+ "csv": "e4b141e86522a03438bd2b8eff4881439b93c5e7a0f0d81c208779d9201a225f",
+ "fitted": 205,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN to the ADC",
+   "note": "A wrong semitone starts here: half a cent of error is 0.4 mV at the jack. Two equal 0.1% resistors halve IN.",
+   "size": [
+    22,
+    25.5
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "intop",
+     "instance": "INtop",
+     "line": "L0082",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN",
+      "IN_HALF"
+     ]
+    },
+    {
+     "id": "infoot",
+     "instance": "INfoot",
+     "line": "L0083",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "IN_HALF",
+      "GND"
+     ]
+    },
+    {
+     "id": "instop",
+     "instance": "INstop",
+     "line": "L0084",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "IN_BUF",
+      "IN_ADC"
+     ]
+    },
+    {
+     "id": "adc1store",
+     "instance": "ADC1store",
+     "line": "L0085",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "IN_ADC",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "10",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-in-front",
+     "instance": "pool.front.amp.1",
+     "pin": "8",
+     "net": "IN"
+    },
+    {
+     "id": "tp-in-half",
+     "instance": "pathQuad1",
+     "pin": "5",
+     "net": "IN_HALF"
+    },
+    {
+     "id": "tp-in-buf",
+     "instance": "pathQuad1",
+     "pin": "7",
+     "net": "IN_BUF"
+    },
+    {
+     "id": "tp-adc1",
+     "instance": "cpu.processor",
+     "pin": "ADC1",
+     "net": "IN_ADC"
+    },
+    {
+     "id": "tp-adc1-clamp",
+     "instance": "ADC1clamp",
+     "pin": "3",
+     "net": "IN_ADC"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_HALF",
+     "ends": [
+      "INhalf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_BUF",
+     "ends": [
+      "INbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_ADC",
+     "ends": [
+      "ADC1"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "THREE from the DAC to the jack",
+   "note": "THREE is the first voice that jumps when SPREAD rises. The step is an exact octave, 1.0000 V, or it beats.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "threesmooth",
+     "instance": "THREEsmooth",
+     "line": "L0119",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "THREE_DAC",
+      "THREE_REF"
+     ]
+    },
+    {
+     "id": "threezero",
+     "instance": "THREEzero",
+     "line": "L0118",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "THREE_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "threehush",
+     "instance": "THREEhush",
+     "line": "L0120",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "THREE_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "threecalm",
+     "instance": "THREEcalm",
+     "line": "L0122",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "THREE",
+      "THREE_SUM"
+     ]
+    },
+    {
+     "id": "othree-limit",
+     "instance": "frontoTHREE.limit",
+     "line": "L0067",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "THREE_D",
+      "THREE_T"
+     ]
+    },
+    {
+     "id": "othree-fast",
+     "instance": "frontoTHREE.fast",
+     "line": "L0069",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "THREE_D",
+      "THREE_M"
+     ]
+    },
+    {
+     "id": "othree-sense",
+     "instance": "frontoTHREE.sense",
+     "line": "L0068",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "THREE_T",
+      "THREE_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-three-dac",
+     "instance": "dac",
+     "pin": "3",
+     "net": "THREE_DAC"
+    },
+    {
+     "id": "tp-three-plus",
+     "instance": "pathQuad1",
+     "pin": "12",
+     "net": "THREE_REF"
+    },
+    {
+     "id": "tp-three-out",
+     "instance": "pathQuad1",
+     "pin": "14",
+     "net": "THREE"
+    },
+    {
+     "id": "tp-three-minus",
+     "instance": "pathQuad1",
+     "pin": "13",
+     "net": "THREE_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "THREEgain",
+     "pin": "4",
+     "net": "THREE"
+    },
+    {
+     "id": "tp-three-mate",
+     "instance": "mate16.socket",
+     "pin": "THREE",
+     "net": "THREE"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "THREEgain",
+     "pin": "8",
+     "net": "THREE_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "THREEgain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-othree-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "1",
+     "net": "THREE_D"
+    },
+    {
+     "id": "tp-othree-t",
+     "instance": "frontoTHREE.panel",
+     "pin": "T",
+     "net": "THREE_T"
+    },
+    {
+     "id": "tp-othree-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "2",
+     "net": "THREE_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE",
+     "ends": [
+      "THREE"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_DAC",
+     "ends": [
+      "THREEdac"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_REF",
+     "ends": [
+      "THREEref"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_SUM",
+     "ends": [
+      "THREEsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_D",
+     "ends": [
+      "frontoTHREE/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_T",
+     "ends": [
+      "frontoTHREE/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "THREE_M",
+     "ends": [
+      "frontoTHREE/minus"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "SEVEN as fourth voice",
+   "note": "The seventh has its own gain array and its own jack. DAC channel 3 was free in Core.",
+   "size": [
+    19,
+    29.5
+   ],
+   "parts": [
+    {
+     "id": "sevensmooth",
+     "instance": "SEVENsmooth",
+     "line": "L0129",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "SEVEN_DAC",
+      "SEVEN_REF"
+     ]
+    },
+    {
+     "id": "sevenzero",
+     "instance": "SEVENzero",
+     "line": "L0128",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "SEVEN_DAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "sevenhush",
+     "instance": "SEVENhush",
+     "line": "L0130",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "SEVEN_REF",
+      "GND"
+     ]
+    },
+    {
+     "id": "sevencalm",
+     "instance": "SEVENcalm",
+     "line": "L0132",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "SEVEN",
+      "SEVEN_SUM"
+     ]
+    },
+    {
+     "id": "oseven-limit",
+     "instance": "frontoSEVEN.limit",
+     "line": "L0067",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "SEVEN_D",
+      "SEVEN_T"
+     ]
+    },
+    {
+     "id": "oseven-fast",
+     "instance": "frontoSEVEN.fast",
+     "line": "L0069",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "SEVEN_D",
+      "SEVEN_M"
+     ]
+    },
+    {
+     "id": "oseven-sense",
+     "instance": "frontoSEVEN.sense",
+     "line": "L0068",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "SEVEN_T",
+      "SEVEN_M"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-seven-dac",
+     "instance": "dac",
+     "pin": "5",
+     "net": "SEVEN_DAC"
+    },
+    {
+     "id": "tp-seven-plus",
+     "instance": "pathQuad2",
+     "pin": "5",
+     "net": "SEVEN_REF"
+    },
+    {
+     "id": "tp-seven-out",
+     "instance": "pathQuad2",
+     "pin": "7",
+     "net": "SEVEN"
+    },
+    {
+     "id": "tp-seven-minus",
+     "instance": "pathQuad2",
+     "pin": "6",
+     "net": "SEVEN_SUM"
+    },
+    {
+     "id": "tp-gain-4",
+     "instance": "SEVENgain",
+     "pin": "4",
+     "net": "SEVEN"
+    },
+    {
+     "id": "tp-seven-mate",
+     "instance": "mate19.socket",
+     "pin": "SEVEN",
+     "net": "SEVEN"
+    },
+    {
+     "id": "tp-gain-8",
+     "instance": "SEVENgain",
+     "pin": "8",
+     "net": "SEVEN_SUM"
+    },
+    {
+     "id": "tp-gain-1",
+     "instance": "SEVENgain",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-oseven-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "SEVEN_D"
+    },
+    {
+     "id": "tp-oseven-t",
+     "instance": "frontoSEVEN.panel",
+     "pin": "T",
+     "net": "SEVEN_T"
+    },
+    {
+     "id": "tp-oseven-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "9",
+     "net": "SEVEN_M"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "SEVEN",
+     "ends": [
+      "SEVEN"
+     ],
+     "because": null
+    },
+    {
+     "name": "SEVEN_DAC",
+     "ends": [
+      "SEVENdac"
+     ],
+     "because": null
+    },
+    {
+     "name": "SEVEN_REF",
+     "ends": [
+      "SEVENref"
+     ],
+     "because": null
+    },
+    {
+     "name": "SEVEN_SUM",
+     "ends": [
+      "SEVENsum"
+     ],
+     "because": null
+    },
+    {
+     "name": "SEVEN_D",
+     "ends": [
+      "frontoSEVEN/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "SEVEN_T",
+     "ends": [
+      "frontoSEVEN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "SEVEN_M",
+     "ends": [
+      "frontoSEVEN/minus"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

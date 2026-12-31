@@ -1,0 +1,317 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "dwellfeed",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "dwellfoot",
+   "ref": "R2",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "dwellbucket",
+   "ref": "C1",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "dwelllamp",
+   "ref": "R3",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "widthfeed",
+   "ref": "R4",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "widthfoot",
+   "ref": "R5",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "widthbucket",
+   "ref": "C2",
+   "value": "10n",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "widthlamp",
+   "ref": "R6",
+   "value": "2.2k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-dwell-e",
+   "ref": "TP1",
+   "value": "DWELL.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp40",
+   "ref": "TP2",
+   "value": "GP40",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dwell-lim",
+   "ref": "TP3",
+   "value": "DWELL.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-dwell-gnd",
+   "ref": "TP4",
+   "value": "DWELL.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-width-e",
+   "ref": "TP5",
+   "value": "WIDTH.E",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-gp41",
+   "ref": "TP6",
+   "value": "GP41",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-width-lim",
+   "ref": "TP7",
+   "value": "WIDTH.lim",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-width-gnd",
+   "ref": "TP8",
+   "value": "WIDTH.gnd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "dwellfoot",
+     "pin": "b"
+    },
+    {
+     "component": "dwellbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-dwell-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "dwelllamp",
+     "pin": "b"
+    },
+    {
+     "component": "widthfoot",
+     "pin": "b"
+    },
+    {
+     "component": "widthbucket",
+     "pin": "b"
+    },
+    {
+     "component": "tp-width-gnd",
+     "pin": "tip"
+    },
+    {
+     "component": "widthlamp",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "dwell",
+   "name": "DWELL",
+   "terminals": [
+    {
+     "component": "tp-dwell-e",
+     "pin": "tip"
+    },
+    {
+     "component": "dwellfeed",
+     "pin": "a"
+    },
+    {
+     "component": "dwelllamp",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp40",
+   "name": "GP40",
+   "terminals": [
+    {
+     "component": "dwellfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp40",
+     "pin": "tip"
+    },
+    {
+     "component": "dwellfoot",
+     "pin": "a"
+    },
+    {
+     "component": "dwellbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-dwell-lim",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "width",
+   "name": "WIDTH",
+   "terminals": [
+    {
+     "component": "tp-width-e",
+     "pin": "tip"
+    },
+    {
+     "component": "widthfeed",
+     "pin": "a"
+    },
+    {
+     "component": "widthlamp",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "gp41",
+   "name": "GP41",
+   "terminals": [
+    {
+     "component": "widthfeed",
+     "pin": "b"
+    },
+    {
+     "component": "tp-gp41",
+     "pin": "tip"
+    },
+    {
+     "component": "widthfoot",
+     "pin": "a"
+    },
+    {
+     "component": "widthbucket",
+     "pin": "a"
+    },
+    {
+     "component": "tp-width-lim",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

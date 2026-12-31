@@ -1,0 +1,136 @@
+{
+ "version": "1",
+ "project": "own",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "swdrop-pull",
+   "ref": "R1",
+   "value": "10k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "swdrop-series",
+   "ref": "R2",
+   "value": "1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-3v2",
+   "ref": "TP1",
+   "value": "3V2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-drop-pin2",
+   "ref": "TP2",
+   "value": "DROP.pin2",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-drop-plug",
+   "ref": "TP3",
+   "value": "DROP.plug",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "v3",
+   "name": "V3",
+   "terminals": [
+    {
+     "component": "swdrop-pull",
+     "pin": "a"
+    },
+    {
+     "component": "tp-3v2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "sense",
+   "name": "SENSE",
+   "terminals": [
+    {
+     "component": "swdrop-pull",
+     "pin": "b"
+    },
+    {
+     "component": "swdrop-series",
+     "pin": "a"
+    },
+    {
+     "component": "tp-drop-pin2",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "name": "DROP",
+   "terminals": [
+    {
+     "component": "swdrop-series",
+     "pin": "b"
+    },
+    {
+     "component": "tp-drop-plug",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

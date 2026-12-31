@@ -1,0 +1,423 @@
+{
+ "version": "1",
+ "project": "out",
+ "symbols": [
+  {
+   "id": "resistor",
+   "kind": "resistor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "capacitor",
+   "kind": "capacitor",
+   "pins": [
+    {
+     "id": "a",
+     "number": "1",
+     "type": "passive"
+    },
+    {
+     "id": "b",
+     "number": "2",
+     "type": "passive"
+    }
+   ]
+  },
+  {
+   "id": "testpoint",
+   "kind": "testpoint",
+   "pins": [
+    {
+     "id": "tip",
+     "number": "1",
+     "type": "passive"
+    }
+   ]
+  }
+ ],
+ "footprints": [
+  {
+   "id": "r-narrow",
+   "libraryId": "ZudoSynthetic:R_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "r-wide",
+   "libraryId": "ZudoSynthetic:R_Wide",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "c-narrow",
+   "libraryId": "ZudoSynthetic:C_Narrow",
+   "pads": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "testpad",
+   "libraryId": "ZudoSynthetic:TestPad",
+   "pads": [
+    "1"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "beatlimit",
+   "ref": "R1",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "beatgain",
+   "ref": "R2",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "beatlead",
+   "ref": "C1",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "beatfoot",
+   "ref": "R3",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "beatidle",
+   "ref": "R4",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "truelimit",
+   "ref": "R5",
+   "value": "1.5k",
+   "symbol": "resistor",
+   "footprint": "r-wide"
+  },
+  {
+   "id": "truegain",
+   "ref": "R6",
+   "value": "12.1k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "truelead",
+   "ref": "C2",
+   "value": "22p",
+   "symbol": "capacitor",
+   "footprint": "c-narrow"
+  },
+  {
+   "id": "truefoot",
+   "ref": "R7",
+   "value": "22k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "trueidle",
+   "ref": "R8",
+   "value": "4.7k",
+   "symbol": "resistor",
+   "footprint": "r-narrow"
+  },
+  {
+   "id": "tp-beat-drv",
+   "ref": "TP1",
+   "value": "BEAT.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-beat-t",
+   "ref": "TP2",
+   "value": "BEAT.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-beat-minus",
+   "ref": "TP3",
+   "value": "BEAT.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-beat-s",
+   "ref": "TP4",
+   "value": "BEAT.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-beat-cmd",
+   "ref": "TP5",
+   "value": "BEAT.cmd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-beat-plus",
+   "ref": "TP6",
+   "value": "BEAT.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-true-drv",
+   "ref": "TP7",
+   "value": "TRUE.drv",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-true-t",
+   "ref": "TP8",
+   "value": "TRUE.T",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-true-minus",
+   "ref": "TP9",
+   "value": "TRUE.minus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-true-s",
+   "ref": "TP10",
+   "value": "TRUE.S",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-true-cmd",
+   "ref": "TP11",
+   "value": "TRUE.cmd",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  },
+  {
+   "id": "tp-true-plus",
+   "ref": "TP12",
+   "value": "TRUE.plus",
+   "symbol": "testpoint",
+   "footprint": "testpad"
+  }
+ ],
+ "nets": [
+  {
+   "id": "gnd",
+   "name": "GND",
+   "terminals": [
+    {
+     "component": "beatfoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-beat-s",
+     "pin": "tip"
+    },
+    {
+     "component": "beatidle",
+     "pin": "b"
+    },
+    {
+     "component": "truefoot",
+     "pin": "b"
+    },
+    {
+     "component": "tp-true-s",
+     "pin": "tip"
+    },
+    {
+     "component": "trueidle",
+     "pin": "b"
+    }
+   ]
+  },
+  {
+   "id": "beat-d",
+   "name": "BEAT_D",
+   "terminals": [
+    {
+     "component": "tp-beat-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "beatlimit",
+     "pin": "a"
+    },
+    {
+     "component": "beatgain",
+     "pin": "a"
+    },
+    {
+     "component": "beatlead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "beat-m",
+   "name": "BEAT_M",
+   "terminals": [
+    {
+     "component": "beatgain",
+     "pin": "b"
+    },
+    {
+     "component": "beatlead",
+     "pin": "b"
+    },
+    {
+     "component": "beatfoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-beat-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "beat-t",
+   "name": "BEAT_T",
+   "terminals": [
+    {
+     "component": "beatlimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-beat-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "beat-c",
+   "name": "BEAT_C",
+   "terminals": [
+    {
+     "component": "tp-beat-cmd",
+     "pin": "tip"
+    },
+    {
+     "component": "beatidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-beat-plus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "true-d",
+   "name": "TRUE_D",
+   "terminals": [
+    {
+     "component": "tp-true-drv",
+     "pin": "tip"
+    },
+    {
+     "component": "truelimit",
+     "pin": "a"
+    },
+    {
+     "component": "truegain",
+     "pin": "a"
+    },
+    {
+     "component": "truelead",
+     "pin": "a"
+    }
+   ]
+  },
+  {
+   "id": "true-m",
+   "name": "TRUE_M",
+   "terminals": [
+    {
+     "component": "truegain",
+     "pin": "b"
+    },
+    {
+     "component": "truelead",
+     "pin": "b"
+    },
+    {
+     "component": "truefoot",
+     "pin": "a"
+    },
+    {
+     "component": "tp-true-minus",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "true-t",
+   "name": "TRUE_T",
+   "terminals": [
+    {
+     "component": "truelimit",
+     "pin": "b"
+    },
+    {
+     "component": "tp-true-t",
+     "pin": "tip"
+    }
+   ]
+  },
+  {
+   "id": "true-c",
+   "name": "TRUE_C",
+   "terminals": [
+    {
+     "component": "tp-true-cmd",
+     "pin": "tip"
+    },
+    {
+     "component": "trueidle",
+     "pin": "a"
+    },
+    {
+     "component": "tp-true-plus",
+     "pin": "tip"
+    }
+   ]
+  }
+ ],
+ "constraints": []
+}

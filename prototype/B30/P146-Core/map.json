@@ -1,0 +1,789 @@
+{
+ "key": "P146-Core",
+ "circuit": "bfa53ed4439b93ac0ca2c6a445bac20863f46f980d389dc202e6710a7059fc92",
+ "csv": "39b3263d5ba97f344c7b4753471d7e33c953ee23df22c57e0c1a89b6fd491c99",
+ "fitted": 153,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "Pitch input",
+   "note": "1 MΩ load, 4.7 kΩ against wrong plugs, then half of the voltage for the processor.",
+   "size": [
+    20,
+    15.5
+   ],
+   "parts": [
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0052",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN",
+      "GND"
+     ]
+    },
+    {
+     "id": "inarm",
+     "instance": "INarm",
+     "line": "L0053",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN",
+      "INS"
+     ]
+    },
+    {
+     "id": "infeed",
+     "instance": "INfeed",
+     "line": "L0095",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "INB",
+      "AIN"
+     ]
+    },
+    {
+     "id": "indown",
+     "instance": "INdown",
+     "line": "L0096",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "AIN",
+      "GND"
+     ]
+    },
+    {
+     "id": "inhold",
+     "instance": "INhold",
+     "line": "L0097",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "AIN",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "handsamp2",
+     "pin": "3",
+     "net": "INS"
+    },
+    {
+     "id": "tp-in-guard",
+     "instance": "INguard",
+     "pin": "3",
+     "net": "INS"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-in-out",
+     "instance": "handsamp2",
+     "pin": "1",
+     "net": "INB"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "3",
+     "net": "AIN"
+    },
+    {
+     "id": "tp-in-clampg",
+     "instance": "INclamp",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN",
+     "ends": [
+      "IN"
+     ],
+     "because": null
+    },
+    {
+     "name": "INS",
+     "ends": [
+      "INs"
+     ],
+     "because": null
+    },
+    {
+     "name": "INB",
+     "ends": [
+      "INb"
+     ],
+     "because": null
+    },
+    {
+     "name": "AIN",
+     "ends": [
+      "AIN"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "Converter, filter, scaling with 0.1 % resistors, and the driver that senses the plug.",
+   "size": [
+    25,
+    30.5
+   ],
+   "parts": [
+    {
+     "id": "noter",
+     "instance": "noteR",
+     "line": "L0079",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "DA",
+      "DAF"
+     ]
+    },
+    {
+     "id": "notec",
+     "instance": "noteC",
+     "line": "L0080",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "DAF",
+      "GND"
+     ]
+    },
+    {
+     "id": "noteup",
+     "instance": "noteUp",
+     "line": "L0081",
+     "mpn": "RT0603BRD073K01L",
+     "value": "3.01k",
+     "nets": [
+      "OUTV",
+      "OUTN"
+     ]
+    },
+    {
+     "id": "notelift",
+     "instance": "noteLift",
+     "line": "L0082",
+     "mpn": "RT0603BRD0751KL",
+     "value": "51k",
+     "nets": [
+      "OUTN",
+      "REF"
+     ]
+    },
+    {
+     "id": "notelow1",
+     "instance": "noteLow1",
+     "line": "L0083",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTN",
+      "OUTZ"
+     ]
+    },
+    {
+     "id": "notelow2",
+     "instance": "noteLow2",
+     "line": "L0084",
+     "mpn": "RT0603BRD071KL",
+     "value": "1k",
+     "nets": [
+      "OUTZ",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0060",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUTD",
+      "OUTT"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0062",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "OUTD",
+      "OUTM"
+     ]
+    },
+    {
+     "id": "outsense",
+     "instance": "OUTsense",
+     "line": "L0061",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "OUTT",
+      "OUTM"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-da",
+     "instance": "pair",
+     "pin": "2",
+     "net": "DA"
+    },
+    {
+     "id": "tp-outv-plus",
+     "instance": "pathamp1",
+     "pin": "5",
+     "net": "DAF"
+    },
+    {
+     "id": "tp-outv-out",
+     "instance": "pathamp1",
+     "pin": "7",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-outn",
+     "instance": "pathamp1",
+     "pin": "6",
+     "net": "OUTN"
+    },
+    {
+     "id": "tp-outd-plus",
+     "instance": "sendamp1",
+     "pin": "3",
+     "net": "OUTV"
+    },
+    {
+     "id": "tp-out-drive",
+     "instance": "sendamp1",
+     "pin": "1",
+     "net": "OUTD"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "partoOUT",
+     "pin": "T",
+     "net": "OUTT"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "sendamp1",
+     "pin": "2",
+     "net": "OUTM"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "partoOUT",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTV",
+     "ends": [
+      "OUTv"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTN",
+     "ends": [
+      "OUTn"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTZ",
+     "ends": [
+      "OUTz"
+     ],
+     "because": null
+    },
+    {
+     "name": "DA",
+     "ends": [
+      "DA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DAF",
+     "ends": [
+      "DAf"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTD",
+     "ends": [
+      "OUTd"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTT",
+     "ends": [
+      "OUTt"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUTM",
+     "ends": [
+      "OUTm"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "title": "MOVE output",
+   "note": "A pulse for every new note. The reference sets its height, not a logic pin.",
+   "size": [
+    17,
+    20.5
+   ],
+   "parts": [
+    {
+     "id": "movegoidle",
+     "instance": "MOVEgoidle",
+     "line": "L0105",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "MOVEGO",
+      "GND"
+     ]
+    },
+    {
+     "id": "moverest",
+     "instance": "MOVErest",
+     "line": "L0106",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "MOVEV",
+      "GND"
+     ]
+    },
+    {
+     "id": "movelimit",
+     "instance": "MOVElimit",
+     "line": "L0064",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "MOVED",
+      "MOVET"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-move-sel",
+     "instance": "pathmux1",
+     "pin": "1",
+     "net": "MOVEGO"
+    },
+    {
+     "id": "tp-move-d",
+     "instance": "pathmux1",
+     "pin": "2",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-plus",
+     "instance": "sendamp1",
+     "pin": "5",
+     "net": "MOVEV"
+    },
+    {
+     "id": "tp-move-drive",
+     "instance": "sendamp1",
+     "pin": "7",
+     "net": "MOVED"
+    },
+    {
+     "id": "tp-move-t",
+     "instance": "partoMOVE",
+     "pin": "T",
+     "net": "MOVET"
+    },
+    {
+     "id": "tp-move-s",
+     "instance": "partoMOVE",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEGO",
+     "ends": [
+      "MOVEgo"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVEV",
+     "ends": [
+      "MOVEv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVED",
+     "ends": [
+      "MOVEd"
+     ],
+     "because": null
+    },
+    {
+     "name": "MOVET",
+     "ends": [
+      "MOVEt"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "B-CV input",
+   "note": "Load, protection and the four resistors that move ±5 V into the range of the processor.",
+   "size": [
+    22,
+    20
+   ],
+   "parts": [
+    {
+     "id": "bcvload",
+     "instance": "BCVload",
+     "line": "L0056",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "BCV",
+      "GND"
+     ]
+    },
+    {
+     "id": "bcvarm",
+     "instance": "BCVarm",
+     "line": "L0057",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "BCV",
+      "BCVS"
+     ]
+    },
+    {
+     "id": "bcvfeed",
+     "instance": "BCVfeed",
+     "line": "L0099",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "BCVB",
+      "ABCV"
+     ]
+    },
+    {
+     "id": "bcvlift",
+     "instance": "BCVlift",
+     "line": "L0100",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "REF",
+      "ABCV"
+     ]
+    },
+    {
+     "id": "bcvdown",
+     "instance": "BCVdown",
+     "line": "L0101",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "ABCV",
+      "BCVZ"
+     ]
+    },
+    {
+     "id": "bcvtrim",
+     "instance": "BCVtrim",
+     "line": "L0102",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "BCVZ",
+      "GND"
+     ]
+    },
+    {
+     "id": "bcvhold",
+     "instance": "BCVhold",
+     "line": "L0103",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "ABCV",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-bcv-t",
+     "instance": "jackBCV",
+     "pin": "T",
+     "net": "BCV"
+    },
+    {
+     "id": "tp-bcv-plus",
+     "instance": "handsamp2",
+     "pin": "5",
+     "net": "BCVS"
+    },
+    {
+     "id": "tp-bcv-guard",
+     "instance": "BCVguard",
+     "pin": "3",
+     "net": "BCVS"
+    },
+    {
+     "id": "tp-bcv-s",
+     "instance": "jackBCV",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-bcv-out",
+     "instance": "handsamp2",
+     "pin": "7",
+     "net": "BCVB"
+    },
+    {
+     "id": "tp-ref",
+     "instance": "standard",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-bcv-clamp",
+     "instance": "BCVclamp",
+     "pin": "3",
+     "net": "ABCV"
+    },
+    {
+     "id": "tp-bcv-clampg",
+     "instance": "BCVclamp",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "BCV",
+     "ends": [
+      "BCV"
+     ],
+     "because": null
+    },
+    {
+     "name": "BCVS",
+     "ends": [
+      "BCVs"
+     ],
+     "because": null
+    },
+    {
+     "name": "BCVB",
+     "ends": [
+      "BCVb"
+     ],
+     "because": null
+    },
+    {
+     "name": "ABCV",
+     "ends": [
+      "ABCV"
+     ],
+     "because": null
+    },
+    {
+     "name": "BCVZ",
+     "ends": [
+      "BCVz"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "BLEND fader",
+   "note": "The lamp current of the fader makes the voltage that the processor reads.",
+   "size": [
+    18,
+    6.5
+   ],
+   "parts": [
+    {
+     "id": "blendfoot",
+     "instance": "BLENDfoot",
+     "line": "L0048",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "BLENDE",
+      "GND"
+     ]
+    },
+    {
+     "id": "blendfeed",
+     "instance": "BLENDfeed",
+     "line": "L0091",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "BLENDE",
+      "ABLEND"
+     ]
+    },
+    {
+     "id": "blendhold",
+     "instance": "BLENDhold",
+     "line": "L0092",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "ABLEND",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-blend-e",
+     "instance": "partsBLEND",
+     "pin": "E",
+     "net": "BLENDE"
+    },
+    {
+     "id": "tp-lamp-gnd",
+     "instance": "partsBLEND",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "BLENDE",
+     "ends": [
+      "BLENDe"
+     ],
+     "because": null
+    },
+    {
+     "name": "ABLEND",
+     "ends": [
+      "ABLEND"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

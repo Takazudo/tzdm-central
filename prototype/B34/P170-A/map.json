@@ -1,0 +1,519 @@
+{
+ "key": "P170-A",
+ "circuit": "f47f66ac574c221cb38dc67d77a713b9a9dbd2145c57652e5bd10a333fdb2e04",
+ "csv": "67ee6ee9f2c00100ab91de6c87d2021e64745e09ac4e62f2f7194c051482526c",
+ "fitted": 226,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN input",
+   "note": "1 MΩ load and 4.7 kΩ in front of the clamp and the follower. ±12 V at the tip leaves 0.8 mA for the clamp.",
+   "size": [
+    19,
+    9
+   ],
+   "parts": [
+    {
+     "id": "iin-load",
+     "instance": "frontiIN.load",
+     "line": "L0058",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "iin-series",
+     "instance": "frontiIN.series",
+     "line": "L0059",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-iin-t",
+     "instance": "frontiIN.panel",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-iin-amp",
+     "instance": "pool.front.amp.1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-clamp",
+     "instance": "frontiIN.clamp",
+     "pin": "sense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-iin-s",
+     "instance": "frontiIN.panel",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "frontiIN/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "frontiIN/sense"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "PITCH and OUT outputs",
+   "note": "PITCH senses its tip, because an oscillator listens to every cent.",
+   "size": [
+    20,
+    16.5
+   ],
+   "parts": [
+    {
+     "id": "opitch-limit",
+     "instance": "frontoPITCH.limit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "PITCH_D",
+      "PITCH_T"
+     ]
+    },
+    {
+     "id": "opitch-fast",
+     "instance": "frontoPITCH.fast",
+     "line": "L0071",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "PITCH_D",
+      "PITCH_M"
+     ]
+    },
+    {
+     "id": "opitch-sense",
+     "instance": "frontoPITCH.sense",
+     "line": "L0070",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "PITCH_T",
+      "PITCH_M"
+     ]
+    },
+    {
+     "id": "oout-limit",
+     "instance": "frontoOUT.limit",
+     "line": "L0069",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "OUT_D",
+      "OUT_T"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-opitch-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "7",
+     "net": "PITCH_D"
+    },
+    {
+     "id": "tp-opitch-t",
+     "instance": "frontoPITCH.panel",
+     "pin": "T",
+     "net": "PITCH_T"
+    },
+    {
+     "id": "tp-opitch-minus",
+     "instance": "pool.front.amp.2",
+     "pin": "6",
+     "net": "PITCH_M"
+    },
+    {
+     "id": "tp-oout-drv",
+     "instance": "pool.front.amp.2",
+     "pin": "8",
+     "net": "OUT_D"
+    },
+    {
+     "id": "tp-oout-t",
+     "instance": "frontoOUT.panel",
+     "pin": "T",
+     "net": "OUT_T"
+    }
+   ],
+   "nets": [
+    {
+     "name": "PITCH_D",
+     "ends": [
+      "frontoPITCH/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "PITCH_T",
+     "ends": [
+      "frontoPITCH/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "PITCH_M",
+     "ends": [
+      "frontoPITCH/minus"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_D",
+     "ends": [
+      "frontoOUT/driver"
+     ],
+     "because": null
+    },
+    {
+     "name": "OUT_T",
+     "ends": [
+      "frontoOUT/tip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own1",
+   "title": "HIT gate input",
+   "note": "A strike begins when HIT passes 1.83 V.",
+   "size": [
+    28,
+    9
+   ],
+   "parts": [
+    {
+     "id": "ihit-load",
+     "instance": "frontiHIT.load",
+     "line": "L0061",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "ihit-series",
+     "instance": "frontiHIT.series",
+     "line": "L0062",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_T",
+      "HIT_P"
+     ]
+    },
+    {
+     "id": "ihit-hyst",
+     "instance": "frontiHIT.hyst",
+     "line": "L0064",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "HIT_Q",
+      "HIT_P"
+     ]
+    },
+    {
+     "id": "ihit-pull",
+     "instance": "frontiHIT.pull",
+     "line": "L0065",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "V5",
+      "HIT_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ihit-t",
+     "instance": "frontiHIT.panel",
+     "pin": "T",
+     "net": "HIT_T"
+    },
+    {
+     "id": "tp-ihit-plus",
+     "instance": "pool.front.cmp.1",
+     "pin": "3",
+     "net": "HIT_P"
+    },
+    {
+     "id": "tp-ihit-out",
+     "instance": "pool.front.cmp.1",
+     "pin": "1",
+     "net": "HIT_Q"
+    },
+    {
+     "id": "tp-ihit-s",
+     "instance": "frontiHIT.panel",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-v5",
+     "instance": "logic.ic",
+     "pin": "1",
+     "net": "V5"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V5",
+     "ends": [
+      "5V"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_T",
+     "ends": [
+      "frontiHIT/tip"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_P",
+     "ends": [
+      "frontiHIT/plus"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_Q",
+     "ends": [
+      "frontiHIT/collector"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own2",
+   "title": "HIT to the processor and back to the filter",
+   "note": "PING closes a switch for half a period of the note. 100 kΩ from the reference then sets the strength.",
+   "size": [
+    23,
+    16.5
+   ],
+   "parts": [
+    {
+     "id": "hitdrop",
+     "instance": "HITdrop",
+     "line": "L0148",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "LOGIC",
+      "GP8"
+     ]
+    },
+    {
+     "id": "hitfoot",
+     "instance": "HITfoot",
+     "line": "L0149",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "GP8",
+      "LOW"
+     ]
+    },
+    {
+     "id": "hitfoot2",
+     "instance": "HITfoot2",
+     "line": "L0150",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "LOW",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgeping",
+     "instance": "edgePING",
+     "line": "L0152",
+     "mpn": "RC0402FR-0733RL",
+     "value": "33",
+     "nets": [
+      "PING",
+      "GP15"
+     ]
+    },
+    {
+     "id": "pingrest",
+     "instance": "pingRest",
+     "line": "L0151",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "PING",
+      "GND"
+     ]
+    },
+    {
+     "id": "strike",
+     "instance": "strike",
+     "line": "L0153",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "REF",
+      "STRTAP"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hit-out",
+     "instance": "pool.front.cmp.1",
+     "pin": "1",
+     "net": "LOGIC"
+    },
+    {
+     "id": "tp-gp8",
+     "instance": "cpu.processor",
+     "pin": "GP8",
+     "net": "GP8"
+    },
+    {
+     "id": "tp-gnd",
+     "instance": "reference.ic",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-gp15",
+     "instance": "cpu.processor",
+     "pin": "GP15",
+     "net": "GP15"
+    },
+    {
+     "id": "tp-ping",
+     "instance": "pathmux1",
+     "pin": "1",
+     "net": "PING"
+    },
+    {
+     "id": "tp-vref",
+     "instance": "reference.ic",
+     "pin": "6",
+     "net": "REF"
+    },
+    {
+     "id": "tp-strike",
+     "instance": "pathmux1",
+     "pin": "3",
+     "net": "STRTAP"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "REF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "PING",
+     "ends": [
+      "PING"
+     ],
+     "because": null
+    },
+    {
+     "name": "GP15",
+     "ends": [
+      "GP15"
+     ],
+     "because": null
+    },
+    {
+     "name": "STRTAP",
+     "ends": [
+      "strikeTap"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOGIC",
+     "ends": [
+      "HIT",
+      "frontiHIT/collector"
+     ],
+     "because": "The comparator on the front board drives HIT on the engine board."
+    },
+    {
+     "name": "GP8",
+     "ends": [
+      "GP8"
+     ],
+     "because": null
+    },
+    {
+     "name": "LOW",
+     "ends": [
+      "HITlow"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

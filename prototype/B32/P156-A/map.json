@@ -1,0 +1,959 @@
+{
+ "key": "P156-A",
+ "circuit": "d2475785acfbfdbb39339611bd5df844494bc417e00504cbd47c9636d1e0412a",
+ "csv": "adcd7e30436cac76d8767e9e3c57e4f26379f05c22a2d29fed84869c056fb6b7",
+ "fitted": 140,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "IN through SPAN",
+   "note": "Same circuit and copper as P156-Core.",
+   "size": [
+    34.9,
+    8.5
+   ],
+   "parts": [
+    {
+     "id": "inarm",
+     "instance": "INarm",
+     "line": "L0054",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "IN_T",
+      "IN_S"
+     ]
+    },
+    {
+     "id": "inload",
+     "instance": "INload",
+     "line": "L0053",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "IN_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "spantop",
+     "instance": "SPANtop",
+     "line": "L0089",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "SPAN_F",
+      "SPAN_A"
+     ]
+    },
+    {
+     "id": "spanfoot",
+     "instance": "SPANfoot",
+     "line": "L0091",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "SPAN_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "spanstore",
+     "instance": "SPANstore",
+     "line": "L0092",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "SPAN_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "spanlift",
+     "instance": "SPANlift",
+     "line": "L0090",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SPAN_A"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-in-t",
+     "instance": "jackIN",
+     "pin": "T",
+     "net": "IN_T"
+    },
+    {
+     "id": "tp-in-plus",
+     "instance": "quad1",
+     "pin": "12",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-clamp",
+     "instance": "INclamp",
+     "pin": "INsense",
+     "net": "IN_S"
+    },
+    {
+     "id": "tp-in-s",
+     "instance": "jackIN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-span-buf",
+     "instance": "quad1",
+     "pin": "8",
+     "net": "SPAN_F"
+    },
+    {
+     "id": "tp-span-adc",
+     "instance": "SPANcatch",
+     "pin": "3",
+     "net": "SPAN_A"
+    },
+    {
+     "id": "tp-span-3v2",
+     "instance": "SPANcatch",
+     "pin": "2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_T",
+     "ends": [
+      "INtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "IN_S",
+     "ends": [
+      "INsense"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPAN_F",
+     "ends": [
+      "SPANbuf"
+     ],
+     "because": null
+    },
+    {
+     "name": "SPAN_A",
+     "ends": [
+      "SPANadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "Pitch output",
+   "note": "Same circuit and copper as P156-Core.",
+   "size": [
+    34.9,
+    21.2
+   ],
+   "parts": [
+    {
+     "id": "feeddac",
+     "instance": "feedDAC",
+     "line": "L0057",
+     "mpn": "RC0603FR-0710RL",
+     "value": "10",
+     "nets": [
+      "V3",
+      "VDAC"
+     ]
+    },
+    {
+     "id": "holdsync",
+     "instance": "holdSYNC",
+     "line": "L0062",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "SYNC"
+     ]
+    },
+    {
+     "id": "neardac",
+     "instance": "nearDAC",
+     "line": "L0058",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "VDAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "bulkdac",
+     "instance": "bulkDAC",
+     "line": "L0059",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VDAC",
+      "GND"
+     ]
+    },
+    {
+     "id": "storeref",
+     "instance": "storeREF",
+     "line": "L0060",
+     "mpn": "CL10A105KB8NNNC",
+     "value": "1u",
+     "nets": [
+      "VREF",
+      "GND"
+     ]
+    },
+    {
+     "id": "dacfoot",
+     "instance": "DACfoot",
+     "line": "L0063",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "DACA",
+      "GND"
+     ]
+    },
+    {
+     "id": "outlimit",
+     "instance": "OUTlimit",
+     "line": "L0066",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "DRIVE",
+      "TIP"
+     ]
+    },
+    {
+     "id": "outfast",
+     "instance": "OUTfast",
+     "line": "L0065",
+     "mpn": "CL10C102JB8NNNC",
+     "value": "1n",
+     "nets": [
+      "DRIVE",
+      "MINUS"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3"
+    },
+    {
+     "id": "tp-dac-sync",
+     "instance": "pitchDAC",
+     "pin": "7",
+     "net": "SYNC"
+    },
+    {
+     "id": "tp-dac-vdd",
+     "instance": "pitchDAC",
+     "pin": "1",
+     "net": "VDAC"
+    },
+    {
+     "id": "tp-dac-vref",
+     "instance": "pitchDAC",
+     "pin": "10",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-ratio-4",
+     "instance": "ratio",
+     "pin": "4",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-dac-gnd",
+     "instance": "pitchDAC",
+     "pin": "4",
+     "net": "GND"
+    },
+    {
+     "id": "tp-dac-zero",
+     "instance": "pitchDAC",
+     "pin": "3",
+     "net": "GND"
+    },
+    {
+     "id": "tp-dac-a",
+     "instance": "pitchDAC",
+     "pin": "2",
+     "net": "DACA"
+    },
+    {
+     "id": "tp-out-plus",
+     "instance": "quad2",
+     "pin": "3",
+     "net": "DACA"
+    },
+    {
+     "id": "tp-out-drv",
+     "instance": "quad2",
+     "pin": "1",
+     "net": "DRIVE"
+    },
+    {
+     "id": "tp-out-t",
+     "instance": "jackOUT",
+     "pin": "T",
+     "net": "TIP"
+    },
+    {
+     "id": "tp-ratio-1",
+     "instance": "ratio",
+     "pin": "1",
+     "net": "TIP"
+    },
+    {
+     "id": "tp-out-minus",
+     "instance": "quad2",
+     "pin": "2",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-8",
+     "instance": "ratio",
+     "pin": "8",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-7",
+     "instance": "ratio",
+     "pin": "7",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-6",
+     "instance": "ratio",
+     "pin": "6",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-ratio-5",
+     "instance": "ratio",
+     "pin": "5",
+     "net": "MINUS"
+    },
+    {
+     "id": "tp-out-s",
+     "instance": "jackOUT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ratio-2",
+     "instance": "ratio",
+     "pin": "2",
+     "net": "GND"
+    },
+    {
+     "id": "tp-ratio-3",
+     "instance": "ratio",
+     "pin": "3",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "VDAC",
+     "ends": [
+      "VDAC"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "VREF"
+     ],
+     "because": null
+    },
+    {
+     "name": "SYNC",
+     "ends": [
+      "SYNC"
+     ],
+     "because": null
+    },
+    {
+     "name": "DACA",
+     "ends": [
+      "DACA"
+     ],
+     "because": null
+    },
+    {
+     "name": "DRIVE",
+     "ends": [
+      "OUTdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "MINUS",
+     "ends": [
+      "MINUS"
+     ],
+     "because": null
+    },
+    {
+     "name": "TIP",
+     "ends": [
+      "OUTtip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "hit",
+   "title": "HIT and TURN",
+   "note": "Same circuit and copper as P156-Core.",
+   "size": [
+    26.6,
+    17.0
+   ],
+   "parts": [
+    {
+     "id": "hittop",
+     "instance": "HITtop",
+     "line": "L0068",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "HIT",
+      "HIT_D"
+     ]
+    },
+    {
+     "id": "hitlimit",
+     "instance": "HITlimit",
+     "line": "L0072",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "HIT_O",
+      "HIT_T"
+     ]
+    },
+    {
+     "id": "hitfoot",
+     "instance": "HITfoot",
+     "line": "L0069",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "HIT_D",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitgain",
+     "instance": "HITgain",
+     "line": "L0070",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_O",
+      "HIT_F"
+     ]
+    },
+    {
+     "id": "hitbase",
+     "instance": "HITbase",
+     "line": "L0071",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT_F",
+      "GND"
+     ]
+    },
+    {
+     "id": "turntop",
+     "instance": "TURNtop",
+     "line": "L0074",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "TURN",
+      "TURN_D"
+     ]
+    },
+    {
+     "id": "turnlimit",
+     "instance": "TURNlimit",
+     "line": "L0078",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "TURN_O",
+      "TURN_T"
+     ]
+    },
+    {
+     "id": "turnfoot",
+     "instance": "TURNfoot",
+     "line": "L0075",
+     "mpn": "RC0603FR-0737K4L",
+     "value": "37.4k",
+     "nets": [
+      "TURN_D",
+      "GND"
+     ]
+    },
+    {
+     "id": "turngain",
+     "instance": "TURNgain",
+     "line": "L0076",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "TURN_O",
+      "TURN_F"
+     ]
+    },
+    {
+     "id": "turnbase",
+     "instance": "TURNbase",
+     "line": "L0077",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "TURN_F",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-hit-logic",
+     "instance": "cpu.processor",
+     "pin": "HIT",
+     "net": "HIT"
+    },
+    {
+     "id": "tp-hit-plus",
+     "instance": "quad2",
+     "pin": "5",
+     "net": "HIT_D"
+    },
+    {
+     "id": "tp-hit-drv",
+     "instance": "quad2",
+     "pin": "7",
+     "net": "HIT_O"
+    },
+    {
+     "id": "tp-hit-t",
+     "instance": "jackHIT",
+     "pin": "T",
+     "net": "HIT_T"
+    },
+    {
+     "id": "tp-hit-minus",
+     "instance": "quad2",
+     "pin": "6",
+     "net": "HIT_F"
+    },
+    {
+     "id": "tp-hit-s",
+     "instance": "jackHIT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-turn-logic",
+     "instance": "cpu.processor",
+     "pin": "TURN",
+     "net": "TURN"
+    },
+    {
+     "id": "tp-turn-plus",
+     "instance": "quad2",
+     "pin": "10",
+     "net": "TURN_D"
+    },
+    {
+     "id": "tp-turn-drv",
+     "instance": "quad2",
+     "pin": "8",
+     "net": "TURN_O"
+    },
+    {
+     "id": "tp-turn-t",
+     "instance": "jackTURN",
+     "pin": "T",
+     "net": "TURN_T"
+    },
+    {
+     "id": "tp-turn-minus",
+     "instance": "quad2",
+     "pin": "9",
+     "net": "TURN_F"
+    },
+    {
+     "id": "tp-turn-s",
+     "instance": "jackTURN",
+     "pin": "S",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT",
+     "ends": [
+      "HIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_D",
+     "ends": [
+      "HITdiv"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_O",
+     "ends": [
+      "HITdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_F",
+     "ends": [
+      "HITfb"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_T",
+     "ends": [
+      "HITtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN",
+     "ends": [
+      "TURN"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN_D",
+     "ends": [
+      "TURNdiv"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN_O",
+     "ends": [
+      "TURNdrv"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN_F",
+     "ends": [
+      "TURNfb"
+     ],
+     "because": null
+    },
+    {
+     "name": "TURN_T",
+     "ends": [
+      "TURNtip"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "CLK in place of SPEED time",
+   "note": "One waiting note for each clock. With no cable, the processor sees its own probe signal through 10 kΩ and the switch contact, and SPEED keeps the time.",
+   "size": [
+    34.9,
+    17.0
+   ],
+   "parts": [
+    {
+     "id": "clkarm",
+     "instance": "CLKarm",
+     "line": "L0082",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK_T",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkhyst",
+     "instance": "CLKhyst",
+     "line": "L0083",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLK_Q",
+      "CLK_P"
+     ]
+    },
+    {
+     "id": "clkpull",
+     "instance": "CLKpull",
+     "line": "L0084",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLK_Q"
+     ]
+    },
+    {
+     "id": "clkload",
+     "instance": "CLKload",
+     "line": "L0081",
+     "mpn": "RC0603FR-07100KL",
+     "value": "100k",
+     "nets": [
+      "CLK_T",
+      "GND"
+     ]
+    },
+    {
+     "id": "probeclk",
+     "instance": "probeCLK",
+     "line": "L0079",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "PROBE",
+      "CLK_N"
+     ]
+    },
+    {
+     "id": "triptop",
+     "instance": "tripTop",
+     "line": "L0042",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "TRIP"
+     ]
+    },
+    {
+     "id": "tripfoot",
+     "instance": "tripFoot",
+     "line": "L0043",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "TRIP",
+      "GND"
+     ]
+    },
+    {
+     "id": "tripstore",
+     "instance": "tripStore",
+     "line": "L0044",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "TRIP",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-clk-t",
+     "instance": "jackCLK",
+     "pin": "T",
+     "net": "CLK_T"
+    },
+    {
+     "id": "tp-clk-plus",
+     "instance": "pair1",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-clamp",
+     "instance": "CLKclamp",
+     "pin": "3",
+     "net": "CLK_P"
+    },
+    {
+     "id": "tp-clk-q",
+     "instance": "pair1",
+     "pin": "1",
+     "net": "CLK_Q"
+    },
+    {
+     "id": "tp-clk-s",
+     "instance": "jackCLK",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-probe-pin",
+     "instance": "cpu.processor",
+     "pin": "PROBE",
+     "net": "PROBE"
+    },
+    {
+     "id": "tp-probe-clamp",
+     "instance": "probeCatch",
+     "pin": "3",
+     "net": "PROBE"
+    },
+    {
+     "id": "tp-clk-tn",
+     "instance": "jackCLK",
+     "pin": "TN",
+     "net": "CLK_N"
+    },
+    {
+     "id": "tp-trip-3v2",
+     "instance": "cpu.ldo",
+     "pin": "5",
+     "net": "V3"
+    },
+    {
+     "id": "tp-clk-minus",
+     "instance": "pair1",
+     "pin": "2",
+     "net": "TRIP"
+    },
+    {
+     "id": "tp-pair-gnd",
+     "instance": "pair1",
+     "pin": "4",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_T",
+     "ends": [
+      "CLKtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_P",
+     "ends": [
+      "CLKplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_Q",
+     "ends": [
+      "CLKQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "PROBE",
+     "ends": [
+      "PROBE"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLK_N",
+     "ends": [
+      "PROBECLK"
+     ],
+     "because": null
+    },
+    {
+     "name": "TRIP",
+     "ends": [
+      "TRIP"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}

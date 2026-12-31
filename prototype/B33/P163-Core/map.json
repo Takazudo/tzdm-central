@@ -1,0 +1,741 @@
+{
+ "key": "P163-Core",
+ "circuit": "676733c52fb75c5b2c135498f57141b8b7485f3b5ff4318acfb7485119ce6e1e",
+ "csv": "feedad3f7c6c281bf450ff189e879ba2dcdb3cc1343c1260edb04e6ba220bfeb",
+ "fitted": 141,
+ "no_own": null,
+ "tiles": [
+  {
+   "id": "in",
+   "title": "HIT and CLEAR inputs with one threshold",
+   "note": "CLEAR deletes the loop, so its row has the same hysteresis as HIT. A slow edge gives one event and not two.",
+   "size": [
+    26.5,
+    25
+   ],
+   "parts": [
+    {
+     "id": "edgetop",
+     "instance": "edgeTop",
+     "line": "L0045",
+     "mpn": "RC0603FR-0720KL",
+     "value": "20k",
+     "nets": [
+      "VREF",
+      "EDGE"
+     ]
+    },
+    {
+     "id": "edgefoot",
+     "instance": "edgeFoot",
+     "line": "L0046",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "edgehold",
+     "instance": "edgeHold",
+     "line": "L0047",
+     "mpn": "CC0603KRX7R9BB104",
+     "value": "100n",
+     "nets": [
+      "EDGE",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitload",
+     "instance": "HITload",
+     "line": "L0049",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT",
+      "GND"
+     ]
+    },
+    {
+     "id": "hitsense",
+     "instance": "HITsense",
+     "line": "L0050",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "HIT",
+      "HIT_P"
+     ]
+    },
+    {
+     "id": "hithyst",
+     "instance": "HIThyst",
+     "line": "L0051",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "HIT_Q",
+      "HIT_P"
+     ]
+    },
+    {
+     "id": "hitpull",
+     "instance": "HITpull",
+     "line": "L0052",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "HIT_Q"
+     ]
+    },
+    {
+     "id": "clearload",
+     "instance": "CLEARload",
+     "line": "L0067",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLEAR",
+      "GND"
+     ]
+    },
+    {
+     "id": "clearsense",
+     "instance": "CLEARsense",
+     "line": "L0068",
+     "mpn": "RT0603BRD07100KL",
+     "value": "100k",
+     "nets": [
+      "CLEAR",
+      "CLEAR_P"
+     ]
+    },
+    {
+     "id": "clearhyst",
+     "instance": "CLEARhyst",
+     "line": "L0069",
+     "mpn": "RC0603FR-071ML",
+     "value": "1M",
+     "nets": [
+      "CLEAR_Q",
+      "CLEAR_P"
+     ]
+    },
+    {
+     "id": "clearpull",
+     "instance": "CLEARpull",
+     "line": "L0070",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "V3",
+      "CLEAR_Q"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-ref",
+     "instance": "mate7.socket",
+     "pin": "+REF",
+     "net": "VREF"
+    },
+    {
+     "id": "tp-edge-b",
+     "instance": "events1",
+     "pin": "6",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-edge-a",
+     "instance": "events1",
+     "pin": "2",
+     "net": "EDGE"
+    },
+    {
+     "id": "tp-hit-t",
+     "instance": "tipHIT",
+     "pin": "T",
+     "net": "HIT"
+    },
+    {
+     "id": "tp-hit-clamp3",
+     "instance": "HITclamp",
+     "pin": "3",
+     "net": "HIT_P"
+    },
+    {
+     "id": "tp-hit-plus",
+     "instance": "events1",
+     "pin": "3",
+     "net": "HIT_P"
+    },
+    {
+     "id": "tp-hit-out",
+     "instance": "events1",
+     "pin": "1",
+     "net": "HIT_Q"
+    },
+    {
+     "id": "tp-hit-s",
+     "instance": "tipHIT",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-clear-t",
+     "instance": "tipCLEAR",
+     "pin": "T",
+     "net": "CLEAR"
+    },
+    {
+     "id": "tp-clear-clamp3",
+     "instance": "CLEARclamp",
+     "pin": "3",
+     "net": "CLEAR_P"
+    },
+    {
+     "id": "tp-clear-plus",
+     "instance": "events2",
+     "pin": "5",
+     "net": "CLEAR_P"
+    },
+    {
+     "id": "tp-clear-out",
+     "instance": "events2",
+     "pin": "7",
+     "net": "CLEAR_Q"
+    },
+    {
+     "id": "tp-clear-s",
+     "instance": "tipCLEAR",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-3v2",
+     "instance": "mate9.socket",
+     "pin": "3V2",
+     "net": "V3"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "VREF",
+     "ends": [
+      "+REF"
+     ],
+     "because": null
+    },
+    {
+     "name": "V3",
+     "ends": [
+      "3V2"
+     ],
+     "because": null
+    },
+    {
+     "name": "EDGE",
+     "ends": [
+      "EDGE"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT",
+     "ends": [
+      "HIT"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_P",
+     "ends": [
+      "HITplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "HIT_Q",
+     "ends": [
+      "HITQ"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLEAR",
+     "ends": [
+      "CLEAR"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLEAR_P",
+     "ends": [
+      "CLEARplus"
+     ],
+     "because": null
+    },
+    {
+     "name": "CLEAR_Q",
+     "ends": [
+      "CLEARQ"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "title": "PLAY and DOWN gate outputs",
+   "note": "PLAY can fire before a recorded hit was played, DOWN marks the first line. Both start low, so power-up is no hit.",
+   "size": [
+    29.2,
+    22.5
+   ],
+   "parts": [
+    {
+     "id": "playlimit",
+     "instance": "PLAYlimit",
+     "line": "L0081",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "PLAY_D",
+      "PLAY_T"
+     ]
+    },
+    {
+     "id": "playgain",
+     "instance": "PLAYgain",
+     "line": "L0078",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "PLAY_D",
+      "PLAY_M"
+     ]
+    },
+    {
+     "id": "playlead",
+     "instance": "PLAYlead",
+     "line": "L0080",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "PLAY_D",
+      "PLAY_M"
+     ]
+    },
+    {
+     "id": "playfoot",
+     "instance": "PLAYfoot",
+     "line": "L0079",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "PLAY_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "playidle",
+     "instance": "PLAYidle",
+     "line": "L0077",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "PLAY_C",
+      "GND"
+     ]
+    },
+    {
+     "id": "downlimit",
+     "instance": "DOWNlimit",
+     "line": "L0087",
+     "mpn": "RC1206FR-7W1K5L",
+     "value": "1.5k",
+     "nets": [
+      "DOWN_D",
+      "DOWN_T"
+     ]
+    },
+    {
+     "id": "downgain",
+     "instance": "DOWNgain",
+     "line": "L0084",
+     "mpn": "RC0603FR-0712K1L",
+     "value": "12.1k",
+     "nets": [
+      "DOWN_D",
+      "DOWN_M"
+     ]
+    },
+    {
+     "id": "downlead",
+     "instance": "DOWNlead",
+     "line": "L0086",
+     "mpn": "CC0603JRNPO9BN220",
+     "value": "22p",
+     "nets": [
+      "DOWN_D",
+      "DOWN_M"
+     ]
+    },
+    {
+     "id": "downfoot",
+     "instance": "DOWNfoot",
+     "line": "L0085",
+     "mpn": "RC0603FR-0722KL",
+     "value": "22k",
+     "nets": [
+      "DOWN_M",
+      "GND"
+     ]
+    },
+    {
+     "id": "downidle",
+     "instance": "DOWNidle",
+     "line": "L0083",
+     "mpn": "RC0603FR-074K7L",
+     "value": "4.7k",
+     "nets": [
+      "DOWN_C",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-play-drv",
+     "instance": "frontQuad1",
+     "pin": "14",
+     "net": "PLAY_D"
+    },
+    {
+     "id": "tp-play-t",
+     "instance": "partoPLAY",
+     "pin": "T",
+     "net": "PLAY_T"
+    },
+    {
+     "id": "tp-play-minus",
+     "instance": "frontQuad1",
+     "pin": "13",
+     "net": "PLAY_M"
+    },
+    {
+     "id": "tp-play-s",
+     "instance": "partoPLAY",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-play-cmd",
+     "instance": "mate17.socket",
+     "pin": "PLAYcmd",
+     "net": "PLAY_C"
+    },
+    {
+     "id": "tp-play-plus",
+     "instance": "frontQuad1",
+     "pin": "12",
+     "net": "PLAY_C"
+    },
+    {
+     "id": "tp-down-drv",
+     "instance": "frontQuad2",
+     "pin": "1",
+     "net": "DOWN_D"
+    },
+    {
+     "id": "tp-down-t",
+     "instance": "partoDOWN",
+     "pin": "T",
+     "net": "DOWN_T"
+    },
+    {
+     "id": "tp-down-minus",
+     "instance": "frontQuad2",
+     "pin": "2",
+     "net": "DOWN_M"
+    },
+    {
+     "id": "tp-down-s",
+     "instance": "partoDOWN",
+     "pin": "S",
+     "net": "GND"
+    },
+    {
+     "id": "tp-down-cmd",
+     "instance": "mate17.socket",
+     "pin": "DOWNcmd",
+     "net": "DOWN_C"
+    },
+    {
+     "id": "tp-down-plus",
+     "instance": "frontQuad2",
+     "pin": "3",
+     "net": "DOWN_C"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLAY_D",
+     "ends": [
+      "PLAYdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLAY_M",
+     "ends": [
+      "PLAYneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLAY_T",
+     "ends": [
+      "PLAYtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "PLAY_C",
+     "ends": [
+      "PLAYcmd"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN_D",
+     "ends": [
+      "DOWNdrive"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN_M",
+     "ends": [
+      "DOWNneg"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN_T",
+     "ends": [
+      "DOWNtip"
+     ],
+     "because": null
+    },
+    {
+     "name": "DOWN_C",
+     "ends": [
+      "DOWNcmd"
+     ],
+     "because": null
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Converter inputs (TIGHT BARS)",
+   "note": "TIGHT decides how far every recorded hit moves. BARS is read once per pass.",
+   "size": [
+    23.2,
+    20
+   ],
+   "parts": [
+    {
+     "id": "tightshine",
+     "instance": "TIGHTshine",
+     "line": "L0073",
+     "mpn": "RC0603FR-072K2L",
+     "value": "2.2k",
+     "nets": [
+      "TIGHT_L",
+      "GND"
+     ]
+    },
+    {
+     "id": "tightfeed",
+     "instance": "TIGHTfeed",
+     "line": "L0088",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "TIGHT",
+      "TIGHT_A"
+     ]
+    },
+    {
+     "id": "tighthalf",
+     "instance": "TIGHThalf",
+     "line": "L0089",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "TIGHT_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "tighthold",
+     "instance": "TIGHThold",
+     "line": "L0090",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "TIGHT_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "barsfeed",
+     "instance": "BARSfeed",
+     "line": "L0092",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "BARS",
+      "BARS_A"
+     ]
+    },
+    {
+     "id": "barshalf",
+     "instance": "BARShalf",
+     "line": "L0093",
+     "mpn": "RC0603FR-0710KL",
+     "value": "10k",
+     "nets": [
+      "BARS_A",
+      "GND"
+     ]
+    },
+    {
+     "id": "barshold",
+     "instance": "BARShold",
+     "line": "L0094",
+     "mpn": "GRM1885C1H103JA01D",
+     "value": "10n",
+     "nets": [
+      "BARS_A",
+      "GND"
+     ]
+    }
+   ],
+   "points": [
+    {
+     "id": "tp-tight-sense",
+     "instance": "frontQuad1",
+     "pin": "2",
+     "net": "TIGHT_L"
+    },
+    {
+     "id": "tp-tight-levere",
+     "instance": "partsTIGHT",
+     "pin": "E",
+     "net": "TIGHT_L"
+    },
+    {
+     "id": "tp-tight-amp",
+     "instance": "frontQuad1",
+     "pin": "7",
+     "net": "TIGHT"
+    },
+    {
+     "id": "tp-tight-catch3",
+     "instance": "TIGHTcatch",
+     "pin": "3",
+     "net": "TIGHT_A"
+    },
+    {
+     "id": "tp-tight-catch1",
+     "instance": "TIGHTcatch",
+     "pin": "1",
+     "net": "GND"
+    },
+    {
+     "id": "tp-bars-amp",
+     "instance": "frontQuad1",
+     "pin": "8",
+     "net": "BARS"
+    },
+    {
+     "id": "tp-bars-catch3",
+     "instance": "BARScatch",
+     "pin": "3",
+     "net": "BARS_A"
+    },
+    {
+     "id": "tp-bars-catch1",
+     "instance": "BARScatch",
+     "pin": "1",
+     "net": "GND"
+    }
+   ],
+   "nets": [
+    {
+     "name": "GND",
+     "ends": [
+      "GND"
+     ],
+     "because": null
+    },
+    {
+     "name": "TIGHT_L",
+     "ends": [
+      "TIGHTlamp"
+     ],
+     "because": null
+    },
+    {
+     "name": "TIGHT",
+     "ends": [
+      "TIGHT"
+     ],
+     "because": null
+    },
+    {
+     "name": "TIGHT_A",
+     "ends": [
+      "TIGHTadc"
+     ],
+     "because": null
+    },
+    {
+     "name": "BARS",
+     "ends": [
+      "BARS"
+     ],
+     "because": null
+    },
+    {
+     "name": "BARS_A",
+     "ends": [
+      "BARSadc"
+     ],
+     "because": null
+    }
+   ]
+  }
+ ]
+}
