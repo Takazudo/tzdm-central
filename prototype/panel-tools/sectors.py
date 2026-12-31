@@ -1,5 +1,6 @@
 """Opt-in Relay LIMIT, Needlework REP, Bookends SPAN and Remainder STEP proofs, and zone marks for any control."""
 from itertools import combinations
+from math import hypot
 from typing import Literal, TypedDict
 
 from shapely.affinity import rotate
@@ -230,6 +231,12 @@ def apply(panel, ink, metal, marks, spec=None):
         # One flat union keeps the bytes of the committed STEP drawings.
         result = unary_union([*lines, marks, *legends])
         lines = unary_union(lines)
+        if "zones" in spec:
+            # A crumb of line between two labels reads as a decimal point or as another tick.
+            near = field.buffer(.6)
+            lines = unary_union([p for p in art.polygons(lines)
+                                 if hypot(p.bounds[2]-p.bounds[0], p.bounds[3]-p.bounds[1]) > 3.2
+                                 or not p.intersects(near)])
         for _ in range(4 if "zones" in spec else 0):
             result = unary_union([lines, marks, *legends])
             rest = art.thin(result)

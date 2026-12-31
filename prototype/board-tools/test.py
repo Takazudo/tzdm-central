@@ -67,7 +67,10 @@ def authoring(pop):
     reject("duplicate", lambda: t.part("ref0", 15, 5))
     reject("two terminals", t.resources)
     reject("generator refuses", lambda: T.Tile("own", "ERROR, the distance", 20, 13, pop, ""))
-    print("PASS rejected 10 authoring errors")
+    t = tile()
+    t.part("ref0", 5, 5, id="b")
+    reject("names a net and a part", t.resources)
+    print("PASS rejected 11 authoring errors")
 
 
 def write(folder, files):

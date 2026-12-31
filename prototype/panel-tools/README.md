@@ -75,7 +75,7 @@ intent["sectors"] = {"zones": {
 }, "provisional": True}
 ```
 
-Labels run clockwise, or from the bottom of a fader to the top. An empty text prints a tick. Use 2 to 24 zones and labels of up to 3 characters, normally one or two. The control's `range` must say the count, for example `12 zones C…B`. All zones are equally wide: dials share a nominal 280° arc on a ring 2.75 mm outside the knob, and faders share the 30 mm travel. The usual checks apply to neighbouring legends, hardware, cables, screws and edges. If more than 12 zones do not fit, label some of them and print ticks for the rest. The marks show where a zone should be. Travel, pointer, calibration and hysteresis are not measured. The four sections below are older forms for single studies. New studies use this one.
+Labels run clockwise, or from the bottom of a fader to the top. An empty text prints a tick. Use 2 to 24 zones and labels of up to 3 characters, normally one or two. The control's `range` must say the count, for example `12 zones C…B`. Contour lines keep clear of the labels, and pieces of line shorter than 3.2 mm beside them are left out. All zones are equally wide: dials share a nominal 280° arc on a ring 2.75 mm outside the knob, and faders share the 30 mm travel. The usual checks apply to neighbouring legends, hardware, cables, screws and edges. If more than 12 zones do not fit, label some of them and print ticks for the rest. The marks show where a zone should be. Travel, pointer, calibration and hysteresis are not measured. The four sections below are older forms for single studies. New studies use this one.
 
 ### Provisional Relay B numbers
 

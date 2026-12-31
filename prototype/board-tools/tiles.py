@@ -139,6 +139,8 @@ class Tile:
     def resources(self):
         """Circuit JSON v1 and Layout v1 for the pinned generator."""
         components = self.parts + self.points
+        same = {slug(n) for n in self.nets} & {c["id"] for c in components}
+        require(not same, f"{self.id}: {', '.join(sorted(same))} names a net and a part, pass another id= to the part")
         require(self.parts, f"{self.id}: a tile needs a fitted part")
         require(len(components) <= LIMIT and len(self.nets) <= LIMIT, f"{self.id}: over {LIMIT} parts or nets")
         for name, net in self.nets.items():
