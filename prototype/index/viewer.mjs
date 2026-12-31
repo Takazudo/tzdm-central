@@ -147,7 +147,17 @@ async function deepLinkReturn(id, list, query) {
       await pv.locator(`[data-front="${id}"] button:focus[aria-label="Enlarge ${id}"]`).waitFor();
       await capture(`${width}-${id}-${mode}-returned`);
       assert.equal(new URL(page.url()).searchParams.get("page"), "7");
-      assert.equal(await figures.count(), total);
+      // An old last card can now land within the 600 px append window.
+      // Reconstruct the original batch edge independently from the flex rows.
+      const edge = await figures.evaluateAll((figures, n) => {
+        const stage = figures[0].closest(".pv-stage");
+        const bottom = Math.max(...figures.slice(0, n).map(f => f.getBoundingClientRect().bottom));
+        return bottom + parseFloat(getComputedStyle(stage).paddingBottom);
+      }, total);
+      const expected = edge <= height + 600 ? Math.min(total + 20, list.length) : total;
+      await page.waitForFunction(n => document.querySelectorAll(".pv [data-front]").length === n, expected);
+      assert.deepEqual(await figures.evaluateAll(fs => fs.map(f => f.dataset.front)),
+        list.slice(0, expected).map(c => c.id));
       const { y, height: h } = await button.boundingBox();
       console.log(width, mode, id, "focused list button", y, y + h);
       assert(y >= 0 && y + h <= height, "Returned panel outside viewport");
