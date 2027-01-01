@@ -106,12 +106,16 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
   await page.goto(url + '?lesson=01')
   assert.equal(await page.locator('.face').count(), 3)
   await page.click('#lessons')
-  assert.deepEqual(await page.locator('#items button').allTextContents(), [
+  const choices = await page.locator('#items button').allTextContents()
+  assert.equal(choices.length, 4)
+  assert.match(choices[2], /^Patch lab/)
+  assert.match(choices[3], /^One oscillator, several jobs/)
+  assert.deepEqual(choices.slice(0, 2), [
     '01 · Folding a triangle · 20 HP · 2 cables', '02 · One envelope, two jobs · 40 HP · 8 cables',
   ])
   assert.deepEqual(requests.sort(), [url, url + '?lesson=01', url + 'app.js', url + 'style.css', ...['app.js', 'style.css', ...['osc', 'ar', 'fold']
     .map(id => 'panels/tzdm-' + id + '-3u.svg')].map(name => url + name)].sort())
-  await page.locator('#items button').last().click()
+  await page.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
   await page.waitForLoadState('networkidle')
   assert.equal(await page.locator('.face').count(), 6)
   assert.deepEqual(requests.sort(), [url, url + '?lesson=01', url + 'app.js', url + 'style.css', ...Object.keys(hashes)
@@ -148,4 +152,68 @@ test('only exact lesson values and free contiguous HP spans', async () => {
   assert.deepEqual(nearestSpan({ ...target, left: 7.1 }, variant, peers, () => 4), { row: 'r', left: 12 })
   assert.equal(nearestSpan(target, { ...variant, hp: 9 }, peers, () => 4), undefined)
   assert.equal(nearestSpan({ ...target, left: 1.5 }, variant, [], () => 0).left, 1)
+})
+
+test('Panel capabilities expose all 924 voltage paths from either end with exact sparse slots', async () => {
+  const { descriptor, openPatch } = await import('@tzdm/contracts/rack-v3')
+  const { registry, createInstance } = await import('@tzdm/contracts/rack-v2')
+  const { variants } = await import('@tzdm/contracts/variants')
+  const { manifest } = await import('@tzdm/panels/manifest')
+  const { panelParts, socket, reduce } = await import('@tzdm/editor/commands')
+  const { compilePhysicalRack } = await import('@tzdm/engine/compile-v3')
+  const { pickup } = await import('./src/plugs.mjs')
+  const { examples } = await import('./src/lessons.mjs')
+  const index = manifest({ variants, registry, descriptor })
+  const ports = new Map(), modules = [], disabled = []
+  for (const [address, spec] of Object.entries(descriptor.sources)) ports.set(address, { part: { address, spec } })
+  for (const { code, model, variant, slots } of descriptor.registry) for (const prefix of ['a', 'b']) {
+    const m = createInstance(prefix + code, variant.model, model.revision)
+    modules.push(m)
+    for (const part of panelParts(index, m)) {
+      if (!['in', 'out'].includes(part.kind)) continue
+      if (!part.enabled) {
+        assert.equal(part.address, null)
+        disabled.push({ part })
+        continue
+      }
+      assert.equal(slots[part.group][part.slot], part.id)
+      assert.equal(part.address, m.id + '.' + part.id)
+      assert.equal(part.spec.direction, part.kind)
+      ports.set(part.address, { part })
+    }
+  }
+  assert.equal(ports.get('a4.pitch').part.slot, 1)
+  assert.equal(ports.get('a5.sig').part.slot, 1)
+  const active = openPatch(JSON.stringify({ format: 'tzdm.rack', version: 2,
+    sound: { modules, cables: [], monitor: 'a4.tri' } })).rack
+  const state = { active, mode: 'physical', audio: { phase: 'stopped' } }
+  let starts = 0, self = 0
+  for (const [address, item] of ports) {
+    const start = pickup(state, item)
+    const opposite = socket(active, address).direction === 'in' ? 'out' : 'in'
+    const { free, occupied } = start.choices(ports)
+    assert.equal(free.length, opposite === 'out' ? 42 : 22)
+    assert.equal(occupied.length, 0)
+    for (const [end, target] of ports) {
+      const eligible = socket(active, end).direction === opposite
+      assert.equal(!start.reason(target), eligible)
+      assert.equal(free.includes(target), eligible)
+      if (!eligible) continue
+      starts++
+      if (address.split('.')[0] === end.split('.')[0]) self++
+    }
+    for (const target of disabled) assert(start.reason(target))
+  }
+  assert.deepEqual([starts, self], [1848, 96])
+  for (const address of ['a1.pitch', 'a2.sig', 'a4.fm', 'a5.trigger', 'b7.hp', 'b8.in2', '@test.clock'])
+    assert.throws(() => socket(active, address))
+  const lab = examples[0].rack
+  const inputs = ['source.pitch', 'motion.sig', 'tone.in', 'tone.fold-cv', 'tone.bias-cv',
+    'split.a-in', 'split.b-in', 'filter.in', 'filter.freq-cv', 'mix.in1', 'mix.cv1']
+  for (const wave of ['sin', 'tri', 'saw', 'pul']) for (const end of inputs) {
+    const rack = reduce(lab, { type: 'connect', start: 'source.' + wave, end })
+    assert.equal(compilePhysicalRack(rack, 1).length, 3088)
+    assert.equal(rack.sound.monitor, 'source.tri')
+    assert.equal(rack.sound.cables.length, 1)
+  }
 })

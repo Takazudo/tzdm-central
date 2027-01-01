@@ -188,8 +188,8 @@ export function connections(ports, cables, monitor) {
     if (peer) {
       peer.textContent = (loop ? '↻ ' : '') + (monitor === id ? '◉ ' : '') + text
       hit.classList.toggle('normal', !!normal && !to)
-      hit.classList.toggle('occupied', !!to)
     }
+    hit.classList.toggle('occupied', !!to)
     item.loop = loop
     hit.title = hit.ariaLabel = [label, reason, id, nominal(part.spec), text, loop && 'Feedback cycle', monitor === id && 'Monitor tap'].filter(Boolean).join(' · ')
   }

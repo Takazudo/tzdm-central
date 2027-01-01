@@ -26,7 +26,7 @@ async function camera(page) {
 }
 async function edge(page, touch) {
   await page.click('#lessons')
-  await page.locator('#items button').last().click()
+  await page.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
   await page.waitForSelector('[data-instance=mix]')
   await page.click('#scale')
   const face = await page.locator(tone).boundingBox()
@@ -107,7 +107,7 @@ async function keyboard(page) {
 async function heldEnter(page, second) {
   if (second) {
     await page.click('#lessons')
-    await page.locator('#items button').last().click()
+    await page.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
     await page.waitForSelector('[data-instance=mix]')
   }
   await page.click('#power')
@@ -203,7 +203,7 @@ async function repeatAction(page, target, key = 'Enter', committed = false) {
 
 async function heldCommand(page, name) {
   await page.click('#lessons')
-  await page.locator('#items button').last().click()
+  await page.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
   await page.waitForSelector('[data-instance=mix]')
   const modules = async () => {
     await page.press('#menu', 'Enter')

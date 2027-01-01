@@ -1,3 +1,4 @@
+import { jackViews } from '../apps/playground/test/jacks.mjs'
 // Exercise the same-origin cutover on the Worker started by verify.sh.
 import assert from 'node:assert/strict'
 import { hash } from 'node:crypto'
@@ -204,6 +205,11 @@ try {
   assert.equal(await staticPage.locator('noscript a').getAttribute('href'), '/docs/playground/#patch-book')
   await staticPage.close()
   await navigation()
+  for (const colorScheme of ['light', 'dark']) {
+    const page = await open({ colorScheme, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
+    await jackViews(page, app, capture, colorScheme)
+    await page.close()
+  }
   for (const colorScheme of ['light', 'dark']) await compact(colorScheme)
   // Reuse PLAY's real gestures and frame comparison once on the composed Worker.
   const page = await open({ colorScheme: 'dark' })

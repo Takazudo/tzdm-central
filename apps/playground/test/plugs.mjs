@@ -415,7 +415,7 @@ function verifySignal(wasm, { events, windows, rate }, patches) {
 async function signal(p, wasm, capture) {
   await p.evaluate(faultInjection)
   await p.click('#lessons')
-  await p.locator('#items button').last().click()
+  await p.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
   // Isolate bank B from A's normal before playing. Moving an OUT within
   // that independent feedback loop leaves the held voice path unchanged.
   await drag(p, 'split.b-out-2', 'split.b-in')
@@ -534,7 +534,7 @@ async function touch(p, capture) {
   // the held plug, check a single unchanged SVG node on every frame, then
   // cancel. Camera, topology and saved bytes must all return together.
   await p.tap('#lessons')
-  await p.locator('#items button').last().tap()
+  await p.locator('#items button').filter({ hasText: /^02 · One envelope/ }).tap()
   await p.tap('#scale')
   const transform = () => p.locator('#world').evaluate(n => n.style.transform)
   const before = await transform()

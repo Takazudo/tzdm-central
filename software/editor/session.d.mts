@@ -48,6 +48,7 @@ export type Edit =
   | ({ type: 'move', id: string } & PanelPosition)
   | ({ type: 'position', id: string } & NodePosition)
   | { type: 'lock', id: string, locked: boolean }
+  | { type: 'upgrade', id: string, revision: 2 }
   | { type: 'remove', id: string }
 export type Command = Edit | { type: 'undo' | 'redo' } | { type: 'open', input: Input }
 export type Intent = { kind: 'parameter', id: string, key: string }

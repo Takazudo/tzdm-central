@@ -175,6 +175,21 @@ export function reduce(rack, command, history = []) {
       insert(next, fresh, command.row, command.left)
       break
     }
+    case 'upgrade': {
+      const current = instance(next, id)
+      requireValue(!placement(next, id).locked, 'LOCKED')
+      requireValue(current.revision === 1 && command.revision === 2 &&
+        ['tzdm-osc', 'tzdm-ar'].includes(current.model), 'TUPLE')
+      // Same face and ID. Fixed switches and DSP identity come from the
+      // destination tuple. The full v3 validation below checks every edge,
+      // binding and carried control, including the destination ranges.
+      const updated = structuredClone(createInstance(id, current.model, command.revision))
+      for (const name of Object.keys(updated.params)) {
+        if (Object.hasOwn(current.params, name)) updated.params[name] = current.params[name]
+      }
+      Object.assign(current, updated)
+      break
+    }
     case 'addRow':
       next.layout.rack.rows.push({ id, u: command.u, hp: command.hp })
       break
@@ -260,7 +275,8 @@ export function keepsNotes(before, after) {
     const id = node.split('.')[0]
     const m = after.sound.modules.find(m => m.id === id)
     if (!m || tuple(m) !== tuple(instance(before, id))) return false
-    for (const to of inputs.get(node)) {
+    // A classic OSC or loop AR can contribute to the signal without any inputs.
+    for (const to of inputs.get(node) ?? []) {
       const from = wiring.get(to)
       if (next.get(to) !== from) return false
       if (from && !Object.hasOwn(descriptor.sources, from)) required.add(group(from))
