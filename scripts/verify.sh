@@ -20,6 +20,7 @@ pnpm circuit:check
 pnpm circuit:generate
 pnpm check
 pnpm build
+node --test scripts/compose-playground.test.mjs
 pnpm check:site
 python3 -B -m prototype.index.build --check doc/dist
 node prototype/index/navigation.mjs
@@ -37,3 +38,4 @@ curl --retry 25 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8831/ 
 node scripts/browser.mjs
 node scripts/viewer.mjs
 node scripts/playground.mjs
+node scripts/playground-entry.mjs

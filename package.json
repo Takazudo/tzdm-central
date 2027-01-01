@@ -19,7 +19,7 @@
     "circuit:doctor": "zudo-circuit-doc doctor",
     "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken --allowlist=archive-links.txt",
     "previews:generate": "zudo-circuit-doc footprints generate",
-    "build": "pnpm build:docs",
+    "build": "pnpm build:docs && pnpm build:playground && node scripts/compose-playground.mjs",
     "build:docs": "zudo-circuit-doc models && zudo-circuit-doc generate && node scripts/assets.mjs --prepare && pnpm --dir doc build && node scripts/assets.mjs && node software/web/build.mjs doc/dist/playground-audio",
     "build:playground": "pnpm --filter @tzdm/playground build",
     "test:packages": "pnpm --filter @tzdm/playground test"
