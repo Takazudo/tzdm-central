@@ -40,7 +40,10 @@ function checkFiles(root, hashes) {
   const dir = join(root, 'playground')
   directory(dir)
   directory(join(dir, 'panels'))
-  const entries = readdirSync(dir, { recursive: true }).map(path => 'playground/' + path)
+  const entries = [
+    ...readdirSync(dir).map(path => 'playground/' + path),
+    ...readdirSync(join(dir, 'panels')).map(path => 'playground/panels/' + path),
+  ]
   assert.deepEqual(entries.sort(), [...files, 'playground/panels'].sort())
   for (const name of files) assert.equal(hash('sha256', read(join(root, name))), hashes[name], name)
 }

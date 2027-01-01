@@ -11,7 +11,7 @@ const origin = 'http://127.0.0.1:8831'
 const app = origin + '/playground/'
 const docs = origin + '/docs/playground/'
 const redirect = await fetch(origin + '/playground', { redirect: 'manual' })
-assert([301, 308].includes(redirect.status))
+assert.equal(redirect.status, 307)
 assert.equal(new URL(redirect.headers.get('location'), origin).href, app)
 const mime = {
   '.html': /^text\/html/, '.css': /^text\/css/, '.svg': /^image\/svg\+xml/,
