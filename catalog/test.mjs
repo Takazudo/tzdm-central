@@ -26,3 +26,5 @@ assert.equal(result.match(/^## demo-dual$/gm).length,1)
 assert.throws(()=>project([snapshot,{data:{...demo,revision:'r2'},bom}],demo.parts),/overlapping/)
 assert.throws(()=>project([snapshot],[]),/unreviewed/)
 assert.throws(()=>project([{data:demo,bom:bom+' '}],demo.parts),/hash drift/)
+
+await import('./snapshot-cli.test.mjs')
