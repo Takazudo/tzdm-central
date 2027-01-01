@@ -1,7 +1,6 @@
-import { lesson } from '@tzdm/contracts/lesson'
-import { voiceLesson } from '@tzdm/contracts/voice-lesson'
-import { limits, openPatch } from '@tzdm/contracts/rack-v3'
-import { createSession } from '@tzdm/editor/session'
+import { chooseLesson, emptyRack, launch, lessons, patchTitle } from './lessons.mjs'
+import { limits } from '@tzdm/contracts/rack-v3'
+import { createSession, guestInput } from '@tzdm/editor/session'
 import { adjust } from '@tzdm/editor/commands'
 import { createAudioPort } from '@tzdm/web-audio/session'
 import { readings } from './readings.mjs'
@@ -13,15 +12,33 @@ import { moduleMenu } from './modules.mjs'
 import { gestures } from './gestures.mjs'
 import { notes } from './notes.mjs'
 
-const lessons = [lesson, voiceLesson].map(({ title, patch }, i) => {
-  const input = JSON.stringify(patch)
-  return { title: '0' + (i + 1) + ' · ' + title, input, rack: openPatch(input).rack }
-})
+// The rack handles its own touch drags. Keep the shell inside the browser's
+// visible area so a page zoom never requires panning through the rack.
+function sizePage() {
+  const { scale, offsetLeft, offsetTop, width, height } = visualViewport
+  const { body } = document
+  body.classList.toggle('page-zoom', scale > 1)
+  if (scale <= 1) return
+  body.style.setProperty('--page-x', offsetLeft + 'px')
+  body.style.setProperty('--page-y', offsetTop + 'px')
+  body.style.setProperty('--page-width', width + 'px')
+  body.style.setProperty('--page-height', height + 'px')
+}
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', sizePage)
+  visualViewport.addEventListener('scroll', sizePage)
+  sizePage()
+}
+
+const route = launch(location.search)
+const provenance = new WeakMap()
 const storage = {
   getItem: key => localStorage.getItem(key),
   setItem: (key, text) => localStorage.setItem(key, text),
 }
-const session = createSession({ audio: createAudioPort(), storage, now: () => performance.now(), onError: reportError })
+const session = createSession({ audio: createAudioPort(), storage,
+  initial: route.initial, fallback: route.fallback, now: () => performance.now(), onError: reportError })
+if (route.initial) provenance.set(session.state.source, lessons.find(l => l.input === route.initial))
 const view = projections(session, PANEL_INDEX)
 const meters = readings(session, view, error)
 const keys = notes(session, error)
@@ -61,12 +78,16 @@ function updateText(node, text) {
 function feedback() {
   const s = state()
   const status = s.mode === 'legacy' ? 'Legacy playback · read only'
+    : s.storageError === 'REPLACE' ? 'Unsaved · Save locally to replace the previous rack'
     : s.storageError ? 'Unsaved · Download JSON' : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
   let value = ''
   if (selected?.param) value = selected.part.spec.label + ' · ' + selected.hit.ariaValueText
   else if (selected?.part.spec?.direction) value = selected.part.address + ' · ' + selected.reason
   else if (selected) value = selected.part.name + ' · ' + selected.reason
-  const detail = s.pending ? 'Applying…' : message || value
+  const silent = s.audio.muted ? 'Muted · Resume when ready'
+    : s.audio.phase === 'running' && !s.active.sound.monitor
+    ? s.active.sound.modules.length ? 'Silent · Choose a monitor output' : 'Silent · Add a module' : ''
+  const detail = s.pending ? 'Applying…' : message || value || silent
   updateText(byId('message'), [status, detail !== status && detail].filter(Boolean).join(' · '))
   byId('inspect').hidden = !selected || s.gesture?.kind === 'plug'
   byId('cancel').hidden = !s.gesture
@@ -131,13 +152,15 @@ function dismiss(restore = true) {
     // A placement rebuilds the layout while the sheet still owns focus.
     // Follow the invoking instance, including when its old title is detached.
     const id = returnTo?.matches('button.node-head') && returnTo.closest('.face')?.dataset.instance
-    const target = returnTo?.isConnected ? returnTo : view.face(id)?.querySelector('.node-head') ?? stage
+    const target = returnTo?.isConnected && !returnTo.closest('[hidden]') ? returnTo : view.face(id)?.querySelector('.node-head') ?? stage
     target.focus({ preventScroll: true })
-    if (view.items.has(target)) view.reveal(target)
+    // A responsive header can hide the invoker while its sheet is open.
+    if (document.activeElement !== target) stage.focus({ preventScroll: true })
+    else if (view.items.has(target)) view.reveal(target)
   }
 }
 
-function show(heading, content, origin, compact = false) {
+function show(heading, content, origin, compact = false, anchor) {
   if (['plug', 'move', 'position'].includes(state().gesture?.kind)) input.cancel()
   const previous = sheet.hidden ? document.activeElement : returnTo
   dismiss(false)
@@ -147,6 +170,15 @@ function show(heading, content, origin, compact = false) {
   items.replaceChildren(...content)
   sheet.classList.toggle('choosing', compact)
   sheet.hidden = false
+  sheet.style.removeProperty('left')
+  sheet.style.removeProperty('top')
+  if (anchor) {
+    const rect = stage.getBoundingClientRect()
+    const left = anchor.x - rect.left + 8
+    const top = anchor.y - rect.top - 28
+    sheet.style.left = 'clamp(8px, ' + left + 'px, 100% - ' + (sheet.offsetWidth + 8) + 'px)'
+    sheet.style.top = 'clamp(8px, ' + top + 'px, 100% - ' + (sheet.offsetHeight + 8) + 'px)'
+  }
   sheet.scrollTop = 0
   const focus = items.querySelector('input,button:enabled,a') ?? byId('close')
   focus.focus({ preventScroll: true })
@@ -287,9 +319,10 @@ function tap(item, first) {
   context(item, null, true)
 }
 
-function context(item, module, quick = false) {
+function context(item, module, quick = false, point) {
   if (!item) {
-    if (!module) return menu()
+    if (!module) return state().mode === 'physical' && state().view === 'rack'
+      ? modulesUI.add(view.addPoint(point), stage) : menu()
     select(null, module)
     return state().mode === 'physical' ? modulesUI.detail(module) : partList(module)
   }
@@ -327,6 +360,13 @@ function context(item, module, quick = false) {
         if (!start.blocked) rows.push(button('Unplug', () => wiring.submit(start, 'unplug')))
       }
     }
+    if (!quick && part.group === 'outputs' && state().mode === 'physical') {
+      const current = state().active.sound.monitor === port
+      const tap = button(current ? 'Monitoring ' + port : 'Monitor this output',
+        () => command({ type: 'monitor', address: port }))
+      tap.ariaPressed = current
+      rows.push(tap)
+    }
     rows.push(reading)
     if (quick) {
       show(item.label, rows, item.hit, true)
@@ -352,23 +392,47 @@ function partList(module) {
 }
 
 function choose() {
-  show('Lessons', lessons.map(({ title, input, rack }) => {
-    const hp = rack.sound.modules.reduce((sum, m) => sum + PANEL_INDEX.faces[m.variant].hp, 0)
-    return button(title + ' · ' + hp + ' HP · ' + rack.sound.cables.length + ' cables', () => replace(input))
-  }))
+  show('Lessons', [...chooseLesson(PANEL_INDEX, button, replace),
+    el('p', '01 loops. For 02, hold a note. Start with the volume low.'),
+    ...lessons.map(({ id, input }) => {
+      const json = link(id + ' · Original JSON', 'data:application/json;charset=utf-8,' + encodeURIComponent(input))
+      json.download = 'tzdm-lesson-' + id + '.json'
+      const route = link(id + ' · Lesson link', '?lesson=' + id)
+      route.onclick = event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        replace(input, undefined, false, route.search)
+      }
+      return actions(route, json)
+    }),
+    link('03 · Catch a voltage · Reading only', '/docs/playground/#patch-book')])
 }
 
-async function replace(input, ticket) {
+async function replace(input, ticket, confirm = false, query) {
+  try { ticket ??= session.capture() } catch (reason) { return error(reason) }
   if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
-  if (state().dirty) {
-    show('Replace unsaved patch?', [button('Keep editing', () => dismiss()), button('Download JSON', download),
-      button('Replace patch', () => open(input, ticket))])
-  } else await open(input, ticket)
+  if (state().dirty || confirm) {
+    show(state().dirty ? 'Replace unsaved patch?' : 'Start a new rack?', [button('Keep editing', () => dismiss()), button('Download JSON', download),
+      button('Replace patch', () => open(input, ticket, query))])
+  } else await open(input, ticket, query)
 }
-async function open(input, ticket) {
+async function open(input, ticket, query) {
   if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
   try {
     await session.dispatch({ type: 'open', input }, ticket)
+    if (query && query !== location.search) {
+      history.pushState(null, '', query)
+      currentQuery = query
+    }
+    const fixture = lessons.find(l => l.input === input)
+    if (fixture) {
+      provenance.set(state().source, fixture)
+      updateTitle(state())
+    }
+    if (input === emptyRack) {
+      if (state().view !== 'rack') await switchView('rack')
+      view.fit(true)
+    }
     dismiss(false)
     stage.focus()
     say(state().mode === 'legacy' ? 'Download JSON to keep the original or Undo to go back.' : 'Opened · Save locally to keep')
@@ -393,16 +457,24 @@ byId('file').onchange = async e => {
 }
 
 function monitor() {
-  const rows = [button('Silent', () => command({ type: 'monitor', address: null }))]
-  for (const { part } of view.items.values()) {
-    if (part.group === 'outputs') rows.push(button(part.address, () => command({ type: 'monitor', address: part.address })))
-  }
   const tap = state().active.sound.monitor
+  function choice(address) {
+    const option = button(address ?? 'Silent', () => command({ type: 'monitor', address }))
+    option.ariaPressed = tap === address
+    return option
+  }
+  const rows = [choice(null)]
+  for (const { part } of view.items.values()) {
+    if (part.group === 'outputs') rows.push(choice(part.address))
+  }
+  if (rows.length === 1) rows.unshift(el('p', 'No outputs yet. Add an OSC to hear a signal.'))
+  else rows.unshift(el('p', 'Choose one OUT. Monitoring leaves its jack free. Start with volume low.'))
   if (tap) rows.push(button('Follow ' + tap, () => { dismiss(false); focusPart(view.ports.get(tap), true) }))
   show('Monitor output', state().mode === 'physical' ? rows : [el('p', 'Legacy playback · read only')])
 }
 function help() {
   show('Play the rack', [
+    el('p', 'Add OSC and FOLD. Drag TRI to FOLD IN. Choose FOLD OUT in the monitor, then press Start. Right-click or hold empty space to add at that position.'),
     el('p', 'Start with the volume low. Lesson 01 loops. For 02, hold a note with a finger, Space or Enter. Panic mutes the rack. Resume explicitly. Escape stops audio.'),
     el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
     el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
@@ -415,12 +487,20 @@ function help() {
     link('Read the patch book', '/docs/playground/#patch-book'),
   ])
 }
+function save() {
+  try {
+    session.save()
+    dismiss()
+    say(state().dirty ? 'Save failed · Download JSON' : 'Saved')
+  } catch (reason) { error(reason) }
+}
 function menu() {
   const s = state()
   const visible = !byId('strip').hidden
   const world = byId('world')
   const rows = [
     actions(button('Undo', () => command({ type: 'undo' }), !s.undoDepth), button('Redo', () => command({ type: 'redo' }), !s.redoDepth)),
+    button('New rack', () => replace(emptyRack, undefined, true), s.cablesLocked || s.pending),
     button('Lessons', choose), button('Controls & jacks', () => partList()),
     ...(s.mode === 'physical' ? [actions(button('Add module', modulesUI.add), button('Modules', modulesUI.list))] : []),
     button('Monitor output', monitor),
@@ -433,7 +513,9 @@ function menu() {
     }, s.pending),
     button('Open JSON', () => byId('file').click()), button('Download JSON', download),
     button('Save locally', () => {
-      try { session.save(); dismiss(); say(state().dirty ? 'Save failed' : 'Saved') } catch (reason) { error(reason) }
+      if (!state().replaceOnSave) return save()
+      show('Replace local rack?', [el('p', 'Saving replaces the rack stored on this device.'),
+        button('Keep editing', () => dismiss()), button('Download JSON', download), button('Replace local rack', save)])
     }, s.mode !== 'physical'),
     button('Print patch', () => window.print()), button('Help', help), link('Patch book', '/docs/playground/#patch-book'),
   ]
@@ -450,6 +532,25 @@ function menu() {
   show(s.view === 'rack' ? 'Rack actions' : 'Diagram actions', rows)
 }
 
+function updateTitle(s) {
+  const { modules, cables, monitor } = s.active.sound
+  const title = patchTitle(provenance.get(s.source), s.active)
+  document.title = title + ' · tzdm Playground'
+  byId('empty').hidden = !!modules.length || s.mode !== 'physical'
+  if (!byId('empty').hidden) {
+    const { rows } = s.active.layout.rack
+    const label = rows.length === 1 ? rows[0].hp + ' HP ' + rows[0].u + 'U' : rows.length + ' rows'
+    byId('empty').querySelector('strong').textContent = 'Empty rack · ' + label
+  }
+  byId('lessons').firstElementChild.textContent = title
+  byId('monitor').textContent = monitor ?? 'Choose output'
+  byId('monitor').ariaLabel = 'Monitor tap · ' + (monitor ?? 'Silent · Choose output')
+  byId('keys').hidden = !modules.some(m => m.revision === 2 && ['tzdm-osc', 'tzdm-ar'].includes(m.model))
+  byId('print').textContent = [title, 'Monitor · ' + (monitor ?? 'Silent'), '',
+    ...modules.map(m => m.id + ' · ' + m.model + ' · ' + Object.entries({ ...m.fixed, ...m.params }).map(([k, v]) => k + ' ' + v).join(', ')),
+    '', ...cables.map(c => c.from + ' → ' + c.to)].join('\n')
+}
+
 function render(s) {
   const { phase, muted, sampleRate } = s.audio
   const running = phase === 'running'
@@ -462,7 +563,7 @@ function render(s) {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
     }
     previousPhase = phase
-    message = phase === 'error' ? 'Audio unavailable · Retry' : ''
+    message = phase === 'error' ? (s.audio.error === 'Audio suspended' ? 'Audio suspended · Retry' : 'Audio unavailable · Retry') : ''
   }
   updateText(power, running || phase === 'starting' ? 'Stop' : phase === 'error' ? 'Retry' : 'Start')
   updateText(byId('panic'), muted && running ? 'Resume' : 'Panic')
@@ -506,17 +607,7 @@ function render(s) {
     lastRevision = s.revision
     if (wiring.picking) dismiss(false)
     if (!selected?.hit.isConnected) selected = null
-    const { modules, cables, monitor } = s.active.sound
-    const match = lessons.find(l => JSON.stringify(l.rack.sound.modules.map(m => [m.id, m.model, m.revision])) ===
-      JSON.stringify(modules.map(m => [m.id, m.model, m.revision])))
-    const title = match?.title ?? 'Custom rack'
-    byId('lessons').firstElementChild.textContent = title
-    byId('monitor').textContent = monitor ?? 'Silent'
-    byId('monitor').ariaLabel = 'Monitor tap · ' + (monitor ?? 'Silent')
-    byId('keys').hidden = !modules.some(m => m.revision === 2 && ['tzdm-osc', 'tzdm-ar'].includes(m.model))
-    byId('print').textContent = [title, 'Monitor · ' + (monitor ?? 'Silent'), '',
-      ...modules.map(m => m.id + ' · ' + m.model + ' · ' + Object.entries({ ...m.fixed, ...m.params }).map(([k, v]) => k + ' ' + v).join(', ')),
-      '', ...cables.map(c => c.from + ' → ' + c.to)].join('\n')
+    updateTitle(s)
   }
   feedback()
 }
@@ -539,6 +630,26 @@ function paintScope() {
 }
 session.subscribe(render)
 render(state())
+if (session.usedFallback) view.fit(true)
+const invalidLink = 'Invalid lesson link · Choose 01 or 02 from Lessons'
+if (route.invalid) say(invalidLink)
+let currentQuery = location.search
+window.addEventListener('popstate', () => {
+  if (location.search === currentQuery) return
+  currentQuery = location.search
+  const next = launch(location.search)
+  if (next.invalid) return say(invalidLink)
+  if (next.initial) return replace(next.initial)
+  try {
+    replace(guestInput(storage, next.fallback))
+  } catch { say('Local rack unavailable · Keep editing or download JSON') }
+})
+window.addEventListener('beforeunload', event => {
+  if (state().dirty) {
+    event.preventDefault()
+    event.returnValue = true
+  }
+})
 
 byId('power').onclick = async () => {
   try {
@@ -557,7 +668,10 @@ byId('panic').onclick = async () => {
 }
 byId('rack').onclick = () => switchView('rack')
 byId('diagram').onclick = () => switchView('diagram')
-byId('add').onclick = modulesUI.add
+for (const id of ['begin', 'add']) {
+  byId(id).onclick = () => modulesUI.add(view.addPoint(), byId(id))
+}
+byId('try').onclick = () => replace(lessons[0].input)
 byId('monitor').onclick = monitor
 byId('lessons').onclick = choose
 byId('parts').onclick = () => partList()

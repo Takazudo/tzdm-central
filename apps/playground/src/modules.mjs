@@ -1,4 +1,5 @@
-import { revision } from './diagram.mjs'
+import { nearestSpan } from './placement.mjs'
+import { diagramFrame, revision } from './diagram.mjs'
 import { descriptor, limits } from '@tzdm/contracts/rack-v3'
 import { reduce } from '@tzdm/editor/commands'
 
@@ -23,17 +24,51 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
       ...layout().placements.map(p => button(title(p.id) + ' · ' + place(p) + (p.locked ? ' · locked' : ''), () => detail(p.id))),
     ])
   }
-  function add() {
+  function nodeSpace() {
+    // Place new nodes in a free column, including around imported positions.
+    const frame = diagramFrame(rack(), index)
+    const nodes = [...frame.panels.values()]
+    let x = 0
+    while (nodes.some(n => Math.abs(n.x + frame.left - x) < n.face.w + 40)) {
+      x += 360
+      if (x > limits.coordinate) x = -limits.coordinate
+    }
+    return { x, y: 0 }
+  }
+  function add(target, origin) {
+    const direct = !!target?.rows
     const search = el('input')
     search.type = 'search'
     search.ariaLabel = search.placeholder = 'Find a module'
-    const choices = descriptor.registry.map(({ code, variant: v, model }) =>
-      button(v.model + ' · revision ' + model.revision + ' · ' + v.hp + ' HP · ' + v.units + 'U',
-        () => choose({ type: 'add', code }, v.units), rack().sound.modules.length >= limits.modules))
+    const full = rack().sound.modules.length >= limits.modules
+    const revision = session.state.revision
+    const entries = descriptor.registry.map(({ code, variant: v, model }) => {
+      const label = v.model + ' · revision ' + model.revision + ' · ' + v.hp + ' HP · ' + v.units + 'U'
+      const slot = direct && nearestSpan(target, v, layout().placements, width)
+      const action = { type: 'add', code }
+      const hint = !direct ? '' : slot ? place(slot) : 'No free span'
+      const choice = button(label, () => {
+        if (session.state.revision !== revision) return show('Rack changed', [el('p', 'Choose a position again.')])
+        if (!slot) return choose(action, v.units)
+        command({ ...action, ...slot, ...nodeSpace() })
+      }, full)
+      if (hint) choice.append(el('small', hint))
+      return choice
+    })
+    const status = el('p')
+    status.setAttribute('role', 'status')
     search.oninput = () => {
-      for (const choice of choices) choice.hidden = !choice.textContent.toLowerCase().includes(search.value.toLowerCase())
+      const query = search.value.normalize('NFKC').trim().toLowerCase()
+      for (const entry of entries) entry.hidden = !entry.textContent.toLowerCase().includes(query)
+      status.textContent = full ? '32 modules · Remove a module to add another.'
+        : entries.every(e => e.hidden) ? 'No matching module. Try OSC or FOLD.'
+        : direct ? 'Choose to add at the shown Left HP. No free span? Choose a precise position or add a row.' : ''
+      status.hidden = !status.textContent
     }
-    show('Add module', [search, ...choices, button('Add 84 HP row', addRow, layout().rows.length >= limits.rows)])
+    search.oninput()
+    const extra = direct ? [button('Precise placement', () => add())] : []
+    show('Add module', [search, status, ...entries, ...extra,
+      button('Add 84 HP row', addRow, layout().rows.length >= limits.rows)], origin, false, target?.point)
   }
   function detail(id) {
     const p = position(id)
@@ -114,13 +149,15 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
     peers.ariaLabel = 'Neighbour'
     const summary = el('p')
     summary.setAttribute('role', 'status')
-    const commit = button('Place module', () => command(edit()))
+    const revision = session.state.revision
+    const commit = button('Place module', () => {
+      if (revision !== session.state.revision) return show('Rack changed', [el('p', 'Choose a position again.')])
+      command(edit())
+    })
     commit.className = 'apply'
-    const positions = rack().layout.diagram.positions
-    let y = 0
-    while (positions.some(p => p.x === 0 && p.y === y)) y += 320
+    const node = moving ? {} : nodeSpace()
     function edit() {
-      return { ...action, row: row.value, left: hp.valueAsNumber, ...(moving ? {} : { x: 0, y }) }
+      return { ...action, row: row.value, left: hp.valueAsNumber, ...node }
     }
     function preview() {
       commit.disabled = true

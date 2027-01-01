@@ -79,9 +79,12 @@ function compare(wasm, { rate, events, windows, edits }, blocks) {
       frame += n
     }
   }
+  const scopeLosses = []
   for (const w of windows) {
     assert.equal(w.raw.length, w.samples.length)
     assert(w.frame >= frame && (w.frame - frame) % w.samples.length === 0)
+    if (w.frame > frame) scopeLosses.push({ frame, missing: w.frame - frame,
+      gapMs: (w.frame - frame) * 1000 / rate })
     gaps += (w.frame - frame) / w.samples.length
     render(w.frame)
     render(w.frame + w.samples.length, w)
@@ -91,7 +94,7 @@ function compare(wasm, { rate, events, windows, edits }, blocks) {
   assert(frame > events.at(-1).frame + rate / 10)
   const monitorFrames = verifyMonitor(blocks, expected)
   assert.equal(monitorFrames, pairs + gaps * windows[0].samples.length)
-  return { rate, pairs, scopeGaps: gaps, monitorFrames, frames: events.map(e => e.frame) }
+  return { rate, pairs, scopeGaps: gaps, scopeLosses, monitorFrames, frames: events.map(e => e.frame) }
 }
 
 // Read Chromium's unconnected analyser output in the test process. The
@@ -153,10 +156,26 @@ function countAudio() {
     constructor(...args) {
       super(...args)
       ++window.worklets
-      window.probeDrops = 0
+      // Capacity spans ten worklets. Keep late messages with their original
+      // context, even after the next worklet has started.
+      const run = window.capacityRun
+      const stream = run ? run.attach(this.context, args[2]?.processorOptions?.session) : window
+      stream.probeDrops = 0
+      stream.probeLosses = []
       window.selections = 0
       this.port.addEventListener('message', ({ data }) => {
-        if (data.type === 'probes') window.probeDrops = data.dropped
+        if (run && data.type === 'applied') {
+          const { frame, generation, abi, physical } = data
+          stream.receipts.push({ frame, generation, abi, physical })
+          run.sample('applied', this.context)
+        }
+        if (run && (data.type === 'probes' || data.type === 'selectProbes')) {
+          run.probe(stream, data)
+        } else if (data.type === 'probes' && data.dropped > stream.probeDrops) {
+          const missing = data.dropped - stream.probeDrops
+          stream.probeLosses.push({ nextFrame: data.frame, missing, gapMs: missing * data.frames * 1000 / data.sampleRate })
+          stream.probeDrops = data.dropped
+        }
         if (data.type === 'selectProbes') ++window.selections
       })
     }
@@ -211,12 +230,70 @@ async function playSequence(p, wasm, label, switching, interval = 0) {
     if (remaining > 0) await p.waitForTimeout(remaining)
   }
   await p.keyboard.up('Space')
-  await p.waitForFunction(() => trace.events.at(-1)?.type === 'noteOff' && !trace.peak &&
-    trace.windows.at(-1).frame > trace.events.at(-1).frame + trace.rate / 10)
+  const invocation = crypto.randomUUID()
+  try {
+    await p.waitForFunction(invocation => {
+      const released = trace.events.at(-1)?.type === 'noteOff' && !trace.peak &&
+        trace.windows.at(-1).frame > trace.events.at(-1).frame + trace.rate / 10
+      if (released) return released
+
+      // Attempt replacement first. Even this assignment can fail or be ignored.
+      try {
+        const sample = window.lastReleasePoll = { invocation, status: 'capture unavailable' }
+        const browserMs = performance.now()
+        const event = trace.events.at(-1)
+        const { peak, rate, windows } = trace
+        const frame = windows?.at(-1)?.frame
+        const threshold = Number.isFinite(event?.frame) && Number.isFinite(rate) ? event.frame + rate / 10 : null
+        const comparable = Number.isFinite(frame) && Number.isFinite(threshold)
+        const number = value => {
+          if (value == null) return 'missing'
+          if (typeof value !== 'number') return 'invalid ' + typeof value
+          return Number.isFinite(value) ? value : String(value)
+        }
+        const noteOff = event?.type === 'noteOff'
+        Object.assign(sample, {
+          browserMs, eventType: event?.type ?? 'missing', eventId: number(event?.id),
+          generation: number(event?.generation), eventFrame: number(event?.frame),
+          peak: number(peak), peakType: typeof peak,
+          peakState: peak == null ? 'missing' : typeof peak !== 'number' ? 'invalid' :
+            !Number.isFinite(peak) ? 'nonfinite' : peak === 0 ? 'zero' : 'nonzero',
+          rate: number(rate),
+          retained: number(windows?.length), lastRetainedFrame: number(frame), threshold: number(threshold),
+          margin: comparable ? number(frame - threshold) : null, equal: comparable ? frame === threshold : null,
+          noteOff, peakFalsy: !peak, afterThreshold: comparable ? frame > threshold : null,
+          lastTermEvaluated: !noteOff ? 'noteOff' : peak ? 'peakFalsy' : 'afterThreshold',
+          status: 'recorded false poll',
+        })
+      } catch { /* A diagnostic read must never change the predicate result. */ }
+      return released
+    }, invocation)
+  } catch (error) {
+    if (error?.name === 'TimeoutError') {
+      let evidence
+      try {
+        evidence = await p.evaluate(invocation => {
+          const sample = window.lastReleasePoll
+          const readAtMs = performance.now()
+          if (!sample || sample.invocation !== invocation)
+            return { readAtMs, status: sample ? 'different invocation' : 'no sample' }
+          // Matching the invocation does not prove a later slot write succeeded.
+          return { ...sample, readAtMs, freshness: 'unverified · a later false poll may have failed to store' }
+        }, invocation)
+      } catch { evidence = { status: 'page read unavailable' } }
+      try {
+        console.error('V release timeout', { label, switching, interval, invocation, ...evidence })
+      } catch {
+        try { console.log('V release timeout · logging unavailable', label, invocation) } catch { /* best effort */ }
+      }
+    }
+    throw error
+  }
   assert.deepEqual(await p.evaluate(() => [contexts.length, worklets, writes, trace.edits]), [1, 1, 0, 1])
   const { recording, blocks, stats } = await p.evaluate(() => ({
     recording: trace, blocks: finishMonitor(),
-    stats: { underruns: contexts[0].playbackStats?.underrunEvents, probeDrops },
+    stats: { underruns: contexts[0].playbackStats?.underrunEvents, probeDrops, probeLosses,
+      contexts: contexts.length, worklets, writes, plans: trace.edits, generation: trace.events.at(-1).generation },
   }))
   const result = compare(wasm, recording, blocks)
   console.log('V', label, '· offline replay', { ...result, ...stats })
@@ -225,7 +302,7 @@ async function playSequence(p, wasm, label, switching, interval = 0) {
   assert.equal(stats.underruns, 0, label + ' playback underruns')
 }
 
-async function paced(p, wasm) {
+async function paced(p, wasm, capture, t) {
   // Matching input cadence and note ownership in fresh documents.
   // The control sends an unbound key. The original unpaced run stays above.
   for (const switching of [false, true]) {
@@ -233,7 +310,8 @@ async function paced(p, wasm) {
     await lesson2(p)
     await hold(p)
     await port(p, 'split.a-out-2').focus()
-    await playSequence(p, wasm, switching ? 'paced 100 switches' : 'paced no-switch control', switching, 38)
+    const label = switching ? 'paced 100 switches' : 'paced no-switch control'
+    await t.test(label, () => playSequence(p, wasm, label, switching, 38))
     await p.click('#power')
     await p.waitForFunction(() => contexts[0].state === 'closed')
   }
@@ -521,7 +599,7 @@ async function layouts(p, wasm, capture) {
   const file = JSON.parse(bytes)
   assert.deepEqual(file.bindings, bound.bindings)
   assert.deepEqual(file.sound, bound.sound)
-  await p.reload()
+  await p.goto(new URL('./', p.url()).href)
   await menu(p, 'Open JSON')
   await p.setInputFiles('#file', { name: 'both.json', buffer: bytes, mimeType: 'application/json' })
   await p.locator('#sheet').waitFor({ state: 'hidden' })
@@ -533,6 +611,10 @@ async function layouts(p, wasm, capture) {
   await p.fill('#items input', 'fold')
   await action(p, /tzdm-fold/).click()
   await p.keyboard.press('Enter')
+  await p.waitForFunction(() => document.querySelector('#message').textContent.includes('Unsaved'))
+  assert.equal(await p.evaluate(() => writes), 0)
+  await menu(p, 'Save locally')
+  await action(p, 'Replace local rack').click()
   await writes(p, 1)
   const node = p.locator('#world [data-instance=module-1] .node-head')
   await node.press('Enter')
@@ -552,6 +634,109 @@ async function layouts(p, wasm, capture) {
   console.log('V two camera round trip, independent pointer and keyboard moves, monitor, binding, removal, add, duplicate and lock')
 }
 
+// Runs in the existing trace-reset evaluation. The worklet receipt frame is
+// relative to its graph. Neither currentTime nor a later scope frame is that
+// timestamp. Counter differences only bound intervals on one AudioContext.
+function beginCapacity(index) {
+  window.trace = null
+  const streams = [], playback = []
+  let owner
+  window.capacityRun = {
+    streams, playback,
+    attach(context, session) {
+      owner ??= context
+      const stream = { worklet: worklets, context: contexts.indexOf(context) + 1, session, receipts: [],
+        rate: context.sampleRate, serial: 0, probeErrors: [] }
+      streams.push(stream)
+      return stream
+    },
+    probe(stream, data) {
+      const { type, session, generation, serial, dropped, frame, frames, sampleRate } = data
+      const selection = type === 'selectProbes' ? data.id : data.selection
+      const active = stream.selection
+      const reject = reason => {
+        const observed = { session, generation, selection, serial, dropped, frame, frames, sampleRate }
+        // Keep invalid numbers visible through JSON, without copying packet payloads.
+        for (const [key, value] of Object.entries(observed)) {
+          if (!Number.isFinite(value)) observed[key] = typeof value === 'number' ? String(value) : typeof value
+        }
+        stream.probeErrors.push({ reason, type, observed, expectedSerial: stream.serial + 1,
+          active: active && { ...active } })
+      }
+      if (!Number.isSafeInteger(stream.session) || stream.session < 1) return reject('invalid owner session')
+      if (type === 'probes' && session !== stream.session) return reject('wrong session')
+      if (stream.receipts.length !== 1 || generation !== 1 || generation !== stream.receipts[0].generation)
+        return reject('wrong generation')
+      if (!Number.isSafeInteger(selection) || selection < 1) return reject('invalid selection')
+      // Only a successful command on this port starts a new loss baseline.
+      // The FIFO packet serial continues across selections on the worklet.
+      if (type === 'selectProbes') {
+        if (data.code !== 0 || (active && selection <= active.id)) return reject('invalid selection receipt')
+        stream.selection = { id: selection, dropped: 0 }
+        return
+      }
+      if (selection !== active?.id) return reject('wrong selection')
+      if (!Number.isSafeInteger(serial) || serial < 1) return reject('invalid serial')
+      if (serial <= stream.serial) return reject('duplicate or decreasing serial')
+      if (serial !== stream.serial + 1) return reject('serial gap')
+      if (!Number.isSafeInteger(dropped) || dropped < 0) return reject('invalid dropped count')
+      if (dropped < active.dropped) return reject('decreasing dropped count')
+      if (!Number.isSafeInteger(frame) || frame < 0 || sampleRate !== stream.rate ||
+          frames !== Math.ceil(stream.rate / 24)) return reject('invalid probe window')
+      const missing = dropped - active.dropped
+      stream.serial = serial
+      active.dropped = dropped
+      if (missing) {
+        stream.probeLosses.push({ session, generation, selection, serial, nextFrame: frame, missing,
+          gapMs: missing * frames * 1000 / sampleRate })
+        stream.probeDrops += missing
+      }
+    },
+    sample(phase, context = owner) {
+      const previous = playback.at(-1)
+      const point = { phase, context: contexts.indexOf(context) + 1, state: context.state,
+        browserMs: performance.now(), contextSeconds: context.currentTime, underrunDuration: null,
+        retained: trace.windows.length,
+        lastScopeFrame: trace.windows.at(-1)?.frame ?? null, delta: null }
+      playback.push(point)
+      try {
+        const stats = context.playbackStats
+        const value = stats?.underrunEvents
+        if (value == null) point.error = 'unavailable'
+        else if (!Number.isSafeInteger(value) || value < 0) point.error = 'invalid'
+        else point.underruns = value
+        const duration = stats?.underrunDuration
+        if (duration != null) {
+          if (!Number.isFinite(duration) || duration < 0) point.error ??= 'invalid underrun duration'
+          else point.underrunDuration = duration
+        }
+      } catch (error) { point.error = 'unreadable: ' + error.name }
+      if (context !== owner || context !== contexts[index]) point.error = 'wrong context'
+      if (!previous || previous.context !== point.context || previous.error || point.error) return
+      if (point.underruns < previous.underruns) point.error = 'decreased'
+      else if (point.underrunDuration !== null && previous.underrunDuration !== null &&
+          point.underrunDuration < previous.underrunDuration) point.error = 'decreased underrun duration'
+      else point.delta = point.underruns - previous.underruns
+    },
+  }
+}
+
+function capacityStats() {
+  const { streams, playback } = window.capacityRun
+  window.capacityRun.sample('preStop')
+  const { rate, windows, events, edits } = trace
+  const size = windows[0].samples.length
+  const losses = []
+  let end = 0
+  for (const { frame } of windows) {
+    if (frame > end) losses.push({ frame: end, missing: frame - end, gapMs: (frame - end) * 1000 / rate })
+    end = frame + size
+  }
+  return { streams, playback, edits, rate, applied: events.filter(e => e.type === 'applied').length,
+    audio: document.querySelector('#audio').textContent,
+    scope: { retained: windows.length, lastFrame: end - size, gaps: end / size - windows.length, losses } }
+}
+
 async function capacity(p, wasm, capture) {
   await menu(p, 'Open JSON')
   await p.setInputFiles('#file', { name: 'full.json', buffer: Buffer.from(JSON.stringify(capacityRack())), mimeType: 'application/json' })
@@ -565,36 +750,81 @@ async function capacity(p, wasm, capture) {
     return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight
   })))
   await capture(p, 'V-capacity')
-  let underruns = 0, gaps = 0, receipts = 0, probeDrops = 0
-  for (let i = 0; i < 10; i++) {
-    await p.evaluate(() => { window.trace = null })
-    await p.click('#power')
-    await p.waitForFunction(i => contexts.length === i + 1 && window.trace?.windows.length >= 2, i)
-    if (!i) {
-      const head = p.locator('#world [data-instance=unit-14] .node-head')
-      const a = await down(p, head)
-      await p.mouse.move(a.x - 12, a.y)
-      await p.waitForSelector('.ghost')
-      await paintTiming(p, { x: a.x, y: a.y - 5 }, 'V')
-      await p.press('#cancel', 'Enter')
-      await p.mouse.up()
-      assert.equal(await p.evaluate(() => writes), 0)
+  const records = []
+  let paintError
+  try {
+    for (let i = 0; i < 10; i++) {
+      const record = { ordinal: i + 1 }
+      records.push(record)
+      await p.evaluate(beginCapacity, i)
+      await p.click('#power')
+      await p.waitForFunction(i => {
+        if (!(contexts.length === i + 1 && window.trace?.windows.length >= 2)) return false
+        window.capacityRun.sample('twoWindows')
+        return true
+      }, i)
+      if (!i) {
+        const head = p.locator('#world [data-instance=unit-14] .node-head')
+        const a = await down(p, head)
+        await p.mouse.move(a.x - 12, a.y)
+        await p.waitForSelector('.ghost')
+        // Node wall time includes trace setup and teardown. The broader
+        // twoWindows → afterCancel counter interval also includes the drag.
+        record.paintTiming = { startMs: performance.now() }
+        try {
+          await paintTiming(p, { x: a.x, y: a.y - 5 }, 'V')
+        } catch (error) {
+          paintError = error
+          record.paintTiming.error = error.message
+        } finally { record.paintTiming.endMs = performance.now() }
+        await p.press('#cancel', 'Enter')
+        await p.mouse.up()
+        record.writes = await p.evaluate(() => { window.capacityRun.sample('afterCancel'); return writes })
+      }
+      Object.assign(record, await p.evaluate(capacityStats))
+      await p.click('#power')
+      const closed = await p.waitForFunction(() => {
+        if (!contexts.every(c => c.state === 'closed')) return false
+        const run = window.capacityRun
+        run.sample('postClose')
+        // Freeze the result at the successful close predicate, so reading
+        // the primitive handle cannot resample counters or live arrays.
+        return JSON.stringify({ playback: run.playback, streams: run.streams,
+          closed: contexts.length, distinct: new Set(contexts).size })
+      })
+      Object.assign(record, JSON.parse(await closed.jsonValue()))
+      await closed.dispose()
     }
-    const stats = await p.evaluate(() => ({
-      probeDrops: window.probeDrops,
-      underruns: contexts.at(-1).playbackStats?.underrunEvents ?? NaN,
-      receipts: trace.events.filter(e => e.type === 'applied').length,
-      gaps: trace.windows.at(-1).frame / trace.windows[0].samples.length - trace.windows.length + 1,
-    }))
-    underruns += stats.underruns
-    receipts += stats.receipts
-    gaps += stats.gaps
-    probeDrops += stats.probeDrops
-    await p.click('#power')
-    await p.waitForFunction(() => contexts.every(c => c.state === 'closed'))
+  } finally {
+    for (const record of records) console.log('V 32/64 session', JSON.stringify(record))
   }
-  assert.equal(receipts, 10)
-  console.log('V 32/64, 10 closed contexts', { receipts, gaps, probeDrops, underruns })
+  if (paintError) throw paintError
+  assert.equal(records[0].writes, 0)
+  const sessions = new Set()
+  for (const { ordinal, closed, distinct, streams, edits, applied, audio, rate, playback } of records) {
+    assert.equal(closed, ordinal)
+    assert.equal(distinct, ordinal)
+    assert.equal(streams.length, 1)
+    const [{ context, session, worklet, receipts }] = streams
+    assert.equal(context, ordinal)
+    assert.equal(worklet, ordinal)
+    assert(Number.isSafeInteger(session) && session > 0)
+    sessions.add(session)
+    assert.equal(edits, 1)
+    assert.equal(applied, 1)
+    assert.deepEqual(receipts, [{ frame: 0, generation: 1, abi: 2, physical: true }])
+    assert.deepEqual(streams[0].probeErrors, [], 'Diagram session ' + session + ' invalid probe observations')
+    assert.equal(audio, rate + ' Hz')
+    assert.deepEqual(playback.map(p => p.phase), ['applied', 'twoWindows',
+      ...(ordinal === 1 ? ['afterCancel'] : []), 'preStop', 'postClose'])
+    for (const point of playback) {
+      const label = 'Diagram session ' + session + ' ' + point.phase
+      assert.equal(point.context, context, label)
+      assert.equal(point.error, undefined, label + ' invalid playback counter')
+      assert.equal(point.underruns, 0, label + ' playback underruns')
+    }
+  }
+  assert.equal(sessions.size, 10)
 }
 
 async function matrix(p, wasm, capture) {
@@ -731,7 +961,7 @@ async function recovery(p, wasm, capture) {
   await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 })
 }
 
-export async function diagramTests(browser, url, wasm, capture) {
+export async function diagramTests(browser, url, wasm, capture, t) {
   const errors = []
   const cases = [lifecycle, continuity, paced, heldActivation, rackRefusal, diagramRefusal, titleFocus, pending, audition, layouts, recovery, capacity, matrix]
   for (const [run, dark] of [...cases.map(run => [run, false]), [matrix, true]]) {
@@ -742,10 +972,14 @@ export async function diagramTests(browser, url, wasm, capture) {
     await p.addInitScript(observe)
     await p.addInitScript(countAudio)
     if (run === continuity || run === paced) await p.addInitScript(captureMonitor)
-    await p.goto(url)
+    await p.goto(url + '?lesson=01')
     if (run === lifecycle) {
       await p.click('#diagram')
       await lifecycle(p, (page, name) => capture(page, 'V-' + name))
+    } else if (run === continuity || run === paced) {
+      // Keep each playback gate independently visible, including failures.
+      // A failing subtest still fails the suite and CI.
+      await t.test(run.name, child => run(p, wasm, capture, child))
     } else await run(p, wasm, capture)
     await p.close()
     assert.deepEqual(errors, [])

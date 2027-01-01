@@ -62,7 +62,7 @@ async function edge(page, touch) {
   await geometry(page, next)
   // Check the original autosave independently of later Undo/Redo writes.
   const reopened = await page.context().newPage()
-  await reopened.goto(page.url())
+  await reopened.goto(new URL('./', page.url()).href)
   const firstReload = await camera(reopened)
   await reopened.close()
   await page.bringToFront()
@@ -71,7 +71,7 @@ async function edge(page, touch) {
   assert.deepEqual((await saved(page)).layout.rack, voice.layout.rack)
   await page.keyboard.press('Control+Shift+z')
   const redo = await camera(page)
-  await page.reload()
+  await page.goto(new URL('./', page.url()).href)
   const reload = await camera(page)
   console.log('edge', touch ? 'touch' : 'mouse', { preview, drop, undo, redo, reload })
   for (const point of [drop, firstReload, undo, redo, reload]) assert(point.visible)
@@ -87,7 +87,7 @@ async function fit(page) {
   const placed = await camera(page)
   const rack = await saved(page)
   assert.equal(await page.evaluate(() => writes), 1)
-  await page.reload()
+  await page.goto(new URL('./', page.url()).href)
   const reload = await camera(page)
   console.log('Fit HP 74', placed, rack.layout.cameras.rack, reload)
   assert(Math.abs(placed.zoom - rack.layout.cameras.rack.zoom) < .00001)
@@ -160,7 +160,7 @@ async function heldEnter(page, second) {
   }
   await page.click('#power')
   const reopened = await page.context().newPage()
-  await reopened.goto(page.url())
+  await reopened.goto(new URL('./', page.url()).href)
   const restored = await saved(reopened)
   const displayed = Number(await reopened.getAttribute('[data-param="tone.fold"]', 'aria-valuenow'))
   console.log('Held Enter · lesson', second ? 2 : 1, stats, 'reloaded HP and FOLD', left(restored), displayed)
@@ -253,7 +253,7 @@ async function heldCommand(page, name) {
   await page.keyboard.up('Space')
   await page.waitForFunction(() => trace.events.some(e => e.type === 'noteOff'))
   await page.click('#power')
-  await page.reload()
+  await page.goto(new URL('./', page.url()).href)
   assert.deepEqual(await saved(page), rack)
   assert.equal(Number(await page.getAttribute('[data-param="tone.fold"]', 'aria-valuenow')), .46)
 }
@@ -302,7 +302,7 @@ async function removal(page) {
     rack.sound.cables.push({ id: 'extra-' + rack.sound.cables.length, from, to })
   validateRack(rack)
   await page.evaluate(r => localStorage.setItem('tzdm.playground.v3', JSON.stringify(r)), rack)
-  await page.reload()
+  await page.goto(new URL('./', page.url()).href)
   await page.click('#menu')
   await action(page, 'Modules').click()
   await action(page, /· split ·/).click()
@@ -330,7 +330,7 @@ export async function placementReview(browser, url) {
     page.on('pageerror', error => failures.push(error))
     try {
       await page.addInitScript(observe)
-      await page.goto(url)
+      await page.goto(url + '?lesson=01')
       await check(page)
     } catch (error) { failures.push(error) }
     finally { await context.close() }

@@ -22,6 +22,18 @@ body {
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr);
 }
+/* Page magnification changes the visible rectangle independently of the
+   layout viewport. Use the same breakpoints for both kinds of resize. */
+@media screen {
+  body { container-type: size; }
+  body.page-zoom {
+    position: fixed;
+    left: var(--page-x);
+    top: var(--page-y);
+    width: var(--page-width);
+    height: var(--page-height);
+  }
+}
 button, input, a {
   font: inherit;
   font-weight: 600;
@@ -137,23 +149,24 @@ h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
 #items { display: grid; gap: 5px; overflow-wrap: anywhere; grid-template-columns: minmax(0, 1fr); }
 #items button, #items a, #items input { text-align: left; border-color: var(--line); padding-block: 8px; scroll-margin-top: 60px; }
 #items p { margin: 6px 0; }
+#items small { display: block; color: var(--accent); font-size: 13px; }
 .actions { gap: 6px; flex-wrap: wrap; }
 .actions > * { flex: auto; text-align: center !important; }
 form { display: grid; gap: 8px; }
 input { width: 100%; font-size: 16px; }
 #problem { color: var(--danger); margin: 0 0 8px; overflow-wrap: anywhere; }
 #problem:empty { display: none; }
-@media (max-width: 980px) {
+@container (max-width: 980px) {
   #audio, .brand { display: none; }
   #feedback { max-width: calc(100% - 16px); left: 50%; transform: translateX(-50%); width: max-content; top: 68px; }
 }
-@media (max-width: 680px) {
-  #undo, #parts, #add { display: none; }
+@container (max-width: 680px) {
+  #undo, #parts { display: none; }
   header { padding: 4px; gap: 3px; }
   button { padding-inline: 9px; }
   #lessons { padding-inline: 5px; }
 }
-@media (max-height: 510px) {
+@container (max-height: 510px) {
   #tools { left: auto; right: 6px; transform: none; bottom: 6px; flex-direction: column; }
   #strip { top: 6px; left: 6px; transform: none; flex-direction: column; }
   #keys { flex-direction: column; gap: 4px; }
@@ -162,7 +175,7 @@ input { width: 100%; font-size: 16px; }
   #monitor { width: 90px; min-width: 0; }
   #feedback { top: auto; bottom: 6px; left: 6px; transform: none; max-width: 32%; }
 }
-@media (max-height: 360px) {
+@container (max-height: 360px) {
   #tools { flex-direction: row; }
   #scale, #monitor { display: none; }
 }
@@ -174,7 +187,24 @@ input { width: 100%; font-size: 16px; }
 .rail { height: 14em; background: #34393e; border-radius: .9em; color: white; }
 .origin { position: absolute; width: 8em; height: 8em; border: .25em dashed #999; background: #17181a; border-radius: 50%; transform: translate(-50%, -50%); }
 .origin span { font: 600 2.7em monospace; position: absolute; left: 3.5em; top: 50%; transform: translateY(-50%); }
-.empty { font-size: 3em; text-align: center; }
+#empty {
+  position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+  width: max-content; text-align: center; padding: 10px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+}
+#empty strong { display: block; margin-bottom: 8px; }
+#begin { color: var(--paper); background: var(--accent); }
+#begin:focus-visible { outline-color: var(--paper); }
+#try { border-color: var(--line); }
+.vacant .row-guide {
+  outline: 1px solid var(--line);
+  border-block: 2em solid var(--line);
+  background: repeating-linear-gradient(90deg, var(--line) 0 .1em, transparent .1em 5.08em);
+}
+@container (max-height: 510px) and (max-width: 460px) {
+  #empty .actions { flex-direction: column; align-items: stretch; }
+  #empty { padding: 4px; }
+}
 
 /* Socket actions use the same sheet as the controls. The two-tap picker
    occupies the zoom toolbar's space so the second jack stays in reach. */
@@ -204,7 +234,7 @@ input { width: 100%; font-size: 16px; }
 .choosing #items { display: flex; align-items: center; }
 .choosing #items p { font: 12px ui-monospace, monospace; padding-inline: 4px; }
 .choosing #items button { white-space: nowrap; }
-@media (max-height: 510px) {
+@container (max-height: 510px) {
   #feedback { max-width: 100px; flex-direction: column; }
   #message { font-size: 12px; padding: 3px 4px; }
   #sheet.choosing, #unplug {
@@ -242,15 +272,127 @@ input { width: 100%; font-size: 16px; }
 #views button { padding-inline: 9px; }
 #views button[aria-pressed=true] { color: var(--paper); background: var(--accent); }
 #monitor::before { content: '◉ '; color: var(--accent); }
-@media (max-width: 420px) {
+@container (max-width: 420px) {
   header { gap: 2px; padding-inline: 2px; }
   header button, #views button { font-size: 12px; padding-inline: 4px; }
   #lessons { flex: 1; padding-inline: 2px; }
   #menu { padding: 0; letter-spacing: 0; }
 }
-@media (max-width: 355px) {
+@container (max-width: 355px) {
+  #add { display: none; }
   #lessons { min-width: 27px; }
   #lessons span { position: absolute; clip-path: inset(100%); max-width: 20px; }
+}
+
+@container (max-width: 309px) {
+  header { display: grid; grid-template-columns: 1fr 1fr 44px; }
+  #views { grid-column: span 2; }
+  #views button { flex: 1; padding-inline: 1px; }
+  #tools { flex-direction: row; max-width: calc(100% - 12px); overflow-x: auto; }
+  #scale { display: none; }
+  #empty { font-size: 12px; }
+  #empty .actions { flex-direction: column; align-items: stretch; }
+  #empty button { padding-inline: 2px; }
+  #sheet { padding-inline: 5px; }
+  #items button, #items input, #close { padding-inline: 4px; }
+}
+@container (max-width: 309px) and (max-height: 510px) {
+  #monitor { display: none; }
+  #empty { left: 62px; right: 4px; top: 4px; transform: none; width: auto; }
+}
+/* The two-row header needs 99px above 44px actions and 52px tools.
+   Below that sum keep Panic and More (including Lessons) in reach. */
+@container (max-width: 309px) and (height < 195px) {
+  header { display: flex; }
+  #lessons { display: none; }
+  #views { flex: auto; }
+  #views button { flex: 1 0 auto; }
+}
+@container (width < 252px) and (height < 195px) {
+  header { margin-inline: 54px 46px; padding-inline: 0; overflow-x: auto; scroll-snap-type: x mandatory; }
+  #panic { position: absolute; left: 2px; padding-inline: 0; }
+  #menu { position: absolute; right: 2px; }
+  #power { flex: 0 0 calc(50% - 2px); }
+  #views { flex: 0 0 100%; min-width: 0; }
+  #views button { flex: 0 0 50%; }
+  #power, #views button { scroll-snap-align: start; }
+}
+@container (width < 214px) and (height < 195px) {
+  #power, #views button { flex-basis: 100%; }
+}
+/* Reserve a separate row for the camera controls on a short empty stage.
+   The rack itself keeps its full absolute viewport behind both rows. */
+@container (max-height: 310px) {
+  main:has(> #empty:not([hidden])) {
+    display: grid;
+    grid-template: minmax(44px, 1fr) auto / minmax(0, 1fr);
+  }
+  #empty {
+    position: relative; inset: auto; transform: none; place-self: center;
+    width: max-content; max-width: calc(100% - 4px); padding: 2px;
+  }
+  #empty .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #empty:not([hidden]) ~ #strip { display: none; }
+  #empty:not([hidden]) ~ #tools { position: relative; inset: auto; place-self: end; margin-inline: 6px; }
+}
+@container (max-height: 200px) or ((max-width: 309px) and (max-height: 240px)) {
+  #empty strong { position: absolute; clip-path: inset(100%); }
+  #empty { padding: 0; border: 0; }
+  #sheet:not(.choosing) { top: 2px; max-height: calc(100% - 4px); }
+  .top { padding-block: 0; }
+  /* Match the compact sticky heading, including a two-line title. */
+  #items button, #items a, #items input { scroll-margin-top: 45px; }
+}
+
+/* A compact status needs its own space above the controls. Keep the live
+   region in place and leave active gestures to their existing overlays. */
+@container (max-width: 460px) and (max-height: 510px) {
+  main:has(> #feedback:not([hidden]) > #message:not(:empty) + #cancel[hidden]) {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / var(--action-space, 0px) minmax(0, auto) minmax(44px, 1fr);
+    #feedback {
+      position: static; z-index: 0; grid-area: 1 / 1 / 2 / -1; place-self: start center;
+      min-height: 0; max-height: 100%; max-width: 100%; padding: 0; border: 0;
+    }
+    #message { overflow: auto; padding: 0 3px; text-align: center; }
+    #tools {
+      position: relative; inset: auto; grid-area: 2 / -2; place-self: end;
+      /* A sliver of the next button can keep Tab from revealing it. */
+      flex-direction: row; max-width: round(down, 100%, 44px); margin: 0; padding: 0; border: 0;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+    }
+    /* Do not let a swipe in progress scroll keyboard focus out of view. */
+    #tools button:focus-visible { position: sticky; inset-inline: 0; z-index: 1; }
+    #tools button:focus-visible:not([aria-pressed=true]) { background: var(--paper); }
+    #tools button { flex: none; min-width: 44px; scroll-snap-align: start; padding-inline: 3px; }
+    &:has(> #empty:not([hidden])) { --action-space: min(70%, 210px); }
+    #empty {
+      position: relative; inset: auto; transform: none; grid-area: 2 / 1; place-self: center;
+      width: max-content; max-width: 100%; padding: 0; border: 0;
+    }
+    #empty .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+    #empty button { padding-inline: 1px; }
+    &:has(#inspect:not([hidden])) { --action-space: 44px; }
+    #inspect { position: absolute; bottom: 0; left: 0; background: var(--paper); }
+    #strip {
+      position: relative; inset: auto; grid-area: 2 / 2; max-width: 100%;
+      flex-direction: row; overflow-x: auto; padding: 0; border: 0;
+    }
+    #keys { flex-direction: row; }
+    #monitor { flex: none; max-width: 100%; }
+
+    /* Without notes or a monitor button the status and camera can share
+       the bottom edge, keeping the top of a populated rack available. */
+    @container (max-height: 360px) {
+      &:has(> #empty[hidden]):has(#keys[hidden]) {
+        grid-template: minmax(0, 1fr) / minmax(0, max-content) minmax(44px, 1fr);
+        #strip { display: none; }
+        #feedback { grid-area: 1 / 1; place-self: end start; }
+        #tools { grid-area: 1 / 2; }
+        #inspect { inset: 0 0 auto auto; }
+      }
+    }
+  }
 }
 
 .diagram {

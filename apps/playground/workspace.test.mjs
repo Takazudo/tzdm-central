@@ -86,7 +86,8 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
   assert.deepEqual(build(dir), hashes)
   const mime = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.wasm': 'application/wasm' }
   const server = createServer((req, res) => {
-    const name = req.url === '/playground/' ? 'playground/index.html' : req.url.slice(1)
+    const [pathname] = req.url.split('?')
+    const name = pathname === '/playground/' ? 'playground/index.html' : pathname.slice(1)
     if (!Object.hasOwn(hashes, name)) return res.writeHead(404).end()
     res.writeHead(200, { 'Content-Type': mime[extname(name)] }).end(readFileSync(join(dir, name)))
   })
@@ -100,17 +101,20 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
   page.on('request', request => requests.push(request.url()))
   const url = 'http://127.0.0.1:' + server.address().port + '/playground/'
   await page.goto(url)
+  assert.equal(await page.locator('.face').count(), 0)
+  assert.deepEqual(requests.sort(), [url, url + 'app.js', url + 'style.css'].sort())
+  await page.goto(url + '?lesson=01')
   assert.equal(await page.locator('.face').count(), 3)
   await page.click('#lessons')
   assert.deepEqual(await page.locator('#items button').allTextContents(), [
     '01 · Folding a triangle · 20 HP · 2 cables', '02 · One envelope, two jobs · 40 HP · 8 cables',
   ])
-  assert.deepEqual(requests.sort(), [url, ...['app.js', 'style.css', ...['osc', 'ar', 'fold']
+  assert.deepEqual(requests.sort(), [url, url + '?lesson=01', url + 'app.js', url + 'style.css', ...['app.js', 'style.css', ...['osc', 'ar', 'fold']
     .map(id => 'panels/tzdm-' + id + '-3u.svg')].map(name => url + name)].sort())
   await page.locator('#items button').last().click()
   await page.waitForLoadState('networkidle')
   assert.equal(await page.locator('.face').count(), 6)
-  assert.deepEqual(requests.sort(), [url, ...Object.keys(hashes)
+  assert.deepEqual(requests.sort(), [url, url + '?lesson=01', url + 'app.js', url + 'style.css', ...Object.keys(hashes)
     .filter(name => name.startsWith('playground/') && !name.endsWith('html'))
     .map(name => new URL('/' + name, url).href)].sort())
   for (const name of Object.keys(hashes)) {
@@ -126,4 +130,22 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
   rmSync(engine)
   symlinkSync('worklet.js', engine)
   assert.throws(() => build(dir), /Unexpected output/)
+})
+
+test('only exact lesson values and free contiguous HP spans', async () => {
+  const { launch, lessons, emptyRack } = await import('./src/lessons.mjs')
+  const { nearestSpan } = await import('./src/placement.mjs')
+  assert.equal(launch('').fallback, emptyRack)
+  for (const item of lessons) assert.equal(launch('?lesson=' + item.id).initial, item.input)
+  for (const query of ['1', '01%20', '01&lesson=01', '02&lesson=', '03', 'file.json']) {
+    assert.equal(launch('?lesson=' + query).invalid, true)
+    assert.equal(launch('?lesson=' + query).initial, undefined)
+  }
+  const target = { rows: [{ id: 'one', u: 1, hp: 84 }, { id: 'r', u: 3, hp: 20 }], left: 7 }
+  const variant = { hp: 6, units: 3 }
+  const peers = [{ id: 'locked', row: 'r', left: 8, locked: true }]
+  assert.deepEqual(nearestSpan(target, variant, peers, () => 4), { row: 'r', left: 2 })
+  assert.deepEqual(nearestSpan({ ...target, left: 7.1 }, variant, peers, () => 4), { row: 'r', left: 12 })
+  assert.equal(nearestSpan(target, { ...variant, hp: 9 }, peers, () => 4), undefined)
+  assert.equal(nearestSpan({ ...target, left: 1.5 }, variant, [], () => 0).left, 1)
 })

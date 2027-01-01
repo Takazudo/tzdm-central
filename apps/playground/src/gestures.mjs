@@ -44,11 +44,12 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     cancel()
     const item = e.type === 'contextmenu' ? pickupAt(e) : getItem(e.target)
     if (Array.isArray(item)) return disambiguate(item)
-    context(item, e.target.closest('.face')?.dataset.instance)
+    context(item, e.target.closest('.face')?.dataset.instance, false,
+      e.type === 'contextmenu' ? point(e) : undefined)
   }
   stage.addEventListener('contextmenu', e => {
     e.preventDefault()
-    if (!active?.ticket && byId('sheet').hidden) open(e)
+    if (!active?.ticket && !active?.nav && byId('sheet').hidden && e.pointerType !== 'touch') open(e)
   })
   stage.addEventListener('focusin', e => {
     const item = getItem(e.target)
@@ -173,7 +174,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     timer = setTimeout(() => {
       clear()
       if (g.plug && (!item.hit.isConnected || g.plug.revision !== session.state.revision)) return
-      context(item, g.module)
+      context(item, g.module, false, g.start)
     }, 500)
   })
 
