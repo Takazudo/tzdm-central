@@ -1,3 +1,4 @@
+import { jacks } from './test/jacks.mjs'
 import { playTests } from './test/play.mjs'
 import { diagramTests } from './test/diagram.mjs'
 import { plugTests } from './test/plugs.mjs'
@@ -28,7 +29,7 @@ const writeCount = (p, n) => p.waitForFunction(n => window.writes === n, n)
 const act = (p, name) => p.getByRole('button', { name, exact: true }).click()
 const lesson2 = async p => {
   await p.click('#lessons')
-  await p.locator('#items button').last().click()
+  await p.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
   await p.locator('[data-instance="mix"]').waitFor()
 }
 async function capture(p, name) {
@@ -200,6 +201,7 @@ test('private /playground/ · panels, input, live audio, recovery and navigation
   console.log('Chromium', browser.version())
   await synthetic(browser)
   await playTests(browser, url, wasm, capture)
+  await jacks(browser, url, wasm, capture)
   await placementReview(browser, url)
   await placementTests(browser, url)
   await plugTests(browser, url, wasm, capture)

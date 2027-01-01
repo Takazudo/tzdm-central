@@ -2,7 +2,7 @@ import { limits } from '@tzdm/contracts/rack-v3'
 import { byId } from './rack.mjs'
 
 const split = 'OUT occupied · Use B-MULT to split'
-const combine = 'IN occupied · Use a mixer to combine'
+const combine = 'IN occupied · Choose jack to review a replacement'
 
 // The editor validates and commits every route. This read model exists only
 // to name the fixed end and offer the same choices on the rack and in a list.
@@ -21,11 +21,23 @@ export function pickup(state, item) {
   function reason(target) {
     if (target.part.address === address) return 'Original jack'
     if (blocked) return blocked
-    const dir = target.part.spec.direction
+    const dir = target.part.spec?.direction
+    if (!target.part.address || !dir) return 'Inactive jack'
     if (used.has(target.part.address)) return dir === 'out' ? split : combine
     return dir === direction ? '' : 'Wrong direction · ' + hint
   }
-  return { item, address, revision: state.revision, fixed, cable, hint, blocked, reason }
+  function choices(ports) {
+    const free = [], occupied = []
+    for (const target of ports.values()) {
+      if (!reason(target)) free.push(target)
+      else if (target !== item && target.part.spec?.direction === direction) {
+        const edge = used.get(target.part.address)
+        if (edge) occupied.push({ target, edge })
+      }
+    }
+    return { free, occupied }
+  }
+  return { item, address, revision: state.revision, fixed, cable, hint, blocked, direction, reason, choices }
 }
 
 export function plugs(session, view, { say, error, dismiss }) {
@@ -33,8 +45,11 @@ export function plugs(session, view, { say, error, dismiss }) {
   let drag, frame, picking
 
   function highlight(start) {
-    for (const item of view.ports.values())
-      item.hit.classList.toggle('eligible', !!start && !start.reason(item))
+    for (const item of view.ports.values()) {
+      const reason = start?.reason(item)
+      item.hit.classList.toggle('eligible', !!start && !reason)
+      item.hit.classList.toggle('blocked', !!reason && item !== start.item)
+    }
   }
 
   function pick(start) {

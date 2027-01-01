@@ -469,3 +469,20 @@ input { width: 100%; font-size: 16px; }
 .diagram .hit.hover-end { outline: 3px solid var(--danger); }
 .diagram .hit.eligible.hover-end { outline-color: var(--signal); }
 .diagram .jack:is(:focus-visible,.selected,.counterpart) .jack-copy { background: color-mix(in srgb, var(--signal) 13%, var(--node)); }
+
+/* Faceplate overlays are inert. A ring marks an active jack,
+   a slash marks an unbound jack and a filled centre marks a plug. */
+.world:not(.diagram) .hit[data-port]:not(.origin) .cap { outline: .19em solid #fff9; }
+.world:not(.diagram) .hit:is(.in,.out):not([data-port]) .cap { opacity: .55; }
+.world:not(.diagram) .hit:is(.in,.out):not([data-port])::after {
+  content: ''; position: absolute; inset: 44% 5%; transform: rotate(-45deg);
+  background: white; box-shadow: 0 0 .25em black; pointer-events: none;
+}
+.world:not(.diagram) .hit.occupied .cap::after {
+  content: ''; position: absolute; inset: 33%; background: white; border-radius: 50%; pointer-events: none;
+}
+.hit.blocked:not(.selected,.hover-end) { opacity: .56; }
+#items h3 { margin: 6px 0 0; font-size: 14px; color: var(--accent); }
+#items .route { display: grid; gap: 1px; }
+#items .route span { font: 13px ui-monospace, monospace; }
+#items .route:focus-visible { background: color-mix(in srgb, var(--accent) 9%, var(--paper)); }

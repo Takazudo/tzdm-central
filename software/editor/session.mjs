@@ -176,7 +176,7 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
 
   function candidate(command) {
     check(physical(), 'LEGACY')
-    if (cablesLocked) check(!['connect', 'movePlug', 'unplug'].includes(command.type), 'LOCKED')
+    if (cablesLocked) check(!['connect', 'movePlug', 'unplug', 'upgrade'].includes(command.type), 'LOCKED')
     const history = [...past, ...future].map(item => item.rack)
     const rack = reduce(active, command, history)
     if (cablesLocked) check(same(rack.sound.cables, active.sound.cables), 'LOCKED')

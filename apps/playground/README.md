@@ -1,4 +1,4 @@
-# Private Playground
+# Playground
 
 Use the frozen root install with Node 24 and pnpm 11.5.2. Set `ZIG` to the
 absolute path of the SHA-verified Zig 0.14.1 executable from the site workflow.
@@ -6,7 +6,7 @@ Install Playwright Chromium or set `CHROME` to a local Chromium executable.
 
 | From the repository root | Result |
 | --- | --- |
-| `pnpm build:docs` or `pnpm build` | Existing Worker root in `doc/dist`, with the live docs island |
+| `pnpm build:docs` or `pnpm build` | Worker root in `doc/dist` with both the rack and the docs island |
 | `pnpm build:playground` | Independent app root in `apps/playground/dist` and SHA-256 inventory |
 | `python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/playground/dist` | Local rack at `/playground/` |
 | `pnpm --filter @tzdm/playground test` or `pnpm test:packages` | Build boundary, repeat build, synthetic inputs and browser matrix |
@@ -59,6 +59,33 @@ requires Resume. Escape, page exit or lost window focus stops playback.
   after 250 ms of wall time or scope lag (12,000 frames at 48 kHz). A lost
   packet can exhaust probe credit until restart. No hard real-time guarantee.
 
+## Explore the jacks
+
+In Lessons, choose **Patch lab** and press Enter on OSC SIN → Choose jack.
+All eleven inputs are free. Try the oscillator’s own pitch input, then Undo.
+A monitor tap on TRI takes no plug. Colours suggest typical uses. Each
+cable sends the previous sample’s voltage to any implemented input.
+
+- OSC 2 adds 1V/OCT. AR 2 replaces the loop with ASR. Drive SIG high
+  (≥2 V) for rise and low (≤1.2 V) for release. From the classic panel,
+  select the unavailable input or open Modules to preview the switch.
+  Oscillator phase can restart. Check settings and use Undo to go back.
+- FOLD has IN, FOLD CV and BIAS CV. VCF has IN and FREQ CV. MIX4 has
+  only IN 1 and CV 1. Raise LEVEL 1. Use B-MULT to fan out a signal.
+  Its B bank follows A until a B plug arrives, even a silent one.
+  A slashed jack has no active binding. There is no dedicated trigger
+  or clock input. See [#104](https://github.com/Takazudo/tzdm-central/issues/104).
+- Choose **One oscillator, several jobs** to hear TRI through FOLD.
+  B-MULT sends SIN to FOLD CV and AR SIG. Inspect ENV in Diagram
+  or move its plug from BIAS CV. Only Start requests sound.
+- Lift either end and move it to a free jack of that direction. To
+  change an occupied input from another free output, select it in the
+  occupied list and review both routes. Confirm to keep the cable ID.
+  Use Move destination on a connected output to leave its source fixed.
+- Patch test pitch, gate or velocity and hold 60 or 72. For CC1,
+  choose More actions → Set CC1 and send 0–127 (0–5 V) or reset to 0.
+  Manual values are transient. No MIDI permission is needed.
+
 ## Handoff
 
 The shell owns a single editor session with the Web audio port. The checked
@@ -78,4 +105,4 @@ pan and zoom. Opening a v3 file restores those numbers, including a centred
 100% view. Choose Fit again to adapt the rack to a different window.
 The wire layer draws the current endpoints and never intercepts controls.
 J owns interactive plugs, R owns placement and V owns Diagram. T owns route
-composition and the docs links. The public entry remains `/docs/playground/`.
+composition and the docs links. The rack opens at `/playground/`. The original guided experience remains at `/docs/playground/`.

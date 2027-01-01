@@ -42,7 +42,17 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
     search.ariaLabel = search.placeholder = 'Find a module'
     const full = rack().sound.modules.length >= limits.modules
     const revision = session.state.revision
-    const entries = descriptor.registry.map(({ code, variant: v, model }) => {
+    const features = {
+      1: 'Classic · four waveforms, no inputs',
+      2: 'Loop · cycles freely, no inputs',
+      3: 'IN · FOLD CV · BIAS CV',
+      4: '1V/OCT · pitch modulation',
+      5: 'SIG · ASR needs a gate or waveform',
+      6: 'A + B · three outputs per bank',
+      7: 'IN · FREQ CV · LP output',
+      8: 'IN 1 + CV 1 only · raise LEVEL 1',
+    }
+    const entries = [...descriptor.registry].sort((a, b) => b.model.revision - a.model.revision).map(({ code, variant: v, model }) => {
       const label = v.model + ' · revision ' + model.revision + ' · ' + v.hp + ' HP · ' + v.units + 'U'
       const slot = direct && nearestSpan(target, v, layout().placements, width)
       const action = { type: 'add', code }
@@ -52,6 +62,7 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
         if (!slot) return choose(action, v.units)
         command({ ...action, ...slot, ...nodeSpace() })
       }, full)
+      choice.append(el('small', features[code]))
       if (hint) choice.append(el('small', hint))
       return choice
     })
@@ -70,6 +81,28 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
     show('Add module', [search, status, ...entries, ...extra,
       button('Add 84 HP row', addRow, layout().rows.length >= limits.rows)], origin, false, target?.point)
   }
+  function upgradeAction(id) {
+    const m = module(id)
+    if (!m || m.revision !== 1 || !['tzdm-osc', 'tzdm-ar'].includes(m.model)) return []
+    const osc = m.model === 'tzdm-osc'
+    const name = osc ? 'OSC 2 · 1V/OCT' : 'AR 2 · SIG / ASR'
+    const s = session.state
+    const blocked = s.mode !== 'physical' ? 'Read-only playback' : s.cablesLocked ? 'Unlock cables first'
+      : position(id).locked ? 'Unlock placement first' : s.pending || s.audio.phase === 'starting' ? 'Edit pending' : ''
+    if (blocked) return [el('p', name + ' · ' + blocked)]
+    return [button('Switch to ' + name + '…', () => {
+      if (s.revision !== session.state.revision || session.state.pending || session.state.gesture ||
+          session.state.audio.phase === 'starting') return show('Rack changed', [el('p', 'Select the module again.')])
+      const ticket = session.capture()
+      show('Switch ' + id + ' to ' + name + '?', [
+        el('p', osc ? 'Enables pitch input. Each volt raises the pitch by one octave. Phase can restart.'
+          : 'Stops looping. Drive SIG to hear the envelope. It rises at 2 V or above and falls at 1.2 V or below.'),
+        el('p', 'Keeps settings and cables. Connected notes may release. Undo restores revision 1.'),
+        button('Cancel', () => detail(id)),
+        button('Switch revision', () => command({ type: 'upgrade', id, revision: 2 }, ticket)),
+      ])
+    })]
+  }
   function detail(id) {
     const p = position(id)
     const diagram = session.state.view === 'diagram'
@@ -79,6 +112,7 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
         button('Duplicate', () => choose({ type: 'duplicate', id }), rack().sound.modules.length >= limits.modules)),
       button(p.locked ? 'Unlock placement' : 'Lock placement', () => command({ type: 'lock', id, locked: !p.locked })),
       button('Controls & jacks', () => partList(id)),
+      ...upgradeAction(id),
       button('Remove…', () => remove(id), p.locked),
       button(diagram ? 'Show in Rack' : 'Show in Diagram', () => otherView(id)),
       el('p', revision(module(id))),
@@ -206,5 +240,5 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
     show('Place · ' + (action.id ?? descriptor.registry.find(t => t.code === action.code).variant.model),
       [row, el('p', 'Left HP · starts at 0'), hp, summary, commit, peers, actions(before, after)])
   }
-  return { list, detail, add }
+  return { list, detail, add, upgradeAction }
 }

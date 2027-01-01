@@ -1,4 +1,4 @@
-import { chooseLesson, emptyRack, launch, lessons, patchTitle } from './lessons.mjs'
+import { chooseLesson, emptyRack, examples, launch, lessons, patchTitle } from './lessons.mjs'
 import { limits } from '@tzdm/contracts/rack-v3'
 import { createSession, guestInput } from '@tzdm/editor/session'
 import { adjust } from '@tzdm/editor/commands'
@@ -147,6 +147,7 @@ function dismiss(restore = true) {
   sheet.hidden = true
   sheet.classList.remove('choosing')
   if (wiring.picking) wiring.pick(null)
+  updateCC = undefined
   meters.close()
   if (restore) {
     // A placement rebuilds the layout while the sheet still owns focus.
@@ -180,7 +181,7 @@ function show(heading, content, origin, compact = false, anchor) {
     sheet.style.top = 'clamp(8px, ' + top + 'px, 100% - ' + (sheet.offsetHeight + 8) + 'px)'
   }
   sheet.scrollTop = 0
-  const focus = items.querySelector('input,button:enabled,a') ?? byId('close')
+  const focus = items.querySelector('input:enabled,button:enabled,a') ?? byId('close')
   focus.focus({ preventScroll: true })
   if (focus instanceof HTMLInputElement) focus.select()
   if (focus.getBoundingClientRect().bottom > sheet.getBoundingClientRect().bottom)
@@ -211,11 +212,11 @@ function link(label, href) {
   return node
 }
 
-async function command(action) {
+async function command(action, ticket) {
   let restore
   try {
     restore = view.prepare(action)
-    await session.dispatch(action)
+    await session.dispatch(action, ticket)
     dismiss()
     say('')
   } catch (reason) {
@@ -303,14 +304,68 @@ function disambiguate(choices) {
   show('Choose a plug', choices.map(item => button(item.hit.ariaLabel, () => context(item))))
 }
 
+function reviewMove(start, edge) {
+  if (start.revision !== state().revision || state().gesture || locked()) return problem('Rack changed · Select the jack again')
+  const source = start.direction === 'in'
+  const oldEnd = source ? edge.from : edge.to
+  const ticket = session.capture()
+  show(source ? 'Replace driver?' : 'Move destination?', [
+    el('p', 'Now · ' + edge.from + ' → ' + edge.to),
+    el('p', 'After · ' + (source ? start.address : edge.from) + ' → ' + (source ? edge.to : start.address)),
+    el('p', oldEnd + ' will be free. This keeps ' + edge.id + '.'),
+    button('Cancel', () => picker(start)),
+    button(source ? 'Replace driver' : 'Move destination',
+      () => command({ type: 'movePlug', id: edge.id, oldEnd, end: start.address }, ticket)),
+  ], start.item.hit)
+}
+
 function picker(start) {
-  const rows = []
-  for (const [id, item] of view.ports) {
-    if (start.reason(item)) continue
-    rows.push(button(item.label + ' · ' + id, () => wiring.submit(start, id)))
+  if (start.revision !== state().revision) return problem('Rack changed · Select the jack again')
+  const { free, occupied } = start.choices(view.ports)
+  const side = start.direction.toUpperCase()
+  const rows = [el('h3', 'Free ' + side + ' · ' + free.length)]
+  if (!free.length) rows.push(el('p', occupied.length ? 'No free ' + side + '. Each jack takes one plug.'
+    : 'No other active ' + side + ' in this rack. Add a module or check its revision.'))
+  const modules = new Map(state().active.sound.modules.map(m => [m.id, m]))
+  for (const { part, module } of free) {
+    const { label, normalV, normalFrom, response } = part.spec
+    const normal = normalFrom ? 'Normal from ' + module + '.' + normalFrom :
+      normalV !== undefined ? 'Normal ' + normalV + ' V' : ''
+    const context = response?.scaleBy ? 'Set ' + response.scaleBy : response?.addTo ? 'Modulates ' + response.addTo : ''
+    const name = modules.get(module)?.model.slice(5).toUpperCase() ?? 'Test'
+    const choice = button(name + ' · ' + (label ?? part.name), () => wiring.submit(start, part.address))
+    choice.append(el('small', [nominal(part.spec, true), context, normal].filter(Boolean).join(' · ')),
+      el('span', part.address))
+    choice.className = 'route'
+    rows.push(choice)
   }
-  if (!rows.length) rows.push(el('p', 'No free jack in this direction.'))
-  rows.push(el('p', 'Use B-MULT to split a signal or a mixer to combine signals.'))
+  if (occupied.length) {
+    rows.push(el('h3', 'Occupied ' + side + ' · ' + occupied.length))
+    for (const { edge } of occupied) {
+      const text = edge.from + ' → ' + edge.to
+      if (start.cable) rows.push(el('p', text))
+      else {
+        const move = button(text, () => reviewMove(start, edge))
+        move.append(el('small', side === 'IN' ? 'Review driver change…' : 'Review destination change…'))
+        rows.push(move)
+      }
+    }
+  }
+  const unavailable = [...view.items.values()].filter(({ part }) => part.kind === start.direction && !part.enabled)
+  if (unavailable.length) {
+    rows.push(button('Unavailable ' + side + ' · ' + unavailable.length, () => {
+      const details = [button('Back to jacks', () => picker(start))]
+      for (const m of modules.values()) {
+        const group = unavailable.filter(item => item.module === m.id)
+        if (!group.length) continue
+        details.push(el('h3', m.id + ' · revision ' + m.revision),
+          ...group.map(item => button(item.part.name + ' · ' + item.part.ref + ' · ' + item.reason, () => context(item))))
+        if (side === 'IN') details.push(...modulesUI.upgradeAction(m.id))
+      }
+      show('Unavailable ' + side, details, start.item.hit)
+    }))
+  }
+  rows.push(el('p', 'Any voltage can drive any free input. B-MULT splits a signal. MIX4 currently models only channel 1.'))
   show(start.address + ' · ' + start.hint, rows, start.item.hit)
 }
 
@@ -333,6 +388,7 @@ function context(item, module, quick = false, point) {
   if (part.group === 'params') rows.push(el('p', valueText(item.value, part.spec)))
   const port = part.spec?.direction && part.address
   const reading = el('p')
+  if (!port && part.kind === 'in' && part.ref === 'J1') rows.push(...modulesUI.upgradeAction(item.module))
   if (port) {
     const start = pickup(state(), item)
     quick = quick && !start.blocked
@@ -350,9 +406,14 @@ function context(item, module, quick = false, point) {
           rows.push(button('Follow normal from ' + id, () => { dismiss(false); focusPart(view.ports.get(id), true) }))
         } else rows.push(el('p', normalV === undefined ? 'Unpatched' : 'Normal · ' + normalV + ' V'))
       }
-      rows.push(el('p', start.blocked || 'One plug per jack. Use B-MULT to split or a mixer to combine.'))
+      rows.push(el('p', start.blocked || 'One plug per jack. B-MULT splits a signal. MIX4 has only channel 1.'))
       if (!start.blocked) rows.push(button(start.cable ? 'Move this end' : 'Connect', () => picker(start)))
       if (start.cable && state().mode === 'physical') {
+        if (!start.blocked && part.spec.direction === 'out')
+          rows.push(button('Move destination…', () => {
+            if (start.revision !== state().revision) return problem('Rack changed · Select the jack again')
+            picker(pickup(state(), view.ports.get(start.fixed)))
+          }))
         rows.push(button('Follow ' + start.fixed, () => {
           dismiss(false)
           focusPart(view.ports.get(start.fixed), true)
@@ -367,6 +428,7 @@ function context(item, module, quick = false, point) {
       tap.ariaPressed = current
       rows.push(tap)
     }
+    if (!quick && port === '@test.cc1') rows.push(button('Set CC1…', ccControl))
     rows.push(reading)
     if (quick) {
       show(item.label, rows, item.hit, true)
@@ -393,6 +455,12 @@ function partList(module) {
 
 function choose() {
   show('Lessons', [...chooseLesson(PANEL_INDEX, button, replace),
+    el('h3', 'Patch examples · digital sketches'),
+    ...examples.map(({ title, description, input }) => {
+      const choice = button(title, () => replace(input, undefined, false, location.search ? location.pathname : undefined))
+      choice.append(el('small', description))
+      return choice
+    }),
     el('p', '01 loops. For 02, hold a note. Start with the volume low.'),
     ...lessons.map(({ id, input }) => {
       const json = link(id + ' · Original JSON', 'data:application/json;charset=utf-8,' + encodeURIComponent(input))
@@ -422,14 +490,14 @@ async function open(input, ticket, query) {
     await session.dispatch({ type: 'open', input }, ticket)
     if (query && query !== location.search) {
       history.pushState(null, '', query)
-      currentQuery = query
+      currentQuery = location.search
     }
-    const fixture = lessons.find(l => l.input === input)
+    const fixture = [...lessons, ...examples].find(l => l.input === input)
     if (fixture) {
       provenance.set(state().source, fixture)
       updateTitle(state())
     }
-    if (input === emptyRack) {
+    if (input === emptyRack || examples.includes(fixture)) {
       if (state().view !== 'rack') await switchView('rack')
       view.fit(true)
     }
@@ -456,6 +524,53 @@ byId('file').onchange = async e => {
   } catch (reason) { error(reason) }
 }
 
+// A performance event, never a stored control. Display the requested value
+// separately from the measured voltage and require an explicit send.
+let updateCC
+function ccControl() {
+  const field = el('input')
+  field.type = 'number'
+  field.min = 0
+  field.max = 127
+  field.step = 1
+  field.value = 0
+  field.required = true
+  field.ariaLabel = 'CC1 value'
+  const status = el('p')
+  status.setAttribute('role', 'status')
+  const apply = button('Send CC1', () => send(field.valueAsNumber))
+  const reset = button('Reset to 0', () => { field.value = 0; send(0) })
+  let sending = false, result = ''
+  function refresh() {
+    const s = state()
+    const reason = s.audio.phase !== 'running' ? 'Start audio to send CC1.'
+      : s.audio.muted ? 'Muted · Resume to send CC1.'
+      : s.pending || sending ? 'Waiting for audio…' : ''
+    field.disabled = apply.disabled = reset.disabled = !!reason
+    status.textContent = reason || result
+  }
+  async function send(value) {
+    if (apply.disabled || !field.reportValidity()) return
+    const focus = document.activeElement
+    sending = true
+    refresh()
+    try {
+      await session.cc1(value)
+      result = 'Sent ' + value
+    } catch (reason) {
+      result = reason.message
+    } finally {
+      sending = false
+      refresh()
+      if (updateCC === refresh && document.activeElement === document.body) focus.focus({ preventScroll: true })
+    }
+  }
+  refresh()
+  show('CC1 · 0–127', [el('p', 'Patch @test.cc1 to an input. Send 0–5 V while playing. Performance values are not saved.'),
+    field, actions(apply, reset), status])
+  updateCC = refresh
+}
+
 function monitor() {
   const tap = state().active.sound.monitor
   function choice(address) {
@@ -479,7 +594,8 @@ function help() {
     el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
     el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
     el('p', 'Drag a blank face to move it. Amber marks locked panels or shifted neighbours. In Modules choose Move, use arrows for HP and Enter to place. Add a row for more space.'),
-    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Use B-MULT to split, or a mixer to combine.'),
+    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. MIX4 currently has only IN 1 and CV 1.'),
+    el('p', 'A slash marks an unavailable jack. In Lessons, open Patch lab to try every input. Use More actions → Set CC1 for manual control voltage.'),
     el('p', 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
     el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
     el('p', 'Rack and Diagram share the same patch. Press V to switch. Drag a node title to move it. Drag a value vertically or tap to type. Struck-through parts are unavailable.'),
@@ -504,6 +620,7 @@ function menu() {
     button('Lessons', choose), button('Controls & jacks', () => partList()),
     ...(s.mode === 'physical' ? [actions(button('Add module', modulesUI.add), button('Modules', modulesUI.list))] : []),
     button('Monitor output', monitor),
+    ...(s.mode === 'physical' ? [button('Set CC1…', ccControl)] : []),
     actions(button('Fit all', () => { dismiss(false); view.fit(true) }), button('Actual size', () => { dismiss(false); view.actual() })),
     button(visible ? 'Hide notes & scope' : 'Show notes & scope', () => { byId('strip').hidden = visible; dismiss() }),
     button(world.classList.contains('hide-cables') ? 'Show cables' : 'Hide cables', () => { world.classList.toggle('hide-cables'); dismiss() }),
@@ -545,7 +662,8 @@ function updateTitle(s) {
   byId('lessons').firstElementChild.textContent = title
   byId('monitor').textContent = monitor ?? 'Choose output'
   byId('monitor').ariaLabel = 'Monitor tap · ' + (monitor ?? 'Silent · Choose output')
-  byId('keys').hidden = !modules.some(m => m.revision === 2 && ['tzdm-osc', 'tzdm-ar'].includes(m.model))
+  byId('keys').hidden = !cables.some(c => ['@test.pitch', '@test.velocity', '@test.gate'].includes(c.from)) &&
+    !modules.some(m => m.revision === 2 && ['tzdm-osc', 'tzdm-ar'].includes(m.model))
   byId('print').textContent = [title, 'Monitor · ' + (monitor ?? 'Silent'), '',
     ...modules.map(m => m.id + ' · ' + m.model + ' · ' + Object.entries({ ...m.fixed, ...m.params }).map(([k, v]) => k + ' ' + v).join(', ')),
     '', ...cables.map(c => c.from + ' → ' + c.to)].join('\n')
@@ -570,6 +688,7 @@ function render(s) {
   updateText(byId('audio'), running ? muted ? 'Muted' : sampleRate + ' Hz' : phase)
   if (muted) meters.clear()
   keys.render(s)
+  updateCC?.()
   byId('add').hidden = s.mode !== 'physical'
   byId('undo').disabled = !s.undoDepth || locked()
   byId('undo').title = s.undoDepth + ' to undo · ' + s.redoDepth + ' to redo'

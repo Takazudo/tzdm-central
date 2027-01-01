@@ -25,7 +25,7 @@ export async function matrix(p, url, colorScheme, capture) {
   for (const rack of [initial, voice]) {
     if (rack === voice) {
       await p.click('#lessons')
-      await p.locator('#items button').last().click()
+      await p.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
       await p.locator('[data-instance=mix]').waitFor()
     }
     for (const [w, h] of sizes) {
@@ -139,7 +139,7 @@ export async function cameras(p, url, label, capture) {
     const name = label + (rack === voice ? '-2' : '-1')
     if (rack === voice) {
       await p.click('#lessons')
-      await p.locator('#items button').last().click()
+      await p.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
       await p.locator('[data-instance=mix]').waitFor()
     }
     const fit = await transform()
@@ -241,7 +241,7 @@ export async function imports(p, url, label, capture) {
   for (const rack of [initial, voice]) {
     if (rack === voice) {
       await p.click('#lessons')
-      await p.locator('#items button').last().click()
+      await p.locator('#items button').filter({ hasText: /^02 · One envelope/ }).click()
       await p.locator('[data-instance=mix]').waitFor()
     }
     const name = label + (rack === voice ? '-2' : '-1')

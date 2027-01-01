@@ -47,3 +47,14 @@ pnpm test:web
 ```
 
 The web suite includes the editor fixtures, deterministic delivery to the production processor and Chromium playback with the CI Zig toolchain. It compares the held-note audio during 100 switches to the unmodified voice in a separate Wasm instance. The headless fixtures cover projection behavior. Screen geometry, actual standalone renderer gestures, native replay and loaded hosts need their own checks.
+
+## Explicit revision changes
+
+Capture a ticket when opening the preview. After confirmation, dispatch
+`{ type: 'upgrade', id, revision: 2 }` with that ticket. Only revision 1
+OSC and loop AR can change. The command requires an editable rack, an
+unlocked placement and unlocked cables. It creates the destination tuple
+from the registry and carries common controls through v3 validation.
+The instance ID, connections, layout, monitor and bindings stay in place.
+An accepted audio edit commits once and invalidates old probes. Undo and
+Redo use normal history. Opening an older file never runs this command.
