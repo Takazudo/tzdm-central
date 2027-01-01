@@ -483,6 +483,15 @@ input { width: 100%; font-size: 16px; }
 }
 .hit.blocked:not(.selected,.hover-end) { opacity: .56; }
 #items h3 { margin: 6px 0 0; font-size: 14px; color: var(--accent); }
+#items .destination { display: grid; gap: 2px; padding-bottom: 4px; }
+#items .destination small { padding-inline: 5px; }
 #items .route { display: grid; gap: 1px; }
 #items .route span { font: 13px ui-monospace, monospace; }
 #items .route:focus-visible { background: color-mix(in srgb, var(--accent) 9%, var(--paper)); }
+
+/* Keep a full action below Close even on a two-row header at 200%.
+   Additional voltage information follows the button in the scroll area. */
+@container (max-width: 309px) and (max-height: 310px) {
+  #sheet:has(.destination) h2 { font-size: 14px; }
+  #items .destination button { padding-block: 1px; line-height: 1.2; }
+}

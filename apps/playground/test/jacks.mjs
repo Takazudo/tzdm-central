@@ -65,6 +65,35 @@ export async function jackViews(p, url, capture, label) {
   }
 }
 
+async function compactPicker(p, url, capture, theme) {
+  const cdp = await p.context().newCDPSession(p)
+  for (const [width, height] of [[320, 320], [320, 390], [510, 320], [320, 510]]) {
+    await p.setViewportSize({ width, height })
+    await p.goto(url + '?lesson=01')
+    await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 })
+    await p.waitForFunction(() => visualViewport.scale === 2 && document.body.clientHeight === innerHeight / 2)
+    await picker(p, 'source.sin')
+    const point = await p.locator('#items .route:focus').evaluate(button => {
+      const r = button.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2
+      const targets = [document.querySelector('#panic'), document.querySelector('#close'), button]
+      const visible = targets.every(el => {
+        const b = el.getBoundingClientRect()
+        return b.width >= 44 && b.height >= 44 && b.x >= 0 && b.right <= visualViewport.width &&
+          b.top >= 0 && b.bottom <= visualViewport.height && [b.y + 1, b.bottom - 1].every(py =>
+            el.contains(document.elementFromPoint(b.x + b.width / 2, py)))
+      })
+      return { x, y, visible }
+    })
+    await capture(p, 'jacks-zoom-' + theme + '-' + width + 'x' + height)
+    assert(point.visible, width + '×' + height + ' · 200% jack action covered')
+    await p.touchscreen.tap(point.x, point.y)
+    await writes(p, 1)
+    assert.deepEqual((await saved(p)).sound.cables.at(-1), { id: 'cable-3', from: 'source.sin', to: 'tone.bias-cv' })
+    // This dedicated isolated page only contains this test's guest patch.
+    await p.evaluate(() => localStorage.removeItem('tzdm.playground.v3'))
+  }
+}
+
 async function change(p, url, capture) {
   await p.goto(url + '?lesson=01')
   await p.click('#power')
@@ -166,6 +195,8 @@ export async function jacks(browser, url, wasm, capture) {
     try { await fn(p, url, capture) } finally { await p.close() }
     assert.deepEqual(errors, [])
   }
+  for (const colorScheme of ['light', 'dark'])
+    await run(p => compactPicker(p, url, capture, colorScheme), { colorScheme, deviceScaleFactor: 2 })
   await run(change)
   await run(performanceInput)
   await run(async p => {

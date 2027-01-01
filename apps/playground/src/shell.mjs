@@ -323,7 +323,14 @@ function picker(start) {
   if (start.revision !== state().revision) return problem('Rack changed · Select the jack again')
   const { free, occupied } = start.choices(view.ports)
   const side = start.direction.toUpperCase()
-  const rows = [el('h3', 'Free ' + side + ' · ' + free.length)]
+  const rows = [el('h3', start.address + ' · Free ' + side + ' · ' + free.length)]
+  function describe(choice, description) {
+    const entry = el('div')
+    entry.className = 'destination'
+    choice.ariaDescription = description
+    entry.append(choice, el('small', description))
+    rows.push(entry)
+  }
   if (!free.length) rows.push(el('p', occupied.length ? 'No free ' + side + '. Each jack takes one plug.'
     : 'No other active ' + side + ' in this rack. Add a module or check its revision.'))
   const modules = new Map(state().active.sound.modules.map(m => [m.id, m]))
@@ -334,10 +341,9 @@ function picker(start) {
     const context = response?.scaleBy ? 'Set ' + response.scaleBy : response?.addTo ? 'Modulates ' + response.addTo : ''
     const name = modules.get(module)?.model.slice(5).toUpperCase() ?? 'Test'
     const choice = button(name + ' · ' + (label ?? part.name), () => wiring.submit(start, part.address))
-    choice.append(el('small', [nominal(part.spec, true), context, normal].filter(Boolean).join(' · ')),
-      el('span', part.address))
+    choice.append(el('span', part.address))
     choice.className = 'route'
-    rows.push(choice)
+    describe(choice, [nominal(part.spec, true), context, normal].filter(Boolean).join(' · '))
   }
   if (occupied.length) {
     rows.push(el('h3', 'Occupied ' + side + ' · ' + occupied.length))
@@ -346,8 +352,7 @@ function picker(start) {
       if (start.cable) rows.push(el('p', text))
       else {
         const move = button(text, () => reviewMove(start, edge))
-        move.append(el('small', side === 'IN' ? 'Review driver change…' : 'Review destination change…'))
-        rows.push(move)
+        describe(move, side === 'IN' ? 'Review driver change…' : 'Review destination change…')
       }
     }
   }
@@ -366,7 +371,7 @@ function picker(start) {
     }))
   }
   rows.push(el('p', 'Any voltage can drive any free input. B-MULT splits a signal. MIX4 currently models only channel 1.'))
-  show(start.address + ' · ' + start.hint, rows, start.item.hit)
+  show((start.cable ? 'Move ' : 'Choose ') + side, rows, start.item.hit)
 }
 
 function tap(item, first) {
