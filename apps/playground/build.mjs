@@ -80,7 +80,7 @@ export function inventory(dir) {
     hashes[name] = digest(bytes)
     if (name === engine) assert(WebAssembly.validate(bytes))
     if (name === worklet) assert.deepEqual(bytes, readFileSync(new URL(import.meta.resolve('@tzdm/web-audio/worklet'))))
-    if (assets.has(name)) assert.deepEqual(bytes, assets.get(name))
+    if (assets.has(name)) assert(bytes.equals(assets.get(name)), name)
     if (panels.has(name)) assert.equal(hashes[name], panels.get(name))
   }
   return hashes
@@ -92,7 +92,8 @@ export function build(dir) {
   if (existing) inspect(dir)
   const stage = mkdtempSync(dir + '-')
   try {
-    emit(stage)
+    emitStatic(stage)
+    buildAudio(join(stage, 'playground-audio'))
     const hashes = inventory(stage)
     if (existing) rmSync(dir, { recursive: true })
     renameSync(stage, dir)
@@ -102,7 +103,7 @@ export function build(dir) {
   }
 }
 
-function emit(dir) {
+export function emitStatic(dir) {
   mkdirSync(join(dir, 'playground/panels'), { recursive: true })
   for (const [name, hash] of panels) {
     const source = new URL('../../doc/public/' + name.slice('playground/'.length), import.meta.url)
@@ -111,7 +112,6 @@ function emit(dir) {
     assert.equal(digest(bytes), hash, name)
     writeFileSync(join(dir, name), bytes)
   }
-  buildAudio(join(dir, 'playground-audio'))
   for (const [name, bytes] of assets) writeFileSync(join(dir, name), bytes)
 }
 

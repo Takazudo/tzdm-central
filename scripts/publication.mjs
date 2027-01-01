@@ -1,5 +1,7 @@
+import {checkComposed} from './compose-playground.mjs'
 import {readdirSync,readFileSync,lstatSync} from 'node:fs'
 import assert from 'node:assert/strict'
+checkComposed('apps/playground/dist', 'doc/dist')
 const files=readdirSync('doc/dist',{recursive:true})
 assert.deepEqual(readdirSync("doc/dist/playground-audio").sort(), ["engine.wasm", "worklet.js"])
 assert.deepEqual(readFileSync('doc/dist/playground-audio/worklet.js'), readFileSync('software/web/worklet.mjs'))
