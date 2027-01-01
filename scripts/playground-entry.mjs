@@ -1,7 +1,8 @@
 // Exercise the same-origin cutover on the Worker started by verify.sh.
 import assert from 'node:assert/strict'
+import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { extname } from 'node:path'
+import { extname, join } from 'node:path'
 import { chromium } from 'playwright'
 import { instrument } from '../apps/playground/test/play.mjs'
 import { initial, voice, observe } from '../apps/playground/test/audio.mjs'
@@ -57,6 +58,16 @@ async function open(options = {}) {
   return page
 }
 
+// site.yml already retains runner.temp/synthetic/*.png on pull requests.
+async function capture(page, state) {
+  if (process.env.GITHUB_EVENT_NAME !== 'pull_request') return
+  const { width, height } = page.viewportSize()
+  const name = `playground-${width}x${height}-${state}.png`
+  await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())))
+  const png = await page.screenshot({ path: join(process.env.RUNNER_TEMP, 'synthetic', name) })
+  console.log(hash('sha256', png), name)
+}
+
 const keys = page => page.evaluate(() => ['v1', 'v3'].map(v => localStorage.getItem('tzdm.playground.' + v)))
 async function rack(page, expected) {
   await page.locator('#world .face').first().waitFor()
@@ -77,8 +88,10 @@ async function navigation() {
   await page.waitForURL(app)
   await page.getByText('Empty rack · 84 HP 3U', { exact: true }).waitFor()
   assert.deepEqual(await keys(page), [null, null])
+  await capture(page, 'light-empty')
   await page.click('#try')
   await rack(page, initial)
+  await capture(page, 'light-lesson-01')
   await page.click('a.brand')
   await page.waitForURL(docs + '#patch-book')
   const old = page.locator('#lesson')
@@ -148,6 +161,7 @@ async function compact(colorScheme) {
   for (const [width, height] of [[390, 844], [320, 640], [844, 390]]) {
     await page.setViewportSize({ width, height })
     await page.goto(app)
+    if (width === 390 && colorScheme === 'dark') await capture(page, 'dark-empty')
     await page.tap('#begin')
     assert(await page.getByRole('searchbox').evaluate(el => el === document.activeElement))
     await page.keyboard.press('Escape')
@@ -163,10 +177,15 @@ async function compact(colorScheme) {
           el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
       }), width + ' ' + selector)
     }
+    if (width === 320) await capture(page, colorScheme + '-focus-panic-200pct')
     await page.keyboard.press('Escape')
     await page.tap('#try')
     await rack(page, initial)
     await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 })
+    if (width === 390 && process.env.GITHUB_EVENT_NAME === 'pull_request') {
+      await page.waitForFunction(() => visualViewport.scale === 1 && document.body.clientWidth === innerWidth)
+      await capture(page, colorScheme + '-lesson-01')
+    }
     assert.deepEqual(await keys(page), [null, null])
     console.log(width, height, colorScheme, 'touch, keyboard focus and Panic at 200% passed')
   }
@@ -196,6 +215,7 @@ try {
   await page.click('#power')
   await page.waitForFunction(() => contexts.length === 1 && contexts[0].state === 'closed')
   assert.equal(await page.innerText('#power'), 'Start')
+  await capture(page, 'dark-edited-rack')
   await page.close()
   assert.deepEqual(problems, [])
   console.log('Composed Worker instrument, audio, Panic, Stop and CSP passed', browser.version())
