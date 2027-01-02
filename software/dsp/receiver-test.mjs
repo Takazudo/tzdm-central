@@ -70,6 +70,35 @@ function modulated(api) {
   console.log('PASS receiver kernels against the reference, all inputs and controls moving, max difference in V', worst)
 }
 
+// At a step of 3.5e-8 cycles the PUL edge magnifies the last bit of the phase.
+// Another order of operations than the reference was 3.2e-8 V off at frame 49.
+function slowEdge(api) {
+  const { slots, params, from } = receivers.find(r => r.model === 'tzdm-osc')
+  const old = registry.find(r => r.variant.model === 'tzdm-osc' && r.model.revision === from).model.params
+  const count = 49, width = 33, step = units['tzdm-osc'](48000), expected = []
+  const rows = new Float64Array(api.memory.buffer, api.receiver_rows(), count * width)
+  rows.fill(0)
+  for (let i = 0; i < count; ++i) {
+    const row = rows.subarray(i * width, (i + 1) * width), p = {}, v = {}
+    slots.params.forEach((id, k) => {
+      if (id) row[k] = p[id] = { hz: 55, pw: 0.055, 'fm-depth': 1 }[id] ?? (params[id]?.spec ?? old[id]).default
+    })
+    slots.inputs.forEach((id, k) => {
+      if (!id) return
+      v[id] = id === 'pitch' || id === 'fm' ? (i < 48 ? 0 : -10) : null
+      if (v[id] !== null) { row[12 + k] = v[id]; row[24] += 2 ** k }
+    })
+    assert.equal(p['pwm-depth'] + p['sync-mode'], 0)
+    expected.push(step(p, v))
+  }
+  assert.equal(api.receiver_trace(13, 48000, 1, count), 0)
+  for (const [i, out] of expected.entries()) for (const [k, want] of out.entries()) {
+    const delta = Math.abs(rows[i * width + 25 + k] - want)
+    assert(delta <= 1e-8, ['slow PUL edge, frame', i + 1, 'output', k, delta].join(' '))
+  }
+  console.log('PASS OSC 3 slow PUL edge at 5.4e-5 Hz')
+}
+
 try {
   const wasm = join(scratch, 'trace.wasm')
   execFileSync(process.env.ZIG || 'zig', ['build-exe', '-target', 'wasm32-freestanding', '-O', 'ReleaseFast',
@@ -102,6 +131,7 @@ try {
   }
   console.log('PASS reference and shipped kernels, one second in', cases.length, 'cases, max difference in V',
     Object.fromEntries(names.map((id, k) => [id, worst[k]])))
+  slowEdge(api)
   modulated(api)
 } finally {
   rmSync(scratch, { recursive: true, force: true })

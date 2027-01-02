@@ -211,7 +211,9 @@ pub const Osc3 = struct {
         if (self.phase >= 1) self.phase -= 1;
         const tri = 1 - 4 * @abs(p - 0.5);
         const edge = blep(p, step);
-        const since = if (p < width) p + (1 - width) else p - width;
+        // blep divides by the step, so a slow edge shows the last bit. Keep the
+        // order of the reference, and that of Osc2 at its fixed width.
+        const since = if (p >= width) p - width else if (width == 0.5) p + 0.5 else (p - width) + 1;
         const pulse = @as(f64, if (p < width) 1 else -1) + edge - blep(since, step);
         return .{ 5 * sine(tri * (std.math.pi / 2.0)), 5 * tri, 5 * (2 * p - 1 - edge), 5 * pulse };
     }
