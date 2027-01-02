@@ -17,6 +17,25 @@ function fresh(rack) {
   return { id: crypto.randomUUID(), cables: {}, notes: {}, defaults: { color: null, sag: 50, opacity: 100 },
     muted: [], positions: {}, pattern: rack?.layout?.rack.rows.some(r => r.u === 1) ? rack.layout.rack.rows.map(r => r.u) : [3], origin: 0, guides: [], panels: [] }
 }
+// A stock companion contains no work beyond the original v3. Compare
+// against its own rows, since a different v3 can have a different pattern.
+export function customized(ui, rack) {
+  const base = fresh(rack)
+  return Object.keys(base).some(k => k !== 'id' && (k === 'defaults'
+    ? Object.keys(base.defaults).some(key => ui.defaults[key] !== base.defaults[key])
+    : JSON.stringify(ui[k]) !== JSON.stringify(base[k])))
+}
+
+export function guestProject(storage, input) {
+  if (!(input instanceof Uint8Array)) return input
+  const rack = openPatch(input).rack
+  if (rack.version !== 3) return input
+  const bytes = storage.getItem(projectKey)
+  if (bytes === null) return input
+  const project = decodeProject(bytes)
+  return project.input === saveRack(rack) ? { input, ui: project.ui } : input
+}
+
 function validate(ui, rack) {
   shape(ui, 'id cables notes defaults muted positions pattern origin guides panels')
   requireValid(typeof ui.id === 'string' && /^[a-z0-9-]{1,64}$/i.test(ui.id))
@@ -88,7 +107,10 @@ export function presentation(storage, warn) {
         if (saved !== null) {
           const project = decodeProject(saved)
           if (restore && saveRack(rack) === project.input) return project.ui
-          if (restore) throw Error('Project does not match local rack')
+          if (restore && customized(project.ui, JSON.parse(project.input)))
+            throw Error('Project does not match local rack')
+          if (!restore && storage.getItem('tzdm.playground.v3') === null)
+            throw Error('Missing local rack')
         }
       } catch {
         protectedCopy = true

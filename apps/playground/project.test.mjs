@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createSession } from '@tzdm/editor/session'
 import { lessons } from './src/lessons.mjs'
-import { encodeProject, decodeProject, presentation, projectKey } from './src/project.mjs'
+import { guestProject, encodeProject, decodeProject, presentation, projectKey } from './src/project.mjs'
 
 function launch(map = new Map()) {
   const storage = { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) }
@@ -135,4 +135,42 @@ test('a distant placement keeps its explicit v3 slot and rejects null coordinate
   assert.throws(() => decodeProject(JSON.stringify(file)), /Invalid project/)
   await s.dispatch({ type: 'undo' })
   assert.deepEqual(s.state.ui.positions, {})
+})
+
+test('a separate document with identical rack bytes requires explicit replacement, Back carries its UI', async () => {
+  const map = new Map()
+  const { s } = launch(map)
+  const ui = structuredClone(s.state.ui)
+  ui.notes.source = { en: 'Rack · Cable · Notes', ja: '' }
+  await s.dispatch({ type: 'presentation', ui })
+  const input = new TextEncoder().encode(map.get('tzdm.playground.v3'))
+  const stored = map.get(projectKey)
+  const back = guestProject({ getItem: k => map.get(k) }, input)
+  assert.equal(back.input, input)
+  assert.deepEqual(back.ui, ui)
+  await s.dispatch({ type: 'open', input })
+  const replacement = structuredClone(s.state.ui)
+  replacement.defaults.color = '#123456'
+  await s.dispatch({ type: 'presentation', ui: replacement })
+  assert.equal(s.state.storageError, 'REPLACE')
+  await s.dispatch({ type: 'undo' })
+  await s.dispatch({ type: 'redo' })
+  assert.equal(map.get(projectKey), stored)
+  s.save()
+  assert.deepEqual(launch(map).s.state.ui, replacement)
+})
+
+test('only a stock companion may yield to an externally replaced rack on reload', async () => {
+  for (const custom of [true, false]) {
+    const map = new Map()
+    const { s } = launch(map)
+    if (custom) await s.dispatch({ type: 'presentation', ui: { ...s.state.ui, origin: 1 } })
+    s.save()
+    const old = map.get(projectKey)
+    map.set('tzdm.playground.v3', JSON.stringify(lessons[1].rack))
+    const other = launch(map).s
+    other.save()
+    assert.equal(other.state.dirty, custom)
+    assert.equal(map.get(projectKey) === old, custom)
+  }
 })

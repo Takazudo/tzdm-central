@@ -148,7 +148,7 @@ export function createSession({ audio, storage, initial, fallback, presentation,
         return
       }
       const text = saveRack(active)
-      if (fallback !== undefined && !explicit && saved !== null && owner !== opened && text !== saved) {
+      if (fallback !== undefined && !explicit && saved !== null && owner !== opened && (presentation || text !== saved)) {
         storageError = 'REPLACE'
         return
       }

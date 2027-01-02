@@ -576,7 +576,12 @@ header svg { width: 18px; height: 18px; flex: none; pointer-events: none; }
   position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
   overflow: hidden; border: .25em dashed var(--accent); background: var(--paper); color: var(--ink);
 }
-.layout-panel > * { font-size: 2.8em; text-align: center; }
+.layout-panel { border-width: .55em; background: color-mix(in srgb, var(--accent) 9%, var(--paper)); }
+.layout-panel > * { font-size: 3.2em; text-align: center; line-height: 1.15; }
+.layout-panel strong { font-size: 5em; color: var(--accent); overflow-wrap: anywhere; max-width: 100%; }
+.layout-panel.overview strong { font-size: 7em; }
+.layout-panel.overview small { display: none; }
+.layout-panel.overview span { font-size: 4em; }
 #sheet.inspector { resize: both; width: min(400px, 95%); max-width: 100%; overscroll-behavior: contain; }
 .inspector textarea { width: 100%; min-height: 100px; font: inherit; color: inherit; background: var(--surface); }
 .inspector #items button { margin-bottom: 5px; }
@@ -600,3 +605,5 @@ header svg { width: 18px; height: 18px; flex: none; pointer-events: none; }
   font: bold 2em monospace; color: var(--paper); background: var(--danger); pointer-events: none;
 }
 .diagram .outputs-muted::before { font-size: 12px; }
+
+:lang(ja) #tools button { padding-inline: 2px; white-space: nowrap; font-size: 12px; }

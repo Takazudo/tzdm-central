@@ -1,6 +1,15 @@
 import { icons } from './icons.mjs'
 
 const ja = {
+  'Classic · four waveforms, no inputs': '従来版 · 4波形、入力なし', 'Loop · cycles freely, no inputs': 'ループ · 自走、入力なし',
+  'SIG · ASR needs a gate or waveform': 'SIG · ASRにはゲートか波形が必要です', 'A + B · three outputs per bank': 'A + B · 各バンクに3出力',
+  'IN · FREQ CV · LP output': 'IN · FREQ CV · LP出力', 'IN 1 + CV 1 only · raise LEVEL 1': 'IN 1 と CV 1 のみ · LEVEL 1を上げてください',
+  'Four IN + CV · MASTER CV · raise LEVEL 1–4': '4入力＋CV · MASTER CV · LEVEL 1〜4を上げてください',
+  '1V/OCT · pitch modulation': '1V/OCT · 音程変調', 'No free span': '空き幅が不足しています',
+  'No matching module. Try OSC or FOLD.': '該当なし。OSC や FOLD で検索してください。',
+  'Choose to add at the shown Left HP. No free span? Choose a precise position or add a row.': '表示された左端HPに追加します。空きがなければ位置を指定するか段を追加してください。',
+  'Replace unsaved patch?': '未保存のパッチを置き換えますか？', 'Start a new rack?': '新しいラックを作成しますか？',
+  'Replace local rack': '端末のラックを置換', 'Replace local rack?': '端末のラックを置き換えますか？',
   'Hide notes & scope': '鍵盤と波形を隠す', 'Show notes & scope': '鍵盤と波形を表示', 'Set CC1…': 'CC1の設定…',
   'Mute outputs…': '出力をミュート…', Unmute: 'ミュート解除', 'Mute outputs': '出力をミュート',
   'Cable': 'ケーブル', 'Rack sag': 'たるみ', 'Rack opacity': 'ラックの不透明度', 'New cables': '新しい配線',
@@ -71,7 +80,9 @@ export function chrome({ byId, show, button, actions, dismiss, say }) {
   function refresh() {
     for (const container of [document.querySelector('header'), byId('items'), byId('empty'), byId('tools'), byId('sheet').querySelector('.top')]) {
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT)
-      while (walker.nextNode()) translate(walker.currentNode, 'nodeValue')
+      while (walker.nextNode()) {
+        if (!walker.currentNode.parentElement.closest('article, textarea')) translate(walker.currentNode, 'nodeValue')
+      }
       for (const node of container.querySelectorAll('[aria-label]')) translate(node, 'ariaLabel')
     }
   }

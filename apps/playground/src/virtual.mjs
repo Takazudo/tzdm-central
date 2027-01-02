@@ -84,7 +84,20 @@ export function backdrop(stage) {
         for (let hp = Math.floor(-x / pitch / step) * step; x + hp * pitch < w; hp += step)
           ctx.fillRect(x + hp * pitch, base - 4 * scale, 1, hp % 10 ? 2 : 5)
       }
+      // Label the viewport edges even when the origin has scrolled away.
+      ctx.font = '11px ui-monospace, monospace'
       ctx.globalAlpha = .8
+      const division = 5 * Math.max(1, Math.ceil(42 / (5 * pitch)))
+      for (let hp = Math.ceil((26 - x) / pitch / division) * division; x + hp * pitch < w; hp += division) {
+        const at = Math.round(x + hp * pitch)
+        ctx.fillRect(at, 0, 1, 6)
+        ctx.fillText(String(hp), at + 3, 12)
+      }
+      for (let row = rowAt(-y / scale); row <= lastRow; row += Math.max(1, Math.ceil(90 / (height * scale)))) {
+        const base = y + top(row) * scale
+        ctx.fillText(units(ui, row) + 'U', 4, base + 12)
+        ctx.fillText(String(row), 4, base + 25)
+      }
       for (const guide of ui.guides) {
         ctx.fillStyle = guide.color
         const stride = guide.hp * pitch

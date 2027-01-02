@@ -1,6 +1,6 @@
 import { chrome, initialLocale } from './chrome.mjs'
 import { inspector, docking } from './inspector.mjs'
-import { presentation, encodeProject, decodeProject } from './project.mjs'
+import { guestProject, customized, presentation, encodeProject, decodeProject } from './project.mjs'
 import { cableEditor } from './cables.mjs'
 import { chooseLesson, emptyRack, examples, launch, lessons, patchTitle } from './lessons.mjs'
 import { limits } from '@tzdm/contracts/rack-v3'
@@ -86,11 +86,14 @@ function updateText(node, text) {
   if (node.textContent !== text) node.textContent = text
 }
 
+function recoveryAction(s) {
+  return s.mode === 'physical' && customized(s.ui, s.active) ? 'Download project' : 'Download JSON'
+}
 function feedback() {
   const s = state()
   const status = s.mode === 'legacy' ? 'Legacy playback · read only'
     : s.storageError === 'REPLACE' ? 'Unsaved · Save locally to replace the previous rack'
-    : s.storageError ? 'Unsaved · Download JSON or Download project' : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
+    : s.storageError ? (message?.startsWith('Save failed') ? 'Unsaved' : 'Unsaved · ' + recoveryAction(s)) : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
   let value = ''
   if (selected?.param) value = selected.part.spec.label + ' · ' + selected.hit.ariaValueText
   else if (selected?.part.spec?.direction) value = selected.part.address + ' · ' + selected.reason
@@ -525,7 +528,7 @@ async function replace(input, ticket, confirm = false, query) {
   try { ticket ??= session.capture() } catch (reason) { return error(reason) }
   if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
   if (state().dirty || confirm) {
-    show(state().dirty ? 'Replace unsaved patch?' : input?.ui ? 'Open project?' : 'Start a new rack?', [button('Keep editing', () => dismiss()), button('Download JSON', download),
+    show(state().dirty ? 'Replace unsaved patch?' : input?.ui ? 'Open project?' : 'Start a new rack?', [button('Keep editing', () => dismiss()), button('Download JSON', download), projectDownload(),
       button('Replace patch', () => open(input, ticket, query))])
   } else await open(input, ticket, query)
 }
@@ -552,6 +555,9 @@ async function open(input, ticket, query) {
   } catch (reason) { error(reason) }
 }
 
+function projectDownload() {
+  return button('Download project', () => exportFile(encodeProject(state().active, state().ui), 'tzdm-project.json'), state().mode !== 'physical')
+}
 function download() { exportFile(session.exportText(), 'tzdm-rack.json') }
 function exportFile(text, filename) {
   const node = link('Download', URL.createObjectURL(new Blob([text], { type: 'application/json' })))
@@ -664,7 +670,7 @@ function save() {
   try {
     session.save()
     dismiss()
-    say(state().dirty ? 'Save failed · Download JSON or Download project' : 'Saved')
+    say(state().dirty ? 'Save failed · ' + recoveryAction(state()) : 'Saved')
   } catch (reason) { error(reason) }
 }
 function menu() {
@@ -688,12 +694,12 @@ function menu() {
     ...(s.mode === 'physical' ? [button('Module library', details.library), button('Row pattern & guides', details.guides)] : []),
     button('Cables', () => cables.open(), s.mode !== 'physical'),
     button('Open project', () => byId('project').click()),
-    button('Download project', () => exportFile(encodeProject(state().active, state().ui), 'tzdm-project.json'), s.mode !== 'physical'),
+    projectDownload(),
     button('Open JSON', () => byId('file').click()), button('Download JSON', download),
     button('Save locally', () => {
       if (!state().replaceOnSave) return save()
       show('Replace local rack?', [el('p', 'Saving replaces the rack stored on this device.'),
-        button('Keep editing', () => dismiss()), button('Download JSON', download), button('Replace local rack', save)])
+        button('Keep editing', () => dismiss()), button('Download JSON', download), projectDownload(), button('Replace local rack', save)])
     }, s.mode !== 'physical'),
     button('Print patch', () => window.print()), button('Help', help), link('Patch book', '/docs/playground/#patch-book'),
   ]
@@ -823,7 +829,7 @@ window.addEventListener('popstate', () => {
   if (next.invalid) return say(invalidLink)
   if (next.initial) return replace(next.initial)
   try {
-    replace(guestInput(storage, next.fallback))
+    replace(guestProject(storage, guestInput(storage, next.fallback)))
   } catch { say('Local rack unavailable · Keep editing or download JSON') }
 })
 window.addEventListener('beforeunload', event => {

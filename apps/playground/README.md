@@ -153,7 +153,10 @@ Rack sag and opacity do not change the diagram or sound.
 Use **Download project** and **Open project** for the full project. Original
 JSON actions retain their previous format. The local companion at
 `tzdm.playground.project.v1` is restored only with a matching v3 document
-on bare launch. Explicit lesson links still load that lesson. Export before
+on bare launch or return via Back. Explicit lesson links still load that lesson.
+When another document owns the saved rack, use **Save locally** and confirm
+replacement even if the playable JSON is identical. Camera positions beyond
+the v3 camera range last only while the document is open. Use Fit after reload. Export before
 leaving if storage is unavailable, full, or protected by a conflicting copy.
 No new output paths or audio processors are published.
 

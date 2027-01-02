@@ -478,7 +478,11 @@ function projection(session, index, name, world) {
     views.set(source, { fitted, camera })
     const scale = camera.zoom * unit
     const x = cx + (camera.panX - width / 2) * scale, y = cy + (camera.panY - height / 2) * scale
-    if (drawRails && session.state.mode === 'physical') drawRails(session.state.ui, height3, x, y, scale)
+    if (drawRails && session.state.mode === 'physical') {
+      drawRails(session.state.ui, height3, x, y, scale)
+      if (session.state.ui.panels.length) for (const panel of world.querySelectorAll('.layout-panel'))
+        panel.classList.toggle('overview', scale < 1.5)
+    }
     world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale / (diagram ? 1 : 10) + ')'
     if (world.id === 'world') showScale()
     if (persist) persistCamera()
