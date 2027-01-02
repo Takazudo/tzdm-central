@@ -1,0 +1,236 @@
+{
+  "code": "KEY",
+  "order": 7,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-key",
+    "name": {
+      "en": "Keyboard",
+      "ja": "鍵盤"
+    },
+    "description": {
+      "en": "A compact keyboard generates pitch voltages and a gate while a key is held.",
+      "ja": "ピッチとゲートを出力する小型鍵盤です。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · Studio",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "apps/playground/examples/layout.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "apps/playground/project.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "studio-key",
+        "family": "Studio",
+        "hp": 13,
+        "u": 3,
+        "ports": [
+          "P",
+          "G"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "studio-key/P",
+            "ref": "P",
+            "x": 27.326,
+            "y": 86.857,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "PITCH"
+            },
+            "body": {
+              "en": "Pitch follows the last key. Connect to OSC 1V/OCT, then play A through K.",
+              "ja": "OSC の 1V/OCT に接続し、A 〜 K の鍵盤で音程を指定します。"
+            }
+          },
+          {
+            "id": "studio-key/G",
+            "ref": "G",
+            "x": 72.674,
+            "y": 86.857,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "GATE"
+            },
+            "body": {
+              "en": "The gate stays high while a key is held. Patch it to AR in ASR mode.",
+              "ja": "押鍵中はゲートが高くなります。ASR モードの AR に入れてみてください。"
+            }
+          }
+        ]
+      }
+    ],
+    "markdown": {
+      "en": "## Keyboard\nA compact keyboard generates pitch voltages and a gate while a key is held.\n\n### Patch tip\nConnect pitch to OSC and gate to AR.",
+      "ja": "## 鍵盤\nピッチとゲートを出力する小型鍵盤です。\n\n### パッチのヒント\nピッチは OSC、ゲートは AR に接続します。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.key.transpose",
+        "bind": "transpose",
+        "label": {
+          "en": "Transpose",
+          "ja": "移調"
+        },
+        "default": 0,
+        "type": "number",
+        "min": -24,
+        "max": 24,
+        "step": 1,
+        "unit": "st"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "keyboard",
+          "label": {
+            "en": "Keyboard",
+            "ja": "鍵盤"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "pitch",
+          "label": {
+            "en": "Note → voltage",
+            "ja": "音程 → 電圧"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "gate",
+          "label": {
+            "en": "Key down",
+            "ja": "押鍵"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "P",
+          "label": {
+            "en": "PITCH"
+          },
+          "refs": [
+            "P"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "G",
+          "label": {
+            "en": "GATE"
+          },
+          "refs": [
+            "G"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "keyboard",
+          "pitch"
+        ],
+        [
+          "keyboard",
+          "gate"
+        ],
+        [
+          "pitch",
+          "P"
+        ],
+        [
+          "gate",
+          "G"
+        ]
+      ],
+      "description": {
+        "en": "Connect pitch to OSC and gate to AR.",
+        "ja": "ピッチは OSC、ゲートは AR に接続します。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "P",
+        "dir": "out",
+        "label": {
+          "en": "PITCH"
+        }
+      },
+      {
+        "ref": "G",
+        "dir": "out",
+        "label": {
+          "en": "GATE"
+        }
+      }
+    ]
+  }
+}

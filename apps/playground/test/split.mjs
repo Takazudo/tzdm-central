@@ -55,6 +55,27 @@ export async function splitChecks(browser, url) {
     await page.getByText('TZDM · 6 HP · 1U', { exact: true }).tap()
     await button('Apply')
     assert.equal(await page.locator('.layout-panel').count(), 1)
+    // Opening the 1U layout reference must not show the 3U normal or its B jacks.
+    const saved = await page.evaluate(() => localStorage.getItem('tzdm.playground.project.v1'))
+    await page.tap('#menu')
+    await button('Modules')
+    await page.locator('#items button').filter({ hasText: /^tzdm-b-mult-1u/ }).tap()
+    await button('Routing')
+    assert.match(await page.locator('#items').innerText(), /single bank/)
+    assert.doesNotMatch(await page.locator('#items').innerText(), /bank1|J5/)
+    // Touch browsers can retain :hover over the newly selected tab.
+    const selected = page.getByRole('button', { name: 'Routing', pressed: true, exact: true })
+    await selected.hover()
+    assert.equal(await selected.evaluate(tab => {
+      const style = getComputedStyle(tab)
+      return style.backgroundColor === getComputedStyle(document.querySelector('#power')).backgroundColor &&
+        style.color !== style.backgroundColor
+    }), true)
+    await button('Properties')
+    assert.match(await page.locator('#items').innerText(), /J4 · out/)
+    assert.doesNotMatch(await page.locator('#items').innerText(), /J5 · in|Feed A into empty B/)
+    await page.tap('#close')
+    assert.equal(await page.evaluate(() => localStorage.getItem('tzdm.playground.project.v1')), saved)
     await page.tap('#language')
     await button('日本語')
     await page.goto(url)

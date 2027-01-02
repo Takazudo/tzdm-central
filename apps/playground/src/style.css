@@ -585,6 +585,8 @@ header svg { width: 18px; height: 18px; flex: none; pointer-events: none; }
 #sheet.inspector { resize: both; width: min(400px, 95%); max-width: 100%; overscroll-behavior: contain; }
 .inspector textarea { width: 100%; min-height: 100px; font: inherit; color: inherit; background: var(--surface); }
 .inspector #items button { margin-bottom: 5px; }
+/* A touch can leave :hover on the selected tab after the panel redraws. */
+#sheet.inspector button[aria-pressed=true] { background-color: var(--accent); }
 .inspector .actions button { padding-inline: 6px; }
 .inspector article { padding: 6px 12px; background: var(--surface); }
 #sheet:not(.inspector) :is(#grip, #dock, #minimize) { display: none; }

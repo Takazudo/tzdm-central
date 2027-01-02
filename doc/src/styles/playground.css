@@ -1,3 +1,18 @@
+.pg-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+}
+@media (any-pointer: coarse) {
+  .pg-guide-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 .pg {
   scroll-margin-top: 4.25rem;
   --edge: color-mix(in srgb, var(--zd-muted) 48%, transparent);
@@ -123,6 +138,12 @@
 .pg-control input, .pg canvas { width: 100%; min-width: 0; }
 .pg canvas { background: #171a1c; border-radius: .3rem; }
 .pg-transport span { font-size: .84rem; color: var(--zd-muted); }
+@media screen and (any-pointer: coarse) {
+  .pg button:not(.pg-hit), .pg select, .pg-control input[type=range] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 @media (max-width: 800px) {
   .pg-layout { display: flex; flex-direction: column; }
   .pg-lesson { padding-top: .85rem; }

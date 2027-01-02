@@ -1,0 +1,447 @@
+{
+  "code": "FOLD",
+  "order": 3,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-fold",
+    "name": {
+      "en": "Wavefolder",
+      "ja": "ウェーブフォルダー"
+    },
+    "description": {
+      "en": "Folding a waveform back on itself adds harmonics. The bias control shifts the balance between the two halves of the signal.",
+      "ja": "しきい値を超えた波形を折り返して倍音を作ります。バイアスを動かすと折り返しの左右差が変わります。"
+    },
+    "capabilities": [
+      "layout",
+      "guide",
+      "audio"
+    ],
+    "implementation": {
+      "kind": "registry",
+      "entry": "@tzdm/contracts/registry-v3"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-fold · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "The two CV inputs modulate drive and DC bias independently before folding. LEVEL scales the AC output.",
+      "ja": "折り返す前に、2つの CV 入力でドライブとバイアスを個別に変えます。LEVEL は交流出力の大きさを調整します。"
+    },
+    "examples": [
+      "software/contracts/voice-lesson.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "software/contracts/test/panels.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "studio-fold",
+        "family": "Studio",
+        "hp": 14,
+        "u": 3,
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "RV3",
+          "RV4"
+        ],
+        "points": [
+          {
+            "id": "studio-fold/RV1",
+            "ref": "RV1",
+            "x": 50,
+            "y": 31.429,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Fold"
+            },
+            "body": {
+              "en": "Sets the drive before folding. More drive creates extra folds.",
+              "ja": "折り返し前のゲイン。上げると折り返しが増えます。"
+            }
+          },
+          {
+            "id": "studio-fold/RV2",
+            "ref": "RV2",
+            "x": 19.355,
+            "y": 63.143,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "CV Depth"
+            },
+            "body": {
+              "en": "Scales the Fold CV input. Turn left of center to reverse it.",
+              "ja": "Fold CV の深さを設定。中央より左で極性を反転します。"
+            }
+          },
+          {
+            "id": "studio-fold/RV3",
+            "ref": "RV3",
+            "x": 50,
+            "y": 63.143,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Bias"
+            },
+            "body": {
+              "en": "Move the center of the wave to create asymmetric harmonics.",
+              "ja": "波形の中心をずらし、非対称な倍音を作ります。"
+            }
+          },
+          {
+            "id": "studio-fold/J4",
+            "ref": "J4",
+            "x": 86.022,
+            "y": 86.857,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "OUT"
+            },
+            "body": {
+              "en": "Send the result to a filter or to a mixer.",
+              "ja": "加工した音をフィルターやミキサーへ送ります。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tzdm-fold-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "RV3",
+          "RV4"
+        ],
+        "points": [
+          {
+            "id": "tzdm-fold-3u/RV1",
+            "ref": "RV1",
+            "x": 22,
+            "y": 25.019,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Fold"
+            },
+            "body": {
+              "en": "Sets the drive before folding. More drive creates extra folds.",
+              "ja": "折り返し前のゲイン。上げると折り返しが増えます。"
+            }
+          },
+          {
+            "id": "tzdm-fold-3u/RV2",
+            "ref": "RV2",
+            "x": 78,
+            "y": 50.195,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "CV Depth"
+            },
+            "body": {
+              "en": "Scales the Fold CV input. Turn left of center to reverse it.",
+              "ja": "Fold CV の深さを設定。中央より左で極性を反転します。"
+            }
+          },
+          {
+            "id": "tzdm-fold-3u/RV3",
+            "ref": "RV3",
+            "x": 78,
+            "y": 62.646,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Bias"
+            },
+            "body": {
+              "en": "Move the center of the wave to create asymmetric harmonics.",
+              "ja": "波形の中心をずらし、非対称な倍音を作ります。"
+            }
+          },
+          {
+            "id": "tzdm-fold-3u/J4",
+            "ref": "J4",
+            "x": 78,
+            "y": 77.588,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "OUT"
+            },
+            "body": {
+              "en": "Send the result to a filter or to a mixer.",
+              "ja": "加工した音をフィルターやミキサーへ送ります。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Wavefolder\nFolding a waveform back on itself adds harmonics. The bias control shifts the balance between the two halves of the signal.\n\n### Patch tip\nConnect a triangle wave and slowly raise Fold. Use Fold CV to make harmonics move.",
+      "ja": "## ウェーブフォルダー\nしきい値を超えた波形を折り返して倍音を作ります。バイアスを動かすと折り返しの左右差が変わります。\n\n### パッチのヒント\n三角波をつなぎ、Fold をゆっくり上げます。Fold CV で倍音に動きを付けられます。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.fold.drive",
+        "bind": "drive",
+        "label": {
+          "en": "Pre-drive",
+          "ja": "入力倍率"
+        },
+        "default": 1,
+        "type": "number",
+        "min": 0.25,
+        "max": 3,
+        "step": 0.05,
+        "unit": "×"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "FOLD CV"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "BIAS CV"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "drive",
+          "label": {
+            "en": "Input gain",
+            "ja": "入力ゲイン"
+          },
+          "refs": [
+            "RV1"
+          ],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "RV2",
+          "label": {
+            "en": "CV depth",
+            "ja": "CVの深さ"
+          },
+          "refs": [
+            "RV2"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV3",
+          "label": {
+            "en": "Bias",
+            "ja": "バイアス"
+          },
+          "refs": [
+            "RV3"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "offset",
+          "label": {
+            "en": "Drive + offset",
+            "ja": "増幅とオフセット"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "fold",
+          "label": {
+            "en": "Wavefold",
+            "ja": "波形の折り返し"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "RV4",
+          "label": {
+            "en": "Level",
+            "ja": "レベル"
+          },
+          "refs": [
+            "RV4"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "OUT"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "offset",
+          "fold"
+        ],
+        [
+          "J1",
+          "drive"
+        ],
+        [
+          "J2",
+          "RV2"
+        ],
+        [
+          "J3",
+          "RV3"
+        ],
+        [
+          "drive",
+          "offset"
+        ],
+        [
+          "RV2",
+          "offset"
+        ],
+        [
+          "RV3",
+          "offset"
+        ],
+        [
+          "fold",
+          "J4"
+        ],
+        [
+          "RV4",
+          "J4"
+        ]
+      ],
+      "description": {
+        "en": "Connect a triangle wave and slowly raise Fold. Use Fold CV to make harmonics move.",
+        "ja": "三角波をつなぎ、Fold をゆっくり上げます。Fold CV で倍音に動きを付けられます。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "IN"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "in",
+        "label": {
+          "en": "FOLD CV"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "in",
+        "label": {
+          "en": "BIAS CV"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      }
+    ]
+  }
+}

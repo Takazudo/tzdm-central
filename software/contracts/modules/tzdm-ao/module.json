@@ -1,0 +1,357 @@
+{
+  "code": "AO",
+  "order": 10,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-ao",
+    "name": {
+      "en": "Attenuverter & Offset",
+      "ja": "アッテヌバーターとオフセット"
+    },
+    "description": {
+      "en": "Scale and invert a signal before applying a constant bias. A second input adds a changing offset.",
+      "ja": "信号の振幅、極性と基準電圧を調整して、変調の範囲を決めます。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-ao · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "apps/playground/examples/layout.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "apps/playground/project.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "tzdm-ao-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3"
+        ],
+        "controls": [
+          "RV1",
+          "RV2"
+        ],
+        "points": [
+          {
+            "id": "tzdm-ao-3u/J1",
+            "ref": "J1",
+            "x": 50,
+            "y": 49.805,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN"
+            },
+            "body": {
+              "en": "Feed in a modulation signal to adjust its depth and direction.",
+              "ja": "変調の深さや方向を変えたい信号を入力します。"
+            }
+          },
+          {
+            "id": "tzdm-ao-3u/RV1",
+            "ref": "RV1",
+            "x": 50,
+            "y": 15.564,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "ATTEN"
+            },
+            "body": {
+              "en": "Center removes the input. Left inverts it, right preserves its polarity.",
+              "ja": "中央で入力はゼロ。左側では極性を反転し、右側ではそのまま通します。"
+            }
+          },
+          {
+            "id": "tzdm-ao-3u/RV2",
+            "ref": "RV2",
+            "x": 50,
+            "y": 32.685,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "OFFSET"
+            },
+            "body": {
+              "en": "Set the DC offset after scaling. With nothing patched this gives a steady voltage.",
+              "ja": "増減した信号に一定の電圧を加えます。未接続なら一定の電圧源になります。"
+            }
+          },
+          {
+            "id": "tzdm-ao-3u/J3",
+            "ref": "J3",
+            "x": 50,
+            "y": 80.934,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "OUT"
+            },
+            "body": {
+              "en": "Combines the scaled input, offset and CV. Send the result to a control jack.",
+              "ja": "調整後の入力、オフセット、CV を加えた出力です。変調したい端子へ送ります。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      },
+      {
+        "id": "tzdm-ao-1u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3"
+        ],
+        "controls": [
+          "RV1",
+          "RV2"
+        ],
+        "points": [
+          {
+            "id": "tzdm-ao-1u/J1",
+            "ref": "J1",
+            "x": 13.418,
+            "y": 36.842,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN"
+            },
+            "body": {
+              "en": "Feed in a modulation signal to adjust its depth and direction.",
+              "ja": "変調の深さや方向を変えたい信号を入力します。"
+            }
+          },
+          {
+            "id": "tzdm-ao-1u/RV1",
+            "ref": "RV1",
+            "x": 38.983,
+            "y": 49.18,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "ATTEN"
+            },
+            "body": {
+              "en": "Center removes the input. Left inverts it, right preserves its polarity.",
+              "ja": "中央で入力はゼロ。左側では極性を反転し、右側ではそのまま通します。"
+            }
+          },
+          {
+            "id": "tzdm-ao-1u/RV2",
+            "ref": "RV2",
+            "x": 67.232,
+            "y": 49.18,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "OFFSET"
+            },
+            "body": {
+              "en": "Set the DC offset after scaling. With nothing patched this gives a steady voltage.",
+              "ja": "増減した信号に一定の電圧を加えます。未接続なら一定の電圧源になります。"
+            }
+          },
+          {
+            "id": "tzdm-ao-1u/J3",
+            "ref": "J3",
+            "x": 90.678,
+            "y": 49.18,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "OUT"
+            },
+            "body": {
+              "en": "Combines the scaled input, offset and CV. Send the result to a control jack.",
+              "ja": "調整後の入力、オフセット、CV を加えた出力です。変調したい端子へ送ります。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Attenuverter & Offset\nScale and invert a signal before applying a constant bias. A second input adds a changing offset.\n\n### Patch tip\nCenter the attenuverter to hear the offset alone.",
+      "ja": "## アッテヌバーターとオフセット\n信号の振幅、極性と基準電圧を調整して、変調の範囲を決めます。\n\n### パッチのヒント\nATTEN を中央に合わせるとオフセットだけが残ります。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "CV"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "RV1",
+          "label": {
+            "en": "Attenuvert",
+            "ja": "減衰 / 反転"
+          },
+          "refs": [
+            "RV1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV2",
+          "label": {
+            "en": "Offset",
+            "ja": "オフセット"
+          },
+          "refs": [
+            "RV2"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "plus",
+          "label": {
+            "en": "Sum",
+            "ja": "加算"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "OUT"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "RV1"
+        ],
+        [
+          "J2",
+          "RV2"
+        ],
+        [
+          "RV1",
+          "plus"
+        ],
+        [
+          "RV2",
+          "plus"
+        ],
+        [
+          "plus",
+          "J3"
+        ]
+      ],
+      "description": {
+        "en": "Center the attenuverter to hear the offset alone.",
+        "ja": "ATTEN を中央に合わせるとオフセットだけが残ります。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "IN"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "in",
+        "label": {
+          "en": "CV"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      }
+    ]
+  }
+}

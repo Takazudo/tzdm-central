@@ -1,0 +1,371 @@
+{
+  "code": "MINMAX",
+  "order": 15,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-minmax",
+    "name": {
+      "en": "Min / Max",
+      "ja": "最小値・最大値"
+    },
+    "description": {
+      "en": "Compare two voltages and route the larger and smaller values to separate jacks. Two banks work independently.",
+      "ja": "2つの電圧を比べて高い方と低い方を個別に出力する回路が2組あります。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-minmax · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "apps/playground/examples/layout.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "apps/playground/project.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "tzdm-minmax-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J5",
+          "J6",
+          "J3",
+          "J4",
+          "J7",
+          "J8"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "tzdm-minmax-3u/J1",
+            "ref": "J1",
+            "x": 50,
+            "y": 11.984,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "A1"
+            },
+            "body": {
+              "en": "First voltage of the A bank. Try a moving envelope.",
+              "ja": "A 系統で比較する1つ目の電圧です。変化するエンベロープなどを入れます。"
+            }
+          },
+          {
+            "id": "tzdm-minmax-3u/J2",
+            "ref": "J2",
+            "x": 50,
+            "y": 22.63,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "A2"
+            },
+            "body": {
+              "en": "Set a reference with AO or compare a second moving signal.",
+              "ja": "AO で作った基準電圧か、もう一つの動く信号を入れます。"
+            }
+          },
+          {
+            "id": "tzdm-minmax-3u/J3",
+            "ref": "J3",
+            "x": 50,
+            "y": 33.276,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "MAX"
+            },
+            "body": {
+              "en": "MAX follows whichever input is higher at each instant.",
+              "ja": "その瞬間に A1 と A2 のうち高い方の電圧を出します。"
+            }
+          },
+          {
+            "id": "tzdm-minmax-3u/J4",
+            "ref": "J4",
+            "x": 50,
+            "y": 43.922,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "MIN"
+            },
+            "body": {
+              "en": "MIN follows the lower input. Use a fixed voltage to cap an envelope.",
+              "ja": "低い方の電圧を出します。片方を固定するとエンベロープの上限を決められます。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Min / Max\nCompare two voltages and route the larger and smaller values to separate jacks. Two banks work independently.\n\n### Patch tip\nA fixed voltage can act as a ceiling for a changing signal.",
+      "ja": "## 最小値・最大値\n2つの電圧を比べて高い方と低い方を個別に出力する回路が2組あります。\n\n### パッチのヒント\n固定電圧で変化する信号に上限を設けられます。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "A1"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "A2"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "B1"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "B2"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "a",
+          "label": {
+            "en": "Compare A",
+            "ja": "A を比較"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "b",
+          "label": {
+            "en": "Compare B",
+            "ja": "B を比較"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "MAX A"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "MIN A"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J7",
+          "label": {
+            "en": "MAX B"
+          },
+          "refs": [
+            "J7"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J8",
+          "label": {
+            "en": "MIN B"
+          },
+          "refs": [
+            "J8"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "a"
+        ],
+        [
+          "J2",
+          "a"
+        ],
+        [
+          "J5",
+          "b"
+        ],
+        [
+          "J6",
+          "b"
+        ],
+        [
+          "a",
+          "J3"
+        ],
+        [
+          "a",
+          "J4"
+        ],
+        [
+          "b",
+          "J7"
+        ],
+        [
+          "b",
+          "J8"
+        ]
+      ],
+      "description": {
+        "en": "A fixed voltage can act as a ceiling for a changing signal.",
+        "ja": "固定電圧で変化する信号に上限を設けられます。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "A1"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "in",
+        "label": {
+          "en": "A2"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "in",
+        "label": {
+          "en": "B1"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "in",
+        "label": {
+          "en": "B2"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "out",
+        "label": {
+          "en": "MAX"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "out",
+        "label": {
+          "en": "MIN"
+        }
+      },
+      {
+        "ref": "J7",
+        "dir": "out",
+        "label": {
+          "en": "MAX"
+        }
+      },
+      {
+        "ref": "J8",
+        "dir": "out",
+        "label": {
+          "en": "MIN"
+        }
+      }
+    ]
+  }
+}

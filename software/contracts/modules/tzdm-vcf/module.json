@@ -1,0 +1,504 @@
+{
+  "code": "VCF",
+  "order": 4,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-vcf",
+    "name": {
+      "en": "Low-pass Filter",
+      "ja": "フィルターとVCA"
+    },
+    "description": {
+      "en": "Cutoff places the filter edge. Resonance emphasizes it. Compare the low, band and high outputs with the same input.",
+      "ja": "カットオフとレゾナンスで倍音を調整。実機設計には LP、BP、HP とゲイン制御があります。"
+    },
+    "capabilities": [
+      "layout",
+      "guide",
+      "audio"
+    ],
+    "implementation": {
+      "kind": "registry",
+      "entry": "@tzdm/contracts/registry-v3"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-vcf · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "The LP branch is independent of the dry OUT gain. Check the selected panel binding before using either output.",
+      "ja": "LP はドライ OUT のゲインから独立しています。各出力の対応状況をパネルで確認してください。"
+    },
+    "examples": [
+      "software/contracts/voice-lesson.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "software/contracts/test/panels.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "studio-vcf",
+        "family": "Studio",
+        "hp": 14,
+        "u": 3,
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J5",
+          "J6",
+          "J7"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "RV4"
+        ],
+        "points": [
+          {
+            "id": "studio-vcf/RV1",
+            "ref": "RV1",
+            "x": 50,
+            "y": 31.429,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Cutoff"
+            },
+            "body": {
+              "en": "Lower values soften a bright source.",
+              "ja": "下げると高域が抑えられます。"
+            }
+          },
+          {
+            "id": "studio-vcf/RV2",
+            "ref": "RV2",
+            "x": 27.368,
+            "y": 62.857,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Res"
+            },
+            "body": {
+              "en": "Emphasizes frequencies near the cutoff.",
+              "ja": "カットオフ周辺の音を強調します。"
+            }
+          },
+          {
+            "id": "studio-vcf/J2",
+            "ref": "J2",
+            "x": 25.789,
+            "y": 86.857,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "FREQ CV"
+            },
+            "body": {
+              "en": "Patch an envelope here and adjust CV depth to sweep the cutoff.",
+              "ja": "エンベロープを入れ、Depth でカットオフが動く幅と方向を決めます。"
+            }
+          },
+          {
+            "id": "studio-vcf/J5",
+            "ref": "J5",
+            "x": 57.895,
+            "y": 86.857,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "LP"
+            },
+            "body": {
+              "en": "The low-pass output attenuates the frequencies above the cutoff. Compare it with BP or HP.",
+              "ja": "カットオフより高い周波数を抑える出力です。BP や HP と聴き比べてみてください。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tzdm-vcf-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J5",
+          "J6",
+          "J7"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "RV4"
+        ],
+        "points": [
+          {
+            "id": "tzdm-vcf-3u/RV1",
+            "ref": "RV1",
+            "x": 17.37,
+            "y": 25.019,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Cutoff"
+            },
+            "body": {
+              "en": "Lower values soften a bright source.",
+              "ja": "下げると高域が抑えられます。"
+            }
+          },
+          {
+            "id": "tzdm-vcf-3u/RV2",
+            "ref": "RV2",
+            "x": 50,
+            "y": 25.019,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Res"
+            },
+            "body": {
+              "en": "Emphasizes frequencies near the cutoff.",
+              "ja": "カットオフ周辺の音を強調します。"
+            }
+          },
+          {
+            "id": "tzdm-vcf-3u/J2",
+            "ref": "J2",
+            "x": 17.37,
+            "y": 59.844,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "FREQ CV"
+            },
+            "body": {
+              "en": "Patch an envelope here and adjust CV depth to sweep the cutoff.",
+              "ja": "エンベロープを入れ、Depth でカットオフが動く幅と方向を決めます。"
+            }
+          },
+          {
+            "id": "tzdm-vcf-3u/J5",
+            "ref": "J5",
+            "x": 17.37,
+            "y": 81.167,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "LP"
+            },
+            "body": {
+              "en": "The low-pass output attenuates the frequencies above the cutoff. Compare it with BP or HP.",
+              "ja": "カットオフより高い周波数を抑える出力です。BP や HP と聴き比べてみてください。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Low-pass Filter\nCutoff places the filter edge. Resonance emphasizes it. Compare the low, band and high outputs with the same input.\n\n### Patch tip\nTry an envelope into FREQ CV and turn Depth up from its center.",
+      "ja": "## フィルターとVCA\nカットオフとレゾナンスで倍音を調整。実機設計には LP、BP、HP とゲイン制御があります。\n\n### パッチのヒント\nFREQ CV にエンベロープをつなぎ、Depth を中央から上げてください。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.vcf.ceiling",
+        "bind": "ceiling",
+        "label": {
+          "en": "Resonance limit",
+          "ja": "共振の上限"
+        },
+        "default": 1,
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "%"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "FREQ CV"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "RES CV"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "input",
+          "label": {
+            "en": "Signal",
+            "ja": "入力信号"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "frequency",
+          "label": {
+            "en": "Cutoff",
+            "ja": "カットオフ"
+          },
+          "refs": [
+            "RV1",
+            "RV4"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV2",
+          "label": {
+            "en": "Resonance",
+            "ja": "共振"
+          },
+          "refs": [
+            "RV2"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "state",
+          "label": {
+            "en": "Filter core",
+            "ja": "フィルター本体"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "low",
+          "label": {
+            "en": "Low-pass",
+            "ja": "低域"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "band",
+          "label": {
+            "en": "Band-pass",
+            "ja": "帯域"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "high",
+          "label": {
+            "en": "High-pass",
+            "ja": "高域"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "LP"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "BP"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J7",
+          "label": {
+            "en": "HP"
+          },
+          "refs": [
+            "J7"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "input"
+        ],
+        [
+          "J2",
+          "frequency"
+        ],
+        [
+          "J3",
+          "RV2"
+        ],
+        [
+          "input",
+          "state"
+        ],
+        [
+          "frequency",
+          "state"
+        ],
+        [
+          "RV2",
+          "state"
+        ],
+        [
+          "state",
+          "low"
+        ],
+        [
+          "state",
+          "band"
+        ],
+        [
+          "state",
+          "high"
+        ],
+        [
+          "low",
+          "J5"
+        ],
+        [
+          "band",
+          "J6"
+        ],
+        [
+          "high",
+          "J7"
+        ]
+      ],
+      "description": {
+        "en": "Try an envelope into FREQ CV and turn Depth up from its center.",
+        "ja": "FREQ CV にエンベロープをつなぎ、Depth を中央から上げてください。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "IN"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "in",
+        "label": {
+          "en": "FREQ CV"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "in",
+        "label": {
+          "en": "RES CV"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "out",
+        "label": {
+          "en": "LP"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "out",
+        "label": {
+          "en": "BP"
+        }
+      },
+      {
+        "ref": "J7",
+        "dir": "out",
+        "label": {
+          "en": "HP"
+        }
+      }
+    ]
+  }
+}

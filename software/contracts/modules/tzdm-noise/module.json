@@ -1,0 +1,399 @@
+{
+  "code": "NOISE",
+  "order": 8,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-noise",
+    "name": {
+      "en": "Noise Source",
+      "ja": "ノイズ音源"
+    },
+    "description": {
+      "en": "Four related noise colors are available at once. White is bright, while brown concentrates energy lower in the spectrum.",
+      "ja": "ホワイト、ピンク、ブルー、ブラウンの4色のノイズを同時に出力します。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-noise · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "apps/playground/examples/layout.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "apps/playground/project.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "tzdm-noise-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "tzdm-noise-3u/J1",
+            "ref": "J1",
+            "x": 50,
+            "y": 13.284,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "WHITE"
+            },
+            "body": {
+              "en": "White noise is the unfiltered source for all four outputs.",
+              "ja": "色付け前のホワイトノイズです。ほかの3出力もここから作ります。"
+            }
+          },
+          {
+            "id": "tzdm-noise-3u/J2",
+            "ref": "J2",
+            "x": 50,
+            "y": 24.101,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "PINK"
+            },
+            "body": {
+              "en": "The pink approximation smooths the white source for a softer sound.",
+              "ja": "元の白色雑音を平滑化したピンクノイズの近似です。高域が穏やかになります。"
+            }
+          },
+          {
+            "id": "tzdm-noise-3u/J3",
+            "ref": "J3",
+            "x": 50,
+            "y": 34.918,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "BLUE"
+            },
+            "body": {
+              "en": "Taking the difference between samples emphasizes fast changes.",
+              "ja": "連続するサンプルの差を取り、速い変化を強調した出力です。"
+            }
+          },
+          {
+            "id": "tzdm-noise-3u/J4",
+            "ref": "J4",
+            "x": 50,
+            "y": 45.735,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "BROWN"
+            },
+            "body": {
+              "en": "Accumulating random steps gives a low, slowly drifting source.",
+              "ja": "ランダムな変化を積み重ね、低域に寄ったゆっくり揺れる信号を作ります。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      },
+      {
+        "id": "tzdm-noise-1u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "tzdm-noise-1u/J1",
+            "ref": "J1",
+            "x": 28.635,
+            "y": 34.741,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "WHITE"
+            },
+            "body": {
+              "en": "White noise is the unfiltered source for all four outputs.",
+              "ja": "色付け前のホワイトノイズです。ほかの3出力もここから作ります。"
+            }
+          },
+          {
+            "id": "tzdm-noise-1u/J2",
+            "ref": "J2",
+            "x": 58.908,
+            "y": 40.038,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "PINK"
+            },
+            "body": {
+              "en": "The pink approximation smooths the white source for a softer sound.",
+              "ja": "元の白色雑音を平滑化したピンクノイズの近似です。高域が穏やかになります。"
+            }
+          },
+          {
+            "id": "tzdm-noise-1u/J3",
+            "ref": "J3",
+            "x": 28.635,
+            "y": 59.962,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "BLUE"
+            },
+            "body": {
+              "en": "Taking the difference between samples emphasizes fast changes.",
+              "ja": "連続するサンプルの差を取り、速い変化を強調した出力です。"
+            }
+          },
+          {
+            "id": "tzdm-noise-1u/J4",
+            "ref": "J4",
+            "x": 58.908,
+            "y": 65.259,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "BROWN"
+            },
+            "body": {
+              "en": "Accumulating random steps gives a low, slowly drifting source.",
+              "ja": "ランダムな変化を積み重ね、低域に寄ったゆっくり揺れる信号を作ります。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Noise Source\nFour related noise colors are available at once. White is bright, while brown concentrates energy lower in the spectrum.\n\n### Patch tip\nTry pink noise as a source for the sample and hold.",
+      "ja": "## ノイズ音源\nホワイト、ピンク、ブルー、ブラウンの4色のノイズを同時に出力します。\n\n### パッチのヒント\nピンクノイズをサンプル＆ホールドの入力に試せます。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "rng",
+          "label": {
+            "en": "Random source",
+            "ja": "乱数源"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "raw",
+          "label": {
+            "en": "Direct",
+            "ja": "直接"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "pink",
+          "label": {
+            "en": "Low-pass",
+            "ja": "低域通過"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "blue",
+          "label": {
+            "en": "Difference",
+            "ja": "差分"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "brown",
+          "label": {
+            "en": "Integrate",
+            "ja": "積分"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J1",
+          "label": {
+            "en": "WHITE"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "PINK"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "BLUE"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "BROWN"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "rng",
+          "raw"
+        ],
+        [
+          "rng",
+          "pink"
+        ],
+        [
+          "rng",
+          "blue"
+        ],
+        [
+          "rng",
+          "brown"
+        ],
+        [
+          "raw",
+          "J1"
+        ],
+        [
+          "pink",
+          "J2"
+        ],
+        [
+          "blue",
+          "J3"
+        ],
+        [
+          "brown",
+          "J4"
+        ]
+      ],
+      "description": {
+        "en": "Try pink noise as a source for the sample and hold.",
+        "ja": "ピンクノイズをサンプル＆ホールドの入力に試せます。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "out",
+        "label": {
+          "en": "WHITE"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "out",
+        "label": {
+          "en": "PINK"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "out",
+        "label": {
+          "en": "BLUE"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "out",
+        "label": {
+          "en": "BROWN"
+        }
+      }
+    ]
+  }
+}

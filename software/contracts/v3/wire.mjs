@@ -84,7 +84,7 @@ export function canonical(value) {
 
 // JSON.parse alone discards duplicate keys. Scan only delimiters and strings
 // before parsing, including escaped quotes, and leave grammar to JSON.parse.
-function parse(text) {
+export function parse(text) {
   const stack = []
   for (let i = 0; i < text.length; i++) {
     const c = text[i]

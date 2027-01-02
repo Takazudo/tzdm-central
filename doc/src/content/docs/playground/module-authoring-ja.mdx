@@ -1,0 +1,114 @@
+---
+title: "ラック用モジュールの作り方"
+description: "OSC、B-MULT、Note を例に、機種定義の読み込み、パネルと内部経路の対応づけ、検証までを説明します。"
+sidebar_position: 3
+---
+
+<div lang="ja">
+
+<nav class="pg-guide-links" aria-label="モジュール開発の関連リンク">
+  <a lang="en" href="/docs/playground/module-authoring/">English</a>
+  <a href="/docs/playground/#patch-book">パッチ集</a>
+  <a href="/playground/">ラックを開く</a>
+</nav>
+
+3U の OSC で **1V/OCT** と印刷された端子を見てみましょう。パネル解説には音程の変化が書かれ、内部図では周波数に変換するブロックにつながっています。実際に入力を使えるかどうかは、パッチに保存した OSC の版で決まります。この3つを結びつけるのが部品の参照名 `J1` です。
+
+## サンプルを実行する
+
+Node 24 と pnpm 11.5.2 を使い、[リポジトリ](https://github.com/Takazudo/tzdm-central)のルートで実行します。本体のカタログとテスト用のディレクトリを別々に読み込みます。音は出ません。
+
+```sh
+pnpm install --frozen-lockfile
+node --input-type=module <<'JS'
+import { discoverCatalog } from './software/contracts/catalog.mjs'
+import {
+  validateCatalog, localText, pointPosition, routingFor
+} from './software/contracts/authoring.mjs'
+
+const catalog = discoverCatalog()
+const { OSC } = catalog
+const face = OSC.panels.find(p => p.id === 'tzdm-osc-3u')
+const pitch = face.points.find(p => p.ref === 'J1')
+console.log(localText(pitch.label, 'ja'), pointPosition(face, pitch))
+console.log(localText(pitch.body, 'ja'))
+
+const dir = new URL('./software/contracts/test/fixtures/modules/', import.meta.url)
+const fixtures = discoverCatalog(dir)
+for (const code of Object.keys(fixtures)) {
+  if (Object.hasOwn(catalog, code)) throw new Error(code)
+}
+validateCatalog({ ...catalog, ...fixtures })
+for (const model of Object.values(fixtures)) {
+  for (const panel of model.panels) {
+    console.log(model.id, panel.u, routingFor(model, panel).nodes.length)
+  }
+}
+JS
+```
+
+`1V/OCT`、位置（12.407%、75.798%）、日本語の解説が表示されます。ラベルに日本語訳がないので、その項目だけ英語を使います。Note はどちらの高さでも信号経路のノード数が 0 になります。
+
+B-MULT の3種類のパネルを別々の段に並べた無音のプロジェクトを作れます。ラックのメニューから **Open project** を選び、出力したファイルを開きます。
+
+```sh
+node apps/playground/examples/layout.mjs B-MULT > b-mult.json
+```
+
+## 機種を追加する
+
+```text
+software/contracts/
+  catalog.mjs
+  authoring.mjs
+  modules/
+    tzdm-osc/module.json
+    tzdm-b-mult/module.json
+  test/fixtures/modules/
+    note/module.json
+```
+
+1. [Note のサンプル](https://github.com/Takazudo/tzdm-central/tree/main/software/contracts/test/fixtures/modules/note)を `software/contracts/test/fixtures/modules/` の下に別名でコピーします。ディレクトリ名と `model.id` を揃えます。先頭は英小文字で、使える文字は英小文字、数字、ハイフンです。`code`、パネル ID、解説点 ID が既存のものと重ならないようにし、`example.json` の参照先も新しいパネル ID に合わせます。表示順の `order` には 0 以上の整数を指定します。先ほどのコマンドをもう一度実行すると、Note と新しい機種の両方が表示されます。
+2. `schemaVersion` は 1 です。`name` に名前、`description` に概要、`spec` に仕様と制限、`markdown` に使い方を日英で書きます。文章と図版の出典を `provenance.source`、利用条件を `provenance.license` に記録します。`examples` に動作を試せるパッチや配置例、`tests` に回帰テストのパスを指定します。
+3. 対応機能を `capabilities` に列挙します。配置専用なら `implementation.kind` を `layout`、`entry` を `@tzdm/editor/session` にします。音声処理がある機種は `registry` と `@tzdm/contracts/registry-v3` を使い、機能に `audio` を加えます。`negotiateCapabilities` に機種とホストが対応する機能名の一覧を渡し、`unsupported` に入った機能は未対応と表示して無効のままにします。
+4. テスト後にディレクトリを `software/contracts/modules/` へ移し、参照先を更新して再ビルドします。Node 専用の[読み込み処理](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/catalog.mjs)（`@tzdm/contracts/catalog`）がディレクトリごとに機種を見つけます。この結果から一覧や表を作れば、ラック本体に機種ごとの分岐を足す必要がありません。
+
+## パネルと内部図を対応づける
+
+[OSC の定義](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/modules/tzdm-osc/module.json)と[検証用の関数](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/authoring.mjs)（`@tzdm/contracts/authoring`）を見比べてください。
+
+- 外部端子ごとに `ref`、`dir`（`in` または `out`）、`label` を機種側に一度だけ書きます。パネル別の `ports` と `controls` には変更しない参照名を並べます。同じパネル内で参照名を重複させず、使えない部品は `disabled` に挙げます。
+- 各パネルに `id` と `family` を付けます。仮想パネルには高さ `u`（1 または 3）と幅 `hp`（1〜512 の整数）を指定します。実機のパネルでは `"geometry": "panel"` を指定し、`u`、`hp`、`layout` を省きます。読み込み時にパネル ID から寸法と部品位置を取得します。図面を変更したら[パネルの出典と SVG のハッシュ](https://github.com/Takazudo/tzdm-central/tree/main/software/panels)も確認します。
+- `points` を読み順に並べます。各点には `tzdm-osc-3u/J1` のような固定の `id`、部品の `ref`、`label`、`body`、`#RRGGBB` 形式の `color` を指定します。`category` は `input`、`output`、`control`、`mode` のいずれかです。`x` と `y` は左上を原点とする 0〜100 の百分率です。両方を省くと、対応する部品の中心座標を mm から換算します。画面上の番号は配列順で決めます。
+- `routing.nodes` の各ブロックに ID、ラベル、役割、色、`refs` を持たせます。処理だけのブロックは `refs` を空にできます。内部図がある場合、各解説点の参照名は1つのブロックにだけ対応させます。`edges` は `["J1", "convert"]` のように送り元と送り先の ID を順に並べます。循環も表せます。条件付きの経路は同じ組を `conditional` にも書き、必要に応じて3番目に条件のラベルを入れます。
+
+**[B-MULT](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/modules/tzdm-b-mult/module.json)** は 3U で2系統あります。B の入力が空の間は A から B にも信号が流れます。B にプラグが入ると、入力が 0 V でもこの接続は切れます。1U ではパネル固有の図で1系統だけを示します。`routingFor(model, panel)` を使うと、空の経路を明示した場合もパネルの定義が優先されます。1U は配置専用です。B の配線が失われる変更は拒否します。
+
+**Note** は 1U と 3U のどちらも初期幅 12 HP、`minHp` が 6、`maxHp` が 96 です。端子と信号経路は空にします。[example.json](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/test/fixtures/modules/note/example.json) のように、本文と幅は個体ごとに保存します。ここでの Note は読み込みと検証に使うテスト用の定義です。
+
+## 音声処理と保存データを扱う
+
+新規の開発にはカタログの `latestBinding(model, panel)` で取得できる最新の対応版を使います。配置専用のパネルでは `undefined` が返ります。[レジストリ](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/registry-v3.mjs)にはパラメーター、初期値、単位、範囲、端子の向き、未接続時の動作と共通の処理コードとの対応があります。カタログの読み込み時に不足している参照名を補います。実際に端子を有効にするには、検証済みの定義で機種とその版、DSP の版、パネルとその版が一致し、対象のホストが対応している必要があります。ラベルを追加するだけでは端子は使えません。
+
+[Playground のビルド](https://github.com/Takazudo/tzdm-central/blob/main/apps/playground/build.mjs)では表示用のデータをブラウザに渡し、実装のパス、動作例、テストは配布物から除きます。登録、描画、配置、履歴、音声処理の管理はラック側が担当します。外部配線はパッチから描きます。OSC を2台並べると、パネルと `J1` の参照名は共通でも、個体 ID、設定、メモ、接続先は別々です。共通の仕様は機種側に置きます。この分担を守ると、将来ラックを切り離した場合も同じ機種定義を使えます。
+
+既存の機種定義は各機種の担当者が最新の仕様に合わせます。版を選ぶ画面は追加しません。過去の版の組み合わせ、予約済み ID、読み込み処理、原本の書き出し、両方のレッスンを維持します。未対応のパッチは復旧用に原本を残し、作業中のデータを維持します。
+
+## 変更を確認する
+
+最初に対象のテストを実行します。全体のビルドには[セットアップ手順](https://github.com/Takazudo/tzdm-central/blob/main/apps/playground/README.md)に沿って Chromium を用意し、検証済みの Zig 0.14.1 の実行ファイルを絶対パスで `ZIG` に指定してください。
+
+```sh
+node --test software/contracts/test/authoring*.test.mjs software/contracts/test/catalog.test.mjs
+pnpm test:contracts
+pnpm test:dsp
+pnpm test:engine
+pnpm test:web
+pnpm build:playground
+pnpm build
+pnpm check:site
+```
+
+[レッスン 02](/playground/?lesson=02) で B-MULT の両パネルを見比べ、OSC の同じ端子を日英で確認します。コピーを保存して開き直し、配線と設定が残っていることを確かめます。回路や基板を変更する場合は[ハードウェアの開発手順](/docs/project/develop-a-module/)に進んでください。
+
+</div>

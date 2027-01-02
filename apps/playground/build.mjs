@@ -4,6 +4,7 @@ import { lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSyn
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildSync } from 'esbuild'
+import { models } from '@tzdm/contracts/catalog'
 import { manifest } from '@tzdm/panels/manifest'
 import { variants } from '@tzdm/contracts/variants'
 import { registry } from '@tzdm/contracts/registry-v3'
@@ -35,10 +36,16 @@ assert.equal(Object.keys(faces).length, panels.size)
 // Resolve only the app and the browser-safe subset of the private packages.
 // The compiler and its checked data inputs stay on the build machine.
 const root = fileURLToPath(new URL('.', import.meta.url))
+const catalog = Object.fromEntries(Object.entries(models).map(([code, model]) => {
+  // Never serialize authoring paths, example fixtures, tests or implementation metadata.
+  const { id, name, description, panels, markdown, spec, capabilities, baseProperties, extensions, routing, ports } = model
+  return [code, { id, name, description, panels, markdown, spec, capabilities, baseProperties, extensions, routing, ports }]
+}))
 const bundle = buildSync({
+  alias: { '@tzdm/contracts/catalog': './src/browser-models.mjs' },
   absWorkingDir: root, entryPoints: ['src/shell.mjs'], format: 'esm', platform: 'browser',
   bundle: true, write: false, metafile: true, minify: true, target: 'es2022',
-  define: { PANEL_INDEX: JSON.stringify({ version: checked.version, faces }) },
+  define: { PANEL_INDEX: JSON.stringify({ version: checked.version, faces, models: catalog }) },
 })
 export const inputs = bundle.metafile.inputs
 for (const name of Object.keys(inputs)) {

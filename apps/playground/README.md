@@ -166,6 +166,10 @@ test includes the compact Split interaction sequence in `test/split.mjs`.
 Device emulation does not establish physical Safari behavior.
 
 The Rounded glyphs in `src/icons.mjs` are from Zudo Icons under the MIT
-license reproduced there. The explanatory model data in `src/models.mjs`
-comes from the TZDM panel definitions. Production art remains limited to the
+license reproduced there. The [authoring guide](../../doc/src/content/docs/playground/module-authoring.mdx)
+and [日本語版](../../doc/src/content/docs/playground/module-authoring-ja.mdx) describe
+how the build discovers each module and joins its reviewed drawing by panel ID.
+The inspector resolves panel routing first, including a deliberately empty graph.
+Library jacks are descriptive. A placed, playable part still requires the exact
+manifest tuple and a matching target. Production art remains limited to the
 six approved SVGs.

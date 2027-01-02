@@ -300,7 +300,7 @@ function projection(session, index, name, world) {
       const node = element('div', 'layout-panel', world)
       node.dataset.layoutId = p.id
       box(node, p.left * 5.08, virtual().top(p.row), v.hp * 5.08, v.u * height3 / 3)
-      element('strong', '', node).textContent = v.model.id.slice(5).toUpperCase()
+      element('strong', '', node).textContent = v.code
       element('span', '', node).textContent = document.documentElement.lang === 'ja' ? '配置専用' : 'Layout only'
       element('small', '', node).textContent = v.hp + ' HP · ' + v.u + 'U'
     }

@@ -1,0 +1,417 @@
+{
+  "code": "SCOPES",
+  "order": 16,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-scopes",
+    "name": {
+      "en": "Oscilloscopes",
+      "ja": "オシロスコープ"
+    },
+    "description": {
+      "en": "Four monitoring paths pass the signal through. The Web model implements the pass-through jacks only.",
+      "ja": "4つの信号を通しながら波形を確認。チャンネルごとに電圧と時間の表示範囲を調整します。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-scopes · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "apps/playground/examples/layout.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "apps/playground/project.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "tzdm-scopes-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J3",
+          "J5",
+          "J7",
+          "J2",
+          "J4",
+          "J6",
+          "J8"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "tzdm-scopes-3u/J1",
+            "ref": "J1",
+            "x": 8.251,
+            "y": 13.284,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN"
+            },
+            "body": {
+              "en": "First monitoring input. Insert this pair between a source and its destination.",
+              "ja": "信号源と送り先の間に入れる、最初の観測用入力です。"
+            }
+          },
+          {
+            "id": "tzdm-scopes-3u/J2",
+            "ref": "J2",
+            "x": 8.251,
+            "y": 23.93,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "OUT"
+            },
+            "body": {
+              "en": "Passes J1 on to its destination. The Web model only simulates the through path.",
+              "ja": "J1 の信号を次のモジュールへ送ります。Web 版はスルー経路のみを再現しています。"
+            }
+          },
+          {
+            "id": "tzdm-scopes-3u/J3",
+            "ref": "J3",
+            "x": 8.251,
+            "y": 34.576,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN"
+            },
+            "body": {
+              "en": "Use the second pair for the signal after processing.",
+              "ja": "処理後の信号を2番目の系統へ入れると、入力と出力を分けて配線できます。"
+            }
+          },
+          {
+            "id": "tzdm-scopes-3u/J4",
+            "ref": "J4",
+            "x": 8.251,
+            "y": 45.222,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "OUT"
+            },
+            "body": {
+              "en": "This through output is independent of channel 1.",
+              "ja": "チャンネル1から独立した、2番目のスルー出力です。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Oscilloscopes\nFour monitoring paths pass the signal through. The Web model implements the pass-through jacks only.\n\n### Patch tip\nThe through output carries the same signal to the next module.",
+      "ja": "## オシロスコープ\n4つの信号を通しながら波形を確認。チャンネルごとに電圧と時間の表示範囲を調整します。\n\n### パッチのヒント\nスルー出力は同じ信号を次のモジュールへ送ります。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN 1"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "IN 2"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "IN 3"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J7",
+          "label": {
+            "en": "IN 4"
+          },
+          "refs": [
+            "J7"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "tap0",
+          "label": {
+            "en": "Tap 1",
+            "ja": "分岐 1"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "tap1",
+          "label": {
+            "en": "Tap 2",
+            "ja": "分岐 2"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "tap2",
+          "label": {
+            "en": "Tap 3",
+            "ja": "分岐 3"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "tap3",
+          "label": {
+            "en": "Tap 4",
+            "ja": "分岐 4"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "OUT 1"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "OUT 2"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "OUT 3"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J8",
+          "label": {
+            "en": "OUT 4"
+          },
+          "refs": [
+            "J8"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "screens",
+          "label": {
+            "en": "4 scope displays · hardware",
+            "ja": "4画面の波形表示 · 実機"
+          },
+          "refs": [],
+          "role": "monitor",
+          "color": "#f8c659"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "tap0"
+        ],
+        [
+          "J3",
+          "tap1"
+        ],
+        [
+          "J5",
+          "tap2"
+        ],
+        [
+          "J7",
+          "tap3"
+        ],
+        [
+          "tap0",
+          "J2"
+        ],
+        [
+          "tap1",
+          "J4"
+        ],
+        [
+          "tap2",
+          "J6"
+        ],
+        [
+          "tap3",
+          "J8"
+        ],
+        [
+          "J2",
+          "screens"
+        ],
+        [
+          "J4",
+          "screens"
+        ],
+        [
+          "J6",
+          "screens"
+        ],
+        [
+          "J8",
+          "screens"
+        ]
+      ],
+      "description": {
+        "en": "The through output carries the same signal to the next module.",
+        "ja": "スルー出力は同じ信号を次のモジュールへ送ります。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "IN"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "in",
+        "label": {
+          "en": "IN"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "in",
+        "label": {
+          "en": "IN"
+        }
+      },
+      {
+        "ref": "J7",
+        "dir": "in",
+        "label": {
+          "en": "IN"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      },
+      {
+        "ref": "J8",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      }
+    ]
+  }
+}
