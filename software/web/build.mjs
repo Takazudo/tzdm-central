@@ -1,7 +1,6 @@
 import { copyFileSync, mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { build } from '../engine/build.mjs'
-import { buildWide, receivers as feature } from '../engine/wide-build.mjs'
+import { build, buildWide, receivers as feature } from '../engine/build.mjs'
 
 // The host and contracts are bundled with the consuming site. Only these
 // two files need their own same-origin URLs. Never use a cached engine.

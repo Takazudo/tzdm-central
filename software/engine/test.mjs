@@ -29,7 +29,7 @@ function wasm(path) {
 }
 
 async function packageBoundary() {
-  for (const entry of ['compile', 'compile-v2', 'compile-v3', 'build']) {
+  for (const entry of ['compile', 'compile-v2', 'compile-v3', 'compile-receivers', 'build']) {
     assert.equal(await import('@tzdm/engine/' + entry), await import('./' + entry + '.mjs'))
   }
   const api = await import('@tzdm/engine/compile-v3')
