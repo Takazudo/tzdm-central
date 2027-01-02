@@ -63,6 +63,14 @@ export async function splitChecks(browser, url) {
     await button('Routing')
     assert.match(await page.locator('#items').innerText(), /single bank/)
     assert.doesNotMatch(await page.locator('#items').innerText(), /bank1|J5/)
+    // Touch browsers can retain :hover over the newly selected tab.
+    const selected = page.getByRole('button', { name: 'Routing', pressed: true, exact: true })
+    await selected.hover()
+    assert.equal(await selected.evaluate(tab => {
+      const style = getComputedStyle(tab)
+      return style.backgroundColor === getComputedStyle(document.querySelector('#power')).backgroundColor &&
+        style.color !== style.backgroundColor
+    }), true)
     await button('Properties')
     assert.match(await page.locator('#items').innerText(), /J4 · out/)
     assert.doesNotMatch(await page.locator('#items').innerText(), /J5 · in|Feed A into empty B/)

@@ -139,6 +139,12 @@ try {
       return { x: x + width / 2, y: y + height / 2 }
     }
     async function measure() {
+      const undersized = await page.locator('.pg button:not(.pg-hit), .pg select, .pg-control input[type=range]').evaluateAll(nodes =>
+        nodes.filter(node => {
+          const { width, height } = node.getBoundingClientRect()
+          return width && height && Math.min(width, height) < 44
+        }).map(node => node.textContent || node.ariaLabel || node.tagName))
+      assert.deepEqual(undersized, [], 'Touch controls outside the scaled panels')
       const error = await page.evaluate(variants => {
         const deltas = []
         for (const plug of document.querySelectorAll('.pg-wires g')) {
