@@ -5,6 +5,7 @@ import test from 'node:test'
 import { lesson } from '../lesson.mjs'
 import { voiceLesson } from '../voice-lesson.mjs'
 import * as old from '../rack-v2.mjs'
+import { createInstance } from '../registry-v3.mjs'
 import {
   descriptor, diagnostics, encodeRack, exportOriginal, limits, openPatch,
   PatchError, saveRack, validateRack,
@@ -28,7 +29,10 @@ test('portable descriptor, diagnostic names, frozen readers and vector hashes', 
     const [sha, name] = line.split('  ')
     assert.equal(hash(vector(name)), sha, name)
   }
-  assert.deepEqual(JSON.parse(vector('descriptor.json')), descriptor)
+  // The first vector is the contract before the receiver revisions. They only append.
+  const first = JSON.parse(vector('descriptor.json'))
+  assert.equal(first.registry.length, 8)
+  assert.deepEqual({ ...first, registry: [...first.registry, ...JSON.parse(vector('descriptor-receivers.json'))] }, descriptor)
   assert.deepEqual(JSON.parse(vector('diagnostics.json')), diagnostics)
   for (const [lessonInput, name] of [[lesson.patch, 'r01'], [voiceLesson.patch, 'r02']]) {
     assert.equal(saveRack(openPatch(JSON.stringify(lessonInput)).rack), vector(name + '.json').toString())
@@ -238,12 +242,12 @@ test('semantic rejections agree on save and raw replay, leaving accepted state, 
 // Overestimate each independent field, ignoring total socket counts and HP.
 // Longest ECMAScript finite decimal needs at most 25 ASCII bytes. A canonical
 // module is bounded by its exact pinned shape with all controls at this width.
-test('all combinations of the eight tuples fit the canonical export cap', t => {
+test('all combinations of the twelve tuples fit the canonical export cap', t => {
   const slug = 'z'.repeat(limits.idLength)
   const address = slug + '.' + slug
   const size = item => JSON.stringify(item).length
   const moduleBytes = Math.max(...descriptor.registry.map(({ variant, model }) => {
-    const m = old.createInstance(slug, variant.model, model.revision)
+    const m = createInstance(slug, variant.model, model.revision)
     const keys = Object.keys(m.params)
     for (const key of keys) m.params[key] = 0
     return size(m) + 24 * keys.length

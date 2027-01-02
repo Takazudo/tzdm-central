@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { buildSync } from 'esbuild'
 import { manifest } from '@tzdm/panels/manifest'
 import { variants } from '@tzdm/contracts/variants'
-import { registry } from '@tzdm/contracts/registry-v2'
+import { registry } from '@tzdm/contracts/registry-v3'
 import { descriptor } from '@tzdm/contracts/rack-v3'
 import { lesson } from '@tzdm/contracts/lesson'
 import { voiceLesson } from '@tzdm/contracts/voice-lesson'
@@ -53,7 +53,8 @@ const assets = new Map([
 ])
 const engine = 'playground-audio/engine.wasm'
 const worklet = 'playground-audio/worklet.js'
-const allowed = [...assets.keys(), engine, worklet, ...panels.keys()].sort()
+const wide = 'playground-audio/wide.wasm'
+const allowed = [...assets.keys(), engine, worklet, wide, ...panels.keys()].sort()
 
 function inspect(dir) {
   const files = []
@@ -78,7 +79,7 @@ export function inventory(dir) {
   for (const name of allowed) {
     const bytes = readFileSync(join(dir, name))
     hashes[name] = digest(bytes)
-    if (name === engine) assert(WebAssembly.validate(bytes))
+    if (name === engine || name === wide) assert(WebAssembly.validate(bytes))
     if (name === worklet) assert.deepEqual(bytes, readFileSync(new URL(import.meta.resolve('@tzdm/web-audio/worklet'))))
     if (assets.has(name)) assert(bytes.equals(assets.get(name)), name)
     if (panels.has(name)) assert.equal(hashes[name], panels.get(name))

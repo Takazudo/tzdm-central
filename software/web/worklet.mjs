@@ -22,7 +22,11 @@ class RackProcessor extends AudioWorkletProcessor {
     const api = this.api = new WebAssembly.Instance(processorOptions.module).exports
     const engine = this.engine = api.tzdm_create(sampleRate)
     if (!engine) throw new Error('Unsupported rack sample rate')
-    this.plan = new Uint8Array(api.memory.buffer, api.tzdm_plan_buffer(engine), api.tzdm_plan_bytes())
+    // ABI 3 with the receiver feature (bit 1). Its generation is the third word.
+    this.wide = !!processorOptions.wide
+    const bytes = this.wide ? api.tzdm_wide_bytes(3, 2) : api.tzdm_plan_bytes()
+    if (!bytes) throw new Error('Unsupported rack engine')
+    this.plan = new Uint8Array(api.memory.buffer, this.wide ? api.tzdm_wide_buffer(engine) : api.tzdm_plan_buffer(engine), bytes)
     this.monitor = new Float32Array(api.memory.buffer, api.tzdm_monitor(engine), capacity)
     this.raw = new Float64Array(api.memory.buffer, api.tzdm_volts(engine), capacity)
     this.generation = this.latest = this.sequence = this.frame = 0
@@ -93,7 +97,7 @@ class RackProcessor extends AudioWorkletProcessor {
         this.preview = null
       }
       generation = api.tzdm_generation(engine) >>> 0
-      if (this.pending && (this.abi === 2 || this.pending.abi === 2)) {
+      if (this.pending && (this.abi >= 2 || this.pending.abi >= 2)) {
         this.port.postMessage({ type: 'rejected', generation: this.pending.generation, cancelled: true })
         this.pending = null
       }
@@ -161,11 +165,13 @@ class RackProcessor extends AudioWorkletProcessor {
     this.latest = generation
     let code = 1
     if (plan instanceof Uint8Array && plan.length === this.plan.length &&
-        new DataView(plan.buffer, plan.byteOffset).getUint32(4, true) === generation) {
+        new DataView(plan.buffer, plan.byteOffset).getUint32(this.wide ? 8 : 4, true) === generation) {
       this.plan.set(plan)
       // The engine retains accepted events in one transaction. A reserved
       // release must never compete with a surviving control for re-admission.
-      const stage = this.physical
+      const stage = this.wide
+        ? (reset ? api.tzdm_stage_wide_reset : api.tzdm_stage_wide_remap)
+        : this.physical
         ? (reset ? api.tzdm_stage_physical_reset : api.tzdm_stage_physical_remap)
         : (reset ? api.tzdm_stage_reset : api.tzdm_stage_remap)
       code = stage(engine, this.plan.byteOffset, this.plan.byteLength)

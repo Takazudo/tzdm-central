@@ -1,5 +1,5 @@
 import { freeze } from '../contracts/models.mjs'
-import { createInstance } from '../contracts/rack-v2.mjs'
+import { createInstance } from '../contracts/registry-v3.mjs'
 import {
   connect, descriptor, movePlug, unplug, removeInstance, saveRack, validateRack, PatchError,
 } from '../contracts/rack-v3.mjs'
@@ -76,6 +76,8 @@ export function adjust(spec, value, delta, fine = false) {
   const { min, max, taper } = spec
   requireValue(Number.isFinite(value) && value >= min && value <= max && Number.isFinite(delta), 'RANGE')
   if (!delta) return value
+  // A switch has no travel. Any delta is one step to the next position.
+  if (spec.type === 'choice') return Math.max(min, Math.min(max, value + Math.sign(delta)))
   const log = taper === 'log'
   const at = log ? Math.log(value / min) / Math.log(max / min) : (value - min) / (max - min)
   const t = at + delta * (fine ? 0.1 : 1)
@@ -178,8 +180,8 @@ export function reduce(rack, command, history = []) {
     case 'upgrade': {
       const current = instance(next, id)
       requireValue(!placement(next, id).locked, 'LOCKED')
-      requireValue(current.revision === 1 && command.revision === 2 &&
-        ['tzdm-osc', 'tzdm-ar'].includes(current.model), 'TUPLE')
+      requireValue(Number.isInteger(command.revision) && command.revision > current.revision &&
+        descriptor.registry.some(t => t.variant.model === current.model && t.model.revision === command.revision), 'TUPLE')
       // Same face and ID. Fixed switches and DSP identity come from the
       // destination tuple. The full v3 validation below checks every edge,
       // binding and carried control, including the destination ranges.

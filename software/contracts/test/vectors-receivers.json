@@ -1,0 +1,44 @@
+{
+  "note": "Worked by hand from the circuit figures in ../receivers.md, not written by the reference. null is an empty jack.",
+  "octaves": [
+    { "args": [null, 1, null], "is": 0, "why": "nothing plugged" },
+    { "args": [0, 1, 0], "is": 0, "why": "0 V cables read like empty jacks" },
+    { "args": [null, 1, 5], "is": 2.5, "why": "5 V / 200 k = 25 uA, 10 uA per octave" },
+    { "args": [null, -1, 5], "is": -2.5, "why": "attenuverter fully left" },
+    { "args": [1, 0, 5], "is": 1, "why": "depth 0 leaves 1V/OCT alone" },
+    { "args": [1, 0.5, -4], "is": 0, "why": "1 - 0.5 x 0.5 x 4" },
+    { "args": [null, 1, 20], "is": 6, "why": "jack bound 12 V" }
+  ],
+  "duty": [
+    { "args": [0.5, 1, null], "is": 0.5, "why": "nothing plugged" },
+    { "args": [0.5, 1, 0], "is": 0.5, "why": "0 V cable" },
+    { "args": [0.5, 1, 2.5], "is": 0.726, "why": "0.5 + 2.5 x 0.0904" },
+    { "args": [0.5, -1, 2.5], "is": 0.274, "why": "inverted" },
+    { "args": [0.5, 1, 12], "is": 1, "why": "limited, pulse stays high" },
+    { "args": [0.5, 1, -12], "is": 0, "why": "limited, pulse stays low" }
+  ],
+  "stageSeconds": [
+    { "args": [0.18, null], "is": 0.18, "why": "nothing plugged" },
+    { "args": [0.18, 0], "is": 0.18, "why": "0 V cable" },
+    { "args": [0.18, 1], "is": 0.36, "why": "+1 V doubles the time" },
+    { "args": [0.18, -2], "is": 0.045, "why": "-2 V quarters it" },
+    { "args": [3, 5], "is": 10, "why": "upper bound" },
+    { "args": [0.01, -12], "is": 0.001, "why": "lower bound" }
+  ],
+  "amount": [
+    { "args": [0.3, 1, null], "is": 0.3, "why": "nothing plugged" },
+    { "args": [0.3, 1, 0], "is": 0.3, "why": "0 V cable" },
+    { "args": [0, 1, 5], "is": 1, "why": "5 V covers the range" },
+    { "args": [0, 0.5, 5], "is": 0.5, "why": "half depth" },
+    { "args": [1, -1, 5], "is": 0, "why": "closes an open control" },
+    { "args": [1, -1, 2.5], "is": 0.5, "why": "halfway closed" },
+    { "args": [0, 1, -5], "is": 0, "why": "never inverts" },
+    { "args": [0.8, 1, 12], "is": 1, "why": "never above one" }
+  ],
+  "mixSum": [
+    { "args": [[{ "jack": null, "gain": 1 }, { "jack": 0, "gain": 1 }], 1], "is": 0, "why": "empty and 0 V inputs add nothing" },
+    { "args": [[{ "jack": 1, "gain": 1 }, { "jack": 2, "gain": 0.5 }, { "jack": -4, "gain": 0.25 }, { "jack": 3, "gain": 1 }], 1], "is": 4, "why": "1 + 1 - 1 + 3" },
+    { "args": [[{ "jack": 5, "gain": 1 }, { "jack": 5, "gain": 1 }, { "jack": 5, "gain": 1 }, { "jack": 5, "gain": 1 }], 0.5], "is": 5.5, "why": "the sum reaches 11 V before MASTER" },
+    { "args": [[{ "jack": 5, "gain": 1 }], 0], "is": 0, "why": "MASTER closed" }
+  ]
+}

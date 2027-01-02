@@ -172,7 +172,7 @@ export function project({ registry, descriptor, variants }, data = sources()) {
   assert.equal(data.hub.length, 15)
   assert.equal(data.panels.length, 20)
   assert.deepEqual(sorted(new Set(data.panels.map(p => p.module))), sorted(data.hub.map(b => b.id)))
-  assert.deepEqual(sorted(descriptor.registry.map(e => e.code)), sorted(registry.map(e => e.code)))
+  assert.deepEqual(descriptor.registry.map(e => e.code), registry.map(e => e.code))
   const faces = {}
   for (const panel of data.panels) {
     const face = geometry(panel, data)

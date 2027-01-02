@@ -2,6 +2,26 @@
 // inputs and published outputs. No second DSP step or extra graph connection.
 static_assert(sizeof(tzdm_reading) == 40);
 
+bool threshold(Index model, Index slot) {
+#ifdef TZDM_WIDE_RECEIVERS
+    if (model == TZDM_OSC3) return slot == 4;
+    if (model == TZDM_AR3) return slot == 1;
+#endif
+    (void)slot;
+    return model == TZDM_ASR;
+}
+
+#ifdef TZDM_VOICE
+bool high(const Bank& bank, Index node) {
+    const auto* state = bank.state[node].voice;
+#ifdef TZDM_WIDE_RECEIVERS
+    const Index model = bank.plan.nodes[node].model;
+    if (receiver(model)) return receiver_high(state, model);
+#endif
+    return voice_high(state);
+}
+#endif
+
 struct ProbeSet {
     struct Tap {
         Index address, node, slot, flags;
@@ -43,7 +63,7 @@ struct ProbeSet {
                 if (n.input[tap.slot]) tap.flags |= TZDM_CONNECTED;
                 else if (n.model == TZDM_MULT && tap.slot == 1) tap.flags |= TZDM_NORMAL_A;
                 else tap.flags |= TZDM_NORMAL_ZERO;
-                if (n.model == TZDM_ASR) tap.flags |= TZDM_THRESHOLD;
+                if (threshold(n.model, tap.slot)) tap.flags |= TZDM_THRESHOLD;
             }
 #ifndef TZDM_WIDE
             else {
@@ -82,7 +102,7 @@ struct ProbeSet {
                 v = t.flags & TZDM_NORMAL_A ? bank.state[t.node].previous[3]
                                              : bank.in[t.node][t.slot].volts;
 #ifdef TZDM_VOICE
-                if ((t.flags & TZDM_THRESHOLD) && voice_high(bank.state[t.node].voice))
+                if ((t.flags & TZDM_THRESHOLD) && high(bank, t.node))
                     r.flags |= TZDM_HIGH;
 #endif
             }

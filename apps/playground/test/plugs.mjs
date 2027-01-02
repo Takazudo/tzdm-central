@@ -332,7 +332,11 @@ export function faultInjection(delayRefusal = false) {
       this.port.postMessage = message => {
         if (message.type === 'edit' && message.generation === 2) {
           // A second consumer of @test.gate on B-MULT B.
-          new DataView(message.plan.buffer).setUint32(16 + 2 * 96 + 56, 258, true)
+          // ABI 3: cable count at 20, pairs of addresses after 32 nodes.
+          const plan = new DataView(message.plan.buffer), count = plan.getUint32(20, true)
+          plan.setUint32(32 + 32 * 152 + 8 * count, 258, true)
+          plan.setUint32(36 + 32 * 152 + 8 * count, 261 + 12 * 2 + 1, true)
+          plan.setUint32(20, count + 1, true)
         }
         send(message)
       }

@@ -31,7 +31,8 @@ for (const name of Object.keys(checkComposed('apps/playground/dist', 'doc/dist')
   assert.match(response.headers.get('content-type'), mime[extname(name)], path)
   const bytes = Buffer.from(await response.arrayBuffer())
   assert(bytes.equals(readFileSync('doc/dist/' + name)), path)
-  if (name.endsWith('.wasm')) wasm = await WebAssembly.compile(bytes)
+  // The rack plays on wide.wasm. Its output must match the lesson engine here.
+  if (name.endsWith('/engine.wasm')) wasm = await WebAssembly.compile(bytes)
 }
 for (const path of ['playground/unknown/', 'playground/app.js.map', 'playground/src/shell.mjs',
   'playground/panels/private.svg', 'playground/playground-audio/engine.wasm', 'api/auth/session',

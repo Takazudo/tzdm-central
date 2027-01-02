@@ -4,7 +4,7 @@ import { physicalRuntime } from '../engine/compile-v3.mjs'
 import { compileRack } from '../engine/compile-v2.mjs'
 import { mountRack } from './rack.mjs'
 
-export function createAudioPort({ base, sampleRate } = {}) {
+export function createAudioPort({ base, sampleRate, runtime = physicalRuntime } = {}) {
   let host, closed = false
   const changes = new Set(), probes = new Set(), scopes = new Set()
   const emit = (listeners, data) => { for (const fn of listeners) fn(data) }
@@ -25,7 +25,7 @@ export function createAudioPort({ base, sampleRate } = {}) {
     const physical = rack.version === 3
     if (!physical) compileRack(rack, 1)
     const next = mountRack(rack, {
-      base, sampleRate, notes: true, physical: physical && physicalRuntime, history: false,
+      base, sampleRate, notes: true, physical: physical && runtime, history: false,
     })
     const previous = host
     host = next
@@ -38,6 +38,8 @@ export function createAudioPort({ base, sampleRate } = {}) {
 
   return {
     get state() { return status() },
+    // A saved rack can come from a build with more modules than this one.
+    check(rack) { if (rack.version === 3) runtime.compile(rack, 1) },
     open(rack) {
       if (host) throw new Error('Audio port already in use')
       install(rack)

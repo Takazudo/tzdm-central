@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { lesson } from '@tzdm/contracts/lesson'
 import { voiceLesson } from '@tzdm/contracts/voice-lesson'
 import { createInstance, registry, sources, migrateStudy } from '@tzdm/contracts/rack-v2'
+import * as v3 from '@tzdm/contracts/registry-v3'
 import { openPatch, inputConnection } from '@tzdm/contracts/rack-v3'
 import { variants } from '@tzdm/contracts/variants'
 import { descriptor } from '@tzdm/contracts/rack-v3'
@@ -224,9 +225,9 @@ test('G2 all 924 pairs through editor commands from both ends, including two of 
 
 test('G4 exact capability, continuous travel, discrete fixture, press/release and cancellation', async () => {
   const { s, audio, storage, actions } = setup()
-  const index = manifest({ registry, variants, descriptor })
-  for (const { variant, model, slots } of registry) {
-    const m = createInstance('test', variant.model, model.revision)
+  const index = manifest({ registry: v3.registry, variants, descriptor })
+  for (const { variant, model, slots } of v3.registry) {
+    const m = v3.createInstance('test', variant.model, model.revision)
     const parts = panelParts(index, m)
     for (const part of parts.filter(p => p.enabled)) {
       assert.equal(part.address, 'test.' + slots[part.group][part.slot])
@@ -586,7 +587,7 @@ test('Upgrade a classic in place only after ACK, retain common values, IDs, bind
   await s.lockCables(true)
   await assert.rejects(s.dispatch(upgrade('source')), code('LOCKED'))
   await s.lockCables(false)
-  for (const invalid of [upgrade('tone'), { ...upgrade('motion'), revision: 3 }])
+  for (const invalid of [upgrade('tone'), { ...upgrade('motion'), revision: 4 }, { ...upgrade('motion'), revision: '3' }])
     await assert.rejects(s.dispatch(invalid), code('TUPLE'))
   assert.deepEqual([s.exportText(), s.state.undoDepth, storage.writes.length, plans.length], initial)
   audio.wait = Promise.withResolvers()
@@ -633,4 +634,53 @@ test('A revision change releases affected strip owners, keeps unrelated contacts
   assert.deepEqual(s.state.held, [])
   await s.dispatch(undo)
   assert.deepEqual(s.state.held, [])
+})
+
+test('The receiver revisions keep settings and cables, start neutral, and refuse a value between switch positions', async () => {
+  const { s, audio, actions } = setup(voice)
+  const patch = s.state.active
+  const revisions = { 'tzdm-osc': 3, 'tzdm-ar': 3, 'tzdm-vcf': 2, 'tzdm-mix4': 2 }
+  const added = { 'fm-depth': 0, pw: .5, 'pwm-depth': 0, 'sync-mode': 0, 'res-depth': 0, gain: 0, 'gain-depth': 0,
+    level2: 0, level3: 0, level4: 0, depth2: 0, depth3: 0, depth4: 0, 'master-depth': 0 }
+  const seen = new Set()
+  for (const { id, model } of patch.sound.modules) {
+    const revision = revisions[model]
+    if (!revision) continue
+    await s.dispatch({ type: 'upgrade', id, revision })
+    const before = patch.sound.modules.find(m => m.id === id), after = modules(s).find(m => m.id === id)
+    for (const [key, value] of Object.entries(after.params)) {
+      if (Object.hasOwn(before.params, key)) assert.equal(value, before.params[key])
+      else { assert.equal(value, added[key], key); seen.add(key) }
+    }
+  }
+  assert.deepEqual(seen, new Set(Object.keys(added)))
+  assert.deepEqual(cables(s), patch.sound.cables)
+  assert.equal(s.state.active.sound.monitor, patch.sound.monitor)
+  await s.dispatch({ type: 'connect', start: '@test.cc1', end: 'source.fm' })
+
+  const mode = parameter(s.state.active, 'source', 'sync-mode')
+  assert.deepEqual([adjust(mode, 0, .01, true), adjust(mode, 1, .01), adjust(mode, 1, -.3), adjust(mode, 0, -1)], [1, 1, 0, 0])
+  await assert.rejects(s.dispatch(edit('source', 'sync-mode', .5)), code('RANGE'))
+  await assert.rejects(s.dispatch(edit('source', 'sync-mode', 'hard')), code('RANGE'))
+  await s.start()
+  const g = s.begin({ kind: 'parameter', id: 'source', key: 'sync-mode' }, 1)
+  await assert.rejects(s.preview(g, 1, .5), code('RANGE'))
+  await s.preview(g, 1, 1)
+  await s.drop(g, 1, 1)
+  assert.deepEqual(actions.splice(0), [['source', 'sync-mode', 1], ['commit', 1]])
+  assert.equal(modules(s)[0].params['sync-mode'], 1)
+  audio.stop()
+  const text = s.exportText()
+  assert.equal(setup(text).s.exportText(), text)
+})
+
+test('A saved rack that this engine cannot play stays protected', () => {
+  const { s } = setup(voice)
+  const text = s.exportText()
+  const storage = memory({ [storageKey]: text })
+  const { audio } = setup(voice)
+  const blocked = createSession({ storage, fallback: voice, audio: { ...audio, check() { throw Error('Unsupported') } } })
+  assert.deepEqual(blocked.state.recovery, { key: storageKey, code: 'READ' })
+  blocked.save()
+  assert.equal(storage.getItem(storageKey), text)
 })

@@ -5,7 +5,8 @@ import { panelParts, reduce } from '@tzdm/editor/commands'
 
 export const byId = id => document.getElementById(id)
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
-export const valueText = (value, spec) => Number(value.toPrecision(7)) + ' ' + spec.unit
+export const valueText = (value, spec) => spec.type === 'choice' ? spec.values[value].toUpperCase()
+  : Number(value.toPrecision(7)) + ' ' + spec.unit
 
 function element(tag, className, parent) {
   const node = document.createElement(tag)
@@ -53,6 +54,9 @@ function position(item, value) {
   if (item.display) {
     item.display.textContent = valueText(value, spec)
     hit.style.setProperty('--amount', fraction * 100 + '%')
+  } else if (spec.type === 'choice') {
+    // The panel prints HARD above, OFF beside and SOFT below the SYNC lever.
+    cap.style.top = 'calc(50% - ' + 1.4 * fraction + 'em)'
   } else if (motion.axis === 'y') {
     const mm = motion.min[1] + (motion.max[1] - motion.min[1]) * fraction - y
     cap.style.top = 'calc(50% + ' + mm + 'em)'

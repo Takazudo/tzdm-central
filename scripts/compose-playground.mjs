@@ -4,7 +4,8 @@ import { lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSyn
 import { dirname, join } from 'node:path'
 import { inventory } from '../apps/playground/build.mjs'
 
-const audio = ['engine.wasm', 'worklet.js'].map(name => 'playground-audio/' + name)
+const sound = ['engine.wasm', 'wide.wasm', 'worklet.js']
+const audio = sound.map(name => 'playground-audio/' + name)
 const panels = ['ar', 'b-mult', 'fold', 'mix4', 'osc', 'vcf']
 const files = ['playground/index.html', 'playground/app.js', 'playground/style.css',
   ...panels.map(id => 'playground/panels/tzdm-' + id + '-3u.svg')].sort()
@@ -24,9 +25,9 @@ function checkedInputs(app, docs) {
   assert.deepEqual(Object.keys(hashes).sort(), [...audio, ...files].sort())
   directory(docs)
   read(join(docs, 'index.html'))
-  const pair = join(docs, 'playground-audio')
-  directory(pair)
-  assert.deepEqual(readdirSync(pair).sort(), ['engine.wasm', 'worklet.js'])
+  const shared = join(docs, 'playground-audio')
+  directory(shared)
+  assert.deepEqual(readdirSync(shared).sort(), sound)
   for (const name of audio) {
     const bytes = read(join(docs, name))
     assert.equal(hash('sha256', bytes), hashes[name], name)

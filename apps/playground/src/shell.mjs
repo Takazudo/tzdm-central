@@ -3,6 +3,7 @@ import { limits } from '@tzdm/contracts/rack-v3'
 import { createSession, guestInput } from '@tzdm/editor/session'
 import { adjust } from '@tzdm/editor/commands'
 import { createAudioPort } from '@tzdm/web-audio/session'
+import { receiverRuntime } from '@tzdm/engine/compile-receivers'
 import { readings } from './readings.mjs'
 import { nominal } from './diagram.mjs'
 import { byId, projections, valueText } from './rack.mjs'
@@ -36,7 +37,7 @@ const storage = {
   getItem: key => localStorage.getItem(key),
   setItem: (key, text) => localStorage.setItem(key, text),
 }
-const session = createSession({ audio: createAudioPort(), storage,
+const session = createSession({ audio: createAudioPort({ runtime: receiverRuntime }), storage,
   initial: route.initial, fallback: route.fallback, now: () => performance.now(), onError: reportError })
 if (route.initial) provenance.set(session.state.source, lessons.find(l => l.input === route.initial))
 const view = projections(session, PANEL_INDEX)
@@ -233,8 +234,22 @@ function reset({ module: id, part }) {
 function toggleFine() {
   byId('fine').ariaPressed = !fine()
 }
+function choiceEditor(item) {
+  const { spec, address, name } = item.part
+  show(item.label, [
+    ...spec.values.map((name, value) => {
+      const option = button(name.toUpperCase(), () => edit(item, value))
+      option.ariaPressed = item.value === value
+      return option
+    }),
+    el('p', address + ' · Drag vertically or use the arrow keys.'),
+    ...(name === 'SYNC' ? [el('p', 'SOFT is unavailable · no measured behaviour')] : []),
+    revealActions(item), button('Macro binding', () => binding(item)), button('Help', help),
+  ], item.hit)
+}
 function valueEditor(item) {
   const { spec } = item.part
+  if (spec.type === 'choice') return choiceEditor(item)
   const field = el('input')
   field.type = 'text'
   field.inputMode = 'decimal'
@@ -274,7 +289,7 @@ function valueEditor(item) {
     actions(button('Reset · ' + valueText(spec.default, spec), () => reset(item)), apply))
   const rows = [form, el('p', item.part.address + ' · Drag vertically. Hold Shift for fine adjustment.')]
   const modulator = [...view.ports.values()].find(({ part, module }) =>
-    module === item.module && (part.spec.response?.addTo === item.part.id ||
+    module === item.module && ([part.spec.response?.addTo, part.spec.response?.scales].includes(item.part.id) ||
       (part.spec.response?.voltsPerOctave && item.part.id === 'hz')) &&
     state().active.sound.cables.some(c => c.to === part.address))
   const live = el('p')
@@ -338,7 +353,8 @@ function picker(start) {
     const { label, normalV, normalFrom, response } = part.spec
     const normal = normalFrom ? 'Normal from ' + module + '.' + normalFrom :
       normalV !== undefined ? 'Normal ' + normalV + ' V' : ''
-    const context = response?.scaleBy ? 'Set ' + response.scaleBy : response?.addTo ? 'Modulates ' + response.addTo : ''
+    const context = response?.scaleBy ? 'Set ' + response.scaleBy : response?.addTo ? 'Modulates ' + response.addTo
+      : response?.scales ? 'Scales ' + response.scales : ''
     const name = modules.get(module)?.model.slice(5).toUpperCase() ?? 'Test'
     const choice = button(name + ' · ' + (label ?? part.name), () => wiring.submit(start, part.address))
     choice.append(el('span', part.address))
@@ -370,7 +386,7 @@ function picker(start) {
       show('Unavailable ' + side, details, start.item.hit)
     }))
   }
-  rows.push(el('p', 'Any voltage can drive any free input. B-MULT splits a signal. MIX4 currently models only channel 1.'))
+  rows.push(el('p', 'Any voltage can drive any free input. B-MULT splits a signal.'))
   show((start.cable ? 'Move ' : 'Choose ') + side, rows, start.item.hit)
 }
 
@@ -393,7 +409,7 @@ function context(item, module, quick = false, point) {
   if (part.group === 'params') rows.push(el('p', valueText(item.value, part.spec)))
   const port = part.spec?.direction && part.address
   const reading = el('p')
-  if (!port && part.kind === 'in' && part.ref === 'J1') rows.push(...modulesUI.upgradeAction(item.module))
+  if (!port && !part.enabled) rows.push(...modulesUI.upgradeAction(item.module, part.ref))
   if (port) {
     const start = pickup(state(), item)
     quick = quick && !start.blocked
@@ -411,7 +427,7 @@ function context(item, module, quick = false, point) {
           rows.push(button('Follow normal from ' + id, () => { dismiss(false); focusPart(view.ports.get(id), true) }))
         } else rows.push(el('p', normalV === undefined ? 'Unpatched' : 'Normal · ' + normalV + ' V'))
       }
-      rows.push(el('p', start.blocked || 'One plug per jack. B-MULT splits a signal. MIX4 has only channel 1.'))
+      rows.push(el('p', start.blocked || 'One plug per jack. B-MULT splits a signal.'))
       if (!start.blocked) rows.push(button(start.cable ? 'Move this end' : 'Connect', () => picker(start)))
       if (start.cable && state().mode === 'physical') {
         if (!start.blocked && part.spec.direction === 'out')
@@ -599,8 +615,8 @@ function help() {
     el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
     el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
     el('p', 'Drag a blank face to move it. Amber marks locked panels or shifted neighbours. In Modules choose Move, use arrows for HP and Enter to place. Add a row for more space.'),
-    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. MIX4 currently has only IN 1 and CV 1.'),
-    el('p', 'A slash marks an unavailable jack. In Lessons, open Patch lab to try every input. Use More actions → Set CC1 for manual control voltage.'),
+    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. An older module revision has fewer active jacks. Open Modules to switch it.'),
+    el('p', 'A slash marks an unavailable jack. In Lessons, open Patch lab or New inputs to try them. Use More actions → Set CC1 for manual control voltage.'),
     el('p', 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
     el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
     el('p', 'Rack and Diagram share the same patch. Press V to switch. Drag a node title to move it. Drag a value vertically or tap to type. Struck-through parts are unavailable.'),
@@ -668,7 +684,7 @@ function updateTitle(s) {
   byId('monitor').textContent = monitor ?? 'Choose output'
   byId('monitor').ariaLabel = 'Monitor tap · ' + (monitor ?? 'Silent · Choose output')
   byId('keys').hidden = !cables.some(c => ['@test.pitch', '@test.velocity', '@test.gate'].includes(c.from)) &&
-    !modules.some(m => m.revision === 2 && ['tzdm-osc', 'tzdm-ar'].includes(m.model))
+    !modules.some(m => m.revision >= 2 && ['tzdm-osc', 'tzdm-ar'].includes(m.model))
   byId('print').textContent = [title, 'Monitor · ' + (monitor ?? 'Silent'), '',
     ...modules.map(m => m.id + ' · ' + m.model + ' · ' + Object.entries({ ...m.fixed, ...m.params }).map(([k, v]) => k + ' ' + v).join(', ')),
     '', ...cables.map(c => c.from + ' → ' + c.to)].join('\n')

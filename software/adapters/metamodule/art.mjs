@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { artwork, bindings, margin, model, panel, slots, source } from '../rack/art.mjs'
 import { variants } from '../../contracts/variants.mjs'
-import { registry } from '../../contracts/registry-v2.mjs'
+import { registry } from '../../contracts/registry-v3.mjs'
 import { descriptor } from '../../contracts/rack-v3.mjs'
 import { manifest } from '../../panels/manifest.mjs'
 import mm from './plugin-mm.json' with { type: 'json' }

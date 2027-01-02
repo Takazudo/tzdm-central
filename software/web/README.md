@@ -12,7 +12,7 @@ out=$(mktemp -d)
 node software/web/build.mjs "$out"
 ```
 
-Both commands compile Wasm from source. The production build writes only `engine.wasm` and `worklet.js` under `doc/dist/playground-audio/`. Use the engine toolchain for `pnpm build`. Run `pnpm exec wrangler dev --local --port 8831` after building, then `node scripts/playground.mjs` from the repository root.
+Both commands compile Wasm from source. The production build writes only `engine.wasm`, `wide.wasm` and `worklet.js` under `doc/dist/playground-audio/`. Use the engine toolchain for `pnpm build`. Run `pnpm exec wrangler dev --local --port 8831` after building, then `node scripts/playground.mjs` from the repository root.
 
 ## Island contract
 

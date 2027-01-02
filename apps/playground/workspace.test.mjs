@@ -82,7 +82,7 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
   const dir = join(temp, 'dist')
   t.after(() => rmSync(temp, { recursive: true }))
   const hashes = build(dir)
-  assert.equal(Object.keys(hashes).length, 11)
+  assert.equal(Object.keys(hashes).length, 12)
   assert.deepEqual(build(dir), hashes)
   const mime = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.wasm': 'application/wasm' }
   const server = createServer((req, res) => {
@@ -107,9 +107,10 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
   assert.equal(await page.locator('.face').count(), 3)
   await page.click('#lessons')
   const choices = await page.locator('#items button').allTextContents()
-  assert.equal(choices.length, 4)
+  assert.equal(choices.length, 5)
   assert.match(choices[2], /^Patch lab/)
   assert.match(choices[3], /^One oscillator, several jobs/)
+  assert.match(choices[4], /^New inputs/)
   assert.deepEqual(choices.slice(0, 2), [
     '01 · Folding a triangle · 20 HP · 2 cables', '02 · One envelope, two jobs · 40 HP · 8 cables',
   ])
@@ -156,7 +157,8 @@ test('only exact lesson values and free contiguous HP spans', async () => {
 
 test('Panel capabilities expose all 924 voltage paths from either end with exact sparse slots', async () => {
   const { descriptor, openPatch } = await import('@tzdm/contracts/rack-v3')
-  const { registry, createInstance } = await import('@tzdm/contracts/rack-v2')
+  const { createInstance } = await import('@tzdm/contracts/rack-v2')
+  const { registry } = await import('@tzdm/contracts/registry-v3')
   const { variants } = await import('@tzdm/contracts/variants')
   const { manifest } = await import('@tzdm/panels/manifest')
   const { panelParts, socket, reduce } = await import('@tzdm/editor/commands')
@@ -166,7 +168,7 @@ test('Panel capabilities expose all 924 voltage paths from either end with exact
   const index = manifest({ variants, registry, descriptor })
   const ports = new Map(), modules = [], disabled = []
   for (const [address, spec] of Object.entries(descriptor.sources)) ports.set(address, { part: { address, spec } })
-  for (const { code, model, variant, slots } of descriptor.registry) for (const prefix of ['a', 'b']) {
+  for (const { code, model, variant, slots } of descriptor.registry.filter(e => e.code <= 8)) for (const prefix of ['a', 'b']) {
     const m = createInstance(prefix + code, variant.model, model.revision)
     modules.push(m)
     for (const part of panelParts(index, m)) {

@@ -1,6 +1,6 @@
 # Panel build input
 
-Use `manifest({ variants, registry, descriptor })` from `@tzdm/panels/manifest` at build time. Supply the contract variant table, v2 registry and public v3 descriptor. The result is a deeply frozen version 1 index. Serialize it for clients. Only ship assets approved for the consuming build.
+Use `manifest({ variants, registry, descriptor })` from `@tzdm/panels/manifest` at build time. Supply the contract variant table, v3 registry and public v3 descriptor. The result is a deeply frozen version 1 index. Serialize it for clients. Only ship assets approved for the consuming build.
 
 Look up a face by variant ID. Its asset is a source path and SHA-256. All centres and hit widths and heights are in front-view mm from the top left. A slider moves 30 mm inside a 38 mm window. Angles are clockwise from vertical. Travel follows the existing software convention. Unknown switch angles remain unset. No measured calibration profile is available.
 
@@ -13,7 +13,7 @@ After separate hardware review, follow the catalog refresh and panel export proc
 ```sh
 node --input-type=module <<'JS'
 import { variants } from './software/contracts/variants.mjs'
-import { registry } from './software/contracts/registry-v2.mjs'
+import { registry } from './software/contracts/registry-v3.mjs'
 import { descriptor } from './software/contracts/rack-v3.mjs'
 import { project, fingerprints } from './software/panels/manifest.mjs'
 const candidate = project({ variants, registry, descriptor })

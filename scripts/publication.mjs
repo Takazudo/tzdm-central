@@ -3,9 +3,9 @@ import {readdirSync,readFileSync,lstatSync} from 'node:fs'
 import assert from 'node:assert/strict'
 checkComposed('apps/playground/dist', 'doc/dist')
 const files=readdirSync('doc/dist',{recursive:true})
-assert.deepEqual(readdirSync("doc/dist/playground-audio").sort(), ["engine.wasm", "worklet.js"])
+assert.deepEqual(readdirSync("doc/dist/playground-audio").sort(), ["engine.wasm", "wide.wasm", "worklet.js"])
 assert.deepEqual(readFileSync('doc/dist/playground-audio/worklet.js'), readFileSync('software/web/worklet.mjs'))
-assert(WebAssembly.validate(readFileSync('doc/dist/playground-audio/engine.wasm')))
+for (const name of ['engine', 'wide']) assert(WebAssembly.validate(readFileSync(`doc/dist/playground-audio/${name}.wasm`)))
 const search = JSON.parse(readFileSync('doc/dist/search-index.json'))
 assert(search.some(entry => entry.id === 'playground' && entry.body.includes('Catch a voltage')))
 for(const name of files){

@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { testBrowserPressure } from './pressure.mjs'
 import { compareWindows } from './voice.mjs'
+import { testReceiverBrowser } from './receivers.mjs'
 import { voiceLesson } from '../../contracts/voice-lesson.mjs'
 import { lesson } from '../../contracts/lesson.mjs'
 import { migrateStudy } from '../../contracts/patch.mjs'
@@ -14,16 +15,17 @@ import { compilePhysicalRack } from '../../engine/compile-v3.mjs'
 import { openPatch } from '../../contracts/rack-v3.mjs'
 import { compileRack } from '../../engine/compile.mjs'
 
-export async function testBrowser(directory, module) {
+export async function testBrowser(directory, module, wide) {
   // Only the two built assets and the host's reviewed imports are served.
   const files = new Map()
   for (const name of ['editor/session', 'editor/commands', 'web/session', 'contracts/lesson',
     'web/rack', 'contracts/models', 'contracts/variants', 'contracts/patch',
     'contracts/rack-v3', 'contracts/v3/document', 'contracts/v3/layout', 'contracts/v3/wire',
     'contracts/v3/commands', 'contracts/v3/legacy', 'engine/compile-v3',
-    'contracts/rack-v2', 'contracts/registry-v2', 'engine/compile', 'engine/compile-v2'])
+    'contracts/rack-v2', 'contracts/registry-v2', 'contracts/registry-v3', 'contracts/receivers',
+    'engine/compile-receivers', 'engine/wide-image', 'engine/compile', 'engine/compile-v2'])
     files.set('/' + name + '.mjs', readFileSync(new URL('../../' + name + '.mjs', import.meta.url)))
-  for (const asset of ['worklet.js', 'engine.wasm'])
+  for (const asset of ['worklet.js', 'engine.wasm', 'wide.wasm'])
     files.set('/playground-audio/' + asset, readFileSync(join(directory, asset)))
   const requests = []
   let fault = 'missing'
@@ -142,6 +144,7 @@ export async function testBrowser(directory, module) {
       await testBrowserPressure(page, module)
       await testPhysicalBrowser(page, module)
       await testEditorBrowser(page, module, requests)
+      await testReceiverBrowser(page, wide)
     }
     assert.deepEqual(await page.evaluate(() => violations), [])
     assert.deepEqual(errors, [])

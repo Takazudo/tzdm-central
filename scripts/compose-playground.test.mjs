@@ -7,14 +7,15 @@ import { emitStatic, inventory } from '../apps/playground/build.mjs'
 import { compose, checkComposed } from './compose-playground.mjs'
 
 // Exercise file boundaries without recompiling either engine. Only these
-// disposable unit fixtures use an empty Wasm module. CI scans the real pair.
+// disposable unit fixtures use empty Wasm modules. CI scans the real files.
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'tzdm-compose-'))
   t.after(() => rmSync(root, { recursive: true }))
   const app = join(root, 'app'), docs = join(root, 'docs')
   emitStatic(app)
   mkdirSync(join(app, 'playground-audio'))
-  writeFileSync(join(app, 'playground-audio/engine.wasm'), Buffer.from('0061736d01000000', 'hex'))
+  for (const name of ['engine', 'wide'])
+    writeFileSync(join(app, 'playground-audio', name + '.wasm'), Buffer.from('0061736d01000000', 'hex'))
   cpSync('software/web/worklet.mjs', join(app, 'playground-audio/worklet.js'))
   mkdirSync(docs)
   writeFileSync(join(docs, 'index.html'), 'Existing docs')
@@ -24,7 +25,7 @@ function fixture(t) {
 
 test('nine verified additions, identical audio retained in place, no overwrite', t => {
   const { app, docs } = fixture(t)
-  const audio = ['worklet.js', 'engine.wasm'].map(name => join(docs, 'playground-audio', name))
+  const audio = ['worklet.js', 'engine.wasm', 'wide.wasm'].map(name => join(docs, 'playground-audio', name))
   const ids = () => audio.map(name => lstatSync(name).ino)
   const before = ids()
   const expected = inventory(app)
@@ -51,6 +52,8 @@ for (const [reason, path, change] of [
   ['missing audio', 'docs/playground-audio/worklet.js', 'missing'],
   ['different worklet', 'docs/playground-audio/worklet.js', 'different'],
   ['different engine', 'docs/playground-audio/engine.wasm', 'different'],
+  ['missing rack engine', 'docs/playground-audio/wide.wasm', 'missing'],
+  ['different rack engine', 'docs/playground-audio/wide.wasm', 'different'],
   ['HTML collision', 'docs/playground.html', 'extra'],
   ['directory collision', 'docs/playground', 'directory'],
   ['dangling collision', 'docs/playground', 'dangling'],

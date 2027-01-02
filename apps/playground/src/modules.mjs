@@ -10,6 +10,12 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
   const width = id => index.faces[module(id).variant].hp
   const position = id => layout().placements.find(p => p.id === id)
   const title = id => module(id).model + ' · ' + id
+  const upgrades = {
+    13: ['OSC 3 · FM / PWM / SYNC', 'Enables 1V/OCT, FM, PWM and hard SYNC. PW starts at 50 %. Phase can restart.'],
+    14: ['AR 3 · RISE CV / FALL CV', 'Needs SIG. A loop stops. Each volt at RISE CV or FALL CV doubles the time.'],
+    15: ['VCF 2 · RES CV / GAIN CV', 'Enables RES CV, GAIN CV and OUT. GAIN starts at 0 and acts on OUT only.'],
+    16: ['MIX4 2 · four channels', 'Enables channels 2 to 4 and M CV. Their levels start at 0. The sum stops at 11 V.'],
+  }
   const place = p => p.row + ' · ' + p.left + ' HP'
 
   function addRow() {
@@ -51,6 +57,10 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
       6: 'A + B · three outputs per bank',
       7: 'IN · FREQ CV · LP output',
       8: 'IN 1 + CV 1 only · raise LEVEL 1',
+      13: '1V/OCT · FM · PWM · SYNC',
+      14: 'SIG · RISE CV · FALL CV',
+      15: 'IN · FREQ, RES and GAIN CV · LP + OUT',
+      16: 'Four IN + CV · MASTER CV · raise LEVEL 1–4',
     }
     const entries = [...descriptor.registry].sort((a, b) => b.model.revision - a.model.revision).map(({ code, variant: v, model }) => {
       const label = v.model + ' · revision ' + model.revision + ' · ' + v.hp + ' HP · ' + v.units + 'U'
@@ -81,11 +91,13 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
     show('Add module', [search, status, ...entries, ...extra,
       button('Add 84 HP row', addRow, layout().rows.length >= limits.rows)], origin, false, target?.point)
   }
-  function upgradeAction(id) {
+  // With a panel ref, only when the newer revision makes that part work.
+  function upgradeAction(id, ref) {
     const m = module(id)
-    if (!m || m.revision !== 1 || !['tzdm-osc', 'tzdm-ar'].includes(m.model)) return []
-    const osc = m.model === 'tzdm-osc'
-    const name = osc ? 'OSC 2 · 1V/OCT' : 'AR 2 · SIG / ASR'
+    const next = m && descriptor.registry
+      .findLast(t => t.variant.model === m.model && t.model.revision > m.revision)
+    if (!next || (ref && !index.faces[m.variant].capabilities[next.code].parts[ref].enabled)) return []
+    const [name, effect] = upgrades[next.code]
     const s = session.state
     const blocked = s.mode !== 'physical' ? 'Read-only playback' : s.cablesLocked ? 'Unlock cables first'
       : position(id).locked ? 'Unlock placement first' : s.pending || s.audio.phase === 'starting' ? 'Edit pending' : ''
@@ -95,11 +107,10 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
           session.state.audio.phase === 'starting') return show('Rack changed', [el('p', 'Select the module again.')])
       const ticket = session.capture()
       show('Switch ' + id + ' to ' + name + '?', [
-        el('p', osc ? 'Enables pitch input. Each volt raises the pitch by one octave. Phase can restart.'
-          : 'Stops looping. Drive SIG to hear the envelope. It rises at 2 V or above and falls at 1.2 V or below.'),
-        el('p', 'Keeps settings and cables. Connected notes may release. Undo restores revision 1.'),
+        el('p', effect),
+        el('p', 'Keeps settings and cables. Connected notes may release. Undo restores revision ' + m.revision + '.'),
         button('Cancel', () => detail(id)),
-        button('Switch revision', () => command({ type: 'upgrade', id, revision: 2 }, ticket)),
+        button('Switch revision', () => command({ type: 'upgrade', id, revision: next.model.revision }, ticket)),
       ])
     })]
   }
