@@ -174,3 +174,17 @@ test('only a stock companion may yield to an externally replaced rack on reload'
     assert.equal(map.get(projectKey) === old, custom)
   }
 })
+
+test('removing only the v3 key preserves the isolated project until recovery', async () => {
+  const map = new Map()
+  const { s } = launch(map)
+  s.save()
+  const saved = map.get(projectKey)
+  map.delete('tzdm.playground.v3')
+  const other = launch(map)
+  assert.equal(other.warnings.length, 1)
+  other.s.save()
+  assert.equal(other.s.state.storageError, 'WRITE')
+  assert.equal(map.get(projectKey), saved)
+  assert.equal(map.has('tzdm.playground.v3'), false)
+})

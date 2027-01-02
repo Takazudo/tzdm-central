@@ -226,7 +226,10 @@ export async function cameras(p, url, label, capture) {
     await p.goto(url)
     assert.equal(await transform(), smallFit)
     await resize(originalSize)
-    await p.evaluate(() => localStorage.removeItem('tzdm.playground.v3'))
+    await p.evaluate(() => {
+      localStorage.removeItem('tzdm.playground.v3')
+      localStorage.removeItem('tzdm.playground.project.v1')
+    })
     await p.goto(url + '?lesson=01')
     console.log(name, 'camera save/reload, open, history, resize and pan passed, Fit', fitLabel, 'Actual 100%')
   }
@@ -316,7 +319,10 @@ export async function imports(p, url, label, capture) {
     assert.equal(await hz(p), 205)
     await p.setViewportSize(originalSize)
     // Restore this browser context to a first visit for the next case.
-    await p.evaluate(() => localStorage.removeItem('tzdm.playground.v3'))
+    await p.evaluate(() => {
+      localStorage.removeItem('tzdm.playground.v3')
+      localStorage.removeItem('tzdm.playground.project.v1')
+    })
     await p.goto(url + '?lesson=01')
   }
 }
