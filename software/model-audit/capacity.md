@@ -13,12 +13,12 @@ Use Node 24 and set `ZIG` as in the [engine instructions](../engine/README.md).
 Run the timing command separately on an idle host after building Playground.
 
 ```sh
-node --test software/contracts/test/model-capacity.test.mjs
+node --test software/contracts/test/model-capacity.test.mjs software/contracts/test/model-capture.test.mjs
 pnpm build:playground
 node software/model-audit/capacity.mjs apps/playground/dist/playground-audio/wide.wasm
 ```
 
-The focused test runs with `pnpm test:contracts`. Without Zig, the two
+Both files run with `pnpm test:contracts`. Without Zig, the six
 portable checks run and the linked replay reports NOT RUN. For a new
 receipt record the head, compiler provenance, native and Wasm hashes,
 CPU, Node version and all misses on [#344](https://github.com/Takazudo/tzdm-central/issues/344).
@@ -99,8 +99,51 @@ Wasm space. At 384 kHz, full-rate observation visits 49,152,000 row
 samples/s. A naive ten-second float32 history would cost 1,966,080,000
 bytes, or 245,760,000 at 48 kHz. These are sizing calculations only.
 
+### Bounded alternative outside Wasm
+
+Each driven passive group needs its own incoming cable. The
+[solver](../engine/wide-plan.hpp) orients a cable into a group only once,
+including when that group belongs to a chain. Hence at most 64 groups
+can be driven in a 64-cable rack. For 32 SCOPES faces, the external
+`@test.gate` can feed one pair followed by 63 more in series without
+an extra node. Preserve all 128 screen IDs, both
+contact occupancy bits and the independent floating flag. Draw a floating
+row at zero. A plugged zero from a real driver still gets a capture slot.
+Each slot receives its own group voltage after the cable delay.
+
+The [offline fixture](capture.mjs) keeps these float32 rings per driven row.
+All tiers update together, independent of the selected TIME setting.
+
+| Width in ms | History | Bytes per row |
+| --- | --- | ---: |
+| 1, 2, 5 | 32,768 raw samples | 131,072 |
+| 10, 20, 50 | 4,096 min/max pairs at 32,000 bins/s | 32,768 |
+| 100, 200, 500 | 2,048 pairs at 3,200 bins/s | 16,384 |
+| 1,000, 2,000, 5,000, 10,000 | 4,096 pairs at 320 bins/s | 32,768 |
+
+The rings total 13 MiB for 64 rows. Two pictures add 320 KiB total.
+At up to 24 pictures/s, payload is at most 3,932,160 bytes/s before
+headers, settings, metadata and any transport copies. This excludes
+object overhead and drawing costs. The upper input rate at 384 kHz is
+24,576,000 row samples/s, each updating raw storage and three tiers.
+
+Use absolute frame indices for bin boundaries. Display completed bins
+only, so the right edge can lag by less than one bin. Below 32 kHz,
+10–50 ms reads raw samples too. Raw windows round up to whole frames
+and hold a sample across sub-frame columns. Stagger up to 64 rows over
+one ceil(rate / 24) period with a common end frame and settings. Even
+the shortest raw retention at 384 kHz covers the 5 ms view plus that
+period. Withhold the next packet until the outstanding generation and
+serial are acknowledged. A reset starts cold and keeps that credit held.
+
+[Tests](../contracts/test/model-capture.test.mjs) include a synthetic
+64-link delay sequence, all widths at seven rates, 13 seconds at 8 and
+44.1 kHz, adjacent impulses across fractional bins, mixed TIME settings
+and a 501 ms stall. They supply synthetic group voltages directly,
+without compiling a SCOPES graph or measuring runtime timing. See the
+[separate trigger oracle](contacts.test.mjs) for edge, hold and roll rules.
 Keep [M5](https://github.com/Takazudo/tzdm-central/issues/348) open for
-bounded capture and retained history, trigger and single-frame peak tests,
-backpressure, stale generations, mixed timebases and unchanged audio while
-display credit is withheld. Verify new state, event and CPU costs per
-slice before promotion. Live app, publication and physical holds are separate.
+actual sample transport, trigger alignment, generation changes on edits,
+frame rate, CPU and unchanged thru during stalls. The host must recover
+a lost acknowledgement or explicitly deactivate the display stream.
+This fixture adds no live host capability or deployment evidence.
