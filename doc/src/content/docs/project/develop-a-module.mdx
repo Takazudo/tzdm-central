@@ -46,6 +46,7 @@ A change of text alone needs no new commit in `hub.json`.
 | An offline check fails only in GitHub's `docs` job | That job has no numpy | A `--check` mode may use only the standard library |
 | The rebuilt board differs from the committed one | Another version of KiCad or of a Python package | Use the pinned versions. Never commit a file built with others |
 | A part record is refused | Its id starts with a digit | Begin with a letter: `diodes-1n4148w-7-f` |
+| A Playground guide leaves out a working jack | The guide and audio bindings can change separately. VCF J8 already carries dry OUT | Match the panel ref and the saved model revision against the [physical model audit](https://github.com/Takazudo/tzdm-central/tree/main/software/model-audit). Check the drawing hash before reusing its coordinates |
 | The module's 3D view is out of date after a new board | The page pins the hash of the model | `pnpm viewer:pin` |
 
 A check that fails twice for the same reason is not bad luck. Find the reason, and add it to this table.
