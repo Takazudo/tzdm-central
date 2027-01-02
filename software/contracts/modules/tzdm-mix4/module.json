@@ -1,0 +1,491 @@
+{
+  "code": "MIX4",
+  "order": 5,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-mix4",
+    "name": {
+      "en": "Mixer",
+      "ja": "4チャンネルミキサー"
+    },
+    "description": {
+      "en": "Blend four channels and set the final level with Master. The first channel can follow an envelope in the Web model.",
+      "ja": "4つの音のバランスと全体の音量を調整。各チャンネルとマスターに電圧制御があります。"
+    },
+    "capabilities": [
+      "layout",
+      "guide",
+      "audio"
+    ],
+    "implementation": {
+      "kind": "registry",
+      "entry": "@tzdm/contracts/registry-v3"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-mix4 · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Channel levels act before the master stage. Check the loaded revision before using channels 2–4.",
+      "ja": "各チャンネルのレベルはマスター段の前で効きます。2〜4 番の使用時は読み込んだ版の対応状況を確認してください。"
+    },
+    "examples": [
+      "software/contracts/voice-lesson.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "software/contracts/test/panels.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "studio-mix4",
+        "family": "Studio",
+        "hp": 16,
+        "u": 3,
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4",
+          "J6",
+          "J5"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "RV3",
+          "RV4",
+          "RV5"
+        ],
+        "points": [
+          {
+            "id": "studio-mix4/J1",
+            "ref": "J1",
+            "x": 15.179,
+            "y": 86.857,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN 1"
+            },
+            "body": {
+              "en": "The first channel has a dedicated control input. Patch your main voice here.",
+              "ja": "専用の CV 入力を備えた1番チャンネルです。主音をここに入れます。"
+            }
+          },
+          {
+            "id": "studio-mix4/RV1",
+            "ref": "RV1",
+            "x": 15.179,
+            "y": 34.857,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Ch 1"
+            },
+            "body": {
+              "en": "Sets the first channel level before the four channels are summed.",
+              "ja": "4入力を足す前に、チャンネル1の音量を調整します。"
+            }
+          },
+          {
+            "id": "studio-mix4/J6",
+            "ref": "J6",
+            "x": 15.625,
+            "y": 69.714,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "CV 1"
+            },
+            "body": {
+              "en": "An envelope scales channel 1. Leave it empty to use the fader alone.",
+              "ja": "エンベロープでチャンネル1の音量を動かします。空ならフェーダーだけで決まります。"
+            }
+          },
+          {
+            "id": "studio-mix4/RV5",
+            "ref": "RV5",
+            "x": 50,
+            "y": 65.429,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Master"
+            },
+            "body": {
+              "en": "Sets the level of the combined signal.",
+              "ja": "ミックスした信号全体のレベルです。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tzdm-mix4-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4",
+          "J6",
+          "J5"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "RV3",
+          "RV4",
+          "RV5"
+        ],
+        "points": [
+          {
+            "id": "tzdm-mix4-3u/J1",
+            "ref": "J1",
+            "x": 11.98,
+            "y": 79.533,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN 1"
+            },
+            "body": {
+              "en": "The first channel has a dedicated control input. Patch your main voice here.",
+              "ja": "専用の CV 入力を備えた1番チャンネルです。主音をここに入れます。"
+            }
+          },
+          {
+            "id": "tzdm-mix4-3u/RV1",
+            "ref": "RV1",
+            "x": 11.98,
+            "y": 25.019,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Ch 1"
+            },
+            "body": {
+              "en": "Sets the first channel level before the four channels are summed.",
+              "ja": "4入力を足す前に、チャンネル1の音量を調整します。"
+            }
+          },
+          {
+            "id": "tzdm-mix4-3u/J6",
+            "ref": "J6",
+            "x": 11.98,
+            "y": 68.794,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "CV 1"
+            },
+            "body": {
+              "en": "An envelope scales channel 1. Leave it empty to use the fader alone.",
+              "ja": "エンベロープでチャンネル1の音量を動かします。空ならフェーダーだけで決まります。"
+            }
+          },
+          {
+            "id": "tzdm-mix4-3u/RV5",
+            "ref": "RV5",
+            "x": 88.02,
+            "y": 25.019,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Master"
+            },
+            "body": {
+              "en": "Sets the level of the combined signal.",
+              "ja": "ミックスした信号全体のレベルです。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Mixer\nBlend four channels and set the final level with Master. The first channel can follow an envelope in the Web model.\n\n### Patch tip\nStart with one channel, then bring in the second voice.",
+      "ja": "## 4チャンネルミキサー\n4つの音のバランスと全体の音量を調整。各チャンネルとマスターに電圧制御があります。\n\n### パッチのヒント\n一つずつチャンネルを開き、音色の重なりを聴きます。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.mix4.limitMix",
+        "bind": "limitMix",
+        "label": {
+          "en": "Soft clip",
+          "ja": "ソフトクリップ"
+        },
+        "default": true,
+        "type": "boolean"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN 1"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "IN 2"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "IN 3"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "IN 4"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "CV 1"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "RV1",
+          "label": {
+            "en": "× 1"
+          },
+          "refs": [
+            "RV1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV2",
+          "label": {
+            "en": "× 2"
+          },
+          "refs": [
+            "RV2"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV3",
+          "label": {
+            "en": "× 3"
+          },
+          "refs": [
+            "RV3"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV4",
+          "label": {
+            "en": "× 4"
+          },
+          "refs": [
+            "RV4"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "sum",
+          "label": {
+            "en": "Sum",
+            "ja": "加算"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "RV5",
+          "label": {
+            "en": "Master",
+            "ja": "マスター"
+          },
+          "refs": [
+            "RV5"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "OUT"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "RV1"
+        ],
+        [
+          "J2",
+          "RV2"
+        ],
+        [
+          "J3",
+          "RV3"
+        ],
+        [
+          "J4",
+          "RV4"
+        ],
+        [
+          "J6",
+          "RV1"
+        ],
+        [
+          "RV1",
+          "sum"
+        ],
+        [
+          "RV2",
+          "sum"
+        ],
+        [
+          "RV3",
+          "sum"
+        ],
+        [
+          "RV4",
+          "sum"
+        ],
+        [
+          "sum",
+          "RV5"
+        ],
+        [
+          "RV5",
+          "J5"
+        ]
+      ],
+      "description": {
+        "en": "Start with one channel, then bring in the second voice.",
+        "ja": "一つずつチャンネルを開き、音色の重なりを聴きます。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "IN 1"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "in",
+        "label": {
+          "en": "IN 2"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "in",
+        "label": {
+          "en": "IN 3"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "in",
+        "label": {
+          "en": "IN 4"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "in",
+        "label": {
+          "en": "CV 1"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "code": "OSC",
+  "order": 0,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-osc",
+    "name": {
+      "en": "Oscillator",
+      "ja": "オシレーター"
+    },
+    "description": {
+      "en": "Pitch sets the frequency of four simultaneous waveforms. Patch TRI for a softer starting point or SAW for more upper harmonics.",
+      "ja": "サイン波、三角波、ノコギリ波、パルス波を同時に出力。1V/OCT で音程を変えます。"
+    },
+    "capabilities": [
+      "layout",
+      "guide",
+      "audio"
+    ],
+    "implementation": {
+      "kind": "registry",
+      "entry": "@tzdm/contracts/registry-v3"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-osc · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "The four outputs share a phase. Use TRI at J6 for a soft carrier and J1 for pitch on a compatible revision.",
+      "ja": "4出力は位相を共有します。J6 の三角波を搬送波に使い、対応する版では J1 で音程を変えます。"
+    },
+    "examples": [
+      "software/contracts/lesson.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "software/contracts/test/panels.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "studio-osc",
+        "family": "Studio",
+        "hp": 15,
+        "u": 3,
+        "ports": [
+          "J1",
+          "J5",
+          "J6",
+          "J7",
+          "J8"
+        ],
+        "controls": [
+          "RV1",
+          "SW1",
+          "RV2",
+          "RV4"
+        ],
+        "points": [
+          {
+            "id": "studio-osc/J1",
+            "ref": "J1",
+            "x": 12.44,
+            "y": 86.857,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "1V/OCT"
+            },
+            "body": {
+              "en": "An increase of one volt raises pitch by an octave.",
+              "ja": "1V 上がるごとに音程が1オクターブ上がります。"
+            }
+          },
+          {
+            "id": "studio-osc/RV1",
+            "ref": "RV1",
+            "x": 71.77,
+            "y": 45.429,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Tune"
+            },
+            "body": {
+              "en": "Tune the oscillator in octaves around the base pitch.",
+              "ja": "基準ピッチを中心に音程を変えます。"
+            }
+          },
+          {
+            "id": "studio-osc/RV4",
+            "ref": "RV4",
+            "x": 71.77,
+            "y": 66.571,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Width"
+            },
+            "body": {
+              "en": "Changes the duty cycle of the pulse output.",
+              "ja": "パルス波のデューティ比を変えます。"
+            }
+          },
+          {
+            "id": "studio-osc/J7",
+            "ref": "J7",
+            "x": 68.421,
+            "y": 86.857,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "SAW"
+            },
+            "body": {
+              "en": "A bright sawtooth source for filtering.",
+              "ja": "倍音の多いノコギリ波です。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tzdm-osc-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J5",
+          "J6",
+          "J7",
+          "J8"
+        ],
+        "controls": [
+          "RV1",
+          "SW1",
+          "RV2",
+          "RV4"
+        ],
+        "points": [
+          {
+            "id": "tzdm-osc-3u/J1",
+            "ref": "J1",
+            "x": 12.407,
+            "y": 75.798,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "1V/OCT"
+            },
+            "body": {
+              "en": "An increase of one volt raises pitch by an octave.",
+              "ja": "1V 上がるごとに音程が1オクターブ上がります。"
+            }
+          },
+          {
+            "id": "tzdm-osc-3u/RV1",
+            "ref": "RV1",
+            "x": 78.784,
+            "y": 17.121,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Tune"
+            },
+            "body": {
+              "en": "Tune the oscillator in octaves around the base pitch.",
+              "ja": "基準ピッチを中心に音程を変えます。"
+            }
+          },
+          {
+            "id": "tzdm-osc-3u/RV4",
+            "ref": "RV4",
+            "x": 19.231,
+            "y": 52.14,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Width"
+            },
+            "body": {
+              "en": "Changes the duty cycle of the pulse output.",
+              "ja": "パルス波のデューティ比を変えます。"
+            }
+          },
+          {
+            "id": "tzdm-osc-3u/J7",
+            "ref": "J7",
+            "x": 62.531,
+            "y": 87.315,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "SAW"
+            },
+            "body": {
+              "en": "A bright sawtooth source for filtering.",
+              "ja": "倍音の多いノコギリ波です。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Oscillator\nPitch sets the frequency of four simultaneous waveforms. Patch TRI for a softer starting point or SAW for more upper harmonics.\n\n### Patch tip\nSet the coarse pitch first. Fine shifts it by cents.",
+      "ja": "## オシレーター\nサイン波、三角波、ノコギリ波、パルス波を同時に出力。1V/OCT で音程を変えます。\n\n### パッチのヒント\nまずオクターブを決め、Fine で微調整します。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.osc.transpose",
+        "bind": "transpose",
+        "label": {
+          "en": "Transpose",
+          "ja": "移調"
+        },
+        "default": 0,
+        "type": "number",
+        "min": -24,
+        "max": 24,
+        "step": 1,
+        "unit": "st"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "1V/OCT"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "SW1",
+          "label": {
+            "en": "Octave",
+            "ja": "オクターブ"
+          },
+          "refs": [
+            "SW1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "pitch",
+          "label": {
+            "en": "Tune / Fine",
+            "ja": "粗調 / 微調"
+          },
+          "refs": [
+            "RV1",
+            "RV2"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "convert",
+          "label": {
+            "en": "Pitch → frequency",
+            "ja": "音程 → 周波数"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "phase",
+          "label": {
+            "en": "Phase accumulator",
+            "ja": "位相の積算"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "RV4",
+          "label": {
+            "en": "Pulse width",
+            "ja": "パルス幅"
+          },
+          "refs": [
+            "RV4"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "wave0",
+          "label": {
+            "en": "Sine",
+            "ja": "正弦波"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "wave1",
+          "label": {
+            "en": "Triangle",
+            "ja": "三角波"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "wave2",
+          "label": {
+            "en": "Saw",
+            "ja": "ノコギリ"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "wave3",
+          "label": {
+            "en": "Pulse",
+            "ja": "パルス"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "SIN"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "TRI"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J7",
+          "label": {
+            "en": "SAW"
+          },
+          "refs": [
+            "J7"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J8",
+          "label": {
+            "en": "PUL"
+          },
+          "refs": [
+            "J8"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "convert",
+          "phase"
+        ],
+        [
+          "phase",
+          "wave0"
+        ],
+        [
+          "phase",
+          "wave1"
+        ],
+        [
+          "phase",
+          "wave2"
+        ],
+        [
+          "phase",
+          "wave3"
+        ],
+        [
+          "RV4",
+          "wave3"
+        ],
+        [
+          "J1",
+          "convert"
+        ],
+        [
+          "SW1",
+          "convert"
+        ],
+        [
+          "pitch",
+          "convert"
+        ],
+        [
+          "wave0",
+          "J5"
+        ],
+        [
+          "wave1",
+          "J6"
+        ],
+        [
+          "wave2",
+          "J7"
+        ],
+        [
+          "wave3",
+          "J8"
+        ]
+      ],
+      "description": {
+        "en": "Set the coarse pitch first. Fine shifts it by cents.",
+        "ja": "まずオクターブを決め、Fine で微調整します。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "1V/OCT"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "out",
+        "label": {
+          "en": "SIN"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "out",
+        "label": {
+          "en": "TRI"
+        }
+      },
+      {
+        "ref": "J7",
+        "dir": "out",
+        "label": {
+          "en": "SAW"
+        }
+      },
+      {
+        "ref": "J8",
+        "dir": "out",
+        "label": {
+          "en": "PUL"
+        }
+      }
+    ]
+  }
+}

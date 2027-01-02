@@ -1,0 +1,547 @@
+{
+  "code": "P-MULT",
+  "order": 11,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-p-mult",
+    "name": {
+      "en": "Passive Multiple",
+      "ja": "パッシブ・マルチプル"
+    },
+    "description": {
+      "en": "The Web model treats the first jack in each passive bank as the source. The remaining jacks distribute the signal.",
+      "ja": "給電なしで信号を分岐します。ゲートやクロックの分配に。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-p-mult · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "tzdm-p-mult-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J5",
+          "J2",
+          "J3",
+          "J4",
+          "J6",
+          "J7",
+          "J8"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "tzdm-p-mult-3u/J1",
+            "ref": "J1",
+            "x": 50,
+            "y": 13.284,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "J1"
+            },
+            "body": {
+              "en": "In this Web model the first jack is the source for bank A.",
+              "ja": "この Web モデルは先頭の端子を A 系統の入力として扱います。"
+            }
+          },
+          {
+            "id": "tzdm-p-mult-3u/J2",
+            "ref": "J2",
+            "x": 50,
+            "y": 23.93,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "J2"
+            },
+            "body": {
+              "en": "The first copy can distribute a gate to an envelope.",
+              "ja": "ゲートの分配先の一つです。エンベロープなどに送れます。"
+            }
+          },
+          {
+            "id": "tzdm-p-mult-3u/J3",
+            "ref": "J3",
+            "x": 50,
+            "y": 34.576,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "J3"
+            },
+            "body": {
+              "en": "Carries the same voltage as J2. The Web model does not simulate loading.",
+              "ja": "J2 と同じ信号です。Web 版では負荷による電圧変化を省略しています。"
+            }
+          },
+          {
+            "id": "tzdm-p-mult-3u/J4",
+            "ref": "J4",
+            "x": 50,
+            "y": 45.222,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "J4"
+            },
+            "body": {
+              "en": "The last tap of the first bank. On 1U this is the final jack.",
+              "ja": "最初の系統の3つ目の分岐です。1U ではここが最後の端子です。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      },
+      {
+        "id": "tzdm-p-mult-1u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "tzdm-p-mult-1u/J1",
+            "ref": "J1",
+            "x": 25.6,
+            "y": 34.741,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "J1"
+            },
+            "body": {
+              "en": "In this Web model the first jack is the source for bank A.",
+              "ja": "この Web モデルは先頭の端子を A 系統の入力として扱います。"
+            }
+          },
+          {
+            "id": "tzdm-p-mult-1u/J2",
+            "ref": "J2",
+            "x": 74.4,
+            "y": 40.038,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "J2"
+            },
+            "body": {
+              "en": "The first copy can distribute a gate to an envelope.",
+              "ja": "ゲートの分配先の一つです。エンベロープなどに送れます。"
+            }
+          },
+          {
+            "id": "tzdm-p-mult-1u/J3",
+            "ref": "J3",
+            "x": 25.6,
+            "y": 59.962,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "J3"
+            },
+            "body": {
+              "en": "Carries the same voltage as J2. The Web model does not simulate loading.",
+              "ja": "J2 と同じ信号です。Web 版では負荷による電圧変化を省略しています。"
+            }
+          },
+          {
+            "id": "tzdm-p-mult-1u/J4",
+            "ref": "J4",
+            "x": 74.4,
+            "y": 65.259,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "J4"
+            },
+            "body": {
+              "en": "The last tap of the first bank. On 1U this is the final jack.",
+              "ja": "最初の系統の3つ目の分岐です。1U ではここが最後の端子です。"
+            }
+          }
+        ],
+        "routing": {
+          "nodes": [
+            {
+              "id": "J1",
+              "label": {
+                "en": "IN"
+              },
+              "refs": [
+                "J1"
+              ],
+              "role": "in",
+              "color": "#73baff",
+              "x": 56,
+              "y": 10,
+              "w": 208,
+              "h": 36
+            },
+            {
+              "id": "bank0",
+              "label": {
+                "en": "Passive bus",
+                "ja": "パッシブ分配"
+              },
+              "refs": [],
+              "role": "process",
+              "color": "#b49bff",
+              "x": 56,
+              "y": 74,
+              "w": 208,
+              "h": 36
+            },
+            {
+              "id": "J2",
+              "label": {
+                "en": "A1"
+              },
+              "refs": [
+                "J2"
+              ],
+              "role": "out",
+              "color": "#54d9ba",
+              "x": 6,
+              "y": 138,
+              "w": 94.66666666666667,
+              "h": 36
+            },
+            {
+              "id": "J3",
+              "label": {
+                "en": "A2"
+              },
+              "refs": [
+                "J3"
+              ],
+              "role": "out",
+              "color": "#54d9ba",
+              "x": 112.66666666666666,
+              "y": 138,
+              "w": 94.66666666666667,
+              "h": 36
+            },
+            {
+              "id": "J4",
+              "label": {
+                "en": "A3"
+              },
+              "refs": [
+                "J4"
+              ],
+              "role": "out",
+              "color": "#54d9ba",
+              "x": 219.33333333333334,
+              "y": 138,
+              "w": 94.66666666666667,
+              "h": 36
+            }
+          ],
+          "edges": [
+            [
+              "bank0",
+              "J2"
+            ],
+            [
+              "bank0",
+              "J3"
+            ],
+            [
+              "bank0",
+              "J4"
+            ],
+            [
+              "J1",
+              "bank0"
+            ]
+          ],
+          "conditional": [],
+          "width": 320,
+          "height": 184,
+          "description": {
+            "en": "This panel has a single bank. Its input is sent to three jacks.",
+            "ja": "このパネルは1系統です。入力を3つの端子に分配します。"
+          }
+        },
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Passive Multiple\nThe Web model treats the first jack in each passive bank as the source. The remaining jacks distribute the signal.\n\n### Patch tip\nUse one bank for a clock and another for a reset signal.",
+      "ja": "## パッシブ・マルチプル\n給電なしで信号を分岐します。ゲートやクロックの分配に。\n\n### パッチのヒント\n一方でクロック、もう一方でリセットを分配できます。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN A"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "IN B"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "bank0",
+          "label": {
+            "en": "Passive bus",
+            "ja": "パッシブ分配"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "bank1",
+          "label": {
+            "en": "Passive bus",
+            "ja": "パッシブ分配"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "A1"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "A2"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "A3"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "B1"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J7",
+          "label": {
+            "en": "B2"
+          },
+          "refs": [
+            "J7"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J8",
+          "label": {
+            "en": "B3"
+          },
+          "refs": [
+            "J8"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "bank0",
+          "J2"
+        ],
+        [
+          "bank0",
+          "J3"
+        ],
+        [
+          "bank0",
+          "J4"
+        ],
+        [
+          "bank1",
+          "J6"
+        ],
+        [
+          "bank1",
+          "J7"
+        ],
+        [
+          "bank1",
+          "J8"
+        ],
+        [
+          "J1",
+          "bank0"
+        ],
+        [
+          "J5",
+          "bank1"
+        ]
+      ],
+      "description": {
+        "en": "Use one bank for a clock and another for a reset signal.",
+        "ja": "一方でクロック、もう一方でリセットを分配できます。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "J1"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "in",
+        "label": {
+          "en": "J5"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "out",
+        "label": {
+          "en": "J2"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "out",
+        "label": {
+          "en": "J3"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "out",
+        "label": {
+          "en": "J4"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "out",
+        "label": {
+          "en": "J6"
+        }
+      },
+      {
+        "ref": "J7",
+        "dir": "out",
+        "label": {
+          "en": "J7"
+        }
+      },
+      {
+        "ref": "J8",
+        "dir": "out",
+        "label": {
+          "en": "J8"
+        }
+      }
+    ]
+  }
+}

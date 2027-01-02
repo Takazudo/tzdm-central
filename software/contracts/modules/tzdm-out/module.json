@@ -1,0 +1,265 @@
+{
+  "code": "OUT",
+  "order": 6,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-out",
+    "name": {
+      "en": "Output",
+      "ja": "出力"
+    },
+    "description": {
+      "en": "Stereo output and a scope for the whole rack. Patch L alone for a mono signal in both speakers.",
+      "ja": "左右の信号を出力します。L のみに接続するとモノラルになります。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · Studio",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "studio-out",
+        "family": "Studio",
+        "hp": 16,
+        "u": 3,
+        "ports": [
+          "L",
+          "R"
+        ],
+        "controls": [
+          "VOL"
+        ],
+        "points": [
+          {
+            "id": "studio-out/L",
+            "ref": "L",
+            "x": 20.27,
+            "y": 86.286,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "L / MONO"
+            },
+            "body": {
+              "en": "With no cable in R, this input supplies both speakers.",
+              "ja": "R が空のときは、この入力を左右の両方に送ります。"
+            }
+          },
+          {
+            "id": "studio-out/R",
+            "ref": "R",
+            "x": 79.73,
+            "y": 86.286,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "R"
+            },
+            "body": {
+              "en": "Connect a second signal for stereo. This breaks the copy from L.",
+              "ja": "右の信号をつなぐと L からのコピーが外れ、左右を別々に送れます。"
+            }
+          },
+          {
+            "id": "studio-out/VOL",
+            "ref": "VOL",
+            "x": 50,
+            "y": 70.571,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Volume"
+            },
+            "body": {
+              "en": "Adjusts the final listening level.",
+              "ja": "試聴音量を調整します。"
+            }
+          }
+        ]
+      }
+    ],
+    "markdown": {
+      "en": "## Output\nStereo output and a scope for the whole rack. Patch L alone for a mono signal in both speakers.\n\n### Patch tip\nStart with the volume low. The screen shows the mix when playing.",
+      "ja": "## 出力\n左右の信号を出力します。L のみに接続するとモノラルになります。\n\n### パッチのヒント\n音量を下げた状態から始めます。再生時はミックス波形を表示します。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.out.dim",
+        "bind": "dim",
+        "label": {
+          "en": "Dim output · −20 dB",
+          "ja": "小音量 · −20 dB"
+        },
+        "default": false,
+        "type": "boolean"
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "L",
+          "label": {
+            "en": "L / MONO"
+          },
+          "refs": [
+            "L"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "R",
+          "label": {
+            "en": "R"
+          },
+          "refs": [
+            "R"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "left",
+          "label": {
+            "en": "Left",
+            "ja": "左"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "right",
+          "label": {
+            "en": "Right",
+            "ja": "右"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "VOL",
+          "label": {
+            "en": "Output level",
+            "ja": "出力レベル"
+          },
+          "refs": [
+            "VOL"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "lim",
+          "label": {
+            "en": "DC filter + limiter",
+            "ja": "直流除去 + リミッター"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "speakers",
+          "label": {
+            "en": "Stereo out",
+            "ja": "ステレオ出力"
+          },
+          "refs": [],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "L",
+          "left"
+        ],
+        [
+          "R",
+          "right"
+        ],
+        [
+          "L",
+          "right"
+        ],
+        [
+          "left",
+          "VOL"
+        ],
+        [
+          "right",
+          "VOL"
+        ],
+        [
+          "VOL",
+          "lim"
+        ],
+        [
+          "lim",
+          "speakers"
+        ]
+      ],
+      "conditional": [
+        [
+          "L",
+          "right"
+        ]
+      ],
+      "description": {
+        "en": "Start with the volume low. The screen shows the mix when playing.",
+        "ja": "音量を下げた状態から始めます。再生時はミックス波形を表示します。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "L",
+        "dir": "in",
+        "label": {
+          "en": "L / MONO"
+        }
+      },
+      {
+        "ref": "R",
+        "dir": "in",
+        "label": {
+          "en": "R"
+        }
+      }
+    ]
+  }
+}

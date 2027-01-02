@@ -56,11 +56,17 @@ import { models } from './src/models.mjs'
 import { panels, grid, snap, units } from './src/virtual.mjs'
 
 test('reference inventory and repeating 7U rows are reversible across the origin', () => {
-  assert.equal(Object.keys(models).length, 17)
-  assert.equal(panels.size, 28)
-  const points = [...panels.values()].flatMap(p => p.points)
+  // Pin the original inventory while allowing additional discovered definitions.
+  const codes = 'OSC AR B-MULT FOLD VCF MIX4 OUT KEY NOISE SH AO P-MULT AB MIX5 SEL-V MINMAX SCOPES'.split(' ')
+  const originals = codes.map(code => models[code])
+  assert.equal(new Set(originals.map(m => m.id)).size, 17)
+  const faces = originals.flatMap(m => m.panels)
+  assert.equal(faces.length, 28)
+  for (const p of faces) assert.equal(panels.get(p.id).model.panels.includes(p), true)
+  const points = faces.flatMap(p => p.points)
   assert.equal(points.length, 108)
   assert.equal(new Set(points.map(p => p.id)).size, 108)
+  assert.equal(panels.size, Object.values(models).flatMap(m => m.panels).length)
   const ui = { origin: -3, pattern: [3, 3, 1], guides: [{ hp: 60, repeat: true, snap: true }] }
   const { rowAt, top } = grid(ui, 129)
   for (let i = -200; i <= 200; i++) {

@@ -1,0 +1,422 @@
+{
+  "code": "MIX5",
+  "order": 13,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-mix5",
+    "name": {
+      "en": "Five-input Mixer",
+      "ja": "5入力ミキサー"
+    },
+    "description": {
+      "en": "Five bipolar channel gains feed one master level. A centered gain silences that channel.",
+      "ja": "正負を切り替えられる5つの入力をまとめ、LEVEL で全体を調整します。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-mix5 · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "tzdm-mix5-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4",
+          "J5",
+          "J6"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "RV3",
+          "RV4",
+          "RV5",
+          "RV6"
+        ],
+        "points": [
+          {
+            "id": "tzdm-mix5-3u/J1",
+            "ref": "J1",
+            "x": 21.167,
+            "y": 13.658,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN 1"
+            },
+            "body": {
+              "en": "The first of five input channels with bipolar gain.",
+              "ja": "正負のゲインを設定できる5入力のうちの1番です。"
+            }
+          },
+          {
+            "id": "tzdm-mix5-3u/RV1",
+            "ref": "RV1",
+            "x": 75.833,
+            "y": 13.658,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "MIX 1"
+            },
+            "body": {
+              "en": "Center silences channel 1. Turning left adds its inverted signal.",
+              "ja": "中央でチャンネル1を消音し、左へ回すと反転してミックスします。"
+            }
+          },
+          {
+            "id": "tzdm-mix5-3u/RV6",
+            "ref": "RV6",
+            "x": 75.833,
+            "y": 77.86,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "LEVEL"
+            },
+            "body": {
+              "en": "Adjust all five signals together after summing them.",
+              "ja": "5つの入力を合成したあとの全体レベルを調整します。"
+            }
+          },
+          {
+            "id": "tzdm-mix5-3u/J6",
+            "ref": "J6",
+            "x": 21.167,
+            "y": 77.86,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "OUT"
+            },
+            "body": {
+              "en": "The sum passes through an optional soft clipper in the Web version.",
+              "ja": "Web 版では、合成後の信号にソフトクリップをかけるかどうかを選べます。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Five-input Mixer\nFive bipolar channel gains feed one master level. A centered gain silences that channel.\n\n### Patch tip\nTry subtracting a duplicate voltage from the original.",
+      "ja": "## 5入力ミキサー\n正負を切り替えられる5つの入力をまとめ、LEVEL で全体を調整します。\n\n### パッチのヒント\n同じ電圧を逆極性で加えてみてください。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.mix5.limitMix",
+        "bind": "limitMix",
+        "label": {
+          "en": "Soft clip",
+          "ja": "ソフトクリップ"
+        },
+        "default": true,
+        "type": "boolean"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN 1"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "IN 2"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "IN 3"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "IN 4"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "IN 5"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "RV1",
+          "label": {
+            "en": "± 1"
+          },
+          "refs": [
+            "RV1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV2",
+          "label": {
+            "en": "± 2"
+          },
+          "refs": [
+            "RV2"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV3",
+          "label": {
+            "en": "± 3"
+          },
+          "refs": [
+            "RV3"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV4",
+          "label": {
+            "en": "± 4"
+          },
+          "refs": [
+            "RV4"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV5",
+          "label": {
+            "en": "± 5"
+          },
+          "refs": [
+            "RV5"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "sum",
+          "label": {
+            "en": "Sum",
+            "ja": "加算"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "RV6",
+          "label": {
+            "en": "Master",
+            "ja": "マスター"
+          },
+          "refs": [
+            "RV6"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "OUT"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "RV1"
+        ],
+        [
+          "J2",
+          "RV2"
+        ],
+        [
+          "J3",
+          "RV3"
+        ],
+        [
+          "J4",
+          "RV4"
+        ],
+        [
+          "J5",
+          "RV5"
+        ],
+        [
+          "RV1",
+          "sum"
+        ],
+        [
+          "RV2",
+          "sum"
+        ],
+        [
+          "RV3",
+          "sum"
+        ],
+        [
+          "RV4",
+          "sum"
+        ],
+        [
+          "RV5",
+          "sum"
+        ],
+        [
+          "sum",
+          "RV6"
+        ],
+        [
+          "RV6",
+          "J6"
+        ]
+      ],
+      "description": {
+        "en": "Try subtracting a duplicate voltage from the original.",
+        "ja": "同じ電圧を逆極性で加えてみてください。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "IN 1"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "in",
+        "label": {
+          "en": "IN 2"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "in",
+        "label": {
+          "en": "IN 3"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "in",
+        "label": {
+          "en": "IN 4"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "in",
+        "label": {
+          "en": "IN 5"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      }
+    ]
+  }
+}

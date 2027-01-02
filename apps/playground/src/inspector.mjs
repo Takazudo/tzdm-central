@@ -1,3 +1,4 @@
+import { negotiateCapabilities, routingFor } from '@tzdm/contracts/authoring'
 import { models } from './models.mjs'
 import { panels, units } from './virtual.mjs'
 import { local } from './chrome.mjs'
@@ -139,7 +140,8 @@ export function inspector(session, index, { show, el, button, actions, command, 
       return [el('p', local(model.description)), ...options, ...points]
     }
     function routing() {
-      const graph = model.routing
+      const graph = routingFor(model, panel)
+      if (!graph.nodes.length) return [el('p', t('No signal path', '信号経路はありません'))]
       const output = el('p')
       const trace = (id, direction) => {
         const seen = new Set([id])
@@ -149,19 +151,24 @@ export function inspector(session, index, { show, el, button, actions, command, 
         return [...seen].slice(1).join(', ') || '—'
       }
       return [el('p', t('Explanatory paths only', '説明用の内部経路')), el('p', local(graph.description)), output,
-        ...(graph.conditional ?? []).map(([from, to]) => el('p', t('Conditional', '条件付き') + ' · ' + from + ' → ' + to)),
+        ...(graph.conditional ?? []).map(([from, to, condition]) => el('p',
+          (typeof condition === 'string' ? condition : local(condition) || t('Conditional', '条件付き')) + ' · ' + from + ' → ' + to)),
         ...graph.nodes.map(n => button(n.id + ' · ' + local(n.label), () => {
           output.textContent = n.id + ' · ↑ ' + trace(n.id, 1) + ' · ↓ ' + trace(n.id, 0)
           output.scrollIntoView({ block: 'nearest' })
         }))]
     }
     function properties() {
-      return [el('p', [state().ui.id, model.id, id, selected].filter(Boolean).join(' · ')),
-        el('p', Object.keys(model.baseProperties).join(' · ')),
-        ...model.extensions.map(e => el('p', local(e.label) + ' · ' + e.default + ' ' + (e.unit ?? '') + ' · ' + t('reference', '参考値'))),
+      const availability = negotiateCapabilities(model, ['layout', 'guide', ...(live.length ? ['audio'] : [])])
+      const external = model.ports.filter(p => panel.ports.includes(p.ref))
+      return [el('p', local(model.spec)),
+        ...(availability.unsupported.length ? [el('p', t('Unavailable here · ', 'この表示では無効 · ') + availability.unsupported.join(', '))] : []),
+        el('p', [state().ui.id, model.id, id, selected].filter(Boolean).join(' · ')),
+        el('p', Object.keys(model.baseProperties ?? {}).join(' · ')),
+        ...(model.extensions ?? []).map(e => el('p', local(e.label) + ' · ' + e.default + ' ' + (e.unit ?? '') + ' · ' + t('reference', '参考値'))),
         el('h3', t('External ports', '外部端子')),
         ...(instance ? live.filter(p => p.spec?.direction).map(p => el('p', p.ref + ' · ' + p.spec.direction + ' · ' + p.address))
-          : model.ports.map(p => el('p', p.ref + ' · ' + p.dir + ' · ' + local(p.label))))]
+          : external.map(p => el('p', p.ref + ' · ' + p.dir + ' · ' + local(p.label))))]
     }
     let note
     function notes() {

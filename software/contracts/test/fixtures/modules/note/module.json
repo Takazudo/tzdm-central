@@ -1,0 +1,180 @@
+{
+  "code": "NOTE",
+  "order": 20,
+  "model": {
+    "schemaVersion": 1,
+    "id": "note",
+    "name": {
+      "en": "Note",
+      "ja": "ノート"
+    },
+    "description": {
+      "en": "A resizable label for your rack.",
+      "ja": "幅を変えられるラック用のメモです。"
+    },
+    "spec": {
+      "en": "Plain text in a 1U or 3U lane. No signal ports.",
+      "ja": "1U または 3U のメモ。信号端子はありません。"
+    },
+    "markdown": {
+      "en": "Write a reminder, then move it by the header.",
+      "ja": "メモを書いたら、見出しで移動できます。"
+    },
+    "capabilities": [
+      "layout",
+      "note",
+      "resize"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · System example",
+      "license": "Project example. No external artwork."
+    },
+    "examples": [
+      "software/contracts/test/fixtures/modules/note/example.json"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "ports": [],
+    "baseProperties": {},
+    "extensions": [],
+    "routing": {
+      "nodes": [],
+      "edges": []
+    },
+    "panels": [
+      {
+        "id": "note-3u",
+        "family": "System",
+        "u": 3,
+        "hp": 12,
+        "minHp": 6,
+        "maxHp": 96,
+        "ports": [],
+        "controls": [
+          "move",
+          "text",
+          "resize"
+        ],
+        "points": [
+          {
+            "id": "note-3u/move",
+            "ref": "move",
+            "x": 82,
+            "y": 12,
+            "color": "#f2b352",
+            "category": "control",
+            "label": {
+              "en": "Header",
+              "ja": "見出し"
+            },
+            "body": {
+              "en": "Drag the header to move the note.",
+              "ja": "見出しをドラッグして移動します。"
+            }
+          },
+          {
+            "id": "note-3u/text",
+            "ref": "text",
+            "x": 14,
+            "y": 40,
+            "color": "#73baff",
+            "category": "control",
+            "label": {
+              "en": "Text",
+              "ja": "本文"
+            },
+            "body": {
+              "en": "Edit plain text on multiple lines.",
+              "ja": "改行を含むテキストを編集します。"
+            }
+          },
+          {
+            "id": "note-3u/resize",
+            "ref": "resize",
+            "x": 92,
+            "y": 88,
+            "color": "#54d9ba",
+            "category": "control",
+            "label": {
+              "en": "Grip",
+              "ja": "サイズ変更"
+            },
+            "body": {
+              "en": "Set the width in HP within the free span.",
+              "ja": "空き幅に収まるように HP を変更します。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "note-1u",
+        "family": "System",
+        "u": 1,
+        "hp": 12,
+        "minHp": 6,
+        "maxHp": 96,
+        "ports": [],
+        "controls": [
+          "move",
+          "text",
+          "resize"
+        ],
+        "points": [
+          {
+            "id": "note-1u/move",
+            "ref": "move",
+            "x": 82,
+            "y": 12,
+            "color": "#f2b352",
+            "category": "control",
+            "label": {
+              "en": "Header",
+              "ja": "見出し"
+            },
+            "body": {
+              "en": "Drag the header to move the note.",
+              "ja": "見出しをドラッグして移動します。"
+            }
+          },
+          {
+            "id": "note-1u/text",
+            "ref": "text",
+            "x": 14,
+            "y": 40,
+            "color": "#73baff",
+            "category": "control",
+            "label": {
+              "en": "Text",
+              "ja": "本文"
+            },
+            "body": {
+              "en": "Edit plain text on multiple lines.",
+              "ja": "改行を含むテキストを編集します。"
+            }
+          },
+          {
+            "id": "note-1u/resize",
+            "ref": "resize",
+            "x": 92,
+            "y": 88,
+            "color": "#54d9ba",
+            "category": "control",
+            "label": {
+              "en": "Grip",
+              "ja": "サイズ変更"
+            },
+            "body": {
+              "en": "Set the width in HP within the free span.",
+              "ja": "空き幅に収まるように HP を変更します。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,634 @@
+{
+  "code": "B-MULT",
+  "order": 2,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-b-mult",
+    "name": {
+      "en": "Buffered Multiple",
+      "ja": "バッファード・マルチプル"
+    },
+    "description": {
+      "en": "A buffered splitter sends one control voltage to several destinations. The 3U version also has an independent B bank.",
+      "ja": "電圧を複数の行き先に分配。B に入力がないときは A の信号を引き継ぎます。"
+    },
+    "capabilities": [
+      "layout",
+      "guide",
+      "audio"
+    ],
+    "implementation": {
+      "kind": "registry",
+      "entry": "@tzdm/contracts/registry-v3"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-b-mult · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "On the two-bank panel, A feeds B until a plug enters J5. A cable at zero volts also breaks this normal. The 1U face has only A.",
+      "ja": "2系統のパネルでは J5 にプラグを挿すまで A が B にも届きます。0 V の接続でも分離します。1U は A のみです。"
+    },
+    "examples": [
+      "software/contracts/voice-lesson.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "software/contracts/test/panels.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "studio-b-mult",
+        "family": "Studio",
+        "hp": 8,
+        "u": 3,
+        "ports": [
+          "J1",
+          "J5",
+          "J2",
+          "J3",
+          "J4",
+          "J6",
+          "J7",
+          "J8"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "studio-b-mult/J1",
+            "ref": "J1",
+            "x": 27.778,
+            "y": 24.571,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN A"
+            },
+            "body": {
+              "en": "The source shared by the buffered outputs.",
+              "ja": "複数の出力に送る信号をつなぎます。"
+            }
+          },
+          {
+            "id": "studio-b-mult/J2",
+            "ref": "J2",
+            "x": 27.778,
+            "y": 45.143,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "A1"
+            },
+            "body": {
+              "en": "A1 carries a buffered copy of IN A. Send it to the first destination.",
+              "ja": "IN A の信号をバッファーで受け、最初の送り先に出力します。"
+            }
+          },
+          {
+            "id": "studio-b-mult/J4",
+            "ref": "J4",
+            "x": 27.778,
+            "y": 86.857,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "A3"
+            },
+            "body": {
+              "en": "A3 is a third copy. Use it to move another parameter with the same envelope.",
+              "ja": "3つ目のコピーです。同じエンベロープでもう一つのパラメーターを動かせます。"
+            }
+          },
+          {
+            "id": "studio-b-mult/J5",
+            "ref": "J5",
+            "x": 72.222,
+            "y": 24.571,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN B"
+            },
+            "body": {
+              "en": "Patching B separates the banks. When B is empty, Extended controls can route A to both.",
+              "ja": "接続すると B 系統が独立します。空のときに A を引き継ぐかどうかは拡張設定で選べます。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tzdm-b-mult-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J5",
+          "J2",
+          "J3",
+          "J4",
+          "J6",
+          "J7",
+          "J8"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "tzdm-b-mult-3u/J1",
+            "ref": "J1",
+            "x": 50,
+            "y": 13.284,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN A"
+            },
+            "body": {
+              "en": "The source shared by the buffered outputs.",
+              "ja": "複数の出力に送る信号をつなぎます。"
+            }
+          },
+          {
+            "id": "tzdm-b-mult-3u/J2",
+            "ref": "J2",
+            "x": 50,
+            "y": 23.93,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "A1"
+            },
+            "body": {
+              "en": "A1 carries a buffered copy of IN A. Send it to the first destination.",
+              "ja": "IN A の信号をバッファーで受け、最初の送り先に出力します。"
+            }
+          },
+          {
+            "id": "tzdm-b-mult-3u/J4",
+            "ref": "J4",
+            "x": 50,
+            "y": 45.222,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "A3"
+            },
+            "body": {
+              "en": "A3 is a third copy. Use it to move another parameter with the same envelope.",
+              "ja": "3つ目のコピーです。同じエンベロープでもう一つのパラメーターを動かせます。"
+            }
+          },
+          {
+            "id": "tzdm-b-mult-3u/J5",
+            "ref": "J5",
+            "x": 50,
+            "y": 55.868,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN B"
+            },
+            "body": {
+              "en": "Patching B separates the banks. When B is empty, Extended controls can route A to both.",
+              "ja": "接続すると B 系統が独立します。空のときに A を引き継ぐかどうかは拡張設定で選べます。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      },
+      {
+        "id": "tzdm-b-mult-1u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "controls": [],
+        "points": [
+          {
+            "id": "tzdm-b-mult-1u/J1",
+            "ref": "J1",
+            "x": 21.333,
+            "y": 34.741,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN A"
+            },
+            "body": {
+              "en": "The source shared by the buffered outputs.",
+              "ja": "複数の出力に送る信号をつなぎます。"
+            }
+          },
+          {
+            "id": "tzdm-b-mult-1u/J2",
+            "ref": "J2",
+            "x": 62,
+            "y": 40.038,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "A1"
+            },
+            "body": {
+              "en": "A1 carries a buffered copy of IN A. Send it to the first destination.",
+              "ja": "IN A の信号をバッファーで受け、最初の送り先に出力します。"
+            }
+          },
+          {
+            "id": "tzdm-b-mult-1u/J4",
+            "ref": "J4",
+            "x": 62,
+            "y": 65.259,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "A3"
+            },
+            "body": {
+              "en": "A3 is a third copy. Use it to move another parameter with the same envelope.",
+              "ja": "3つ目のコピーです。同じエンベロープでもう一つのパラメーターを動かせます。"
+            }
+          }
+        ],
+        "routing": {
+          "nodes": [
+            {
+              "id": "J1",
+              "label": {
+                "en": "IN"
+              },
+              "refs": [
+                "J1"
+              ],
+              "role": "in",
+              "color": "#73baff",
+              "x": 56,
+              "y": 10,
+              "w": 208,
+              "h": 36
+            },
+            {
+              "id": "bank0",
+              "label": {
+                "en": "Buffer",
+                "ja": "バッファー"
+              },
+              "refs": [],
+              "role": "process",
+              "color": "#b49bff",
+              "x": 56,
+              "y": 74,
+              "w": 208,
+              "h": 36
+            },
+            {
+              "id": "J2",
+              "label": {
+                "en": "A1"
+              },
+              "refs": [
+                "J2"
+              ],
+              "role": "out",
+              "color": "#54d9ba",
+              "x": 6,
+              "y": 138,
+              "w": 94.66666666666667,
+              "h": 36
+            },
+            {
+              "id": "J3",
+              "label": {
+                "en": "A2"
+              },
+              "refs": [
+                "J3"
+              ],
+              "role": "out",
+              "color": "#54d9ba",
+              "x": 112.66666666666666,
+              "y": 138,
+              "w": 94.66666666666667,
+              "h": 36
+            },
+            {
+              "id": "J4",
+              "label": {
+                "en": "A3"
+              },
+              "refs": [
+                "J4"
+              ],
+              "role": "out",
+              "color": "#54d9ba",
+              "x": 219.33333333333334,
+              "y": 138,
+              "w": 94.66666666666667,
+              "h": 36
+            }
+          ],
+          "edges": [
+            [
+              "bank0",
+              "J2"
+            ],
+            [
+              "bank0",
+              "J3"
+            ],
+            [
+              "bank0",
+              "J4"
+            ],
+            [
+              "J1",
+              "bank0"
+            ]
+          ],
+          "conditional": [],
+          "width": 320,
+          "height": 184,
+          "description": {
+            "en": "This panel has a single bank. Its input is sent to three jacks.",
+            "ja": "このパネルは1系統です。入力を3つの端子に分配します。"
+          }
+        },
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Buffered Multiple\nA buffered splitter sends one control voltage to several destinations. The 3U version also has an independent B bank.\n\n### Patch tip\nPatch one envelope to both timbre and pitch.",
+      "ja": "## バッファード・マルチプル\n電圧を複数の行き先に分配。B に入力がないときは A の信号を引き継ぎます。\n\n### パッチのヒント\n1つのエンベロープを音色とピッチの両方へ送れます。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.b-mult.normalizeB",
+        "bind": "normalizeB",
+        "label": {
+          "en": "Feed A into empty B",
+          "ja": "B の未接続時に A を送る"
+        },
+        "default": true,
+        "type": "boolean",
+        "requires": "J5"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN A"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "IN B"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "bank0",
+          "label": {
+            "en": "Buffer",
+            "ja": "バッファー"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "bank1",
+          "label": {
+            "en": "Buffer",
+            "ja": "バッファー"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "A1"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "A2"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "A3"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "B1"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J7",
+          "label": {
+            "en": "B2"
+          },
+          "refs": [
+            "J7"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J8",
+          "label": {
+            "en": "B3"
+          },
+          "refs": [
+            "J8"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "bank0"
+        ],
+        [
+          "J5",
+          "bank1"
+        ],
+        [
+          "J1",
+          "bank1"
+        ],
+        [
+          "bank0",
+          "J2"
+        ],
+        [
+          "bank0",
+          "J3"
+        ],
+        [
+          "bank0",
+          "J4"
+        ],
+        [
+          "bank1",
+          "J6"
+        ],
+        [
+          "bank1",
+          "J7"
+        ],
+        [
+          "bank1",
+          "J8"
+        ]
+      ],
+      "conditional": [
+        [
+          "J1",
+          "bank1"
+        ]
+      ],
+      "description": {
+        "en": "Patch one envelope to both timbre and pitch.",
+        "ja": "1つのエンベロープを音色とピッチの両方へ送れます。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "IN A"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "in",
+        "label": {
+          "en": "IN B"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "out",
+        "label": {
+          "en": "A1"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "out",
+        "label": {
+          "en": "A2"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "out",
+        "label": {
+          "en": "A3"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "out",
+        "label": {
+          "en": "B1"
+        }
+      },
+      {
+        "ref": "J7",
+        "dir": "out",
+        "label": {
+          "en": "B2"
+        }
+      },
+      {
+        "ref": "J8",
+        "dir": "out",
+        "label": {
+          "en": "B3"
+        }
+      }
+    ]
+  }
+}

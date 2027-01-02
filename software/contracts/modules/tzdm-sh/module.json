@@ -1,0 +1,336 @@
+{
+  "code": "SH",
+  "order": 9,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-sh",
+    "name": {
+      "en": "Sample & Hold",
+      "ja": "サンプル＆ホールド"
+    },
+    "description": {
+      "en": "Sample a signal on a rising trigger, hold it and smooth the changes with slew.",
+      "ja": "トリガーが入った瞬間の電圧を保ち、スルーで変化を滑らかにします。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-sh · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "tzdm-sh-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3"
+        ],
+        "controls": [
+          "SW1",
+          "RV1"
+        ],
+        "points": [
+          {
+            "id": "tzdm-sh-3u/J1",
+            "ref": "J1",
+            "x": 50,
+            "y": 13.284,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "TRIG"
+            },
+            "body": {
+              "en": "A rising edge above the selected threshold samples IN. Adjust the threshold in Extended controls.",
+              "ja": "しきい値を上向きに越える瞬間に IN を読みます。しきい値は拡張設定で変更できます。"
+            }
+          },
+          {
+            "id": "tzdm-sh-3u/J2",
+            "ref": "J2",
+            "x": 50,
+            "y": 31.984,
+            "category": "input",
+            "color": "#73baff",
+            "label": {
+              "en": "IN"
+            },
+            "body": {
+              "en": "Patch noise here for a different voltage at each trigger.",
+              "ja": "ノイズを入れるとトリガーごとに異なる電圧を取り出せます。"
+            }
+          },
+          {
+            "id": "tzdm-sh-3u/RV1",
+            "ref": "RV1",
+            "x": 50,
+            "y": 54.786,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "SLEW"
+            },
+            "body": {
+              "en": "Increase slew to turn abrupt voltage steps into glides.",
+              "ja": "上げるほど段差がなだらかになり、次の電圧へ滑らかに移ります。"
+            }
+          },
+          {
+            "id": "tzdm-sh-3u/J3",
+            "ref": "J3",
+            "x": 50,
+            "y": 86.77,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "OUT"
+            },
+            "body": {
+              "en": "The captured voltage is held until the next trigger and smoothed by Slew.",
+              "ja": "次のトリガーまで保った電圧を Slew でならして出力します。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Sample & Hold\nSample a signal on a rising trigger, hold it and smooth the changes with slew.\n\n### Patch tip\nFeed a slow clock to TRIG and noise to IN.",
+      "ja": "## サンプル＆ホールド\nトリガーが入った瞬間の電圧を保ち、スルーで変化を滑らかにします。\n\n### パッチのヒント\nTRIG に遅いクロック、IN にノイズをつなぎます。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.sh.threshold",
+        "bind": "threshold",
+        "label": {
+          "en": "Trigger threshold",
+          "ja": "トリガーのしきい値"
+        },
+        "default": 0.35,
+        "type": "number",
+        "min": 0.05,
+        "max": 0.95,
+        "step": 0.01,
+        "unit": "%"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "TRIG"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "IN"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "SW1",
+          "label": {
+            "en": "Sample",
+            "ja": "サンプル"
+          },
+          "refs": [
+            "SW1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "gate",
+          "label": {
+            "en": "Rising edge",
+            "ja": "立ち上がり"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "signal",
+          "label": {
+            "en": "Signal",
+            "ja": "入力信号"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "track",
+          "label": {
+            "en": "Track",
+            "ja": "追従"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "hold",
+          "label": {
+            "en": "Sample & hold",
+            "ja": "サンプル＆ホールド"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "RV1",
+          "label": {
+            "en": "Slew",
+            "ja": "スルー"
+          },
+          "refs": [
+            "RV1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "OUT"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "gate"
+        ],
+        [
+          "J2",
+          "signal"
+        ],
+        [
+          "SW1",
+          "track"
+        ],
+        [
+          "gate",
+          "hold"
+        ],
+        [
+          "signal",
+          "hold"
+        ],
+        [
+          "track",
+          "hold"
+        ],
+        [
+          "hold",
+          "RV1"
+        ],
+        [
+          "RV1",
+          "J3"
+        ]
+      ],
+      "description": {
+        "en": "Feed a slow clock to TRIG and noise to IN.",
+        "ja": "TRIG に遅いクロック、IN にノイズをつなぎます。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "TRIG"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "in",
+        "label": {
+          "en": "IN"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "out",
+        "label": {
+          "en": "OUT"
+        }
+      }
+    ]
+  }
+}

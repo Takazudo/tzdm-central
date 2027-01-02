@@ -1,0 +1,100 @@
+---
+title: "Write a rack module"
+description: "Load a module definition, map a panel to its signal diagram and check the result with OSC, B-MULT and Note."
+sidebar_position: 2
+---
+
+[日本語](/docs/playground/module-authoring-ja/) · [Patch book](/docs/playground/#patch-book) · [Open the rack](/playground/)
+
+Start with a part you can trace. On the 3U OSC, **1V/OCT** is printed next to jack `J1`. Its callout explains pitch, its diagram leads to the frequency converter, and its live input depends on the saved oscillator revision. The same reference connects all three views.
+
+## Run the example
+
+From the [repository](https://github.com/Takazudo/tzdm-central) root, use Node 24 and pnpm 11.5.2. This reads the production catalogue and a separate test directory without starting audio.
+
+```sh
+pnpm install --frozen-lockfile
+node --input-type=module <<'JS'
+import { discoverCatalog } from './software/contracts/catalog.mjs'
+import {
+  validateCatalog, localText, pointPosition, routingFor
+} from './software/contracts/authoring.mjs'
+
+const catalog = discoverCatalog()
+const { OSC } = catalog
+const face = OSC.panels.find(p => p.id === 'tzdm-osc-3u')
+const pitch = face.points.find(p => p.ref === 'J1')
+console.log(localText(pitch.label, 'ja'), pointPosition(face, pitch))
+console.log(localText(pitch.body, 'ja'))
+
+const dir = new URL('./software/contracts/test/fixtures/modules/', import.meta.url)
+const fixtures = discoverCatalog(dir)
+for (const code of Object.keys(fixtures)) {
+  if (Object.hasOwn(catalog, code)) throw new Error(code)
+}
+validateCatalog({ ...catalog, ...fixtures })
+for (const model of Object.values(fixtures)) {
+  for (const panel of model.panels) {
+    console.log(model.id, panel.u, routingFor(model, panel).nodes.length)
+  }
+}
+JS
+```
+
+Expect `1V/OCT`, its position (12.407%, 75.798%) and a Japanese explanation. Both Note sizes have zero signal nodes. The label uses the English fallback while the body uses its own translation.
+
+## Add a definition
+
+```text
+software/contracts/
+  catalog.mjs
+  authoring.mjs
+  modules/
+    tzdm-osc/module.json
+    tzdm-b-mult/module.json
+  test/fixtures/modules/
+    note/module.json
+```
+
+1. Copy the [Note fixture](https://github.com/Takazudo/tzdm-central/tree/main/software/contracts/test/fixtures/modules/note) into a new directory under `software/contracts/test/fixtures/modules/`. Give the directory and `model.id` the same new name, starting with a lowercase letter and using lowercase letters, digits and hyphens. Assign a unique catalogue `code`, panel IDs and point IDs. Update panel references in `example.json`. Set `order` to a nonnegative integer. Run the example again to see your model alongside Note.
+2. Keep `schemaVersion` at 1. Write `name`, `description`, `spec` for expected behaviour and limits, and `markdown` for how to use it. Supply English and Japanese per field. Record `provenance.source` and `provenance.license` for text and artwork. Link a working patch or layout example in `examples` and regression checks in `tests`.
+3. Declare `capabilities`. For layout only, set `implementation.kind` to `layout` and `entry` to `@tzdm/editor/session`. For a playable model, use `registry`, `@tzdm/contracts/registry-v3` and the `audio` capability. Pass the model and the host's supported names to `negotiateCapabilities`. Report `unsupported` features and leave them inactive.
+4. Once tested, move the directory to `software/contracts/modules/`, update paths and rebuild. The Node-only [catalogue loader](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/catalog.mjs) (`@tzdm/contracts/catalog`) discovers entries by directory. Derive lists and tables from its result. A new entry needs no switch in the rack.
+
+## Connect a panel to its diagram
+
+Use the [OSC definition](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/modules/tzdm-osc/module.json) and [validation helpers](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/authoring.mjs) (`@tzdm/contracts/authoring`) together.
+
+- Describe each external port once with `ref`, `dir` (`in` or `out`) and `label`. Each panel lists its own `ports` and `controls` by persistent ref. A ref occurs once per face. List unavailable parts in `disabled`.
+- Give each panel an `id` and `family`. For a virtual panel, set height `u` (1 or 3) and integer `hp` (1–512). For a physical panel, set `"geometry": "panel"` and omit `u`, `hp` and `layout`. The loader joins them by panel ID. Check the [panel sources and SVG hashes](https://github.com/Takazudo/tzdm-central/tree/main/software/panels) when the drawing changes.
+- Order `points` for reading. Give each a stable `id` such as `tzdm-osc-3u/J1`, the local `ref`, a `label`, `body`, `#RRGGBB` color and `category` of `input`, `output`, `control` or `mode`. Use `x` and `y` from 0 to 100 measured from the top left. Omit both to project a mapped part's centre from millimetres. Generate display numbers from array order.
+- In `routing.nodes`, give each block an ID, label, role, color and `refs`. A processing block may have no refs. In a nonempty diagram each callout ref maps to exactly one block. Add directed ID pairs to `edges`, such as `["J1", "convert"]`. Cycles are valid. To explain a condition, repeat an existing pair in `conditional` with an optional third label.
+
+**[B-MULT](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/modules/tzdm-b-mult/module.json)** has two banks in 3U. Bank B follows A until a plug enters B, even if it carries zero volts. The 1U panel overrides the diagram with one bank. Use `routingFor(model, panel)` so an explicit empty panel graph also takes precedence. Keep the 1U face layout-only and refuse any conversion that would lose B cables.
+
+**Note** sets `minHp` to 6 and `maxHp` to 96 around a default width of 12 HP in both 1U and 3U. Keep ports and routing empty. Store the text and width on each instance as shown in [example.json](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/test/fixtures/modules/note/example.json). This fixture exercises discovery and validation only.
+
+## Keep playback and saved work separate
+
+Use `latestBinding(model, panel)` from the catalogue loader to find the latest supported binding for new work. A layout-only panel returns `undefined`. The [registry](https://github.com/Takazudo/tzdm-central/blob/main/software/contracts/registry-v3.mjs) binds parameters, defaults, units, ranges, jack directions and input normals to a shared kernel. The loader adds missing bound refs to the catalogue. A live part requires the reviewed manifest's matching model, revision, DSP revision, variant and variant revision plus target support. A caption alone cannot enable it.
+
+The [Playground build](https://github.com/Takazudo/tzdm-central/blob/main/apps/playground/build.mjs) passes display data to the browser and keeps implementation paths, examples and tests out of the bundle. The host owns registration, drawing, layout, history and audio services. Draw external cables from the patch. Two OSC instances can share a panel and `J1` while retaining unique instance IDs, settings, notes and cable addresses. Keep the shared spec in the model. This boundary lets a future rack consume the same definitions independently.
+
+Authors update older definitions in place without adding a version picker. Preserve earlier tuples, reserved IDs, readers, original exports and both lessons. If a saved patch cannot be handled, keep its original data for recovery and leave current work intact.
+
+## Check the change
+
+Run the focused checks first. For full builds, follow [Playground setup](https://github.com/Takazudo/tzdm-central/blob/main/apps/playground/README.md) with Chromium and `ZIG` pointing to the verified Zig 0.14.1 executable.
+
+```sh
+node --test software/contracts/test/authoring*.test.mjs software/contracts/test/catalog.test.mjs
+pnpm test:contracts
+pnpm test:dsp
+pnpm test:engine
+pnpm test:web
+pnpm build:playground
+pnpm build
+pnpm check:site
+```
+
+Try the [second lesson](/playground/?lesson=02). Compare B-MULT's two faces, inspect the same OSC jack in both languages, then save and reopen a copy. Check that the cables and settings survive. For circuit or board changes, follow the [hardware workflow](/docs/project/develop-a-module/).

@@ -1,0 +1,419 @@
+{
+  "code": "SEL-V",
+  "order": 14,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-sel-v",
+    "name": {
+      "en": "Voltage Selector",
+      "ja": "ボルテージセレクター"
+    },
+    "description": {
+      "en": "Select one of three voltage presets and add an offset. Each individual channel also has its own output.",
+      "ja": "3つの基準電圧をスライダーで作り、切り替えて出力。オフセット入力付き。"
+    },
+    "capabilities": [
+      "layout",
+      "guide"
+    ],
+    "implementation": {
+      "kind": "layout",
+      "entry": "@tzdm/editor/session"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-sel-v · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Layout reference only. No output or input is enabled by placing this panel.",
+      "ja": "配置用の資料です。パネルを置いても入出力は有効になりません。"
+    },
+    "examples": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "tzdm-sel-v-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J2",
+          "J3",
+          "J8",
+          "J4",
+          "J5",
+          "J6",
+          "J7"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "RV3",
+          "RV4",
+          "RV5",
+          "RV6",
+          "RV7",
+          "SW1"
+        ],
+        "points": [
+          {
+            "id": "tzdm-sel-v-3u/RV1",
+            "ref": "RV1",
+            "x": 17.37,
+            "y": 24.981,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "V1"
+            },
+            "body": {
+              "en": "Set the first base voltage. IN 1 is scaled before it is added.",
+              "ja": "1番目の基準電圧です。深さを調整した IN 1 を加えます。"
+            }
+          },
+          {
+            "id": "tzdm-sel-v-3u/RV2",
+            "ref": "RV2",
+            "x": 50,
+            "y": 24.981,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "V2"
+            },
+            "body": {
+              "en": "Set a second voltage and compare it with V1 using the selector.",
+              "ja": "2番目の電圧を設定し、セレクターで V1 と比較できます。"
+            }
+          },
+          {
+            "id": "tzdm-sel-v-3u/SW1",
+            "ref": "SW1",
+            "x": 82.63,
+            "y": 78.405,
+            "category": "mode",
+            "color": "#b49bff",
+            "label": {
+              "en": "Select"
+            },
+            "body": {
+              "en": "Each click cycles between three sources. Their dedicated outputs stay active.",
+              "ja": "押すたびに3つの電圧を順に選びます。個別出力は常に有効です。"
+            }
+          },
+          {
+            "id": "tzdm-sel-v-3u/J7",
+            "ref": "J7",
+            "x": 82.63,
+            "y": 88.016,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "MAIN"
+            },
+            "body": {
+              "en": "MAIN combines the selected channel and the common offset input.",
+              "ja": "選択されたチャンネルに共通の OFFSET 入力を加えて出力します。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Voltage Selector\nSelect one of three voltage presets and add an offset. Each individual channel also has its own output.\n\n### Patch tip\nUse the three stored levels to set filter positions.",
+      "ja": "## ボルテージセレクター\n3つの基準電圧をスライダーで作り、切り替えて出力。オフセット入力付き。\n\n### パッチのヒント\n3つの電圧でフィルターの開き具合を切り替えます。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "IN 1"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J2",
+          "label": {
+            "en": "IN 2"
+          },
+          "refs": [
+            "J2"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J3",
+          "label": {
+            "en": "IN 3"
+          },
+          "refs": [
+            "J3"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "ch0",
+          "label": {
+            "en": "V1 + CV"
+          },
+          "refs": [
+            "RV1",
+            "RV4"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "ch1",
+          "label": {
+            "en": "V2 + CV"
+          },
+          "refs": [
+            "RV2",
+            "RV5"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "ch2",
+          "label": {
+            "en": "V3 + CV"
+          },
+          "refs": [
+            "RV3",
+            "RV6"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "J4",
+          "label": {
+            "en": "OUT 1"
+          },
+          "refs": [
+            "J4"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J5",
+          "label": {
+            "en": "OUT 2"
+          },
+          "refs": [
+            "J5"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "OUT 3"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "SW1",
+          "label": {
+            "en": "Select",
+            "ja": "選択"
+          },
+          "refs": [
+            "SW1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "J8",
+          "label": {
+            "en": "OFFSET"
+          },
+          "refs": [
+            "J8"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "J7",
+          "label": {
+            "en": "MAIN"
+          },
+          "refs": [
+            "J7"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J4",
+          "SW1"
+        ],
+        [
+          "J5",
+          "SW1"
+        ],
+        [
+          "J6",
+          "SW1"
+        ],
+        [
+          "J1",
+          "ch0"
+        ],
+        [
+          "J2",
+          "ch1"
+        ],
+        [
+          "J3",
+          "ch2"
+        ],
+        [
+          "ch0",
+          "J4"
+        ],
+        [
+          "ch1",
+          "J5"
+        ],
+        [
+          "ch2",
+          "J6"
+        ],
+        [
+          "SW1",
+          "J7"
+        ],
+        [
+          "J8",
+          "J7"
+        ]
+      ],
+      "description": {
+        "en": "Use the three stored levels to set filter positions.",
+        "ja": "3つの電圧でフィルターの開き具合を切り替えます。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "IN 1"
+        }
+      },
+      {
+        "ref": "J2",
+        "dir": "in",
+        "label": {
+          "en": "IN 2"
+        }
+      },
+      {
+        "ref": "J3",
+        "dir": "in",
+        "label": {
+          "en": "IN 3"
+        }
+      },
+      {
+        "ref": "J8",
+        "dir": "in",
+        "label": {
+          "en": "OFFSET"
+        }
+      },
+      {
+        "ref": "J4",
+        "dir": "out",
+        "label": {
+          "en": "OUT 1"
+        }
+      },
+      {
+        "ref": "J5",
+        "dir": "out",
+        "label": {
+          "en": "OUT 2"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "out",
+        "label": {
+          "en": "OUT 3"
+        }
+      },
+      {
+        "ref": "J7",
+        "dir": "out",
+        "label": {
+          "en": "MAIN"
+        }
+      }
+    ]
+  }
+}

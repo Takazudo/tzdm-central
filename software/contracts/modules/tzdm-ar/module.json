@@ -1,0 +1,409 @@
+{
+  "code": "AR",
+  "order": 1,
+  "model": {
+    "schemaVersion": 1,
+    "id": "tzdm-ar",
+    "name": {
+      "en": "Envelope",
+      "ja": "エンベロープ"
+    },
+    "description": {
+      "en": "An envelope rises and falls at two adjustable rates. Loop mode also makes a repeating control signal.",
+      "ja": "立ち上がりと減衰の時間を設定。ループさせると周期的な変調にも使えます。"
+    },
+    "capabilities": [
+      "layout",
+      "guide",
+      "audio"
+    ],
+    "implementation": {
+      "kind": "registry",
+      "entry": "@tzdm/contracts/registry-v3"
+    },
+    "provenance": {
+      "source": "Takazudo/tzdm-central · tzdm-ar · panels/",
+      "license": "Project artwork and text. No separate redistribution grant."
+    },
+    "spec": {
+      "en": "Use the loop for periodic motion. Later gate-driven revisions follow SIG and hold the envelope while the gate stays high.",
+      "ja": "周期的な変化にはループを使います。SIG に対応する版ではゲートが高い間、エンベロープを保持します。"
+    },
+    "examples": [
+      "software/contracts/voice-lesson.mjs"
+    ],
+    "tests": [
+      "software/contracts/test/catalog.test.mjs",
+      "software/contracts/test/panels.test.mjs"
+    ],
+    "panels": [
+      {
+        "id": "studio-ar",
+        "family": "Studio",
+        "hp": 13,
+        "u": 3,
+        "ports": [
+          "J1",
+          "J6",
+          "J7"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "SW1"
+        ],
+        "points": [
+          {
+            "id": "studio-ar/RV1",
+            "ref": "RV1",
+            "x": 26.744,
+            "y": 47.429,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Rise"
+            },
+            "body": {
+              "en": "Time to travel from silence to peak.",
+              "ja": "ゼロからピークまでの時間です。"
+            }
+          },
+          {
+            "id": "studio-ar/RV2",
+            "ref": "RV2",
+            "x": 73.256,
+            "y": 47.429,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Fall"
+            },
+            "body": {
+              "en": "Time to return to zero.",
+              "ja": "ピークからゼロに戻る時間です。"
+            }
+          },
+          {
+            "id": "studio-ar/SW1",
+            "ref": "SW1",
+            "x": 50,
+            "y": 72.571,
+            "category": "mode",
+            "color": "#b49bff",
+            "label": {
+              "en": "Mode"
+            },
+            "body": {
+              "en": "Loop repeats. ASR follows the gate.",
+              "ja": "Loop は反復、ASR はゲートに追従します。"
+            }
+          },
+          {
+            "id": "studio-ar/J6",
+            "ref": "J6",
+            "x": 50,
+            "y": 86.857,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "ENV"
+            },
+            "body": {
+              "en": "Patch this unipolar envelope into FOLD CV or FREQ CV. Rise and Fall shape the voltage.",
+              "ja": "上昇と下降で作った正の電圧です。FOLD CV や FREQ CV に接続できます。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tzdm-ar-3u",
+        "family": "TZDM",
+        "ports": [
+          "J1",
+          "J6",
+          "J7"
+        ],
+        "controls": [
+          "RV1",
+          "RV2",
+          "SW1"
+        ],
+        "points": [
+          {
+            "id": "tzdm-ar-3u/RV1",
+            "ref": "RV1",
+            "x": 22,
+            "y": 25.019,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Rise"
+            },
+            "body": {
+              "en": "Time to travel from silence to peak.",
+              "ja": "ゼロからピークまでの時間です。"
+            }
+          },
+          {
+            "id": "tzdm-ar-3u/RV2",
+            "ref": "RV2",
+            "x": 78,
+            "y": 25.019,
+            "category": "control",
+            "color": "#ff8b4d",
+            "label": {
+              "en": "Fall"
+            },
+            "body": {
+              "en": "Time to return to zero.",
+              "ja": "ピークからゼロに戻る時間です。"
+            }
+          },
+          {
+            "id": "tzdm-ar-3u/SW1",
+            "ref": "SW1",
+            "x": 50,
+            "y": 13.696,
+            "category": "mode",
+            "color": "#b49bff",
+            "label": {
+              "en": "Mode"
+            },
+            "body": {
+              "en": "Loop repeats. ASR follows the gate.",
+              "ja": "Loop は反復、ASR はゲートに追従します。"
+            }
+          },
+          {
+            "id": "tzdm-ar-3u/J6",
+            "ref": "J6",
+            "x": 22,
+            "y": 80.498,
+            "category": "output",
+            "color": "#54d9ba",
+            "label": {
+              "en": "ENV"
+            },
+            "body": {
+              "en": "Patch this unipolar envelope into FOLD CV or FREQ CV. Rise and Fall shape the voltage.",
+              "ja": "上昇と下降で作った正の電圧です。FOLD CV や FREQ CV に接続できます。"
+            }
+          }
+        ],
+        "geometry": "panel"
+      }
+    ],
+    "markdown": {
+      "en": "## Envelope\nAn envelope rises and falls at two adjustable rates. Loop mode also makes a repeating control signal.\n\n### Patch tip\nSwitch LOOP to ASR to follow a gate at SIG.",
+      "ja": "## エンベロープ\n立ち上がりと減衰の時間を設定。ループさせると周期的な変調にも使えます。\n\n### パッチのヒント\nLOOP を ASR に切り替えると SIG のゲートに追従します。"
+    },
+    "baseProperties": {
+      "id": "instance ID within rack",
+      "type": "module definition ID",
+      "t": "model code",
+      "panelId": "panel ID",
+      "row": "row index",
+      "hp": "left edge in HP",
+      "alias": "display name",
+      "color": "label color",
+      "locked": "position lock",
+      "muted": "mute",
+      "p": "physical parameters by reference",
+      "markdown": "localized notes",
+      "properties": "user fields with own ID"
+    },
+    "extensions": [
+      {
+        "id": "tzdm.ar.timeScale",
+        "bind": "timeScale",
+        "label": {
+          "en": "Time scale",
+          "ja": "時間倍率"
+        },
+        "default": 1,
+        "type": "number",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25,
+        "unit": "×"
+      },
+      {
+        "id": "audio.trim",
+        "bind": "trim",
+        "type": "number",
+        "label": {
+          "en": "Output trim",
+          "ja": "出力補正"
+        },
+        "min": 0,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1
+      },
+      {
+        "id": "audio.invert",
+        "bind": "invert",
+        "type": "boolean",
+        "label": {
+          "en": "Invert polarity",
+          "ja": "極性を反転"
+        },
+        "default": false
+      }
+    ],
+    "routing": {
+      "nodes": [
+        {
+          "id": "J1",
+          "label": {
+            "en": "SIG"
+          },
+          "refs": [
+            "J1"
+          ],
+          "role": "in",
+          "color": "#73baff"
+        },
+        {
+          "id": "SW1",
+          "label": {
+            "en": "Loop / ASR",
+            "ja": "ループ / ASR"
+          },
+          "refs": [
+            "SW1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "mode",
+          "label": {
+            "en": "Trigger logic",
+            "ja": "トリガー判定"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "RV1",
+          "label": {
+            "en": "Rise",
+            "ja": "上昇"
+          },
+          "refs": [
+            "RV1"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "RV2",
+          "label": {
+            "en": "Fall",
+            "ja": "下降"
+          },
+          "refs": [
+            "RV2"
+          ],
+          "role": "control",
+          "color": "#ff8b4d"
+        },
+        {
+          "id": "env",
+          "label": {
+            "en": "Envelope",
+            "ja": "包絡線"
+          },
+          "refs": [],
+          "role": "process",
+          "color": "#b49bff"
+        },
+        {
+          "id": "J6",
+          "label": {
+            "en": "ENV"
+          },
+          "refs": [
+            "J6"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        },
+        {
+          "id": "J7",
+          "label": {
+            "en": "BIP"
+          },
+          "refs": [
+            "J7"
+          ],
+          "role": "out",
+          "color": "#54d9ba"
+        }
+      ],
+      "edges": [
+        [
+          "J1",
+          "mode"
+        ],
+        [
+          "SW1",
+          "mode"
+        ],
+        [
+          "mode",
+          "RV1"
+        ],
+        [
+          "mode",
+          "RV2"
+        ],
+        [
+          "RV1",
+          "env"
+        ],
+        [
+          "RV2",
+          "env"
+        ],
+        [
+          "env",
+          "J6"
+        ],
+        [
+          "env",
+          "J7"
+        ]
+      ],
+      "description": {
+        "en": "Switch LOOP to ASR to follow a gate at SIG.",
+        "ja": "LOOP を ASR に切り替えると SIG のゲートに追従します。"
+      }
+    },
+    "ports": [
+      {
+        "ref": "J1",
+        "dir": "in",
+        "label": {
+          "en": "SIG"
+        }
+      },
+      {
+        "ref": "J6",
+        "dir": "out",
+        "label": {
+          "en": "ENV"
+        }
+      },
+      {
+        "ref": "J7",
+        "dir": "out",
+        "label": {
+          "en": "BIP"
+        }
+      }
+    ]
+  }
+}
