@@ -7,9 +7,11 @@ function draw(parent, tag, attributes = {}) {
   return node
 }
 
-function curve(a, b) {
+function curve(a, b, sag = 50) {
+  if (!sag) return `M ${a.x} ${a.y} L ${b.x} ${b.y}`
   const slack = Math.max(a.y, b.y) + Math.min(22, 5 + Math.abs(b.x - a.x) / 4)
-  return ['M', a.x, a.y, 'C', a.x, slack, b.x, slack, b.x, b.y].join(' ')
+  const bend = y => y + (slack - y) * sag / 50
+  return ['M', a.x, a.y, 'C', a.x, bend(a.y), b.x, bend(b.y), b.x, b.y].join(' ')
 }
 
 function lead(parent, color, route = curve) {
@@ -25,7 +27,7 @@ function lead(parent, color, route = curve) {
 export function wiring(world, anchors, width, height, route) {
   const svg = draw(world, 'svg', { viewBox: [0, 0, width, height].join(' '), class: 'wire', 'aria-hidden': true })
   const routes = new Map()
-  let moving, previous
+  let moving, previous, sag = 50
   function render(cables) {
     svg.replaceChildren()
     routes.clear()
@@ -38,7 +40,7 @@ export function wiring(world, anchors, width, height, route) {
       const a = anchors.get(from), b = anchors.get(to)
       const color = a.audio ? '#ffa447' : '#43e5bc'
       const group = draw(svg, 'g', { 'data-cable': id ?? to })
-      const path = lead(group, color, route)
+      const path = lead(group, color, route ?? ((a, b) => curve(a, b, sag)))
       if (route) {
         group.classList.add(a.audio ? 'audio-lead' : 'cv-lead')
         path.line.setAttribute('marker-end', 'url(#arrow)')
@@ -120,5 +122,26 @@ export function wiring(world, anchors, width, height, route) {
       }
     }
   }
-  return { render, shoulder, lift, clear, reposition, highlight }
+  function paint(ui) {
+    sag = ui.defaults.sag
+    for (const [id, edge] of routes) {
+      const color = ui.cables[id] ?? ''
+      edge.group.style.opacity = route ? '' : ui.defaults.opacity / 100
+      edge.line.style.stroke = color
+      for (const ring of edge.group.querySelectorAll('circle')) {
+        if (ring.hasAttribute('data-plug')) ring.style.stroke = color
+        else ring.style.fill = color
+      }
+      if (!route) edge.update()
+    }
+  }
+  function cableAt(point) {
+    if (world.classList.contains('hide-cables')) return
+    const matrix = svg.getScreenCTM()
+    const local = new DOMPoint(point.x, point.y).matrixTransform(matrix.inverse())
+    for (const [id, { line }] of [...routes].reverse()) {
+      if (line.isPointInStroke(local)) return id
+    }
+  }
+  return { render, paint, cableAt, shoulder, lift, clear, reposition, highlight }
 }

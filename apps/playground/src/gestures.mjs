@@ -7,7 +7,7 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const centre = (a, b = a) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
 const arrows = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }
 
-export function gestures(session, view, { context, select, edit, reset, error, fine, dismiss, plugs, placing, tap, disambiguate }) {
+export function gestures(session, view, { cable, context, select, edit, reset, error, fine, dismiss, plugs, placing, tap, disambiguate }) {
   const stage = byId('stage')
   const pointers = new Map()
   let active, timer, firstTap, tapTimer
@@ -44,6 +44,10 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     cancel()
     const item = e.type === 'contextmenu' ? pickupAt(e) : getItem(e.target)
     if (Array.isArray(item)) return disambiguate(item)
+    if (!item && e.type === 'contextmenu') {
+      const id = view.wire.cableAt(point(e))
+      if (id) return cable(id)
+    }
     context(item, e.target.closest('.face')?.dataset.instance, false,
       e.type === 'contextmenu' ? point(e) : undefined)
   }
@@ -144,14 +148,14 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       return
     }
     const g = active = {
-      picking,
+      picking, cable: !item && !picking && view.wire.cableAt(start),
       // A second tap completes a choice. A fresh drag always lifts the
       // actual jack under this contact, even with a prior choice open.
       plug: item?.hit.dataset.port && pickup(session.state, item),
       item, id: e.pointerId, start, last: start, threshold: e.pointerType === 'touch' ? 8 : 4,
       module: e.target.closest('.face')?.dataset.instance,
     }
-    if (!item && g.module && session.state.mode === 'physical') {
+    if (!item && !g.cable && g.module && session.state.mode === 'physical') {
       const face = e.target.closest('.face')
       g.offset = view.offset(start, g.module) ?? undefined
       g.face = face
@@ -174,6 +178,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     timer = setTimeout(() => {
       clear()
       if (g.plug && (!item.hit.isConnected || g.plug.revision !== session.state.revision)) return
+      if (g.cable) return cable(g.cable)
       context(item, g.module, false, g.start)
     }, 500)
   })
@@ -236,6 +241,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       if (!pointers.size) clear()
       return
     }
+    if (g.cable) { clear(); return cable(g.cable) }
     if (g.plug) {
       if (g.ticket) plugs.drop(g, point(e))
       else if (g.plug.revision === session.state.revision && g.item.hit.isConnected) tap(g.item, g.picking)

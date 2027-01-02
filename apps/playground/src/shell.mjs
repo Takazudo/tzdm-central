@@ -1,3 +1,5 @@
+import { presentation, encodeProject, decodeProject } from './project.mjs'
+import { cableEditor } from './cables.mjs'
 import { chooseLesson, emptyRack, examples, launch, lessons, patchTitle } from './lessons.mjs'
 import { limits } from '@tzdm/contracts/rack-v3'
 import { createSession, guestInput } from '@tzdm/editor/session'
@@ -37,7 +39,8 @@ const storage = {
   getItem: key => localStorage.getItem(key),
   setItem: (key, text) => localStorage.setItem(key, text),
 }
-const session = createSession({ audio: createAudioPort({ runtime: receiverRuntime }), storage,
+let recoveryNotice
+const session = createSession({ presentation: presentation(storage, warning => { recoveryNotice = warning }), audio: createAudioPort({ runtime: receiverRuntime }), storage,
   initial: route.initial, fallback: route.fallback, now: () => performance.now(), onError: reportError })
 if (route.initial) provenance.set(session.state.source, lessons.find(l => l.input === route.initial))
 const view = projections(session, PANEL_INDEX)
@@ -50,7 +53,8 @@ let scopeFrame, scopeSamples
 const fine = () => byId('fine').ariaPressed === 'true'
 const wiring = plugs(session, view, { say, error, dismiss })
 const modulesUI = moduleMenu(session, PANEL_INDEX, { show, el, button, actions, command, partList, otherView })
-const input = gestures(session, view, { placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
+const cables = cableEditor({ session, view, show, el, button, actions, command, dismiss })
+const input = gestures(session, view, { cable: cables.open, placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
 let selected, returnTo, message, lastRevision, previousPhase, previousView, previousGesture, previousSource
 const state = () => session.state
 const locked = () => state().pending || ['plug', 'move', 'position'].includes(state().gesture?.kind) || state().audio.phase === 'starting'
@@ -145,6 +149,7 @@ function revealActions(item) {
 
 function dismiss(restore = true) {
   if (sheet.hidden) return
+  cables.cancel()
   sheet.hidden = true
   sheet.classList.remove('choosing')
   if (wiring.picking) wiring.pick(null)
@@ -501,14 +506,14 @@ async function replace(input, ticket, confirm = false, query) {
   try { ticket ??= session.capture() } catch (reason) { return error(reason) }
   if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
   if (state().dirty || confirm) {
-    show(state().dirty ? 'Replace unsaved patch?' : 'Start a new rack?', [button('Keep editing', () => dismiss()), button('Download JSON', download),
+    show(state().dirty ? 'Replace unsaved patch?' : input?.ui ? 'Open project?' : 'Start a new rack?', [button('Keep editing', () => dismiss()), button('Download JSON', download),
       button('Replace patch', () => open(input, ticket, query))])
   } else await open(input, ticket, query)
 }
 async function open(input, ticket, query) {
   if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
   try {
-    await session.dispatch({ type: 'open', input }, ticket)
+    await session.dispatch({ type: 'open', ...(input?.ui ? input : { input }) }, ticket)
     if (query && query !== location.search) {
       history.pushState(null, '', query)
       currentQuery = location.search
@@ -528,11 +533,23 @@ async function open(input, ticket, query) {
   } catch (reason) { error(reason) }
 }
 
-function download() {
-  const node = link('Download', URL.createObjectURL(new Blob([session.exportText()], { type: 'application/json' })))
-  node.download = 'tzdm-rack.json'
+function download() { exportFile(session.exportText(), 'tzdm-rack.json') }
+function exportFile(text, filename) {
+  const node = link('Download', URL.createObjectURL(new Blob([text], { type: 'application/json' })))
+  node.download = filename
   node.click()
   setTimeout(() => URL.revokeObjectURL(node.href), 1000)
+}
+byId('project').onchange = async e => {
+  const file = e.target.files[0]
+  e.target.value = ''
+  if (!file) return
+  try {
+    const ticket = session.capture()
+    if (file.size > 1024 * 1024) throw Error('Project exceeds 1 MiB')
+    const project = decodeProject(new Uint8Array(await file.arrayBuffer()))
+    await replace(project, ticket, true)
+  } catch (reason) { error(reason) }
 }
 byId('file').onchange = async e => {
   const file = e.target.files[0]
@@ -649,6 +666,9 @@ function menu() {
       session.lockCables(!s.cablesLocked).catch(error)
       dismiss()
     }, s.pending),
+    button('Cables', () => cables.open(), s.mode !== 'physical'),
+    button('Open project', () => byId('project').click()),
+    button('Download project', () => exportFile(encodeProject(state().active, state().ui), 'tzdm-project.json'), s.mode !== 'physical'),
     button('Open JSON', () => byId('file').click()), button('Download JSON', download),
     button('Save locally', () => {
       if (!state().replaceOnSave) return save()
@@ -770,6 +790,7 @@ function paintScope() {
 }
 session.subscribe(render)
 render(state())
+if (recoveryNotice) say(recoveryNotice)
 if (session.usedFallback) view.fit(true)
 const invalidLink = 'Invalid lesson link · Choose 01 or 02 from Lessons'
 if (route.invalid) say(invalidLink)

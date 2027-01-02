@@ -128,6 +128,7 @@ export function projections(session, index) {
   }).observe(stage)
   return {
     render, remember, prepare,
+    paint(ui) { for (const layer of Object.values(layers)) layer.wire?.paint(ui) },
     // A processor reply can arrive after this layer has left the stage.
     restore: (saved, persist) => layers[saved.name].restore(saved, persist),
     get items() { return current.items },
@@ -284,7 +285,8 @@ function projection(session, index, name, world) {
     wire.highlight(id, ports)
   }
 
-  function render({ active, gesture, source: documentSource }) {
+  let painted
+  function render({ active, gesture, source: documentSource, ui }) {
     const layout = diagram ? [active.layout?.diagram, active.layout?.rack.placements.map(p => p.locked)] : active.layout?.rack
     const key = JSON.stringify([active.version, layout, active.sound.modules.map(m =>
       [m.id, m.variant, m.revision, m.variantRevision, m.dspRevision])])
@@ -301,9 +303,11 @@ function projection(session, index, name, world) {
       previousEdges = next
       connections(ports, active.sound.cables, active.sound.monitor)
       wire.render(active.sound.cables)
+      painted = null
       focused = undefined
       highlight(session.state.selection)
     }
+    if (ui && ui !== painted) { wire.paint(ui); painted = ui }
     for (const item of items.values()) {
       if (item.part.group !== 'params') continue
       const { part, module } = item
