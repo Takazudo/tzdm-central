@@ -1,3 +1,4 @@
+import { checkLayout } from './virtual.mjs'
 // Keep drag state local. Only drop consumes the editor ticket.
 export function placement(session, view, say) {
   let drag, frame
@@ -11,7 +12,7 @@ export function placement(session, view, say) {
   }
   function paint() {
     const { g, point } = drag
-    const slot = view.slot(point, g.offset)
+    const slot = view.slot(point, g.offset, g.module)
     if (drag.kind === 'position') {
       if (!slot) {
         view.previewLayout()
@@ -29,6 +30,18 @@ export function placement(session, view, say) {
     if (!slot) {
       view.previewLayout()
       return say('Drop inside a rack row')
+    }
+    if (slot.virtual) {
+      const ui = structuredClone(session.state.ui)
+      ui.positions[g.module] = { row: slot.row, left: hp }
+      try {
+        checkLayout(ui, session.state.active)
+        view.previewLayout({ virtual: ui.positions }, g.module)
+        return say('Virtual row ' + slot.row + ' · ' + hp + ' HP · audio slot unchanged')
+      } catch (error) {
+        view.previewLayout()
+        return say(error.message)
+      }
     }
     // A ticket fixes the layout revision. Reuse only the layout of a
     // previously visited slot on this drag, never its sound or camera.
@@ -68,12 +81,19 @@ export function placement(session, view, say) {
     frame = requestAnimationFrame(scroll)
   }
   async function drop(g, point) {
-    const slot = view.slot(point, g.offset)
+    const slot = view.slot(point, g.offset, g.module)
     const { kind } = drag
     const pan = slot && drag.scrolled && drag.camera
     clear(!pan)
     let restore
     try {
+      if (slot?.virtual) {
+        const ui = structuredClone(session.state.ui)
+        ui.positions[g.module] = { row: slot.row, left: slot.left }
+        await session.cancel(g.ticket, g.id)
+        await session.dispatch({ type: 'presentation', ui })
+        return say('Virtual position saved · audio slot unchanged')
+      }
       if (slot) {
         try { restore = view.prepare({ type: kind, id: g.module, ...slot }, true) }
         catch (reason) {

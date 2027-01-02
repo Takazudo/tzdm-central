@@ -51,3 +51,49 @@ test('invalid companion cannot replace project or consume an undo step', async (
   assert.equal(s.state.storageError, 'WRITE')
   assert.equal(map.get(projectKey), 'broken')
 })
+
+import { models } from './src/models.mjs'
+import { panels, grid, snap, units } from './src/virtual.mjs'
+
+test('reference inventory and repeating 7U rows are reversible across the origin', () => {
+  assert.equal(Object.keys(models).length, 17)
+  assert.equal(panels.size, 28)
+  const points = [...panels.values()].flatMap(p => p.points)
+  assert.equal(points.length, 108)
+  assert.equal(new Set(points.map(p => p.id)).size, 108)
+  const ui = { origin: -3, pattern: [3, 3, 1], guides: [{ hp: 60, repeat: true, snap: true }] }
+  const { rowAt, top } = grid(ui, 129)
+  for (let i = -200; i <= 200; i++) {
+    assert.equal(rowAt(top(i) + 1), i)
+    assert.equal(units(ui, i), units(ui, i + 3))
+  }
+  assert.equal(snap(ui, -61, 6), -60)
+  assert.equal(snap(ui, 113, 6), 114)
+})
+test('layout-only panels cannot overlap a playing instance, enter a wrong row or post audio', async () => {
+  const { s, audio } = launch()
+  const original = s.exportText()
+  const ui = structuredClone(s.state.ui)
+  ui.pattern = [3, 3, 1]
+  ui.panels.push({ id: 'layout-only', panel: 'tzdm-b-mult-1u', row: -1, left: 640 })
+  ui.positions.source = { row: -3, left: -50 }
+  await s.dispatch({ type: 'presentation', ui })
+  assert.equal(s.exportText(), original)
+  assert.equal(audio.count, 0)
+  ui.panels[0].row = 0
+  await assert.rejects(s.dispatch({ type: 'presentation', ui }), /needs a 1U/)
+  ui.panels[0] = { id: 'test', panel: 'tzdm-osc-3u', row: -3, left: -49 }
+  await assert.rejects(s.dispatch({ type: 'presentation', ui }), /overlaps/)
+  assert.equal(s.state.undoDepth, 1)
+})
+test('mute projects only outgoing audio and is reversible', async () => {
+  const { s, audio } = launch()
+  const plans = []
+  audio.apply = rack => plans.push(rack)
+  const original = s.exportText()
+  await s.dispatch({ type: 'presentation', ui: { ...s.state.ui, muted: ['source'] } })
+  assert.equal(s.exportText(), original)
+  assert(!plans[0].sound.cables.some(c => c.from.startsWith('source.')))
+  await s.dispatch({ type: 'undo' })
+  assert.deepEqual(plans[1], s.state.active)
+})

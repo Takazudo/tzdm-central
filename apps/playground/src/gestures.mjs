@@ -159,7 +159,7 @@ export function gestures(session, view, { cable, context, select, edit, reset, e
       return
     }
     const g = active = {
-      picking, cable: !item && !picking && view.wire.cableAt(start),
+      layout: e.target.closest('.layout-panel'), picking, cable: !item && !picking && view.wire.cableAt(start),
       // A second tap completes a choice. A fresh drag always lifts the
       // actual jack under this contact, even with a prior choice open.
       plug: item?.hit.dataset.port && pickup(session.state, item),
@@ -253,6 +253,7 @@ export function gestures(session, view, { cable, context, select, edit, reset, e
       if (!pointers.size) clear()
       return
     }
+    if (g.layout) { clear(); return context(null, null, false, g.start) }
     if (g.cable) { clear(); return cable(g.cable) }
     if (g.plug) {
       if (g.ticket) plugs.drop(g, point(e))

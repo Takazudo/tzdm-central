@@ -139,7 +139,7 @@ main {
 #scale { min-width: 64px; }
 #keys button { background: var(--ink); color: var(--paper); margin-right: 4px; touch-action: none; user-select: none; }
 #keys button[aria-pressed=true] { background: var(--accent); }
-canvas { width: 150px; max-width: 25vw; height: 36px; background: #17191b; color: #66f1cb; border-radius: 6px; }
+#strip canvas { width: 150px; max-width: 25vw; height: 36px; background: #17191b; color: #66f1cb; border-radius: 6px; }
 #monitor { min-width: 80px; font: 600 13px ui-monospace, monospace; }
 #feedback { top: 10px; left: 10px; min-height: 44px; max-width: min(300px, 30%); }
 #message { padding: 6px 10px; font-size: 13px; overflow-wrap: anywhere; }
@@ -171,7 +171,7 @@ input { width: 100%; font-size: 16px; }
   #strip { top: 6px; left: 6px; transform: none; flex-direction: column; }
   #keys { flex-direction: column; gap: 4px; }
   #keys button { margin: 0; }
-  canvas { display: none; }
+  #strip canvas { display: none; }
   #monitor { width: 90px; min-width: 0; }
   #feedback { top: auto; bottom: 6px; left: 6px; transform: none; max-width: 32%; }
 }
@@ -568,3 +568,35 @@ header svg { width: 18px; height: 18px; flex: none; pointer-events: none; }
   #stage.split ~ #tools { flex-direction: column; }
 }
 }
+@container (width <= 1000px) and (height <= 500px) and (height > 310px) and (width >= 310px) {
+  #views { border-top: 0; box-shadow: 0 -1px var(--line); }
+}
+.ruler { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.layout-panel {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; border: .25em dashed var(--accent); background: var(--paper); color: var(--ink);
+}
+.layout-panel > * { font-size: 2.8em; text-align: center; }
+#sheet.inspector { resize: both; width: min(400px, 95%); max-width: 100%; overscroll-behavior: contain; }
+.inspector textarea { width: 100%; min-height: 100px; font: inherit; color: inherit; background: var(--surface); }
+.inspector #items button { margin-bottom: 5px; }
+.inspector .actions button { padding-inline: 6px; }
+.inspector article { padding: 6px 12px; background: var(--surface); }
+#sheet:not(.inspector) :is(#grip, #dock, #minimize) { display: none; }
+#grip { cursor: move; touch-action: none; }
+.inspector .top button { padding-inline: 4px; }
+.inspector .top h2 { flex: 1; }
+.inspector.minimized { height: auto !important; resize: none !important; }
+.inspector.minimized :is(#items, #problem) { display: none; }
+#sheet.inspector[data-dock=bottom] { inset: auto 0 0 !important; width: 100%; height: 50%; }
+#sheet.inspector[data-dock=phone] {
+  inset: 0 !important; width: 100% !important; height: 100% !important;
+  max-height: 100%; resize: none; border-radius: 0; padding: 0 10px 16px;
+}
+#sheet.inspector[data-dock=phone].half { top: 50% !important; height: 50% !important; }
+#sheet.inspector[data-dock=phone].minimized { top: auto !important; height: auto !important; padding-bottom: 0; }
+.outputs-muted::before {
+  content: 'MUTE'; position: absolute; top: 0; right: 0; z-index: 2;
+  font: bold 2em monospace; color: var(--paper); background: var(--danger); pointer-events: none;
+}
+.diagram .outputs-muted::before { font-size: 12px; }

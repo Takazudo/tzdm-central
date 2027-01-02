@@ -65,7 +65,8 @@ export function createSession({ audio, storage, initial, fallback, presentation,
   const listeners = new Set(), notes = new Map()
   let tickets = new WeakSet()
   const physical = () => active.version === 3
-  audio.open(active)
+  const projectAudio = (rack, settings) => presentation?.audio?.(rack, settings) ?? rack
+  audio.open(projectAudio(active, ui))
 
   function snapshot() {
     // An acknowledgement resolves the host promise before the editor adopts
@@ -199,14 +200,15 @@ export function createSession({ audio, storage, initial, fallback, presentation,
     // Addresses identify jacks only within a document. An import, conversion
     // or history step across that boundary can reuse every cable and port ID.
     if (cablesLocked) check(!boundary && same(active.sound.cables, next.rack.sound.cables), 'LOCKED')
-    const sound = boundary || !same(active.sound, next.rack.sound)
+    const output = projectAudio(next.rack, nextUI)
+    const sound = boundary || !same(projectAudio(active, ui).sound, output.sound)
     const release = boundary || (sound && notes.size && !keepsNotes(active, next.rack))
     pending = true
     try {
       if (sound) {
         // Post first. A synchronous subscriber can then release a key or
         // panic on the same ordered port, even while the result is pending.
-        const accepted = audition ? audition.commit() : audio.apply(next.rack, boundary)
+        const accepted = audition ? audition.commit() : audio.apply(output, boundary)
         publish()
         await accepted
       }

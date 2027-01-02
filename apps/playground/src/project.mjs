@@ -1,3 +1,4 @@
+import { checkLayout } from './virtual.mjs'
 import { openPatch, saveRack } from '@tzdm/contracts/rack-v3'
 
 export const projectKey = 'tzdm.playground.project.v1'
@@ -12,12 +13,12 @@ function shape(o, keys) {
   requireValid(o && typeof o === 'object' && !Array.isArray(o) &&
     Object.keys(o).sort().join(' ') === keys.split(' ').sort().join(' '))
 }
-function fresh() {
+function fresh(rack) {
   return { id: crypto.randomUUID(), cables: {}, notes: {}, defaults: { color: null, sag: 50, opacity: 100 },
-    pattern: [3], origin: 0, guides: [], panels: [] }
+    muted: [], positions: {}, pattern: rack?.layout?.rack.rows.some(r => r.u === 1) ? rack.layout.rack.rows.map(r => r.u) : [3], origin: 0, guides: [], panels: [] }
 }
 function validate(ui, rack) {
-  shape(ui, 'id cables notes defaults pattern origin guides panels')
+  shape(ui, 'id cables notes defaults muted positions pattern origin guides panels')
   requireValid(typeof ui.id === 'string' && /^[a-z0-9-]{1,64}$/i.test(ui.id))
   shape(ui.defaults, 'color sag opacity')
   const { color: tint, sag, opacity } = ui.defaults
@@ -41,7 +42,19 @@ function validate(ui, rack) {
     requireValid(integer(g.hp, -10000, 10000) && color(g.color) &&
       typeof g.repeat === 'boolean' && typeof g.snap === 'boolean' && (!g.repeat || g.hp > 0))
   }
-  requireValid(Array.isArray(ui.panels) && !ui.panels.length)
+  requireValid(Array.isArray(ui.muted) && new Set(ui.muted).size === ui.muted.length &&
+    ui.muted.every(id => rack.sound.modules.some(m => m.id === id)))
+  requireValid(ui.positions && typeof ui.positions === 'object' && !Array.isArray(ui.positions))
+  for (const [id, pos] of Object.entries(ui.positions)) {
+    shape(pos, 'left row')
+    requireValid(rack.sound.modules.some(m => m.id === id))
+  }
+  requireValid(Array.isArray(ui.panels) && ui.panels.length <= 128)
+  for (const p of ui.panels) {
+    shape(p, 'id row left panel')
+    requireValid(typeof p.id === 'string' && /^[a-z0-9-]{1,64}$/.test(p.id))
+  }
+  checkLayout(ui, rack)
   return ui
 }
 export function encodeProject(rack, ui) {
@@ -60,6 +73,15 @@ export function decodeProject(bytes) {
 export function presentation(storage, warn) {
   let saved, protectedCopy = false
   return {
+    // A muted module releases its outgoing plugs in the audio projection.
+    // The document keeps the exact cables, IDs and monitor for unmute.
+    audio(rack, ui) {
+      if (!ui.muted.length) return rack
+      const enabled = port => !port || !ui.muted.includes(port.split('.')[0])
+      const { cables, monitor } = rack.sound
+      return { ...rack, sound: { ...rack.sound, cables: cables.filter(c => enabled(c.from)),
+        monitor: enabled(monitor) ? monitor : null } }
+    },
     initial(rack, restore) {
       try {
         saved = storage.getItem(projectKey)
@@ -72,20 +94,29 @@ export function presentation(storage, warn) {
         protectedCopy = true
         warn('Local project unavailable · Download a project to keep changes')
       }
-      return fresh()
+      return fresh(rack)
     },
     next(ui, prior, rack, command, boundary) {
-      if (boundary) return command?.ui ? validate(structuredClone(command.ui), rack) : fresh()
+      if (boundary) return command?.ui ? validate(structuredClone(command.ui), rack) : fresh(rack)
       if (command?.type === 'presentation') {
         const draft = validate(structuredClone(command.ui), rack)
         requireValid(draft.id === ui.id)
         return draft
       }
+      if (prior.sound.modules === rack.sound.modules && prior.sound.cables === rack.sound.cables &&
+          prior.layout.rack === rack.layout.rack) return ui
       const next = structuredClone(ui)
+      next.muted = next.muted.filter(id => rack.sound.modules.some(m => m.id === id))
+      for (const id of Object.keys(next.positions)) {
+        const placement = r => r.layout.rack.placements.find(p => p.id === id)
+        const before = placement(prior), after = placement(rack)
+        if (!after || before.left !== after.left || before.row !== after.row) delete next.positions[id]
+      }
       for (const id of Object.keys(next.notes)) if (!rack.sound.modules.some(m => m.id === id)) delete next.notes[id]
-      if (command?.type === 'duplicate' && Object.hasOwn(ui.notes, command.id)) {
+      if (command?.type === 'duplicate') {
         const copy = rack.sound.modules.find(m => !prior.sound.modules.some(p => p.id === m.id))
-        next.notes[copy.id] = structuredClone(ui.notes[command.id])
+        if (Object.hasOwn(ui.notes, command.id)) next.notes[copy.id] = structuredClone(ui.notes[command.id])
+        if (ui.muted.includes(command.id)) next.muted.push(copy.id)
       }
       for (const id of Object.keys(next.cables)) if (!rack.sound.cables.some(c => c.id === id)) delete next.cables[id]
       for (const { id } of rack.sound.cables) {

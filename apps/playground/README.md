@@ -110,3 +110,59 @@ pan and zoom. Opening a v3 file restores those numbers, including a centred
 The wire layer draws the current endpoints and never intercepts controls.
 J owns interactive plugs, R owns placement and V owns Diagram. T owns route
 composition and the docs links. The rack opens at `/playground/`. The original guided experience remains at `/docs/playground/`.
+
+## Editing a project
+
+Choose **Split** to work in both projections. Drag empty space to pan, pinch
+to zoom and continue with either finger. Drag a diagram node by its heading.
+Zoom and Fit target the last active pane. On narrow screens the two panes
+stack. A short landscape viewport places them side by side.
+
+Use **Add** for a playable revision. **Module library** also describes
+non-playing panels. The reference catalogue covers 17 definitions, 28 panels
+and 108 callouts. Its internal routing is explanatory. Only enabled ports from
+the pinned manifest can carry a signal. For example OSC J6 (TRI) connects to
+FOLD J1 (IN). The 1U B-MULT is layout only and cannot replace the playable
+two-bank module. Keep the bank B cables on the 3U instance.
+
+Choose **Row pattern & guides** and enter `3 3 1` for a repeating 7U layout.
+Set the origin row and add guides, then drag the HP handle or enter a number.
+A guide can repeat or snap either edge without becoming a width limit.
+Open a library panel to add a labeled layout-only instance. For playable
+instances, the panel tab under **Details** accepts virtual row and HP
+coordinates separately from the engine slot. A virtual move keeps the
+original v3 placement for JSON compatibility. Resolve overlap and height
+conflicts before applying. Project coordinates accept −10000 through 10000.
+The original layout still has a maximum of 32 rows and 512 HP per row.
+
+Right-click a module, hold it still or press Shift+F10 on a node heading.
+Open **Details** for properties, reference paths and localized notes. Notes
+support headings and bold with literal HTML. In the inspector drag the grip
+or use arrow keys on it, with Shift for resizing. Use the dock button for a
+side or bottom panel, or switch between full and half height on a phone.
+The language button also switches appearance. English is the fallback.
+Some technical controls and messages currently remain in English.
+
+**Mute outputs** temporarily disconnects the selected instance's outgoing
+audio paths and monitor. Normalled inputs may become active. Unmute restores
+the original connections. **Cables** edits a single lead or all existing
+leads. Set the default for new leads separately. A cable may also be selected
+by its stroke. Cancel or Escape rolls back previews. Apply records one edit.
+Rack sag and opacity do not change the diagram or sound.
+
+Use **Download project** and **Open project** for the full project. Original
+JSON actions retain their previous format. The local companion at
+`tzdm.playground.project.v1` is restored only with a matching v3 document
+on bare launch. Explicit lesson links still load that lesson. Export before
+leaving if storage is unavailable, full, or protected by a conflicting copy.
+No new output paths or audio processors are published.
+
+Run the app tests from the package directory with the verified toolchain.
+`project.test.mjs` checks identity, layout and history. The workspace browser
+test includes the compact Split interaction sequence in `test/split.mjs`.
+Device emulation does not establish physical Safari behavior.
+
+The Rounded glyphs in `src/icons.mjs` are from Zudo Icons under the MIT
+license reproduced there. The explanatory model data in `src/models.mjs`
+comes from the TZDM panel definitions. Production art remains limited to the
+six approved SVGs.

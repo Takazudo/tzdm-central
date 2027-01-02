@@ -1,3 +1,4 @@
+import { inspector, docking } from './inspector.mjs'
 import { presentation, encodeProject, decodeProject } from './project.mjs'
 import { cableEditor } from './cables.mjs'
 import { chooseLesson, emptyRack, examples, launch, lessons, patchTitle } from './lessons.mjs'
@@ -52,7 +53,9 @@ const ctx = canvas.getContext('2d')
 let scopeFrame, scopeSamples
 const fine = () => byId('fine').ariaPressed === 'true'
 const wiring = plugs(session, view, { say, error, dismiss })
-const modulesUI = moduleMenu(session, PANEL_INDEX, { show, el, button, actions, command, partList, otherView })
+const refreshDock = docking(sheet)
+const details = inspector(session, PANEL_INDEX, { show, el, button, actions, command, problem, byId })
+const modulesUI = moduleMenu(session, PANEL_INDEX, { details, show, el, button, actions, command, partList, otherView })
 const cables = cableEditor({ session, view, show, el, button, actions, command, dismiss })
 const input = gestures(session, view, { cable: cables.open, placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
 let selected, returnWidth, returnTo, message, lastRevision, previousPhase, previousView, previousGesture, previousSource
@@ -150,8 +153,12 @@ function revealActions(item) {
 function dismiss(restore = true) {
   if (sheet.hidden) return
   cables.cancel()
+  if (sheet.classList.contains('inspector')) {
+    sheet.style.removeProperty('height')
+    sheet.style.removeProperty('width')
+  }
   sheet.hidden = true
-  sheet.classList.remove('choosing')
+  sheet.classList.remove('choosing', 'inspector', 'half', 'minimized')
   if (wiring.picking) wiring.pick(null)
   updateCC = undefined
   meters.close()
@@ -188,6 +195,7 @@ function show(heading, content, origin, compact = false, anchor) {
     sheet.style.left = 'clamp(8px, ' + left + 'px, 100% - ' + (sheet.offsetWidth + 8) + 'px)'
     sheet.style.top = 'clamp(8px, ' + top + 'px, 100% - ' + (sheet.offsetHeight + 8) + 'px)'
   }
+  refreshDock()
   sheet.scrollTop = 0
   const focus = items.querySelector('input:enabled,button:enabled,a') ?? byId('close')
   focus.focus({ preventScroll: true })
@@ -404,6 +412,10 @@ function tap(item, first) {
 
 function context(item, module, quick = false, point) {
   if (!item) {
+    if (point && !module) {
+      const panelId = document.elementFromPoint(point.x, point.y)?.closest('.layout-panel')?.dataset.layoutId
+      if (panelId) return details.placed(state().ui.panels.find(p => p.id === panelId))
+    }
     if (!module) return state().mode === 'physical' && state().view === 'rack'
       ? modulesUI.add(view.addPoint(point), stage) : menu()
     select(null, module)
@@ -668,6 +680,7 @@ function menu() {
       session.lockCables(!s.cablesLocked).catch(error)
       dismiss()
     }, s.pending),
+    ...(s.mode === 'physical' ? [button('Module library', details.library), button('Row pattern & guides', details.guides)] : []),
     button('Cables', () => cables.open(), s.mode !== 'physical'),
     button('Open project', () => byId('project').click()),
     button('Download project', () => exportFile(encodeProject(state().active, state().ui), 'tzdm-project.json'), s.mode !== 'physical'),
@@ -696,7 +709,7 @@ function updateTitle(s) {
   const { modules, cables, monitor } = s.active.sound
   const title = patchTitle(provenance.get(s.source), s.active)
   document.title = title + ' · tzdm Playground'
-  byId('empty').hidden = !!modules.length || s.mode !== 'physical'
+  byId('empty').hidden = !!modules.length || !!s.ui.panels.length || s.mode !== 'physical'
   if (!byId('empty').hidden) {
     const { rows } = s.active.layout.rack
     const label = rows.length === 1 ? rows[0].hp + ' HP ' + rows[0].u + 'U' : rows.length + ' rows'
@@ -841,7 +854,8 @@ for (const id of ['rack', 'diagram', 'split']) byId(id).onclick = () => layout(i
 byId('cables').onclick = () => cables.open()
 byId('details').onclick = () => {
   const id = state().selection
-  if (state().mode === 'physical' && state().active.sound.modules.some(m => m.id === id)) modulesUI.detail(id)
+  const instance = state().active.sound.modules.find(m => m.id === (selected?.module ?? id))
+  if (state().mode === 'physical' && instance) details.inspect(instance)
   else if (selected) context(selected)
   else if (state().mode === 'physical') modulesUI.list()
   else partList()
@@ -879,7 +893,7 @@ window.addEventListener('blur', () => activationKeys.clear())
 
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') { input.cancel(); dismiss(); return }
-  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
+  if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
   if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'v') {
     e.preventDefault()
     otherView()
