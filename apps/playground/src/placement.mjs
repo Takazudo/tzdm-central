@@ -91,7 +91,9 @@ export function placement(session, view, say) {
         const ui = structuredClone(session.state.ui)
         ui.positions[g.module] = { row: slot.row, left: slot.left }
         await session.cancel(g.ticket, g.id)
-        await session.dispatch({ type: 'presentation', ui })
+        const action = { type: 'presentation', ui }
+        restore = view.prepare(action, true)
+        await session.dispatch(action)
         return say('Virtual position saved · audio slot unchanged')
       }
       if (slot) {

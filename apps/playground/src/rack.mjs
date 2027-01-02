@@ -195,8 +195,9 @@ function projection(session, index, name, world) {
   const drawRails = !diagram && backdrop(stage)
   const virtual = () => grid(session.state.ui, height3)
   // Use identical bounds for the displayed rack and its next autosave.
-  function measure(rack) {
+  function measure(rack, ui = session.state.ui) {
     if (diagram) return diagramFrame(rack, index, source)
+    const geometry = grid(ui, height3)
     const panels = new Map()
     const rail = rack.sound.modules.length > 0
     const compact = rack.sound.modules.reduce((hp, m) => hp + index.faces[m.variant].hp, 0) <= 20
@@ -208,7 +209,7 @@ function projection(session, index, name, world) {
     const panelHeight = Object.values(index.faces)[0].h
     const rows = (layout?.rows ?? []).map(row => {
       const h = row.u === 3 ? panelHeight : panelHeight / 3
-      const entry = { ...row, top: virtual().top(layout.rows.indexOf(row)), h }
+      const entry = { ...row, top: geometry.top(layout.rows.indexOf(row)), h }
       top += h + 12
       return entry
     })
@@ -218,9 +219,9 @@ function projection(session, index, name, world) {
       const face = index.faces[module.variant]
       const placement = layout?.placements.find(p => p.id === module.id)
       const row = layout?.rows.findIndex(r => r.id === placement.row) ?? 0
-      const override = session.state.ui.positions[module.id]
+      const override = ui.positions[module.id]
       const x = (override?.left ?? placement?.left ?? next) * 5.08
-      const y = override ? virtual().top(override.row) : rows[row]?.top ?? 16
+      const y = override ? geometry.top(override.row) : rows[row]?.top ?? 16
       next += face.hp
       minX = Math.min(minX, x)
       minY = Math.min(minY, y)
@@ -228,12 +229,12 @@ function projection(session, index, name, world) {
       height = Math.max(height, y + face.h)
       panels.set(module.id, { x, y, face, placement })
     }
-    for (const p of session.state.ui.panels) {
+    for (const p of ui.panels) {
       const v = library.get(p.panel)
       minX = Math.min(minX, p.left * 5.08)
-      minY = Math.min(minY, virtual().top(p.row))
+      minY = Math.min(minY, geometry.top(p.row))
       width = Math.max(width, (p.left + v.hp) * 5.08)
-      height = Math.max(height, virtual().top(p.row) + v.u * height3 / 3)
+      height = Math.max(height, geometry.top(p.row) + v.u * height3 / 3)
     }
     return { width, height, rows, panels, compact, stripWidth, source, minX, minY }
   }
@@ -490,7 +491,7 @@ function projection(session, index, name, world) {
     if (persist) persistCamera()
   }
   function showScale() {
-    byId('scale').textContent = Number((camera.zoom * 100).toPrecision(camera.zoom < .01 ? 2 : 3)) + '%'
+    byId('scale').textContent = (camera.zoom < .01 ? Number((camera.zoom * 100).toPrecision(2)) : Math.round(camera.zoom * 100)) + '%'
   }
   // The v3 export can only store engine-range cameras. Keep wider views
   // local to the open document and never replace them with a clamped pan.
@@ -531,11 +532,15 @@ function projection(session, index, name, world) {
     frames[depth] = frame
   }
   function prepare(action, dragging = false) {
-    if (!['move', 'position', 'add', 'duplicate', 'remove', 'addRow', 'undo', 'redo'].includes(action.type)) return
+    if (action.type === 'presentation') {
+      if (diagram) return
+      const ui = session.state.ui
+      if (['positions', 'panels', 'origin', 'pattern'].every(key => JSON.stringify(ui[key]) === JSON.stringify(action.ui[key]))) return
+    } else if (!['move', 'position', 'add', 'duplicate', 'remove', 'addRow', 'undo', 'redo'].includes(action.type)) return
     const { active, mode } = session.state
     if (mode !== 'physical') return
     const destination = action.type === 'undo' ? frames[depth - 1] : action.type === 'redo' ? frames[depth + 1]
-      : measure(reduce(active, action))
+      : action.type === 'presentation' ? measure(active, action.ui) : measure(reduce(active, action))
     if (!destination || destination.source !== source || destination === frame) return
     const previous = active.layout.cameras[name]
     const next = views.get(source).fitted ? fittedCamera(destination)

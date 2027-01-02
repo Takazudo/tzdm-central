@@ -127,8 +127,9 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
     assert.equal(response.headers.get('content-type'), mime[extname(name)])
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), readFileSync(join(dir, name)))
   }
-  const { splitChecks } = await import('./test/split.mjs')
+  const { splitChecks, virtualDrop } = await import('./test/split.mjs')
   await splitChecks(browser, url)
+  await virtualDrop(browser, url)
   const leak = join(dir, 'playground/test.map')
   writeFileSync(leak, 'TZDM_CANARY_7b400')
   assert.throws(() => inventory(dir), /Unexpected output/)

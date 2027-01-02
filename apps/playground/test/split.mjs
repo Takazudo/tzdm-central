@@ -66,3 +66,32 @@ export async function splitChecks(browser, url) {
     assert.deepEqual(errors, [])
   } finally { await page.close() }
 }
+
+export async function virtualDrop(browser, url) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  try {
+    await page.goto(url + '?lesson=01')
+    await page.click('#fit')
+    for (let i = 0; i < 4; i++) await page.click('#out')
+    const tone = page.locator('#world [data-instance=tone]')
+    const start = await tone.boundingBox()
+    const x = start.x + start.width / 2
+    await page.mouse.move(x, start.y + 5)
+    await page.mouse.down()
+    await page.mouse.move(x, start.y + 5 + start.height * 1.2, { steps: 10 })
+    const preview = await tone.boundingBox()
+    assert(preview.y > start.y + start.height)
+    await page.mouse.up()
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('tzdm.playground.project.v1'))?.ui.positions.tone?.row === 1)
+    const drop = await tone.boundingBox()
+    await page.keyboard.press('Control+z')
+    const undo = await tone.boundingBox()
+    await page.keyboard.press('Control+Shift+z')
+    const redo = await tone.boundingBox()
+    await page.goto(url)
+    const reload = await tone.boundingBox()
+    console.log('Virtual placement y', [start, preview, drop, undo, redo, reload].map(p => p.y))
+    for (const [a, b] of [[preview, drop], [start, undo], [drop, redo], [redo, reload]])
+      assert(Math.hypot(a.x - b.x, a.y - b.y) <= 1)
+  } finally { await page.close() }
+}
