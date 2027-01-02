@@ -4,12 +4,21 @@
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x))
 const fraction = x => x - Math.floor(x)
 
+// Same operations as ratio() in voice.zig. 2 ** x differs by up to 2e-13, which
+// the oscillator phase adds up to more than 1e-8 V within a second.
+export function ratio(octaves) {
+  const whole = Math.floor(octaves + 0.5), x = (octaves - whole) * Math.LN2
+  let p = 1
+  for (let i = 0; i < 10; ++i) p = 1 + x * p / (10 - i)
+  return 2 ** whole * p
+}
+
 // A jack is null when nothing is plugged in, otherwise a voltage.
 export const volts = jack => jack === null || !Number.isFinite(jack) ? 0 : clamp(jack, -12, 12)
 
 export const octaves = (pitch, fmDepth, fm) => volts(pitch) + 0.5 * fmDepth * volts(fm)
 export const duty = (pw, pwmDepth, pwm) => clamp(pw + 0.0904 * pwmDepth * volts(pwm), 0, 1)
-export const stageSeconds = (seconds, cv) => clamp(seconds * 2 ** volts(cv), 0.001, 10)
+export const stageSeconds = (seconds, cv) => clamp(seconds * ratio(volts(cv)), 0.001, 10)
 export const amount = (level, depth, cv) => clamp(level + depth * volts(cv) / 5, 0, 1)
 export const mixSum = (channels, master) =>
   clamp(channels.reduce((sum, { jack, gain }) => sum + volts(jack) * gain, 0), -11, 11) * master
@@ -48,7 +57,7 @@ export class Osc3 {
     const k = this.slew.step({ hz: 110, fmDepth: 0, pw: 0.5, pwmDepth: 0, ...knobs })
     // Follow the jack in every mode, so choosing hard cannot invent an edge.
     if (this.gate.rises(sync) && mode === 'hard') this.phase = 0
-    const step = Math.min(k.hz * 2 ** octaves(pitch, k.fmDepth, fm), 0.45 * this.rate) / this.rate
+    const step = Math.min(k.hz * ratio(octaves(pitch, k.fmDepth, fm)), 0.45 * this.rate) / this.rate
     const p = this.phase, width = duty(k.pw, k.pwmDepth, pwm)
     this.phase = fraction(p + step)
     const tri = 1 - 4 * Math.abs(p - 0.5)
@@ -75,7 +84,7 @@ export class Vcf2 {
   constructor(rate) { this.rate = rate; this.band = 0; this.low = 0; this.slew = new Slew(rate) }
   process(knobs, { in: jack = null, freqCv = null, resCv = null, gainCv = null }) {
     const k = this.slew.step({ freq: 0.35, res: 0.3, depth: 0.3, resDepth: 0, gain: 0, gainDepth: 0, ...knobs })
-    const hz = clamp(20 * 900 ** k.freq * 2 ** (k.depth * volts(freqCv)), 20, Math.min(18000, 0.45 * this.rate))
+    const hz = clamp(20 * ratio(k.freq * Math.log2(900) + k.depth * volts(freqCv)), 20, Math.min(18000, 0.45 * this.rate))
     const g = Math.tan(Math.PI * hz / this.rate)
     const damping = 2 - 1.75 * amount(k.res, k.resDepth, resCv)
     const bp = (this.band + g * (volts(jack) - this.low)) / (1 + g * (g + damping))

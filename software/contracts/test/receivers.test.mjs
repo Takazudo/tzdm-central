@@ -40,13 +40,35 @@ test('the proposal covers exactly the inputs that the newest tuples leave out', 
   assert.equal(ids.length, 14)
 })
 
+const slots = {
+  'tzdm-osc': {
+    params: ['hz', null, 'fm-depth', 'pw', 'pwm-depth', 'sync-mode'],
+    inputs: [null, 'pitch', 'fm', 'pwm', 'sync'],
+    outputs: ['sin', 'tri', 'saw', 'pul', null],
+  },
+  'tzdm-ar': { params: ['rise', 'fall', null], inputs: [null, 'sig', 'rise-cv', 'fall-cv'], outputs: ['env', null] },
+  'tzdm-vcf': {
+    params: ['freq', 'res', 'depth', 'res-depth', 'gain', 'gain-depth'],
+    inputs: ['in', 'freq-cv', 'res-cv', 'gain-cv'],
+    outputs: ['lp', 'out'],
+  },
+  'tzdm-mix4': {
+    params: ['level1', 'depth', 'master', 'level2', 'level3', 'level4', 'depth2', 'depth3', 'depth4', 'master-depth'],
+    inputs: ['in1', 'cv1', 'in2', 'in3', 'in4', 'cv2', 'cv3', 'cv4', 'master-cv'],
+    outputs: ['out'],
+  },
+}
+
 test('existing IDs keep their slots, and nothing here is playable', () => {
   for (const r of receivers) {
     const old = base(r)
     for (const g of groups) {
-      old.slots[g].forEach((id, i) => assert.equal(r.slots[g][i], id, `${r.model} ${g} ${i}`))
+      // Both lists in full and in order. A moved slot would change saved host bindings.
+      assert.deepEqual(r.slots[g], slots[r.model][g], `${r.model} ${g}`)
+      assert.deepEqual(r.slots[g].slice(0, old.slots[g].length), old.slots[g], `${r.model} ${g}`)
       const added = r.slots[g].slice(old.slots[g].length)
-      assert.deepEqual([...added].sort(), Object.keys(r[g]).sort(), `${r.model} ${g}`)
+      assert.deepEqual(new Set(added), new Set(Object.keys(r[g])), `${r.model} ${g}`)
+      assert.equal(added.length, Object.keys(r[g]).length)
     }
     const depends = Object.values(r.inputs).flatMap(({ spec: { response: x } }) => [x.addTo, x.scaleBy, x.scales]).filter(Boolean)
     for (const id of depends) assert([...r.slots.params, ...r.slots.inputs].includes(id), id)
@@ -79,6 +101,50 @@ test('static laws match the hand-worked vectors', () => {
   for (const bad of [NaN, Infinity, -Infinity]) assert.equal(law.volts(bad), 0)
 })
 
+test('the contract states each law, and the reference uses the same numbers', () => {
+  const unit = (addTo, scaleBy) => ({ addTo, scaleBy, voltsPerUnit: 5 })
+  const signal = { signal: 'bipolar' }
+  const response = Object.fromEntries(receivers.map(r =>
+    [r.model.slice(5), Object.fromEntries(Object.entries(r.inputs).map(([id, { spec }]) => [id, spec.response]))]))
+  assert.deepEqual(response, {
+    osc: {
+      fm: { addTo: 'pitch', scaleBy: 'fm-depth', octavesPerVolt: 0.5 },
+      pwm: { addTo: 'pw', scaleBy: 'pwm-depth', dutyPerVolt: 0.0904 },
+      sync: { highV: 2, lowV: 0.5, edge: 'rising' },
+    },
+    ar: { 'rise-cv': { scales: 'rise', octavesPerVolt: 1 }, 'fall-cv': { scales: 'fall', octavesPerVolt: 1 } },
+    vcf: { 'res-cv': unit('res', 'res-depth'), 'gain-cv': unit('gain', 'gain-depth') },
+    mix4: {
+      in2: signal, in3: signal, in4: signal,
+      cv2: unit('level2', 'depth2'), cv3: unit('level3', 'depth3'), cv4: unit('level4', 'depth4'),
+      'master-cv': unit('master', 'master-depth'),
+    },
+  })
+  const { osc, ar, vcf, mix4 } = response
+  near(law.octaves(null, 1, 1), osc.fm.octavesPerVolt)
+  near(law.duty(0.5, 1, 1) - 0.5, osc.pwm.dutyPerVolt)
+  for (const id of ['rise-cv', 'fall-cv']) near(Math.log2(law.stageSeconds(0.1, 1) / 0.1), ar[id].octavesPerVolt)
+  for (const { voltsPerUnit } of [...Object.values(vcf), mix4.cv2, mix4.cv3, mix4.cv4, mix4['master-cv']])
+    near(law.amount(0, 1, 1), 1 / voltsPerUnit)
+  const { gate } = new law.Osc3(48000)
+  assert.deepEqual([gate.highV, gate.lowV], [osc.sync.highV, osc.sync.lowV])
+
+  const [o, , v] = receivers
+  assert.deepEqual([o.params['sync-mode'].spec.values, o.params['sync-mode'].spec.default], [['off', 'hard'], 'off'])
+  const { min, max, default: initial } = o.params.pw.spec
+  assert.deepEqual([min, max, initial], [0.036, 0.94, 0.5])
+  assert.deepEqual(v.outputs, { out: { ref: 'J8', name: 'OUT', spec: undefined } })
+  for (const r of receivers) for (const [id, { spec }] of Object.entries(r.params)) {
+    if (id.includes('depth')) assert.deepEqual([spec.min, spec.max, spec.default, spec.centreClick], [-1, 1, 0, true], id)
+    else if (/gain|level/.test(id)) assert.deepEqual([spec.min, spec.max, spec.default], [0, 1, 0], id)
+  }
+})
+
+test('the shared octave polynomial is within 3e-13 of the exact power', () => {
+  for (let v = -18; v <= 22; v += 1 / 64) near(law.ratio(v) / 2 ** v, 1, 3e-13, v)
+  for (let v = -18; v <= 18; ++v) assert.equal(law.ratio(v), 2 ** v)
+})
+
 const rates = [24000, 44100, 48000, 96000]
 const run = (unit, frames, knobs, jacks) =>
   Array.from({ length: frames }, (_, i) => unit.process(knobs, typeof jacks === 'function' ? jacks(i) : jacks))
@@ -103,12 +169,12 @@ test('FM changes the cycle count by the worked ratio', () => {
   }
 })
 
-test('PWM sets the mean of PUL and leaves the other waves alone', () => {
+test('PWM sets the mean of PUL and leaves SIN, TRI and SAW alone', () => {
   const plain = run(new law.Osc3(48000), 48000, { hz: 100 }, {})
   for (const [pwm, width] of [[null, 0.5], [2.5, 0.726], [-2.5, 0.274], [12, 1], [-12, 0]]) {
     const wave = run(new law.Osc3(48000), 48000, { hz: 100, pwmDepth: 1 }, { pwm })
     near(wave.reduce((s, x) => s + x.pul, 0) / 48000, 10 * width - 5, 0.02, pwm)
-    assert.deepEqual(wave.map(x => x.tri), plain.map(x => x.tri))
+    for (const id of ['sin', 'tri', 'saw']) assert.deepEqual(wave.map(x => x[id]), plain.map(x => x[id]), id)
   }
 })
 
@@ -168,5 +234,30 @@ test('each MIX4 channel has its own gain, and the master CV scales all of them',
     near(mix([4, 4, 4, 4], only(5)), 4)
     near(mix(only(4), only(5), 2.5, 1, 0), 2)
     near(mix(only(4), only(5), 5, -1), 0)
+  }
+})
+
+// The arithmetic of Osc2 in voice.zig, kept here so a change of the reference shows
+// without Zig. receiver-test.mjs compares the real kernels on the site workflow.
+function osc2Tri(rate, hz, pitch, frames) {
+  const whole = Math.floor(pitch + 0.5), x = (pitch - whole) * Math.LN2
+  let p = 1
+  for (let i = 0; i < 10; ++i) p = 1 + x * p / (10 - i)
+  const step = Math.min(hz * (2 ** whole * p), 0.45 * rate) / rate
+  let phase = 0
+  return Array.from({ length: frames }, () => {
+    const tri = 5 * (1 - 4 * Math.abs(phase - 0.5))
+    phase += step
+    if (phase >= 1) phase -= 1
+    return tri
+  })
+}
+
+test('with the new jacks empty, OSC keeps the pitch arithmetic of revision 2 for a full second', () => {
+  for (const [rate, hz, pitch] of [[48000, 440, 5.5], [48000, 440, -5.5], [44100, 110, 7 / 12], [96000, 440, 5.5], [48000, 55, 12]]) {
+    const old = osc2Tri(rate, hz, pitch, rate)
+    const now = run(new law.Osc3(rate), rate, { hz }, { pitch })
+    const worst = old.reduce((e, v, i) => Math.max(e, Math.abs(v - now[i].tri)), 0)
+    assert(worst <= 1e-8, `${rate} Hz, ${hz} Hz, ${pitch} V: ${worst} V`)
   }
 })

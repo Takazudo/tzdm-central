@@ -10,6 +10,7 @@ Part of [#104](https://github.com/Takazudo/tzdm-central/issues/104). The Playgro
 | [../dsp/receivers.mjs](../dsp/receivers.mjs) | Reference laws in plain JavaScript, the oracle for later kernels |
 | [vectors-receivers.json](test/vectors-receivers.json) | 31 values worked by hand |
 | [receivers.test.mjs](test/receivers.test.mjs) | Joins to the panel and jack records, slots, vectors and short renders. Run with `pnpm test:contracts`. Needs Node only |
+| [receiver-test.mjs](../dsp/receiver-test.mjs) | Compares the reference, new jacks empty, with the shipped revision 2 and 1 kernels. Part of `pnpm test:dsp` when `ZIG` is set |
 
 ## Voltage laws
 
@@ -32,6 +33,12 @@ V is the jack voltage limited to ±12 V. Depth d is −1 to +1 with a centre cli
 - **CV is read on every sample without smoothing.** Only controls slew, as in the existing kernels.
 
 Project choices, free to change before the first kernel: AR times stop at 1 ms and 10 s. The MIX4 sum stops at ±11 V before MASTER, from the jack record. GAIN and LEVEL 2–4 start at 0. A sync restart has no edge correction and can alias.
+
+## Comparing a kernel with the reference
+
+- **Use the octave arithmetic of `ratio()` in [voice.zig](../dsp/voice.zig).** The reference has the same operations. An exact power differs by only 2 × 10⁻¹³, but phase adds it up: at 48 kHz, 440 Hz and 5.5 V, TRI was 1.19 × 10⁻⁷ V off after one second.
+- **Limit: 10⁻⁸ V on every output, over one second from a fresh state**, with the cases in receiver-test.mjs. Do not raise the limit for a new kernel.
+- The old kernels stay untouched, so old revisions keep their sound.
 
 ## Older revisions
 
