@@ -1,6 +1,21 @@
 import { icons } from './icons.mjs'
 
 const ja = {
+  'Hide notes & scope': '鍵盤と波形を隠す', 'Show notes & scope': '鍵盤と波形を表示', 'Set CC1…': 'CC1の設定…',
+  'Mute outputs…': '出力をミュート…', Unmute: 'ミュート解除', 'Mute outputs': '出力をミュート',
+  'Cable': 'ケーブル', 'Rack sag': 'たるみ', 'Rack opacity': 'ラックの不透明度', 'New cables': '新しい配線',
+  'Move with arrows, resize with Shift and arrows': '矢印で移動、Shiftと矢印でサイズ変更',
+  'Minimize or restore': '最小化または復元', 'Drag guide or enter HP': 'ガイドをドラッグ、またはHPを入力',
+  'Find a module': 'モジュールを検索', 'Precise placement': '位置を指定', 'Add 84 HP row': '84 HPの段を追加',
+  'Patch examples · digital sketches': 'パッチの例', 'Rack row': '段', 'Left HP': '左端 HP',
+  'Row pattern': '段構成', 'Origin row': '起点の段', 'Guide color': 'ガイドの色', 'Monitor tap': 'モニター出力',
+  'Selected part actions': '選択した部品の操作', 'Note 60': 'ノート60', 'Note 72': 'ノート72',
+  'Language & appearance': '言語と外観', 'Set CC1': 'CC1の設定', 'Choose jack': '端子を選ぶ',
+  'Connect': '接続', 'Move this end': 'この端を移動', Unplug: '取り外す', 'Monitor this output': 'この出力を聴く',
+  'Show on panel': 'パネルで表示', 'Show on node': 'ノードで表示', 'Move destination…': '接続先を移動…',
+  'Remove module': 'モジュールを削除', 'Keep': '残す', 'Place module': '配置する', 'Neighbour': '隣のモジュール',
+  'Amber': '琥珀', Mint: 'ミント', Blue: '青', Rose: 'ローズ', Violet: '紫',
+
   Rack: 'ラック', Diagram: '配線図', Split: '分割', Cables: 'ケーブル', Details: '詳細',
   Start: '開始', Stop: '停止', Panic: '消音', Resume: '再開', Retry: '再試行',
   'More actions': 'メニュー', 'Add a module': 'モジュール追加', 'Add module': 'モジュール追加',
@@ -34,12 +49,14 @@ function icon(name) {
   svg.innerHTML = icons[name] // Only the fixed, audited Rounded glyphs
   return svg
 }
+export function initialLocale() {
+  document.documentElement.lang = read('tzdm.playground.language', ['en', 'ja'])
+}
 export function chrome({ byId, show, button, actions, dismiss, say }) {
   const root = document.documentElement
   const trigger = byId('language')
   const themes = ['system', 'light', 'dark']
   const prefix = 'tzdm.playground.'
-  root.lang = read(prefix + 'language', ['en', 'ja'])
   root.dataset.theme = read(prefix + 'theme', themes)
   const original = new WeakMap()
   function translate(node, key) {
@@ -47,7 +64,7 @@ export function chrome({ byId, show, button, actions, dismiss, say }) {
     if (!value) return
     const previous = original.get(node)
     const source = previous?.translated === value ? previous.source : value
-    const translated = root.lang === 'ja' ? ja[source] ?? source : source
+    const translated = root.lang === 'ja' ? ja[source] ?? source.split(' · ').map(part => ja[part] ?? part).join(' · ') : source
     if (translated !== value) node[key] = translated
     original.set(node, { source, translated })
   }
@@ -63,6 +80,7 @@ export function chrome({ byId, show, button, actions, dismiss, say }) {
     observer.observe(byId(id), { childList: true, subtree: true, characterData: true })
   }
   function label() {
+    for (const node of document.querySelectorAll('.layout-panel span')) node.textContent = root.lang === 'ja' ? '配置専用' : 'Layout only'
     trigger.replaceChildren(icon('languages'), root.lang.toUpperCase(), icon('chevron-down'))
     trigger.ariaLabel = root.lang === 'ja' ? '言語 · JA' : 'Language · EN'
     refresh()

@@ -263,7 +263,7 @@ export function gestures(session, view, { cable, context, select, edit, reset, e
     }
     if (g.face) {
       if (g.ticket) placing.drop(g, point(e))
-      else if (g.face.isConnected) context(null, g.module)
+      else if (g.face.isConnected) context(null, g.module, e.pointerType === 'touch')
       clear()
       return
     }

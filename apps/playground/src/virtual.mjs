@@ -74,12 +74,13 @@ export function backdrop(stage) {
       const pitch = 5.08 * scale
       ctx.fillStyle = getComputedStyle(stage).color
       const lastRow = rowAt((h - y) / scale) + 1
-      for (let row = rowAt(-y / scale) - 1; row <= lastRow; row++) {
+      const stepRows = Math.max(1, Math.ceil(6 / (height * scale)))
+      for (let row = rowAt(-y / scale) - 1; row <= lastRow; row += stepRows) {
         const base = y + top(row) * scale
         ctx.globalAlpha = .12
         ctx.fillRect(0, base - 4 * scale, w, 4 * scale)
         ctx.globalAlpha = .35
-        const step = pitch < 5 ? 10 : 1
+        const step = pitch < 5 ? 10 * Math.ceil(.5 / pitch) : 1
         for (let hp = Math.floor(-x / pitch / step) * step; x + hp * pitch < w; hp += step)
           ctx.fillRect(x + hp * pitch, base - 4 * scale, 1, hp % 10 ? 2 : 5)
       }
@@ -88,7 +89,7 @@ export function backdrop(stage) {
         ctx.fillStyle = guide.color
         const stride = guide.hp * pitch
         let left = guide.repeat ? mod(x, stride) : x + stride
-        for (; left < w; left += stride) {
+        for (; left < w; left += stride * Math.max(1, Math.ceil(2 / stride))) {
           ctx.fillRect(left, 0, 1, h)
           if (!guide.repeat) break
         }

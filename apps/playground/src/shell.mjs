@@ -1,3 +1,4 @@
+import { chrome, initialLocale } from './chrome.mjs'
 import { inspector, docking } from './inspector.mjs'
 import { presentation, encodeProject, decodeProject } from './project.mjs'
 import { cableEditor } from './cables.mjs'
@@ -34,10 +35,12 @@ if (window.visualViewport) {
   sizePage()
 }
 
+initialLocale()
 const route = launch(location.search)
 const provenance = new WeakMap()
 const storage = {
   getItem: key => localStorage.getItem(key),
+  removeItem: key => localStorage.removeItem(key),
   setItem: (key, text) => localStorage.setItem(key, text),
 }
 let recoveryNotice
@@ -54,7 +57,7 @@ let scopeFrame, scopeSamples
 const fine = () => byId('fine').ariaPressed === 'true'
 const wiring = plugs(session, view, { say, error, dismiss })
 const refreshDock = docking(sheet)
-const details = inspector(session, PANEL_INDEX, { show, el, button, actions, command, problem, byId })
+const details = inspector(session, PANEL_INDEX, { show, el, button, actions, command, problem, byId, refreshDock })
 const modulesUI = moduleMenu(session, PANEL_INDEX, { details, show, el, button, actions, command, partList, otherView })
 const cables = cableEditor({ session, view, show, el, button, actions, command, dismiss })
 const input = gestures(session, view, { cable: cables.open, placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
@@ -87,7 +90,7 @@ function feedback() {
   const s = state()
   const status = s.mode === 'legacy' ? 'Legacy playback · read only'
     : s.storageError === 'REPLACE' ? 'Unsaved · Save locally to replace the previous rack'
-    : s.storageError ? 'Unsaved · Download JSON' : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
+    : s.storageError ? 'Unsaved · Download JSON or Download project' : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
   let value = ''
   if (selected?.param) value = selected.part.spec.label + ' · ' + selected.hit.ariaValueText
   else if (selected?.part.spec?.direction) value = selected.part.address + ' · ' + selected.reason
@@ -419,6 +422,8 @@ function context(item, module, quick = false, point) {
     if (!module) return state().mode === 'physical' && state().view === 'rack'
       ? modulesUI.add(view.addPoint(point), stage) : menu()
     select(null, module)
+    if (quick && state().mode === 'physical' && matchMedia('(max-width:760px), (max-width:1000px) and (max-height:500px)').matches)
+      return details.inspect(state().active.sound.modules.find(m => m.id === module))
     return state().mode === 'physical' ? modulesUI.detail(module) : partList(module)
   }
   select(item)
@@ -659,7 +664,7 @@ function save() {
   try {
     session.save()
     dismiss()
-    say(state().dirty ? 'Save failed · Download JSON' : 'Saved')
+    say(state().dirty ? 'Save failed · Download JSON or Download project' : 'Saved')
   } catch (reason) { error(reason) }
 }
 function menu() {
@@ -911,5 +916,4 @@ document.addEventListener('pointerdown', e => {
   if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('#panic,#power')) dismiss(false)
 }, true)
 
-import { chrome } from './chrome.mjs'
 chrome({ byId, show, button, actions, dismiss, say })

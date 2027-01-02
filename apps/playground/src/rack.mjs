@@ -262,13 +262,13 @@ function projection(session, index, name, world) {
     const fitted = prior?.fitted ?? (source.version < 3 && !(diagram && saved &&
       (saved.zoom !== 1 || saved.panX || saved.panY)))
     // Read-only legacy racks have no layout, so their pan is session-only.
-    const manual = saved ?? prior?.camera
+    const manual = prior?.camera ?? saved
     if (!fitted && manual) return set(manual)
     fit()
     if (saved && !world.inert) {
       const measured = camera
       queueMicrotask(() => {
-        if (camera === measured && !world.inert) session.camera(name, measured)
+        if (camera === measured && !world.inert) saveCamera(measured)
       })
     }
   }
@@ -432,7 +432,7 @@ function projection(session, index, name, world) {
     const level = (y - rect.top) / scale
     const distance = row => Math.max(0, row.top - level, level - row.top - row.h)
     const ordered = [...rows].sort((a, b) => distance(a) - distance(b))
-    return { point, rows: ordered, left: (x - rect.left) / (scale * 5.08) }
+    return { point, rows: ordered, index: virtual().rowAt(level), left: (x - rect.left) / (scale * 5.08) }
   }
   function slot(point, offset, id) {
     const rect = world.getBoundingClientRect(), scale = camera.zoom * unit
@@ -468,10 +468,13 @@ function projection(session, index, name, world) {
     return { cx: (w + left - right) / 2, cy: (h + top - bottom) / 2,
       width: w - left - right, height: h - top - bottom }
   }
+  const floor = () => diagram ? limits.minZoom : Math.min(limits.minZoom,
+    Math.max(.00001, Math.min(viewport().width / (width - frame.minX), viewport().height / (height - frame.minY + 5)) / unit))
   function set({ zoom, panX, panY }, fitted = false, persist = false) {
     const { cx, cy } = viewport()
-    const bound = n => clamp(n, -limits.coordinate, limits.coordinate)
-    camera = { zoom: clamp(zoom, limits.minZoom, limits.maxZoom), panX: bound(panX), panY: bound(panY) }
+    const range = diagram ? limits.coordinate : 1600000
+    const bound = n => clamp(n, -range, range)
+    camera = { zoom: clamp(zoom, floor(), limits.maxZoom), panX: bound(panX), panY: bound(panY) }
     views.set(source, { fitted, camera })
     const scale = camera.zoom * unit
     const x = cx + (camera.panX - width / 2) * scale, y = cy + (camera.panY - height / 2) * scale
@@ -481,20 +484,26 @@ function projection(session, index, name, world) {
     if (persist) persistCamera()
   }
   function showScale() {
-    byId('scale').textContent = Math.round(camera.zoom * 100) + '%'
+    byId('scale').textContent = Number((camera.zoom * 100).toPrecision(camera.zoom < .01 ? 2 : 3)) + '%'
+  }
+  // The v3 export can only store engine-range cameras. Keep wider views
+  // local to the open document and never replace them with a clamped pan.
+  function saveCamera(value) {
+    if (value.zoom >= limits.minZoom && Math.max(Math.abs(value.panX), Math.abs(value.panY)) <= limits.coordinate)
+      session.camera(name, value)
   }
   function persistCamera() {
     if (session.state.mode === 'physical') {
       const saved = session.state.active.layout.cameras[name]
       if (saved.zoom !== camera.zoom || saved.panX !== camera.panX || saved.panY !== camera.panY)
-        session.camera(name, camera)
+        saveCamera(camera)
     }
   }
   function fittedCamera(bounds) {
     const v = viewport()
     const { minX = 0, minY = 0 } = bounds
     const zoom = Math.min(v.width / (bounds.width - minX), v.height / (bounds.height - minY + 5)) / unit
-    return { zoom: clamp(zoom, limits.minZoom, limits.maxZoom), panX: -minX / 2, panY: -minY / 2 }
+    return { zoom: clamp(zoom, diagram ? limits.minZoom : .00001, limits.maxZoom), panX: -minX / 2, panY: -minY / 2 }
   }
   function fit(persist = false) {
     set(fittedCamera(frame), true, persist)
@@ -524,7 +533,7 @@ function projection(session, index, name, world) {
     const next = views.get(source).fitted ? fittedCamera(destination)
       : rebase(destination, ['move', 'position'].includes(action.type) ? action.id : null, dragging)
     if (next.zoom === previous.zoom && next.panX === previous.panX && next.panY === previous.panY) return
-    session.camera(name, next)
+    saveCamera(next)
     return () => session.camera(name, previous)
   }
   function rebase(destination, target, dragging) {
@@ -559,7 +568,7 @@ function projection(session, index, name, world) {
   function navigate(dx, dy, factor = 1, anchor, persist = true) {
     const { cx, cy } = viewport()
     const rect = stage.getBoundingClientRect()
-    const zoom = clamp(camera.zoom * factor, limits.minZoom, limits.maxZoom)
+    const zoom = clamp(camera.zoom * factor, floor(), limits.maxZoom)
     const k = (1 / zoom - 1 / camera.zoom) / unit
     set({ zoom,
       panX: camera.panX + dx / (unit * zoom) + (anchor ? (anchor.x - rect.x - cx) * k : 0),
@@ -617,6 +626,6 @@ function projection(session, index, name, world) {
     face: id => faces.get(id)?.node,
     snapshot: () => ({ name, ...views.get(source) }),
     restore: (saved, persist) => saved.fitted ? fit(persist) : set(saved.camera, false, persist),
-    saveCamera: () => session.camera(name, camera),
+    saveCamera: () => saveCamera(camera),
     actual: () => set({ ...camera, zoom: 1 }, false, true) }
 }

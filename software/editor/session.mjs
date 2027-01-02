@@ -152,10 +152,11 @@ export function createSession({ audio, storage, initial, fallback, presentation,
         storageError = 'REPLACE'
         return
       }
-      storage.setItem(storageKey, text)
+      const write = () => storage.setItem(storageKey, text)
+      if (presentation) presentation.save(text, ui, write)
+      else write()
       owner = opened
       saved = text
-      presentation?.save(text, ui)
       dirty = false
       storageError = null
     } catch { storageError = 'WRITE' }

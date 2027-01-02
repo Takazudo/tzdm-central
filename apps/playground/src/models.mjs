@@ -1944,6 +1944,7 @@ export const models = {
           "J8"
         ]
       ],
+      "conditional": [["J1", "bank1"]],
       "description": {
         "en": "Patch one envelope to both timbre and pitch.",
         "ja": "1つのエンベロープを音色とピッチの両方へ送れます。"
@@ -4153,6 +4154,7 @@ export const models = {
           "speakers"
         ]
       ],
+      "conditional": [["L", "right"]],
       "description": {
         "en": "Start with the volume low. The screen shows the mix when playing.",
         "ja": "音量を下げた状態から始めます。再生時はミックス波形を表示します。"

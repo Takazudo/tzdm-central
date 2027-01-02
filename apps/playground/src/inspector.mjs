@@ -16,7 +16,7 @@ function markdown(el, text) {
   return article
 }
 
-export function inspector(session, index, { show, el, button, actions, command, problem, byId }) {
+export function inspector(session, index, { show, el, button, actions, command, problem, byId, refreshDock }) {
   const state = () => session.state
   const english = () => document.documentElement.lang !== 'ja'
   const t = (en, ja) => english() ? en : ja
@@ -149,6 +149,7 @@ export function inspector(session, index, { show, el, button, actions, command, 
         return [...seen].slice(1).join(', ') || '—'
       }
       return [el('p', t('Explanatory paths only', '説明用の内部経路')), el('p', local(graph.description)), output,
+        ...(graph.conditional ?? []).map(([from, to]) => el('p', t('Conditional', '条件付き') + ' · ' + from + ' → ' + to)),
         ...graph.nodes.map(n => button(n.id + ' · ' + local(n.label), () => {
           output.textContent = n.id + ' · ↑ ' + trace(n.id, 1) + ' · ↓ ' + trace(n.id, 0)
           output.scrollIntoView({ block: 'nearest' })
@@ -162,11 +163,12 @@ export function inspector(session, index, { show, el, button, actions, command, 
         ...(instance ? live.filter(p => p.spec?.direction).map(p => el('p', p.ref + ' · ' + p.spec.direction + ' · ' + p.address))
           : model.ports.map(p => el('p', p.ref + ' · ' + p.dir + ' · ' + local(p.label))))]
     }
+    let note
     function notes() {
       const nodes = [markdown(el, local(model.markdown))]
       if (!instance) return nodes
       const draft = structuredClone(state().ui)
-      const note = draft.notes[id] ?? { en: '', ja: '' }
+      note ??= draft.notes[id] ?? { en: '', ja: '' }
       const lang = document.documentElement.lang
       const area = el('textarea')
       area.ariaLabel = t('Notes', 'ノート')
@@ -190,6 +192,7 @@ export function inspector(session, index, { show, el, button, actions, command, 
     activate(tabs.get(key) ?? 0)
     show(local(model.name), [tablist, content])
     byId('sheet').classList.add('inspector')
+    refreshDock()
     tablist.querySelector('[aria-pressed=true]').focus({ preventScroll: true })
   }
   return { library, guides,
@@ -203,7 +206,16 @@ export function docking(sheet) {
   const minimize = document.getElementById('minimize')
   const compact = matchMedia('(max-width:760px), (max-width:1000px) and (max-height:500px)')
   let desktop = 'side'
+  const heading = sheet.querySelector('#heading')
   const update = () => {
+    if (sheet.classList.contains('inspector')) {
+      heading.before(grip)
+      heading.after(dock, minimize)
+    } else {
+      grip.remove()
+      dock.remove()
+      minimize.remove()
+    }
     const ja = document.documentElement.lang === 'ja'
     const half = sheet.classList.contains('half')
     sheet.dataset.dock = compact.matches ? 'phone' : desktop

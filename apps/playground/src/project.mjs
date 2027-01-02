@@ -11,7 +11,7 @@ function requireValid(test) {
 }
 function shape(o, keys) {
   requireValid(o && typeof o === 'object' && !Array.isArray(o) &&
-    Object.keys(o).sort().join(' ') === keys.split(' ').sort().join(' '))
+    Object.keys(o).length === keys.split(' ').length && keys.split(' ').every(k => Object.hasOwn(o, k)))
 }
 function fresh(rack) {
   return { id: crypto.randomUUID(), cables: {}, notes: {}, defaults: { color: null, sag: 50, opacity: 100 },
@@ -47,7 +47,7 @@ function validate(ui, rack) {
   requireValid(ui.positions && typeof ui.positions === 'object' && !Array.isArray(ui.positions))
   for (const [id, pos] of Object.entries(ui.positions)) {
     shape(pos, 'left row')
-    requireValid(rack.sound.modules.some(m => m.id === id))
+    requireValid(integer(pos.row, -10000, 10000) && integer(pos.left, -10000, 10000) && rack.sound.modules.some(m => m.id === id))
   }
   requireValid(Array.isArray(ui.panels) && ui.panels.length <= 128)
   for (const p of ui.panels) {
@@ -113,6 +113,10 @@ export function presentation(storage, warn) {
         if (!after || before.left !== after.left || before.row !== after.row) delete next.positions[id]
       }
       for (const id of Object.keys(next.notes)) if (!rack.sound.modules.some(m => m.id === id)) delete next.notes[id]
+      if (command?.type === 'add' && command.virtual) {
+        const added = rack.sound.modules.find(m => !prior.sound.modules.some(p => p.id === m.id))
+        next.positions[added.id] = structuredClone(command.virtual)
+      }
       if (command?.type === 'duplicate') {
         const copy = rack.sound.modules.find(m => !prior.sound.modules.some(p => p.id === m.id))
         if (Object.hasOwn(ui.notes, command.id)) next.notes[copy.id] = structuredClone(ui.notes[command.id])
@@ -124,10 +128,21 @@ export function presentation(storage, warn) {
       }
       return validate(next, rack)
     },
-    save(rack, ui) {
+    save(rack, ui, writeRack) {
       if (protectedCopy || storage.getItem(projectKey) !== saved) throw Error('Project changed')
       const value = encodeProject(JSON.parse(rack), ui)
       storage.setItem(projectKey, value)
+      // Write the larger companion first. A quota failure leaves the
+      // playable document untouched. If its write fails, restore the pair.
+      try {
+        writeRack()
+      } catch (error) {
+        if (storage.getItem(projectKey) === value) {
+          if (saved === null) storage.removeItem(projectKey)
+          else storage.setItem(projectKey, saved)
+        }
+        throw error
+      }
       saved = value
     },
   }

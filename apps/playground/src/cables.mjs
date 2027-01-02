@@ -7,7 +7,7 @@ export function cableEditor({ session, view, show, el, button, actions, command,
     rollback = null
   }
   function open(id) {
-    const { active, ui, mode } = session.state
+    const { active, ui, mode, revision } = session.state
     if (mode !== 'physical') return
     const ticket = session.capture()
     const draft = structuredClone(ui)
@@ -59,7 +59,8 @@ export function cableEditor({ session, view, show, el, button, actions, command,
       status, actions(button('Use selected color', () => { draft.defaults.color = custom.value; describe() }),
         button('Automatic', () => { draft.defaults.color = null; describe() })),
       range('Rack sag', 'sag', 0), range('Rack opacity', 'opacity', 10),
-      actions(button('Cancel', () => dismiss()), button('Apply', () => command({ type: 'presentation', ui: draft }, ticket)))])
+      actions(button('Cancel', () => dismiss()), button('Apply', () => command({ type: 'presentation', ui: draft },
+        session.state.revision === revision && session.state.ui === ui ? undefined : ticket)))])
     rollback = () => view.paint(session.state.ui)
   }
   return { open, cancel }

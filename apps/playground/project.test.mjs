@@ -97,3 +97,42 @@ test('mute projects only outgoing audio and is reversible', async () => {
   await s.dispatch({ type: 'undo' })
   assert.deepEqual(plans[1], s.state.active)
 })
+
+test('quota on either key preserves the old pair, and a later save succeeds', async () => {
+  for (const denied of ['tzdm.playground.v3', projectKey]) {
+    const map = new Map()
+    const { s } = launch(map)
+    const ui = structuredClone(s.state.ui)
+    ui.notes.source = { en: 'Original', ja: '元' }
+    await s.dispatch({ type: 'presentation', ui })
+    const before = [...map.entries()]
+    const write = map.set.bind(map)
+    map.set = (key, value) => {
+      if (key === denied) throw Error('Quota')
+      return write(key, value)
+    }
+    await s.dispatch({ type: 'set', id: 'tone', key: 'fold', value: 0.4 })
+    assert.equal(s.state.storageError, 'WRITE')
+    assert.deepEqual([...map.entries()], before)
+    assert.deepEqual(launch(map).s.state.ui, ui)
+    map.set = write
+    s.save()
+    assert.equal(s.state.dirty, false)
+    assert.deepEqual(launch(map).s.state.active, s.state.active)
+  }
+})
+
+test('a distant placement keeps its explicit v3 slot and rejects null coordinates', async () => {
+  const { s } = launch()
+  const row = s.state.active.layout.rack.rows[0].id
+  const virtual = { row: 500, left: -1000 }
+  await s.dispatch({ type: 'add', code: 1, row, left: 60, x: 600, y: 10, virtual })
+  const id = Object.keys(s.state.ui.positions)[0]
+  const file = JSON.parse(encodeProject(s.state.active, s.state.ui))
+  assert.deepEqual(file.ui.positions[id], virtual)
+  assert.equal(file.rack.layout.rack.placements.find(p => p.id === id).left, 60)
+  file.ui.positions[id].row = null
+  assert.throws(() => decodeProject(JSON.stringify(file)), /Invalid project/)
+  await s.dispatch({ type: 'undo' })
+  assert.deepEqual(s.state.ui.positions, {})
+})

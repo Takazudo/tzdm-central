@@ -1,3 +1,4 @@
+import { snap } from './virtual.mjs'
 import { nearestSpan } from './placement.mjs'
 import { diagramFrame, revision } from './diagram.mjs'
 import { descriptor, limits } from '@tzdm/contracts/rack-v3'
@@ -68,7 +69,11 @@ export function moduleMenu(session, index, { details, show, el, button, actions,
       const label = v.model + ' · revision ' + model.revision + ' · ' + v.hp + ' HP · ' + v.units + 'U'
       const slot = direct && nearestSpan(target, v, layout().placements, width)
       const action = { type: 'add', code }
-      const hint = !direct ? '' : slot ? place(slot) : 'No free span'
+      const outside = target?.point && (target.index < 0 || target.index >= target.rows.length ||
+        target.left < -0.5 || target.left >= target.rows[0]?.hp)
+      if (outside && slot) action.virtual = { row: target.index, left: snap(session.state.ui, target.left, v.hp) }
+      const hint = action.virtual ? place(action.virtual) + ' · v3 → ' + place(slot)
+        : !direct ? '' : slot ? place(slot) : 'No free span'
       const choice = button(label, () => {
         if (session.state.revision !== revision) return show('Rack changed', [el('p', 'Choose a position again.')])
         if (!slot) return choose(action, v.units)
