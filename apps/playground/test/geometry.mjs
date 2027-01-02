@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { manifest } from '@tzdm/panels/manifest'
 import { variants } from '@tzdm/contracts/variants'
-import { registry } from '@tzdm/contracts/registry-v2'
+import { registry } from '@tzdm/contracts/registry-v3'
 import { descriptor } from '@tzdm/contracts/rack-v3'
 import { panelParts } from '@tzdm/editor/commands'
 

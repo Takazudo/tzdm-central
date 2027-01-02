@@ -86,14 +86,16 @@ function replay(api, trace, exercise) {
 }
 
 function routes({ plan }) {
-  const modules = descriptor.registry.flatMap(({ variant, model, code }) =>
+  // The codes of ABI 2. receiver-test.mjs covers all twelve tuples on ABI 3.
+  const registry = descriptor.registry.filter(e => e.code <= 8)
+  const modules = registry.flatMap(({ variant, model, code }) =>
     ['a', 'b'].map(id => createInstance(id + code, variant.model, model.revision)))
   const rack = openPatch(JSON.stringify({ format: 'tzdm.rack', version: 2,
     sound: { modules, cables: [], monitor: null } })).rack
   const outputs = Object.entries(descriptor.sources).map(([key, spec]) => [key, spec.address])
   const inputs = []
   for (const [i, m] of modules.entries()) {
-    const { slots } = descriptor.registry[Math.floor(i / 2)]
+    const { slots } = registry[Math.floor(i / 2)]
     slots.outputs.forEach((port, j) => { if (port) outputs.push([m.id + '.' + port, 1 + i * 8 + j]) })
     slots.inputs.forEach((port, j) => { if (port) inputs.push([m.id + '.' + port, i, j]) })
   }

@@ -2,6 +2,10 @@
 import assert from 'node:assert/strict'
 import { receivers } from '../contracts/receivers.mjs'
 import { registry } from '../contracts/registry-v2.mjs'
+import { createInstance, registry as extended } from '../contracts/registry-v3.mjs'
+import { connect, descriptor } from '../contracts/rack-v3.mjs'
+import { compileReceiverRack, receiverRuntime } from './compile-receivers.mjs'
+import { compilePhysicalRack } from './compile-v3.mjs'
 import { code, units } from '../dsp/receiver-units.mjs'
 
 const input = (node, slot) => 261 + node * 12 + slot
@@ -32,6 +36,44 @@ function pairs({ encode, plan }) {
     if (hole < 257) assert.throws(() => encode({ ...image, connections: [], monitor: hole }), /rejected/)
   }
   console.log('PASS receiver slots,', outs.length * ins.length, 'pairs in both orientations,', holes.length, 'holes refused')
+}
+
+// Every tuple twice, from a saved v3 document to an image that the engine takes.
+function documents({ encode, plan }) {
+  const modules = extended.flatMap(({ variant, model, code }) => ['a', 'b'].map(id => createInstance(id + code, variant.model, model.revision)))
+  const camera = { panX: 0, panY: 0, zoom: 1 }
+  const rack = {
+    format: 'tzdm.rack', version: 3, sound: { modules, cables: [], monitor: 'a13.saw' }, bindings: { macros: [], legacy: [] },
+    layout: { cameras: { rack: camera, diagram: camera }, diagram: { positions: modules.map(({ id }, i) => ({ id, x: i, y: 0 })) },
+      rack: { rows: [{ id: 'row-1', u: 3, hp: 512 }], placements: modules.map(({ id }, i) => ({ id, row: 'row-1', left: i * 10, locked: false })) } },
+  }
+  const outs = Object.entries(descriptor.sources).map(([id, { address }]) => [id, address]), ins = []
+  modules.forEach((m, i) => {
+    const { slots } = extended[Math.floor(i / 2)]
+    slots.outputs.forEach((id, j) => { if (id) outs.push([m.id + '.' + id, output(i, j)]) })
+    slots.inputs.forEach((id, j) => { if (id) ins.push([m.id + '.' + id, input(i, j)]) })
+  })
+  assert.deepEqual([outs.length, ins.length], [58, 62])
+  const plans = modules.map((m, i) => {
+    const { code, slots } = extended[Math.floor(i / 2)]
+    return { id: m.id, model: code, params: slots.params.map(id => id ? m.params[id] : 0) }
+  })
+  const monitor = output(modules.findIndex(m => m.id === 'a13'), 2)
+  for (const [from, a] of outs) for (const [to, b] of ins) {
+    const image = compileReceiverRack(connect(rack, from, to), 7)
+    assert.deepEqual(compileReceiverRack(connect(rack, to, from), 7), image)
+    assert.deepEqual(image, encode({ modules: plans, connections: [[a, b]], monitor, generation: 7, features }))
+    plan('V', image)
+  }
+  for (const [id, at] of [...outs, ...ins]) assert.equal(receiverRuntime.probeAddress(modules, id), at)
+  for (const id of ['a13.ramp', 'a14.bip', 'a15.hp', 'a13', 'c1.sin', '@test.clock', 'a13.fm.x'])
+    assert.throws(() => receiverRuntime.probeAddress(modules, id), RangeError)
+  assert.throws(() => compilePhysicalRack(rack, 1), /Unsupported model/)
+  const old = { ...rack, sound: { modules: modules.slice(0, 2), cables: [], monitor: null },
+    layout: { ...rack.layout, diagram: { positions: rack.layout.diagram.positions.slice(0, 2) },
+      rack: { ...rack.layout.rack, placements: rack.layout.rack.placements.slice(0, 2) } } }
+  assert.equal(new DataView(compileReceiverRack(old, 1).buffer).getUint32(24, true), 0)
+  console.log('PASS v3 documents on ABI 3,', outs.length * ins.length, 'pairs from either end, ABI 2 refuses the new tuples')
 }
 
 function refused({ encode, plan, command, render }) {
@@ -222,7 +264,7 @@ export function testReceivers(runtime, replay, { allPairs, matrix, plain }) {
   replay(plain, 48000, ({ encode }) => assert.throws(() => encode(image), /Unsupported wide target/))
   replay(runtime, 48000, allPairs)
   matrix(runtime)
-  for (const check of [pairs, refused, state, full]) replay(runtime, 48000, check)
+  for (const check of [pairs, documents, refused, state, full]) replay(runtime, 48000, check)
   const worst = []
   for (const rate of [8000, 44100, 48000, 96000, 384000]) {
     generation = 0

@@ -1,12 +1,19 @@
-# The 14 inputs that are not playable yet
+# The last 14 inputs
 
 Part of [#104](https://github.com/Takazudo/tzdm-central/issues/104). The Playground has eleven active inputs on the newest revisions. These 14 complete OSC, AR, VCF and MIX4.
 
-**This is a proposal with tests. No input becomes playable here.** The eight tuples, the engine, the worklet and all saved patches stay as they are.
+**The public Playground does not offer them yet.** They play in a separate candidate build on the private ABI 3 engine:
+
+```sh
+TZDM_RECEIVERS=1 pnpm build:playground
+```
+
+The first eight tuples, the ABI 2 engine and all saved patches stay as they are. Turning the option on for the public site is the owner's decision, after the listening and target reviews of #104.
 
 | File | Content |
 | --- | --- |
 | [receivers.mjs](receivers.mjs) | Panel refs, roles, controls and host slots |
+| [registry-v3.mjs](registry-v3.mjs) | The eight tuples, then OSC 3, AR 3, VCF 2 and MIX4 2 as codes 13–16. Used by version 3 racks |
 | [../dsp/receivers.mjs](../dsp/receivers.mjs) | Reference laws in plain JavaScript, the oracle for later kernels |
 | [vectors-receivers.json](test/vectors-receivers.json) | 31 values worked by hand |
 | [receivers.test.mjs](test/receivers.test.mjs) | Joins to the panel and jack records, slots, vectors and short renders. Run with `pnpm test:contracts`. Needs Node only |
@@ -32,7 +39,9 @@ V is the jack voltage limited to ±12 V. Depth d is −1 to +1 with a centre cli
 - **Any output may drive any input.** Roles are hints. They never refuse a cable.
 - **CV is read on every sample without smoothing.** Only controls slew, as in the existing kernels.
 
-Project choices, free to change before the first kernel: AR times stop at 1 ms and 10 s. The MIX4 sum stops at ±11 V before MASTER, from the jack record. GAIN and LEVEL 2–4 start at 0. A sync restart has no edge correction and can alias.
+Project choices, free to change until a public build saves racks with them: AR times stop at 1 ms and 10 s. The MIX4 sum stops at ±11 V before MASTER, from the jack record. GAIN and LEVEL 2–4 start at 0. A sync restart has no edge correction and can alias.
+
+SYNC is saved as the number of its position, 0 for off and 1 for hard. A value between them is refused in files, commands and the engine.
 
 ## Comparing a kernel with the reference
 
@@ -44,7 +53,7 @@ Project choices, free to change before the first kernel: AR times stop at 1 ms a
 
 Each model gets a new revision. An old patch keeps its pinned tuple and its sound. Existing IDs keep their slots, and new ones only go to the end. Two things need care:
 
-- **PW is fixed at 50 % in OSC 1 and 2.** An upgrade to revision 3 must write 0.5 into the new control.
+- **PW is fixed at 50 % in OSC 1 and 2.** An upgrade to revision 3 writes 0.5 into the new control.
 - **MIX4 revision 1 has no sum limit.** A channel above 11 V differs in revision 2.
 
 ## Engine size
@@ -56,17 +65,19 @@ Each model gets a new revision. An old patch keeps its pinned tuple and its soun
 | VCF 2 | 6 | 4 | 2 | No | Fits |
 | MIX4 2 | 10 | 9 | 1 | No | Fits |
 
-Counts include permanent holes. **None of the 14 inputs needs the 10,528-byte plan of [#294](https://github.com/Takazudo/tzdm-central/issues/294) Stage 2.** That size serves larger proposed panels, with up to 11 outputs and 16 controls. The [existing 5,408-byte plan](../engine/wide.md) already holds these four models. It still rejects their codes, and reads only three input slots per model.
+Counts include permanent holes. **None of the 14 inputs needs the 10,528-byte plan of [#294](https://github.com/Takazudo/tzdm-central/issues/294) Stage 2.** That size serves larger proposed panels, with up to 11 outputs and 16 controls. The [existing 5,408-byte plan](../engine/wide.md) holds these four models.
 
-## Order of work
+## Where each step is checked
 
-| Step | Needs |
+| Step | Check |
 | --- | --- |
-| 1. Laws, slots and vectors (here) | Node |
-| 2. Kernels, checked against the reference within 10⁻⁸ V, and against revision 2 with the new jacks empty | Zig 0.14.1 |
-| 3. New codes behind their own feature bit in the private ABI 3 build, native and Wasm | Zig 0.14.1, engine ownership (L) |
-| 4. Registry tuples, a control type with named positions for SYNC, panel bindings, picker | L and T accepted |
-| 5. Real AudioWorklet and browser | Chromium of the site workflow |
+| Laws, slots and vectors | `pnpm test:contracts` |
+| Kernels against the reference, and against the earlier revision with the new jacks empty | [receiver-test.mjs](../dsp/receiver-test.mjs) in `pnpm test:dsp` |
+| Codes 13–16 in native and Wasm, every pair of jacks from a saved rack | [receiver-test.mjs](../engine/receiver-test.mjs) in `pnpm test:engine` |
+| Production processor and a real AudioWorklet | [receivers.mjs](../web/test/receivers.mjs) in `pnpm test:web` |
+| Rack, Diagram, SYNC switch, upgrade and reload in Chromium | [receivers.test.mjs](../../apps/playground/receivers.test.mjs) in `pnpm test:packages` |
+
+All but the first need Zig 0.14.1. These are software checks. Nobody has listened to the result or tried it on a touch screen.
 
 ## Open
 

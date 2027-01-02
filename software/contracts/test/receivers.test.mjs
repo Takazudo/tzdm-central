@@ -4,18 +4,20 @@ import { test } from 'node:test'
 import { isDeepStrictEqual } from 'node:util'
 import * as law from '../../dsp/receivers.mjs'
 import { manifest } from '../../panels/manifest.mjs'
-import { descriptor } from '../rack-v3.mjs'
+import * as v3 from '../rack-v3.mjs'
 import { receivers } from '../receivers.mjs'
 import { registry } from '../registry-v2.mjs'
+import { createInstance, registry as extended } from '../registry-v3.mjs'
 import { variants } from '../variants.mjs'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const groups = ['params', 'inputs', 'outputs']
+const { descriptor } = v3
 const near = (a, b, e = 1e-9, why) => assert(Math.abs(a - b) <= e, `${a} is not ${b} ${why ?? ''}`)
 const base = r => registry.find(({ model, variant }) => variant.model === r.model && model.revision === r.from)
 
-test('the proposal covers exactly the inputs that the newest tuples leave out', () => {
-  const { faces } = manifest({ variants, registry, descriptor })
+test('the new tuples bind exactly the inputs that the default tuples leave out', () => {
+  const { faces } = manifest({ variants, registry: extended, descriptor })
   const ids = []
   for (const r of receivers) {
     const face = faces[r.variant]
@@ -60,7 +62,7 @@ const slots = {
   },
 }
 
-test('existing IDs keep their slots, and nothing here is playable', () => {
+test('existing IDs keep their slots, and the eight default tuples stay as they are', () => {
   for (const r of receivers) {
     const old = base(r)
     for (const g of groups) {
@@ -76,7 +78,10 @@ test('existing IDs keep their slots, and nothing here is playable', () => {
     assert(!registry.some(({ variant, model }) => variant.model === r.model && model.revision === r.revision))
   }
   assert.equal(registry.length, 8)
-  assert(!read('../package.json').includes('receivers'))
+  assert.deepEqual(extended.slice(0, 8), registry)
+  assert.deepEqual(extended.slice(8).map(e => e.code), [13, 14, 15, 16])
+  const source = read('../../engine/wide.h')
+  assert(source.includes('TZDM_OSC3 = 13, TZDM_AR3, TZDM_VCF2, TZDM_MIX42'))
 })
 
 test('all four exceed ABI 2 and fit the private 12/8/12 plan, so none needs feature 0x10000', () => {
@@ -131,10 +136,10 @@ test('the contract states each law, and the reference uses the same numbers', ()
   assert.deepEqual([gate.highV, gate.lowV], [osc.sync.highV, osc.sync.lowV])
 
   const [o, , v] = receivers
-  assert.deepEqual([o.params['sync-mode'].spec.values, o.params['sync-mode'].spec.default], [['off', 'hard'], 'off'])
+  assert.deepEqual([o.params['sync-mode'].spec.values, o.params['sync-mode'].spec.default], [['off', 'hard'], 0])
   const { min, max, default: initial } = o.params.pw.spec
   assert.deepEqual([min, max, initial], [0.036, 0.94, 0.5])
-  assert.deepEqual(v.outputs, { out: { ref: 'J8', name: 'OUT', spec: undefined } })
+  assert.deepEqual(Object.values(v.outputs).map(b => [b.ref, b.name, b.spec.kinds]), [['J8', 'OUT', ['audio', 'cv']]])
   for (const r of receivers) for (const [id, { spec }] of Object.entries(r.params)) {
     if (id.includes('depth')) assert.deepEqual([spec.min, spec.max, spec.default, spec.centreClick], [-1, 1, 0, true], id)
     else if (/gain|level/.test(id)) assert.deepEqual([spec.min, spec.max, spec.default], [0, 1, 0], id)
@@ -268,4 +273,28 @@ test('with the new jacks empty, OSC keeps the pitch arithmetic of revision 2 for
     const worst = old.reduce((e, v, i) => Math.max(e, Math.abs(v - now[i].tri)), 0)
     assert(worst <= 1e-8, `${rate} Hz, ${hz} Hz, ${pitch} V: ${worst} V`)
   }
+})
+
+test('saved racks hold a switch as a whole position, and every new control in range', () => {
+  const { saveRack } = v3
+  const rack = (model, params) => {
+    const m = createInstance('a', model, receivers.find(r => r.model === model).revision)
+    return { format: 'tzdm.rack', version: 3,
+      sound: { modules: [{ ...m, params: { ...m.params, ...params } }], cables: [], monitor: null },
+      bindings: { macros: [], legacy: [] },
+      layout: { cameras: { rack: { panX: 0, panY: 0, zoom: 1 }, diagram: { panX: 0, panY: 0, zoom: 1 } },
+        diagram: { positions: [{ id: 'a', x: 0, y: 0 }] },
+        rack: { rows: [{ id: 'r', u: 3, hp: 84 }], placements: [{ id: 'a', row: 'r', left: 0, locked: false }] } } }
+  }
+  for (const r of receivers) for (const [id, { spec }] of Object.entries(r.params)) {
+    for (const value of [spec.min, spec.max, spec.default]) {
+      const text = saveRack(rack(r.model, { [id]: value }))
+      assert.equal(v3.openPatch(text).rack.sound.modules[0].params[id], value)
+    }
+    for (const value of [spec.min - .01, spec.max + .01, NaN, null, 'off', ...spec.type === 'choice' ? [.5] : []])
+      assert.throws(() => saveRack(rack(r.model, { [id]: value })), { code: 'RANGE' }, id)
+  }
+  const old = rack('tzdm-osc', {})
+  old.sound.modules[0].revision = 4
+  assert.throws(() => saveRack(old), { code: 'TUPLE' })
 })

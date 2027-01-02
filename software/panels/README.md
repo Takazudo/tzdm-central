@@ -13,7 +13,7 @@ After separate hardware review, follow the catalog refresh and panel export proc
 ```sh
 node --input-type=module <<'JS'
 import { variants } from './software/contracts/variants.mjs'
-import { registry } from './software/contracts/registry-v2.mjs'
+import { registry } from './software/contracts/registry-v3.mjs'
 import { descriptor } from './software/contracts/rack-v3.mjs'
 import { project, fingerprints } from './software/panels/manifest.mjs'
 const candidate = project({ variants, registry, descriptor })

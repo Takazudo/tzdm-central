@@ -1,0 +1,815 @@
+[
+  {
+    "code": 13,
+    "slots": {
+      "params": [
+        "hz",
+        null,
+        "fm-depth",
+        "pw",
+        "pwm-depth",
+        "sync-mode"
+      ],
+      "inputs": [
+        null,
+        "pitch",
+        "fm",
+        "pwm",
+        "sync"
+      ],
+      "outputs": [
+        "sin",
+        "tri",
+        "saw",
+        "pul",
+        null
+      ]
+    },
+    "variant": {
+      "id": "tzdm-osc-3u",
+      "revision": 3,
+      "model": "tzdm-osc",
+      "modelRevision": 3,
+      "units": 3,
+      "hp": 8
+    },
+    "model": {
+      "revision": 3,
+      "dspRevision": 3,
+      "params": {
+        "hz": {
+          "label": "TUNE",
+          "unit": "Hz",
+          "min": 55,
+          "max": 440,
+          "default": 110,
+          "taper": "log",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "fm-depth": {
+          "label": "FM",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "pw": {
+          "label": "PW",
+          "unit": "duty",
+          "min": 0.036,
+          "max": 0.94,
+          "default": 0.5,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "pwm-depth": {
+          "label": "PWM",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "sync-mode": {
+          "label": "SYNC",
+          "unit": "position",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "choice",
+          "values": [
+            "off",
+            "hard"
+          ]
+        }
+      },
+      "fixed": {},
+      "ports": {
+        "sin": {
+          "label": "SIN",
+          "direction": "out",
+          "kinds": [
+            "audio"
+          ],
+          "unit": "V",
+          "nominalV": [
+            -5,
+            5
+          ],
+          "fanOut": false
+        },
+        "tri": {
+          "label": "TRI",
+          "direction": "out",
+          "kinds": [
+            "audio"
+          ],
+          "unit": "V",
+          "nominalV": [
+            -5,
+            5
+          ],
+          "fanOut": false
+        },
+        "saw": {
+          "label": "SAW",
+          "direction": "out",
+          "kinds": [
+            "audio"
+          ],
+          "unit": "V",
+          "nominalV": [
+            -5,
+            5
+          ],
+          "fanOut": false
+        },
+        "pul": {
+          "label": "PUL",
+          "direction": "out",
+          "kinds": [
+            "audio",
+            "gate"
+          ],
+          "unit": "V",
+          "nominalV": [
+            -5,
+            5
+          ],
+          "fanOut": false
+        },
+        "pitch": {
+          "label": "1V/OCT",
+          "direction": "in",
+          "kinds": [
+            "pitch",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "voltsPerOctave": 1
+          }
+        },
+        "fm": {
+          "label": "FM",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "pitch",
+            "scaleBy": "fm-depth",
+            "octavesPerVolt": 0.5
+          }
+        },
+        "pwm": {
+          "label": "PWM",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "pw",
+            "scaleBy": "pwm-depth",
+            "dutyPerVolt": 0.0904
+          }
+        },
+        "sync": {
+          "label": "SYNC",
+          "direction": "in",
+          "kinds": [
+            "gate"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "highV": 2,
+            "lowV": 0.5,
+            "edge": "rising"
+          }
+        }
+      },
+      "aliases": {
+        "sine": "sin",
+        "triangle": "tri",
+        "pulse": "pul"
+      }
+    }
+  },
+  {
+    "code": 14,
+    "slots": {
+      "params": [
+        "rise",
+        "fall",
+        null
+      ],
+      "inputs": [
+        null,
+        "sig",
+        "rise-cv",
+        "fall-cv"
+      ],
+      "outputs": [
+        "env",
+        null
+      ]
+    },
+    "variant": {
+      "id": "tzdm-ar-3u",
+      "revision": 3,
+      "model": "tzdm-ar",
+      "modelRevision": 3,
+      "units": 3,
+      "hp": 6
+    },
+    "model": {
+      "revision": 3,
+      "dspRevision": 3,
+      "params": {
+        "rise": {
+          "label": "RISE",
+          "unit": "s",
+          "min": 0.01,
+          "max": 3,
+          "default": 0.18,
+          "taper": "log",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "fall": {
+          "label": "FALL",
+          "unit": "s",
+          "min": 0.01,
+          "max": 3,
+          "default": 0.76,
+          "taper": "log",
+          "centreClick": false,
+          "type": "continuous"
+        }
+      },
+      "fixed": {
+        "mode": "asr",
+        "shape": "linear"
+      },
+      "ports": {
+        "env": {
+          "label": "ENV",
+          "direction": "out",
+          "kinds": [
+            "cv"
+          ],
+          "unit": "V",
+          "nominalV": [
+            0,
+            8
+          ],
+          "fanOut": false
+        },
+        "sig": {
+          "label": "SIG",
+          "direction": "in",
+          "kinds": [
+            "gate"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "highV": 2,
+            "lowV": 1.2
+          }
+        },
+        "rise-cv": {
+          "label": "RISE CV",
+          "direction": "in",
+          "kinds": [
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "scales": "rise",
+            "octavesPerVolt": 1
+          }
+        },
+        "fall-cv": {
+          "label": "FALL CV",
+          "direction": "in",
+          "kinds": [
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "scales": "fall",
+            "octavesPerVolt": 1
+          }
+        }
+      },
+      "aliases": {
+        "envelope": "env"
+      }
+    }
+  },
+  {
+    "code": 15,
+    "slots": {
+      "params": [
+        "freq",
+        "res",
+        "depth",
+        "res-depth",
+        "gain",
+        "gain-depth"
+      ],
+      "inputs": [
+        "in",
+        "freq-cv",
+        "res-cv",
+        "gain-cv"
+      ],
+      "outputs": [
+        "lp",
+        "out"
+      ]
+    },
+    "variant": {
+      "id": "tzdm-vcf-3u",
+      "revision": 2,
+      "model": "tzdm-vcf",
+      "modelRevision": 2,
+      "units": 3,
+      "hp": 8
+    },
+    "model": {
+      "revision": 2,
+      "dspRevision": 2,
+      "fixed": {},
+      "aliases": {},
+      "params": {
+        "freq": {
+          "label": "FREQ",
+          "unit": "travel",
+          "min": 0,
+          "max": 1,
+          "default": 0.35,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "res": {
+          "label": "RES",
+          "unit": "travel",
+          "min": 0,
+          "max": 1,
+          "default": 0.3,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "depth": {
+          "label": "CV DEPTH",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0.3,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "res-depth": {
+          "label": "RES CV DEPTH",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "gain": {
+          "label": "GAIN",
+          "unit": "travel",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "gain-depth": {
+          "label": "GAIN CV DEPTH",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        }
+      },
+      "ports": {
+        "in": {
+          "label": "IN",
+          "direction": "in",
+          "kinds": [
+            "audio"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "signal": "bipolar"
+          }
+        },
+        "freq-cv": {
+          "label": "FREQ CV",
+          "direction": "in",
+          "kinds": [
+            "cv",
+            "audio"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "freq",
+            "scaleBy": "depth",
+            "provisional": true
+          }
+        },
+        "lp": {
+          "label": "LP",
+          "direction": "out",
+          "kinds": [
+            "audio"
+          ],
+          "unit": "V",
+          "nominalV": null,
+          "fanOut": false
+        },
+        "res-cv": {
+          "label": "RES CV",
+          "direction": "in",
+          "kinds": [
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "res",
+            "scaleBy": "res-depth",
+            "voltsPerUnit": 5
+          }
+        },
+        "gain-cv": {
+          "label": "GAIN CV",
+          "direction": "in",
+          "kinds": [
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "gain",
+            "scaleBy": "gain-depth",
+            "voltsPerUnit": 5
+          }
+        },
+        "out": {
+          "label": "OUT",
+          "direction": "out",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "nominalV": null,
+          "fanOut": false
+        }
+      }
+    }
+  },
+  {
+    "code": 16,
+    "slots": {
+      "params": [
+        "level1",
+        "depth",
+        "master",
+        "level2",
+        "level3",
+        "level4",
+        "depth2",
+        "depth3",
+        "depth4",
+        "master-depth"
+      ],
+      "inputs": [
+        "in1",
+        "cv1",
+        "in2",
+        "in3",
+        "in4",
+        "cv2",
+        "cv3",
+        "cv4",
+        "master-cv"
+      ],
+      "outputs": [
+        "out"
+      ]
+    },
+    "variant": {
+      "id": "tzdm-mix4-3u",
+      "revision": 2,
+      "model": "tzdm-mix4",
+      "modelRevision": 2,
+      "units": 3,
+      "hp": 10
+    },
+    "model": {
+      "revision": 2,
+      "dspRevision": 2,
+      "fixed": {},
+      "aliases": {},
+      "params": {
+        "level1": {
+          "label": "LEVEL 1",
+          "unit": "travel",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "depth": {
+          "label": "DEPTH",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0.625,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "master": {
+          "label": "MASTER",
+          "unit": "travel",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "level2": {
+          "label": "LEVEL 2",
+          "unit": "travel",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "level3": {
+          "label": "LEVEL 3",
+          "unit": "travel",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "level4": {
+          "label": "LEVEL 4",
+          "unit": "travel",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": false,
+          "type": "continuous"
+        },
+        "depth2": {
+          "label": "DEPTH 2",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "depth3": {
+          "label": "DEPTH 3",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "depth4": {
+          "label": "DEPTH 4",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        },
+        "master-depth": {
+          "label": "MASTER DEPTH",
+          "unit": "bipolar",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "taper": "linear",
+          "centreClick": true,
+          "type": "continuous"
+        }
+      },
+      "ports": {
+        "in1": {
+          "label": "IN 1",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "signal": "bipolar"
+          }
+        },
+        "cv1": {
+          "label": "CV 1",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "level1",
+            "scaleBy": "depth",
+            "voltsPerUnit": 5,
+            "provisional": true
+          }
+        },
+        "out": {
+          "label": "OUT",
+          "direction": "out",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "nominalV": null,
+          "fanOut": false
+        },
+        "in2": {
+          "label": "IN 2",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "signal": "bipolar"
+          }
+        },
+        "in3": {
+          "label": "IN 3",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "signal": "bipolar"
+          }
+        },
+        "in4": {
+          "label": "IN 4",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "signal": "bipolar"
+          }
+        },
+        "cv2": {
+          "label": "CV 2",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "level2",
+            "scaleBy": "depth2",
+            "voltsPerUnit": 5
+          }
+        },
+        "cv3": {
+          "label": "CV 3",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "level3",
+            "scaleBy": "depth3",
+            "voltsPerUnit": 5
+          }
+        },
+        "cv4": {
+          "label": "CV 4",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "level4",
+            "scaleBy": "depth4",
+            "voltsPerUnit": 5
+          }
+        },
+        "master-cv": {
+          "label": "MASTER CV",
+          "direction": "in",
+          "kinds": [
+            "audio",
+            "cv"
+          ],
+          "unit": "V",
+          "normalV": 0,
+          "writers": 1,
+          "response": {
+            "addTo": "master",
+            "scaleBy": "master-depth",
+            "voltsPerUnit": 5
+          }
+        }
+      }
+    }
+  }
+]

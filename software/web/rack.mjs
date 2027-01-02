@@ -48,6 +48,8 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
   const { importState, saveRack } = physical ? { importState: physicalState.bind(null, physical), saveRack: physical.saveRack }
     : notes ? voice : legacy
   const compile = physical ? physical.compile : compileRack
+  // ABI 3 is a separate engine file with its own plan functions.
+  const { abi = 2, engine = 'engine.wasm', descriptorFor = voice.descriptorFor } = physical || {}
   // The editor supplies its own bounded undo/redo. The island keeps the original API.
   const prepare = (previous, candidate) =>
     importState(history ? previous : null, typeof candidate === 'string' ? candidate : saveRack(candidate))
@@ -177,7 +179,7 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
       publish({ pending: false, error: data.cancelled ? null : error.message })
       return
     }
-    if ((physical && data.physical !== true) || data.abi !== (physical ? 2 : edit.history.active.version) ||
+    if ((physical && data.physical !== true) || data.abi !== (physical ? abi : edit.history.active.version) ||
         !Number.isSafeInteger(data.frame) ||
         (state.generation ? data.frame <= state.appliedFrame : data.frame !== 0))
       return finish(s, new Error('Invalid graph acknowledgement'))
@@ -202,13 +204,13 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     const worklet = async () => context.audioWorklet.addModule(new URL('worklet.js', directory))
     const [, , module] = await Promise.all([
       resumed, worklet(),
-      loadEngine(new URL('engine.wasm', directory), s.abort.signal),
+      loadEngine(new URL(engine, directory), s.abort.signal),
     ])
     if (session !== s) return
     if (document.hidden || context.state !== 'running') throw new Error('Audio unavailable')
     const node = s.node = new AudioWorkletNode(context, 'tzdm-rack', {
       numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [1],
-      processorOptions: { module, physical: !!physical, session: s.id, muted: recoverMuted },
+      processorOptions: { module, physical: !!physical, wide: abi === 3, session: s.id, muted: recoverMuted },
     })
     node.onprocessorerror = () => finish(s, new Error('Rack processor failed'))
     node.port.onmessageerror = () => finish(s, new Error('Unreadable rack response'))
@@ -302,12 +304,12 @@ export function mountRack(initial, { base = '/playground-audio/', sampleRate, no
     const modules = state.active.sound.modules
     const node = modules.findIndex(m => m.id === instance)
     const m = modules[node]
-    const descriptor = m && voice.descriptorFor(m.model, m.revision)
+    const descriptor = m && descriptorFor(m.model, m.revision)
     const slot = descriptor && typeof key === 'string' ? descriptor.slots.params.indexOf(key) : -1
     if (slot < 0) throw new RangeError('Invalid control or offset')
-    const { min, max } = descriptor.model.params[key]
+    const { min, max, type } = descriptor.model.params[key]
     function check(value) {
-      if (!Number.isFinite(value) || value < min || value > max) throw new RangeError('Invalid control value')
+      if (!Number.isFinite(value) || value < min || value > max || (type === 'choice' && !Number.isInteger(value))) throw new RangeError('Invalid control value')
     }
     return { node, slot, check }
   }

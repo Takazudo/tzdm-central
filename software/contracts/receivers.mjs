@@ -1,15 +1,16 @@
-// Proposed bindings for the 14 inputs of #104 that no playable tuple has yet.
-// Data only. No registry, compiler, editor or package export reads this file.
-// See receivers.md for the sources, the open decisions and the order of work.
-import { control, freeze, input } from './models.mjs'
+// Bindings for the last 14 inputs of #104. registry-v3.mjs turns them into
+// tuples. See receivers.md for the sources and the open decisions.
+import { control, freeze, input, output } from './models.mjs'
 
 const travel = (label, initial) => control(label, 'travel', 0, 1, initial, 'linear')
 const depth = label => control(label, 'bipolar', -1, 1, 0, 'linear', true)
 const cv = (label, addTo, scaleBy, rest) => input(label, ['audio', 'cv'], { addTo, scaleBy, ...rest })
-const choice = (label, values) => ({ label, type: 'choice', values, default: values[0] })
+// Saved and sent as the number of the position, like every other control.
+const choice = (label, values) =>
+  ({ ...control(label, 'position', 0, values.length - 1, 0, 'linear'), type: 'choice', values })
 const bind = (ref, name, spec) => ({ ref, name, spec })
 
-// `from` is the newest playable tuple. Its IDs and slot numbers stay as they are.
+// `from` is the newest tuple of the default engine. Its IDs and slot numbers stay as they are.
 // `outputs` and `params` list only what the new inputs need to have an effect.
 export const receivers = freeze([
   {
@@ -59,7 +60,7 @@ export const receivers = freeze([
       'gain-depth': bind('RV6', 'CV DEPTH', depth('GAIN CV DEPTH')),
     },
     // GAIN acts on the dry path only, so GAIN CV is silent without this jack.
-    outputs: { out: bind('J8', 'OUT') },
+    outputs: { out: bind('J8', 'OUT', output('OUT', ['audio', 'cv'], null)) },
     slots: {
       params: ['freq', 'res', 'depth', 'res-depth', 'gain', 'gain-depth'],
       inputs: ['in', 'freq-cv', 'res-cv', 'gain-cv'],

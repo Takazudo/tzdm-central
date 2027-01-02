@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { descriptor } from '../contracts/rack-v3.mjs'
 import { registry } from '../contracts/registry-v2.mjs'
+import { registry as extended } from '../contracts/registry-v3.mjs'
 import { variants } from '../contracts/variants.mjs'
 import { manifest } from '../panels/manifest.mjs'
 import { compilePhysicalRack } from './compile-v3.mjs'
@@ -26,7 +27,7 @@ const blocks = [1, 16, 64, 128, 192, 257, 512, 2048, 2048, 2048, 3]
 const rates = [8000, 24000, 36000, 44100, 48000, 96000, 384000]
 
 function inventory() {
-  const { faces } = manifest({ variants, registry, descriptor })
+  const { faces } = manifest({ variants, registry: extended, descriptor })
   const rows = Object.values(faces).map(({ id, parts }) => {
     const count = (...kinds) => parts.filter(p => kinds.includes(p.jack?.direction ?? p.kind)).length
     return [id.slice(5), count('knob', 'trimmer', 'slider', 'toggle', 'octave'), count('button'),
@@ -35,7 +36,7 @@ function inventory() {
   const doc = readFileSync(new URL('wide.md', import.meta.url), 'utf8')
   assert.equal(rows.length, 20)
   for (const row of rows) assert(doc.includes('| ' + row.join(' | ') + ' |'), row[0])
-  for (const { slots, variant } of registry) {
+  for (const { slots, variant } of extended) {
     const row = rows.find(([id]) => id === variant.model.slice(5) + '-3u')
     for (const [group, column, capacity] of [['params', 1, 12], ['inputs', 3, 12], ['outputs', 4, 8]]) {
       assert(row[column] + slots[group].filter(x => x === null).length <= capacity)

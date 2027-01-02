@@ -2,7 +2,9 @@
 
 The default engine still takes 3,088-byte ABI 1 and 2 plans. The public
 [physical compiler](compile-v3.mjs) still emits ABI 2. Document version 3
-is independent of this study. No player, adapter or new module opts in.
+is independent of this study. The public site does not opt in. The
+[receivers build](../contracts/receivers.md) of the Playground does, through
+[compile-receivers.mjs](compile-receivers.mjs).
 
 ## Physical inventory
 
@@ -58,7 +60,7 @@ Use the private [build helper](wide-build.mjs) with the same Zig as the
 object or Wasm module with shared lifecycle, event, probe and render
 functions. A native object needs `buildWide('native', path, false, ['-c'])`.
 Link exactly one engine implementation per binary. Do not put the alternate
-Wasm in the site assets. No wide entry is in the package exports.
+Wasm in the public site assets. Only the receivers build writes `wide.wasm`.
 
 1. Require the [wide functions](wide.h) in the target. Query
    `tzdm_wide_bytes(3, requiredFeatures)` before writing anything.

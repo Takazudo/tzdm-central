@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { buildSync } from 'esbuild'
 import { manifest } from '@tzdm/panels/manifest'
 import { variants } from '@tzdm/contracts/variants'
-import { registry } from '@tzdm/contracts/registry-v2'
+import { registry } from '@tzdm/contracts/registry-v3'
 import { descriptor } from '@tzdm/contracts/rack-v3'
 import { lesson } from '@tzdm/contracts/lesson'
 import { voiceLesson } from '@tzdm/contracts/voice-lesson'
@@ -14,6 +14,9 @@ import { descriptorFor, migrateStudy } from '@tzdm/contracts/rack-v2'
 import { compileRack } from '@tzdm/engine/compile-v2'
 import { buildAudio } from '@tzdm/web-audio/build'
 
+// A private candidate build with the 14 receiver inputs. The public build leaves
+// it unset. Turning it on there needs the listening and target reviews of #104.
+const receivers = process.env.TZDM_RECEIVERS === '1'
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 const panels = new Map()
 for (const [index, { patch }] of [lesson, voiceLesson].entries()) {
@@ -27,7 +30,7 @@ for (const [index, { patch }] of [lesson, voiceLesson].entries()) {
   }
 }
 
-const checked = manifest({ variants, registry, descriptor })
+const checked = manifest({ variants, registry, descriptor, receivers })
 const faces = Object.fromEntries(Object.entries(checked.faces).filter(([, face]) =>
   panels.get('playground' + face.asset.path) === face.asset.sha256))
 assert.equal(Object.keys(faces).length, panels.size)
@@ -38,11 +41,11 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 const bundle = buildSync({
   absWorkingDir: root, entryPoints: ['src/shell.mjs'], format: 'esm', platform: 'browser',
   bundle: true, write: false, metafile: true, minify: true, target: 'es2022',
-  define: { PANEL_INDEX: JSON.stringify({ version: checked.version, faces }) },
+  define: { PANEL_INDEX: JSON.stringify({ version: checked.version, faces }), RECEIVERS: String(receivers) },
 })
 export const inputs = bundle.metafile.inputs
 for (const name of Object.keys(inputs)) {
-  if (name === '<define:PANEL_INDEX>') continue
+  if (name.startsWith('<define:')) continue
   assert.match(name, /^(?:src|\.\.\/\.\.\/software\/(?:contracts(?:\/v3)?|editor|web|engine))\/[a-z0-9-]+\.mjs$/)
 }
 assert.equal(bundle.outputFiles.length, 1)
@@ -53,7 +56,8 @@ const assets = new Map([
 ])
 const engine = 'playground-audio/engine.wasm'
 const worklet = 'playground-audio/worklet.js'
-const allowed = [...assets.keys(), engine, worklet, ...panels.keys()].sort()
+const wide = 'playground-audio/wide.wasm'
+const allowed = [...assets.keys(), engine, worklet, ...(receivers ? [wide] : []), ...panels.keys()].sort()
 
 function inspect(dir) {
   const files = []
@@ -78,7 +82,7 @@ export function inventory(dir) {
   for (const name of allowed) {
     const bytes = readFileSync(join(dir, name))
     hashes[name] = digest(bytes)
-    if (name === engine) assert(WebAssembly.validate(bytes))
+    if (name === engine || name === wide) assert(WebAssembly.validate(bytes))
     if (name === worklet) assert.deepEqual(bytes, readFileSync(new URL(import.meta.resolve('@tzdm/web-audio/worklet'))))
     if (assets.has(name)) assert(bytes.equals(assets.get(name)), name)
     if (panels.has(name)) assert.equal(hashes[name], panels.get(name))
@@ -93,7 +97,7 @@ export function build(dir) {
   const stage = mkdtempSync(dir + '-')
   try {
     emitStatic(stage)
-    buildAudio(join(stage, 'playground-audio'))
+    buildAudio(join(stage, 'playground-audio'), { receivers })
     const hashes = inventory(stage)
     if (existing) rmSync(dir, { recursive: true })
     renameSync(stage, dir)

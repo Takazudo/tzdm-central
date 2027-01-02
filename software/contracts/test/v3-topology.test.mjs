@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createInstance, registry, sources, testVoltages } from '../rack-v2.mjs'
+import { registry as extended } from '../registry-v3.mjs'
 import { voiceLesson } from '../voice-lesson.mjs'
 import {
   connect, descriptor, duplicateInstance, inputConnection, movePlacement, movePlug,
@@ -48,14 +49,14 @@ test('G2 · 42 OUT × 22 IN, both starts, every tuple twice including self and a
 
 test('physical exports keep every sparse host slot and remove legacy fan-out permissions', () => {
   for (const [i, { code, slots, model, variant }] of descriptor.registry.entries()) {
-    assert.equal(code, registry[i].code)
-    assert.deepEqual(slots, registry[i].slots)
-    assert.equal(variant.id, registry[i].variant.id)
+    assert.equal(code, extended[i].code)
+    assert.deepEqual(slots, extended[i].slots)
+    assert.equal(variant.id, extended[i].variant.id)
     for (const [id, spec] of Object.entries(model.ports)) {
       if (spec.direction === 'in') assert.equal(spec.writers, 1)
       else {
         assert.equal(spec.fanOut, false)
-        assert.equal(registry[i].model.ports[id].fanOut, true)
+        assert.equal(extended[i].model.ports[id].fanOut, true)
       }
     }
   }

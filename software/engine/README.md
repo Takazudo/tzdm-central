@@ -203,7 +203,8 @@ These are software tests. The eight names come from [the committed simulations](
 
 Use [compilePhysicalRack(rack, generation)](compile-v3.mjs) after explicit
 v3 import or migration. It checks the whole document before packing. The
-[eight tuples](../contracts/test/vectors-v3/descriptor.json) fit ABI 2.
+[first eight tuples](../contracts/test/vectors-v3/descriptor.json) fit ABI 2.
+Codes 13–16 are refused here and need the [wide engine](wide.md).
 Even a migrated lesson 01 uses ABI 2 in this mode. The original compilers
 still emit the unchanged legacy images. Keep legacy fan-out on a separate
 playback handle. A v3 file version is never an ABI number.

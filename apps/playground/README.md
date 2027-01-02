@@ -8,6 +8,7 @@ Install Playwright Chromium or set `CHROME` to a local Chromium executable.
 | --- | --- |
 | `pnpm build:docs` or `pnpm build` | Worker root in `doc/dist` with both the rack and the docs island |
 | `pnpm build:playground` | Independent app root in `apps/playground/dist` and SHA-256 inventory |
+| `TZDM_RECEIVERS=1 pnpm build:playground` | Candidate with the [last 14 inputs](../../software/contracts/receivers.md) and `wide.wasm`. Not for the public site |
 | `python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/playground/dist` | Local rack at `/playground/` |
 | `pnpm --filter @tzdm/playground test` or `pnpm test:packages` | Build boundary, repeat build, synthetic inputs and browser matrix |
 | `pnpm test:web` | Editor, host, processor and package tests |
@@ -62,7 +63,7 @@ requires Resume. Escape, page exit or lost window focus stops playback.
 ## Explore the jacks
 
 In Lessons, choose **Patch lab** and press Enter on OSC SIN → Choose jack.
-All eleven inputs are free. Try the oscillator’s own pitch input, then Undo.
+All eleven inputs of the public build are free. Try the oscillator’s own pitch input, then Undo.
 A monitor tap on TRI takes no plug. Colours suggest typical uses. Each
 cable sends the previous sample’s voltage to any implemented input.
 

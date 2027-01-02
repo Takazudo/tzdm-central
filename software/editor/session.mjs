@@ -12,7 +12,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const isView = view => view === 'rack' || view === 'diagram'
 const check = (ok, code = 'STALE') => { if (!ok) throw new PatchError(code) }
 
-function restore(storage, initial, fallback) {
+function restore(storage, initial, fallback, supported = () => {}) {
   let saved = null, recovery = null
   if (storage) {
     try {
@@ -20,6 +20,7 @@ function restore(storage, initial, fallback) {
       if (saved !== null) {
         const opened = openPatch(saved)
         check(opened.source.version === 3, 'VERSION')
+        supported(opened.rack)
         if (initial === undefined) return { opened, saved, recovery }
       }
     } catch (error) {
@@ -50,7 +51,7 @@ export function guestInput(storage, fallback) {
 // A boundary is an import/conversion in either direction and always resets
 // the processor, even when IDs and parameter values happen to be identical.
 export function createSession({ audio, storage, initial, fallback, now = Date.now, onError = () => {} }) {
-  let { opened, saved, recovery, usedFallback } = restore(storage, initial, fallback)
+  let { opened, saved, recovery, usedFallback } = restore(storage, initial, fallback, audio.check)
   // Standalone launches can select a fixture instead of the saved document.
   // Only its owner may autosave over an existing copy. Other callers retain
   // their original persistence policy. History restores the source identity.
@@ -328,8 +329,8 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
         const command = dropCommand(g.display, value)
         return Promise.resolve(command ? candidate(command) : active)
       }
-      const { min, max } = parameter(active, g.display.id, g.display.key)
-      check(Number.isFinite(value) && value >= min && value <= max, 'RANGE')
+      const { min, max, type } = parameter(active, g.display.id, g.display.key)
+      check(Number.isFinite(value) && value >= min && value <= max && (type !== 'choice' || Number.isInteger(value)), 'RANGE')
       g.display = { ...g.display, value }
       const receipt = g.live?.preview(value)
       publish()

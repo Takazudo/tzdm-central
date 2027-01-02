@@ -1,5 +1,6 @@
 import { freeze } from '../models.mjs'
-import { registry as tuples, sources as strip, outputStride } from '../rack-v2.mjs'
+import { sources as strip, outputStride } from '../rack-v2.mjs'
+import { registry as tuples } from '../registry-v3.mjs'
 import { canonical, check, fields, identifier, limits, list, range } from './wire.mjs'
 import { validateLayout } from './layout.mjs'
 
@@ -40,7 +41,7 @@ function instancesOf(modules) {
     }
     fields(m.params, path + '/params', Object.keys(params))
     for (const [id, spec] of Object.entries(params)) {
-      range(m.params[id], spec.min, spec.max, path + '/params/' + id)
+      range(m.params[id], spec.min, spec.max, path + '/params/' + id, spec.type === 'choice')
     }
     instances.set(m.id, entry)
   }

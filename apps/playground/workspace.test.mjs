@@ -156,7 +156,8 @@ test('only exact lesson values and free contiguous HP spans', async () => {
 
 test('Panel capabilities expose all 924 voltage paths from either end with exact sparse slots', async () => {
   const { descriptor, openPatch } = await import('@tzdm/contracts/rack-v3')
-  const { registry, createInstance } = await import('@tzdm/contracts/rack-v2')
+  const { createInstance } = await import('@tzdm/contracts/rack-v2')
+  const { registry } = await import('@tzdm/contracts/registry-v3')
   const { variants } = await import('@tzdm/contracts/variants')
   const { manifest } = await import('@tzdm/panels/manifest')
   const { panelParts, socket, reduce } = await import('@tzdm/editor/commands')
@@ -166,7 +167,7 @@ test('Panel capabilities expose all 924 voltage paths from either end with exact
   const index = manifest({ variants, registry, descriptor })
   const ports = new Map(), modules = [], disabled = []
   for (const [address, spec] of Object.entries(descriptor.sources)) ports.set(address, { part: { address, spec } })
-  for (const { code, model, variant, slots } of descriptor.registry) for (const prefix of ['a', 'b']) {
+  for (const { code, model, variant, slots } of descriptor.registry.filter(e => e.code <= 8)) for (const prefix of ['a', 'b']) {
     const m = createInstance(prefix + code, variant.model, model.revision)
     modules.push(m)
     for (const part of panelParts(index, m)) {

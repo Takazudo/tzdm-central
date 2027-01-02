@@ -162,7 +162,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     if (item?.param) {
       const r = item.cap?.getBoundingClientRect()
       g.value = item.value
-      g.slider = !!item.cap && item.part.motion.axis === 'y'
+      g.slider = !!item.cap && !!item.part.motion.min
       g.onTrack = g.slider && (start.y < r.top || start.y > r.bottom)
       if (g.slider) {
         const { motion } = item.part
@@ -183,6 +183,8 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     try {
       if (!g.ticket) g.ticket = session.begin({ kind: 'parameter', id: module, key: part.id }, g.id)
       const slow = fine() || shiftKey
+      // A switch takes one step per 14 px. Smaller moves add up.
+      if (part.spec.type === 'choice' && Math.abs(g.last.y - p.y) < 14) return
       if (g.onTrack) {
         g.value = adjust(part.spec, part.spec.min, clamp((g.bottom - g.start.y) / g.length, 0, 1))
         g.onTrack = false

@@ -29,6 +29,8 @@ export function nominal({ kinds, nominalV, response }, compact = false) {
     : response?.voltsPerOctave ? response.voltsPerOctave + ' V/oct'
     : response?.highV ? response.lowV + '/' + response.highV + ' V' + (compact ? '' : ' thresholds')
     : response?.voltsPerUnit ? response.voltsPerUnit + ' V/unit'
+    : response?.octavesPerVolt ? (response.scales ? '×' + 2 ** response.octavesPerVolt + ' per V' : response.octavesPerVolt + ' oct/V')
+    : response?.dutyPerVolt ? response.dutyPerVolt * 100 + ' %/V'
     : compact ? 'range n/a' : 'range unspecified'
   return roles + ' · ' + range + (!compact && response?.provisional ? ' · provisional' : '')
 }
@@ -135,7 +137,7 @@ export function mountDiagram(world, frame, rack, items, anchors, faces) {
         hit.ariaValueMin = part.spec.min
         hit.ariaValueMax = part.spec.max
         hit.setAttribute('aria-haspopup', 'dialog')
-        hit.title = part.address + ' · ' + part.spec.min + '…' + part.spec.max + ' ' + part.spec.unit + ' · default ' + part.spec.default
+        hit.title = part.address + ' · ' + (part.spec.values?.join(' / ') ?? part.spec.min + '…' + part.spec.max + ' ' + part.spec.unit + ' · default ' + part.spec.default)
       }
       items.set(hit, { module: m.id, hit, part, param, label: label(part), reason, display: value })
     })
