@@ -12,6 +12,12 @@ enum { TZDM_ABI3 = 3, TZDM_WIDE_INPUTS = 12, TZDM_WIDE_PARAMS = 12,
        TZDM_CONTACT_BASE = TZDM_INPUT_BASE + TZDM_NODES * TZDM_WIDE_INPUTS,
        TZDM_FLOATING = 32 };
 
+// Receiver revisions, only in a build with TZDM_WIDE_RECEIVERS. Every image
+// that holds one must set the feature bit. Bit 0 belongs to the fixtures and
+// 0x10000 to the larger study in #294.
+enum { TZDM_FEATURE_RECEIVERS = 2 };
+enum { TZDM_OSC3 = 13, TZDM_AR3, TZDM_VCF2, TZDM_MIX42 };
+
 // OUT and test addresses are unchanged. IN = 261 + 12 * node + slot.
 // Passive contact = 645 + 8 * node + slot. Zero means no monitor only.
 typedef struct {

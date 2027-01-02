@@ -10,10 +10,15 @@ constexpr Index group(Index node, Index bank = 0) { return 4 * node + bank; }
 // Private routing fixtures. No real module code or public binding.
 constexpr Index fixtureFeature = 1;
 constexpr Index quartet = 0xf002, dual = 0xf003, observer = 0xf004;
-constexpr Index supportedFeatures = fixtureFeature;
 #else
-constexpr Index supportedFeatures = 0;
+constexpr Index fixtureFeature = 0;
 #endif
+#ifdef TZDM_WIDE_RECEIVERS
+constexpr Index receiverFeature = TZDM_FEATURE_RECEIVERS;
+#else
+constexpr Index receiverFeature = 0;
+#endif
+constexpr Index supportedFeatures = fixtureFeature | receiverFeature;
 
 struct Shape {
     Index inputs, outputs; // slot masks, never high-water marks
@@ -27,11 +32,24 @@ Shape shape(Index model) {
     if (model == dual) return {0, 0, 2, 4};
     if (model == observer) return {0, 0, 4, 2};
 #endif
+#ifdef TZDM_WIDE_RECEIVERS
+    // Slots of contracts/receivers.mjs. A hole is never a socket.
+    if (model == TZDM_OSC3) return {0x1e, 0xf, 0, 0};
+    if (model == TZDM_AR3) return {0xe, 1, 0, 0};
+    if (model == TZDM_VCF2) return {0xf, 3, 0, 0};
+    if (model == TZDM_MIX42) return {0x1ff, 1, 0, 0};
+#endif
     if (!model || model > TZDM_MIX4) return {};
     Index inputs = 0;
     for (Index i = 0; i < 3; ++i)
         if (inputSlot(model, i)) inputs |= 1u << i;
     return {inputs, (1u << outputs(TZDM_ABI2, model)) - 1, 0, 0};
+}
+
+// An image may hold only the models of the features it declares.
+Index required(Index model) {
+    if (model <= TZDM_MIX4) return 0;
+    return receiver(model) ? receiverFeature : fixtureFeature;
 }
 
 struct Node {
@@ -179,13 +197,13 @@ int decode(Plan& plan, const void* image, Index bytes) {
         n.model = s.model;
         n.ports = shape(s.model);
         if (!identifier(s.id) || s.reserved || (!n.ports.outputs && !n.ports.banks) ||
-            (s.model > TZDM_MIX4 && !src.features)) return TZDM_INVALID;
+            (required(s.model) & ~src.features)) return TZDM_INVALID;
         __builtin_memcpy(n.id, s.id, TZDM_ID);
         for (Index j = 0; j < i; ++j)
             if (sameId(n, plan.nodes[j])) return TZDM_INVALID;
         for (Index p = 0; p < TZDM_WIDE_PARAMS; ++p) {
             const auto* range = parameter(n.model, p);
-            if (range ? !valid(range, s.param[p]) : !zeroBytes(&s.param[p], sizeof(double)))
+            if (range ? !accepts(n.model, p, s.param[p]) : !zeroBytes(&s.param[p], sizeof(double)))
                 return TZDM_INVALID;
             n.param[p] = s.param[p];
         }

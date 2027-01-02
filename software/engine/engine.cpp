@@ -93,6 +93,17 @@ bool output(const tzdm_plan& plan, Index address) {
 constexpr Index sparse = 0xf001;
 #endif
 
+#ifdef TZDM_WIDE_RECEIVERS
+#ifndef TZDM_WIDE
+#error "Receiver revisions require the private wide engine"
+#endif
+constexpr Index receiverBytes = 96; // receivers.zig checks the same bound
+constexpr bool receiver(Index model) { return model >= TZDM_OSC3 && model <= TZDM_MIX42; }
+#else
+constexpr Index receiverBytes = 64;
+[[maybe_unused]] constexpr bool receiver(Index) { return false; }
+#endif
+
 const detail::Range* parameter(Index model, Index slot) {
 #ifdef TZDM_WIDE_FIXTURES
     static constexpr detail::Range testVoltage{-12, 12, 0};
@@ -101,6 +112,16 @@ const detail::Range* parameter(Index model, Index slot) {
     static constexpr detail::Range ar[] = {Ar::rise, Ar::fall};
     static constexpr detail::Range fold[] = {Fold::fold, Fold::depth, Fold::bias, Fold::level};
     static constexpr detail::Range unit{0, 1, 0}, bipolar{-1, 1, 0};
+#ifdef TZDM_WIDE_RECEIVERS
+    static constexpr detail::Range duty{0.036, 0.94, 0.5};
+    if (model == TZDM_OSC3) {
+        static constexpr const detail::Range* range[] = {&Osc::hz, nullptr, &bipolar, &duty, &bipolar, &unit};
+        return slot < 6 ? range[slot] : nullptr;
+    }
+    if (model == TZDM_AR3) return slot < 2 ? ar + slot : nullptr;
+    if (model == TZDM_VCF2) return slot > 5 ? nullptr : slot == 2 || slot == 3 || slot == 5 ? &bipolar : &unit;
+    if (model == TZDM_MIX42) return slot > 9 ? nullptr : slot == 1 || slot > 5 ? &bipolar : &unit;
+#endif
     if ((model == TZDM_OSC || model == TZDM_OSC2) && slot == 0) return &Osc::hz;
     if ((model == TZDM_AR || model == TZDM_ASR) && slot < 2) return ar + slot;
     if (model == TZDM_FOLD && slot < 4) return fold + slot;
@@ -115,6 +136,14 @@ const detail::Range* parameter(Index model, Index slot) {
 
 bool valid(const detail::Range* range, double value) {
     return range && value >= range->min && value <= range->max;
+}
+
+bool accepts(Index model, Index slot, double value) {
+#ifdef TZDM_WIDE_RECEIVERS
+    // SYNC has named positions, 0 off and 1 hard. Nothing lies between them.
+    if (model == TZDM_OSC3 && slot == 5 && value != 0 && value != 1) return false;
+#endif
+    return valid(parameter(model, slot), value);
 }
 
 #ifdef TZDM_WIDE
@@ -161,6 +190,11 @@ int validate(const tzdm_plan& plan) {
 #ifdef TZDM_VOICE
 extern "C" Index voice_high(const void*);
 extern "C" void voice_init(void*, Index);
+#ifdef TZDM_WIDE_RECEIVERS
+extern "C" Index receiver_high(const void*, Index);
+extern "C" void receiver_init(void*, Index);
+extern "C" void receiver_step(void*, Index, double, const double*, const Index*, const double*, double*);
+#endif
 extern "C" void voice_step(void*, Index, double, const double*, const Index*, double, double, double*);
 #endif
 
@@ -170,7 +204,7 @@ struct State {
     Fold fold;
     double previous[8]{};
 #ifdef TZDM_VOICE
-    alignas(8) unsigned char voice[64]{};
+    alignas(8) unsigned char voice[receiverBytes]{};
     double sampleRate;
 #endif
 #ifdef TZDM_TEST
@@ -181,6 +215,9 @@ struct State {
 #ifdef TZDM_VOICE
         sampleRate = rate;
         if (model >= TZDM_OSC2 && model <= TZDM_MIX4) voice_init(voice, model);
+#ifdef TZDM_WIDE_RECEIVERS
+        if (receiver(model)) receiver_init(voice, model);
+#endif
 #else
         (void)model;
 #endif
@@ -203,6 +240,14 @@ struct State {
         case TZDM_OSC2: case TZDM_ASR: case TZDM_MULT: case TZDM_VCF: case TZDM_MIX4:
             voice_step(voice, node.model, sampleRate, p, node.input, in[0].volts, in[1].volts, out);
             break;
+#endif
+#ifdef TZDM_WIDE_RECEIVERS
+        case TZDM_OSC3: case TZDM_AR3: case TZDM_VCF2: case TZDM_MIX42: {
+            double volts[TZDM_WIDE_INPUTS];
+            for (Index i = 0; i < TZDM_WIDE_INPUTS; ++i) volts[i] = in[i].volts;
+            receiver_step(voice, node.model, sampleRate, p, node.input, volts, out);
+            break;
+        }
 #endif
 #ifdef TZDM_TEST
         case stimulus: out[0] = p[0]; break;
@@ -476,7 +521,7 @@ static int schedule(tzdm_engine* e, Index generation, Event event) {
     if (generation != plan.generation) return TZDM_STALE;
     if (event.kind == Kind::control) {
         if (event.node >= plan.count ||
-            !valid(parameter(plan.nodes[event.node].model, event.slot), event.value)) return TZDM_INVALID;
+            !accepts(plan.nodes[event.node].model, event.slot, event.value)) return TZDM_INVALID;
     } else if (plan.abi != playbackAbi) return TZDM_INVALID;
     if (!event.off() && (e->muted || (e->releasing && event.offset >= e->releaseAt))) return TZDM_MUTED;
     if (e->timeline.add(event)) return TZDM_OK;

@@ -1,5 +1,7 @@
 // Explicit private build. Neither the site nor the existing host links it.
-import { build } from './build.mjs'
+import { build, receivers } from './build.mjs'
+
+export { receivers }
 
 const exports = ['create', 'destroy', 'generation', 'wide_bytes', 'wide_buffer', 'validate_wide',
   'stage_wide_reset', 'stage_wide_remap', 'preview', 'cancel_preview', 'select_probes',

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { isDeepStrictEqual } from 'node:util'
 import * as law from '../../dsp/receivers.mjs'
 import { manifest } from '../../panels/manifest.mjs'
 import { descriptor } from '../rack-v3.mjs'
@@ -149,6 +150,13 @@ const rates = [24000, 44100, 48000, 96000]
 const run = (unit, frames, knobs, jacks) =>
   Array.from({ length: frames }, (_, i) => unit.process(knobs, typeof jacks === 'function' ? jacks(i) : jacks))
 
+// Report one frame. The diff of two long traces takes gigabytes.
+function same(actual, expected, label = '') {
+  assert.equal(actual.length, expected.length, label)
+  const i = actual.findIndex((x, n) => !isDeepStrictEqual(x, expected[n]))
+  if (i >= 0) assert.deepEqual(actual[i], expected[i], `${label} frame ${i}`)
+}
+
 test('an empty jack and a connected 0 V sound the same at full depth, in every model', () => {
   const pairs = [
     [law.Osc3, { hz: 220, fmDepth: 1, pwmDepth: 1, mode: 'hard' }, {}, { fm: 0, pwm: 0, sync: 0 }],
@@ -158,7 +166,7 @@ test('an empty jack and a connected 0 V sound the same at full depth, in every m
       { ins: [1, null, null, null], cvs: [null, null, null, null] }, { ins: [1, 0, 0, 0], cvs: [0, 0, 0, 0], masterCv: 0 }],
   ]
   for (const [Unit, knobs, empty, zero] of pairs)
-    assert.deepEqual(run(new Unit(48000), 2000, knobs, empty), run(new Unit(48000), 2000, knobs, zero), Unit.name)
+    same(run(new Unit(48000), 2000, knobs, empty), run(new Unit(48000), 2000, knobs, zero), Unit.name)
 })
 
 test('FM changes the cycle count by the worked ratio', () => {
@@ -174,7 +182,7 @@ test('PWM sets the mean of PUL and leaves SIN, TRI and SAW alone', () => {
   for (const [pwm, width] of [[null, 0.5], [2.5, 0.726], [-2.5, 0.274], [12, 1], [-12, 0]]) {
     const wave = run(new law.Osc3(48000), 48000, { hz: 100, pwmDepth: 1 }, { pwm })
     near(wave.reduce((s, x) => s + x.pul, 0) / 48000, 10 * width - 5, 0.02, pwm)
-    for (const id of ['sin', 'tri', 'saw']) assert.deepEqual(wave.map(x => x[id]), plain.map(x => x[id]), id)
+    for (const id of ['sin', 'tri', 'saw']) same(wave.map(x => x[id]), plain.map(x => x[id]), id)
   }
 })
 
@@ -187,7 +195,7 @@ test('hard sync restarts once per rising edge, with hysteresis and no edge from 
   const late = new law.Osc3(48000)
   run(late, 10, { hz: 440 }, { sync: 5 })
   assert.notEqual(late.process({ hz: 440, mode: 'hard' }, { sync: 5 }).tri, -5)
-  assert.deepEqual(run(new law.Osc3(48000), 500, { hz: 440 }, i => ({ sync: i % 50 < 25 ? 5 : 0 })), run(new law.Osc3(48000), 500, { hz: 440 }, {}))
+  same(run(new law.Osc3(48000), 500, { hz: 440 }, i => ({ sync: i % 50 < 25 ? 5 : 0 })), run(new law.Osc3(48000), 500, { hz: 440 }, {}))
   assert.throws(() => unit.process({ mode: 'soft' }, {}), RangeError)
 })
 
@@ -218,7 +226,7 @@ test('RES CV sets LP at the cutoff to 1 / damping, GAIN CV moves OUT only', () =
   }
   const shut = run(new law.Vcf2(rate), 2000, { gainDepth: 1 }, i => ({ in: sine(i), gainCv: 0 }))
   const open = run(new law.Vcf2(rate), 2000, { gainDepth: 1 }, i => ({ in: sine(i), gainCv: 5 }))
-  assert.deepEqual(open.map(x => x.lp), shut.map(x => x.lp))
+  same(open.map(x => x.lp), shut.map(x => x.lp))
   assert(shut.every(x => x.out === 0))
   open.forEach((x, i) => near(x.out, sine(i)))
 })

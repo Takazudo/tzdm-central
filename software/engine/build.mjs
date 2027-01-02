@@ -13,6 +13,9 @@ const api = ['create', 'destroy', 'plan_bytes', 'plan_buffer', 'connect', 'valid
   'validate_physical', 'connect_physical', 'stage_physical_remap', 'stage_physical_reset',
   'stage_reset', 'stage_remap', 'note_on', 'note_off', 'cc1', 'set', 'release', 'panic', 'resume', 'render', 'volts', 'monitor'].map(name => 'tzdm_' + name)
 
+// Adds the receiver revisions to a wide build. Never part of the default engine.
+export const receivers = '-DTZDM_WIDE_RECEIVERS'
+
 export function build(target, output, extra = [], exports = api) {
   const args = [...flags, ...extra, '-o', resolve(output)]
   const zig = process.env.ZIG
@@ -34,7 +37,7 @@ export function build(target, output, extra = [], exports = api) {
       const obj = resolve(temp, 'bridge.o')
       const platform = target === 'wasm' ? ['-target', 'wasm32-freestanding'] : ['-fPIC']
       execFileSync(zig, ['build-obj', '-O', 'ReleaseFast', ...platform, '--dep', 'voice',
-        '-Mroot=bridge.zig', '-Mvoice=../dsp/voice.zig', '-femit-bin=' + obj], { cwd, stdio: 'inherit' })
+        '-Mroot=' + (extra.includes(receivers) ? 'receivers.zig' : 'bridge.zig'), '-Mvoice=../dsp/voice.zig', '-femit-bin=' + obj], { cwd, stdio: 'inherit' })
       // A native object must include the kernels, even without a final executable.
       if (target === 'native' && args.includes('-c')) args.splice(args.indexOf('-c'), 1, '-r', '-nostdlib')
       execFileSync(compiler, [...args, '-DTZDM_VOICE', obj], { cwd, stdio: 'inherit' })

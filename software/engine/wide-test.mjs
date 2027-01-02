@@ -7,7 +7,8 @@ import { registry } from '../contracts/registry-v2.mjs'
 import { variants } from '../contracts/variants.mjs'
 import { manifest } from '../panels/manifest.mjs'
 import { compilePhysicalRack } from './compile-v3.mjs'
-import { buildWide } from './wide-build.mjs'
+import { buildWide, receivers } from './wide-build.mjs'
+import { testReceivers } from './receiver-test.mjs'
 import { compileWideRack, encodeWide } from './compile-wide.mjs'
 
 const size = 5408, edge = 32 + 32 * 152
@@ -43,10 +44,12 @@ function inventory() {
   console.log('PASS 20 approved faces, passive contacts, screens and append-only slot bounds')
 }
 
-function target(dir, fixtures) {
-  const name = join(dir, fixtures ? 'fixtures' : 'wide')
-  buildWide('native', name, fixtures, ['wide-traces.cpp'])
-  buildWide('wasm', name + '.wasm', fixtures)
+// Feature mask 1 builds the fixtures, 2 the receiver revisions.
+export function target(dir, features) {
+  const fixtures = features === 1, extra = features === 2 ? [receivers] : []
+  const name = join(dir, 'wide-' + features)
+  buildWide('native', name, fixtures, ['wide-traces.cpp', ...extra])
+  buildWide('wasm', name + '.wasm', fixtures, extra)
   const mod = new WebAssembly.Module(readFileSync(name + '.wasm'))
   assert.deepEqual(WebAssembly.Module.imports(mod), [])
   const api = new WebAssembly.Instance(mod).exports
@@ -55,8 +58,7 @@ function target(dir, fixtures) {
   assert.equal(api.tzdm_plan_buffer, undefined)
   for (const abi of [0, 1, 2, 4, 0xffffffff]) assert.equal(api.tzdm_wide_bytes(abi, 0), 0)
   assert.equal(api.tzdm_wide_bytes(3, 0), size)
-  assert.equal(api.tzdm_wide_bytes(3, 1), fixtures ? size : 0)
-  assert.equal(api.tzdm_wide_bytes(3, 2), 0)
+  for (const bits of [1, 2, 3, 4, 0x10000]) assert.equal(api.tzdm_wide_bytes(3, bits), bits === features ? size : 0)
   for (const bad of [0, api.memory.buffer.byteLength - size + 1, 0xffffffff])
     assert.equal(api.tzdm_validate_wide(bad, size), 1)
   for (let i = 0; i < 10; ++i) {
@@ -68,12 +70,12 @@ function target(dir, fixtures) {
     if (!i) console.log('Wide handle stride', handles[1] - handles[0], 'bytes')
     handles.forEach(e => api.tzdm_destroy(e))
   }
-  return { api, name, features: Number(fixtures) }
+  return { api, name, features }
 }
 
 // Replay the same byte stream in C++ and Wasm, including rejected commands.
 // Compare every result byte. Check independent voltage oracles below as well.
-function replay({ api, name, features }, rate, exercise) {
+export function replay({ api, name, features }, rate, exercise) {
   const e = api.tzdm_create(rate)
   assert(e)
   const ptr = api.tzdm_wide_buffer(e), mem = api.memory.buffer
@@ -450,7 +452,7 @@ export function testWide(legacy, dir) {
     console.log('SKIP wide traces. Set ZIG to Zig 0.14.1.')
     return
   }
-  const runtime = target(dir, false), fixtures = target(dir, true)
+  const runtime = target(dir, 0), fixtures = target(dir, 1)
   let image
   replay(fixtures, 48000, ({ encode }) => { image = encode(ordinary) })
   const e = legacy.tzdm_create(48000), p = legacy.tzdm_plan_buffer(e)
@@ -471,5 +473,6 @@ export function testWide(legacy, dir) {
   matrix(legacy, runtime)
   for (const check of [malformed, passive, swaps, observers, held]) replay(fixtures, 48000, check)
   for (const rate of rates) replay(fixtures, rate, maximum)
+  testReceivers(target(dir, 2), replay, { allPairs, matrix: matrix.bind(null, legacy), plain: runtime })
   console.log('PASS wide passive banks, normals, edit/reset, probes, panic and 32 nodes / 64 cables / 128 groups')
 }

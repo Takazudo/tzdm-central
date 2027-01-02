@@ -70,6 +70,11 @@ Wasm in the site assets. No wide entry is in the package exports.
    reserved for synthetic conformance builds with `TZDM_WIDE_FIXTURES`.
    These test sparse slot 11, output 7, one and two banks of four contacts,
    and four pairs. Suppressing the feature bit cannot activate those codes.
+   Bit 1 (`TZDM_FEATURE_RECEIVERS`) adds the [receiver
+   revisions](../contracts/receivers.md), codes 13–16 for OSC 3, AR 3,
+   VCF 2 and MIX4 2. Only a build with `receivers` from the build helper has
+   it. An image must declare the bit of every model in it. SYNC on OSC takes
+   exactly 0 (off) or 1 (hard). Probes on SIG and SYNC report the threshold.
 3. [Compile](compile-wide.mjs) on the control thread. Use
    `tzdm_wide_buffer(e)` for Wasm scratch and validate a complete image.
    Pass the actual accessible byte count. A native caller must supply a
