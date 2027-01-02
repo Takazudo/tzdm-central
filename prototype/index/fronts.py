@@ -36,17 +36,6 @@ def project_fronts(table, info, circuit, design):
     return row
 
 
-def pack(rows):
-    """Send each part profile once. Most of the 5,917 controls share a few."""
-    profiles = []
-    for row in rows:
-        for control in row["controls"].values():
-            if control[0] not in profiles:
-                profiles.append(control[0])
-            control[0] = profiles.index(control[0])
-    return dict(profiles=profiles, proposals=rows)
-
-
 def replay():
     adapter = import_module("prototype.panel-tools.adapter")
     table = dict(profiles={}, sizes={})
@@ -78,7 +67,7 @@ def replay():
                 counts[kind] += 1
             seen.add((key, name))
         project_fronts(table, choice, circuit, design)
-    require(len(seen) == 1020, "panel coverage")
+    require(len(seen) == 1560, "panel coverage")
     print(len(seen), counts)
     return json.dumps(table, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
 

@@ -1,0 +1,331 @@
+---
+title: "P241 · Chord Braid"
+description: "Can I keep a common tone still while the chord changes? Pulse STEP at 2 Hz, listen to OUT with VOCT grounded, ROOT 110 Hz, full BRAID, zero SPREAD and 80 ms glide. Step once while opening BRAID."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P015 · Divider Chords](/docs/prototype/p015/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P241-Core
+
+Can I keep a common tone still while the chord changes? Pulse STEP at 2 Hz, listen to OUT with VOCT grounded, ROOT 110 Hz, full BRAID, zero SPREAD and 80 ms glide. Step once while opening BRAID. Move BRAID and GLIDE together without bumping SPREAD.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep BRAID with GLIDE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put BRAID with GLIDE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P241-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P241-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P241-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P241-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P241-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P241-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P241-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P241-Core-Play-print.svg)
+
+Preferred front · Compact. 175 proposed fitted parts. [Expanded CSV](/prototype-data/P241-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P241-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iVOCT Transpose all voices · iSTEP Advance triad · kROOT Root frequency · sBRAID Blend pitch targets · kSPREAD Lift upper voice · kGLIDE Set glide time · oOUT Resynthesized voice
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Prefer for common tones because two voices need no movement.
+
+[Compare P241-Core with the other versions](/docs/prototype/p241/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Prefer for common tones because two voices need no movement.
+
+**Risk** · A tied assignment exchanges phases.
+
+**Cable path** · Patch top to bottom at left. VOCT → STEP → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, move BRAID and GLIDE together without bumping SPREAD. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P241-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VOCTbuf, ROOT, BRAID, SPREAD, GLIDE<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.VOCTbuf | path.VOCTbuf | VOCTbuf | buffered analog |
+| hands.ROOT | path.ROOT | ROOT | buffered analog |
+| hands.BRAID | path.BRAID | BRAID | buffered analog |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered analog |
+| hands.GLIDE | path.GLIDE | GLIDE | buffered analog |
+| hands.STEPQ | clock.STEPQ | STEPQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | conditioned output |
+
+#### P241-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.10933 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **Direct scan** · 20 × 5 = 100 µs. GP40 upward, discard and retain at fixed address for each of VOCTbuf, ROOT, BRAID, SPREAD, GLIDE
+- **Logic inputs** · One GPIO per collector or switch = 1 pins. GP6 STEPQ
+- **Scheduling screen** · 12000 + 4 × (16 × 128 + 480) = 22112 cycles/block. Against 40960 gross. 6 permutations × 60 plus 120 tie and commit operations. four sine voices × 28 plus 16 gain operations. Slice at most 480 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 8 = 16 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P241-A
+
+Can I keep a common tone still while the chord changes? Pulse STEP at 2 Hz, listen to OUT with VOCT grounded, ROOT 110 Hz, full BRAID, zero SPREAD and 80 ms glide. Clock HOME on the second chord and monitor BASS. Move BRAID and GLIDE together without bumping SPREAD.
+
+Choose Compact at 8 HP. It saves 3 HP. Keep BRAID with GLIDE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put BRAID with GLIDE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P241-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P241-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P241-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P241-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P241-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P241-A-Play-plugged.svg) · [Cutouts](/prototype-data/P241-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P241-A-Play-print.svg)
+
+Preferred front · Compact. 190 proposed fitted parts. [Expanded CSV](/prototype-data/P241-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P241-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iVOCT Transpose all voices · iSTEP Advance triad · kROOT Root frequency · sBRAID Blend pitch targets · kSPREAD Lift upper voice · kGLIDE Set glide time · oOUT Resynthesized voice · iHOME Restore first triad · oBASS Resynthesized voice
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Choose for bass anchoring because its output follows minimum pitch.
+
+[Compare P241-A with the other versions](/docs/prototype/p241/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Choose for bass anchoring because its output follows minimum pitch.
+
+**Risk** · The extra pulse advances past home.
+
+**Cable path** · Patch top to bottom at left. VOCT → STEP → HOME → OUT → BASS. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, move BRAID and GLIDE together without bumping SPREAD. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P241-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VOCTbuf, ROOT, BRAID, SPREAD, GLIDE<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPQ, HOMEQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, BASS<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.VOCTbuf | path.VOCTbuf | VOCTbuf | buffered analog |
+| hands.ROOT | path.ROOT | ROOT | buffered analog |
+| hands.BRAID | path.BRAID | BRAID | buffered analog |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered analog |
+| hands.GLIDE | path.GLIDE | GLIDE | buffered analog |
+| hands.STEPQ | clock.STEPQ | STEPQ | 3V2 contact or event |
+| hands.HOMEQ | clock.HOMEQ | HOMEQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | conditioned output |
+| path.BASS | send.BASS | BASS | conditioned output |
+
+#### P241-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.10933 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **Direct scan** · 20 × 5 = 100 µs. GP40 upward, discard and retain at fixed address for each of VOCTbuf, ROOT, BRAID, SPREAD, GLIDE
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 STEPQ, GP7 HOMEQ
+- **Scheduling screen** · 12000 + 4 × (16 × 128 + 480) = 22112 cycles/block. Against 40960 gross. 6 permutations × 60 plus 120 tie and commit operations. four sine voices × 28 plus 16 gain operations. Slice at most 480 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 8 = 16 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P241-B
+
+Can I keep a common tone still while the chord changes? Pulse STEP at 2 Hz, listen to OUT with VOCT grounded, ROOT 110 Hz, full BRAID, zero SPREAD and 80 ms glide. Set MAX and sweep FOLD to full. Move BRAID and GLIDE together without bumping SPREAD.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep BRAID with GLIDE between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put BRAID with GLIDE across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P241-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P241-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P241-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P241-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P241-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P241-B-Play-plugged.svg) · [Cutouts](/prototype-data/P241-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P241-B-Play-print.svg)
+
+Preferred front · Compact. 183 proposed fitted parts. [Expanded CSV](/prototype-data/P241-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P241-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iVOCT Transpose all voices · iSTEP Advance triad · kROOT Root frequency · sBRAID Blend pitch targets · kSPREAD Lift upper voice · kGLIDE Set glide time · oOUT Resynthesized voice · tCROSS Reverse destination ranking · kFOLD Contract outer intervals
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Reserve for exaggerated movement because the minimum guarantee is intentionally removed.
+
+[Compare P241-B with the other versions](/docs/prototype/p241/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Reserve for exaggerated movement because the minimum guarantee is intentionally removed.
+
+**Risk** · Contraction overshoots the median.
+
+**Cable path** · Patch top to bottom at left. VOCT → STEP → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, move BRAID and GLIDE together without bumping SPREAD. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P241-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VOCTbuf, ROOT, BRAID, SPREAD, GLIDE, FOLD<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPQ, CROSS<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.VOCTbuf | path.VOCTbuf | VOCTbuf | buffered analog |
+| hands.ROOT | path.ROOT | ROOT | buffered analog |
+| hands.BRAID | path.BRAID | BRAID | buffered analog |
+| hands.SPREAD | path.SPREAD | SPREAD | buffered analog |
+| hands.GLIDE | path.GLIDE | GLIDE | buffered analog |
+| hands.FOLD | path.FOLD | FOLD | buffered analog |
+| hands.STEPQ | clock.STEPQ | STEPQ | 3V2 contact or event |
+| hands.CROSS | clock.CROSS | CROSS | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | conditioned output |
+
+#### P241-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.10933 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **Direct scan** · 20 × 6 = 120 µs. GP40 upward, discard and retain at fixed address for each of VOCTbuf, ROOT, BRAID, SPREAD, GLIDE, FOLD
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 STEPQ, GP7 CROSS
+- **Scheduling screen** · 12000 + 4 × (16 × 128 + 480) = 22112 cycles/block. Against 40960 gross. 6 permutations × 60 plus 120 tie and commit operations. four sine voices × 28 plus 16 gain operations. Slice at most 480 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (16 + 2 × 16)/46875 = 1.024 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 8 = 16 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.182 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.182 + 2.31 + 1.2 + 52.7544 + 7 = 71.44642 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.55358 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

@@ -1,0 +1,335 @@
+---
+title: "P237 · Splice Loom"
+description: "Can two drifting loops meet for exactly five steps in thirteen? Feed unlike attacks to A and B. Set LEN 64, WEAVE five and SEAM eight. Pulse STEP. Raise WEAVE one position after a complete cycle."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P002 · Split Sentence](/docs/prototype/p002/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P237-Core
+
+Can two drifting loops meet for exactly five steps in thirteen? Feed unlike attacks to A and B. Set LEN 64, WEAVE five and SEAM eight. Pulse STEP. Raise WEAVE one position after a complete cycle. Increase the B quota while lengthening the seam.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep WEAVE with SEAM between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put WEAVE with SEAM across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P237-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P237-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P237-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P237-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P237-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P237-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P237-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P237-Core-Play-print.svg)
+
+Preferred front · Compact. 178 proposed fitted parts. [Expanded CSV](/prototype-data/P237-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P237-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iA Analysis audio · iB Analysis audio · iSTEP Advance mask · kLEN Slice length · sWEAVE Set B quota · kSEAM Crossfade at switch · oOUT Resynthesized voice
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Prefer for counted alternation because quotas survive irregular stepping.
+
+[Compare P237-Core with the other versions](/docs/prototype/p237/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Prefer for counted alternation because quotas survive irregular stepping.
+
+**Risk** · A quota edit changes the current cycle.
+
+**Cable path** · Patch top to bottom at left. A → B → STEP → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, increase the B quota while lengthening the seam. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P237-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>Abuf, Bbuf, LEN, WEAVE, SEAM<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.Abuf | path.Abuf | Abuf | buffered analog |
+| hands.Bbuf | path.Bbuf | Bbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.WEAVE | path.WEAVE | WEAVE | buffered analog |
+| hands.SEAM | path.SEAM | SEAM | buffered analog |
+| hands.STEPQ | clock.STEPQ | STEPQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | conditioned output |
+
+#### P237-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.48053 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **Direct scan** · 20 × 3 = 60 µs. GP40 upward, discard and retain at fixed address for each of LEN, WEAVE, SEAM
+- **Logic inputs** · One GPIO per collector or switch = 1 pins. GP6 STEPQ
+- **Scheduling screen** · 12000 + 4 × (16 × 105 + 250) = 19720 cycles/block. Against 40960 gross. two modular positions, quota, seam and reset bounded by 250. two readers × 44 plus 17 for writers. Slice at most 250 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (512 + 2 × 16)/46875 = 11.60533 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 12 + 128 = 140 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.056 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.056 + 2.31 + 1.2 + 52.7544 + 7 = 71.32042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.67958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P237-A
+
+Can two drifting loops meet for exactly five steps in thirteen? Feed unlike attacks to A and B. Set LEN 64, WEAVE five and SEAM eight. Pulse STEP. Drive RST at the phrase head and read BSEL. Increase the B quota while lengthening the seam.
+
+Choose Compact at 8 HP. It saves 5 HP. Keep WEAVE with SEAM between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put WEAVE with SEAM across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P237-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P237-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P237-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P237-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P237-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P237-A-Play-plugged.svg) · [Cutouts](/prototype-data/P237-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P237-A-Play-print.svg)
+
+Preferred front · Compact. 190 proposed fitted parts. [Expanded CSV](/prototype-data/P237-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P237-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iA Analysis audio · iB Analysis audio · iSTEP Advance mask · kLEN Slice length · sWEAVE Set B quota · kSEAM Crossfade at switch · oOUT Resynthesized voice · iRST Home both cursors · oBSEL Indicate B selected
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Choose when an external drum must follow B because the decision is exported.
+
+[Compare P237-A with the other versions](/docs/prototype/p237/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Choose when an external drum must follow B because the decision is exported.
+
+**Risk** · Reset advances twice.
+
+**Cable path** · Patch top to bottom at left. A → B → STEP → RST → OUT → BSEL. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, increase the B quota while lengthening the seam. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P237-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>Abuf, Bbuf, LEN, WEAVE, SEAM<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPQ, RSTQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, BSEL<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 BSEL<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.Abuf | path.Abuf | Abuf | buffered analog |
+| hands.Bbuf | path.Bbuf | Bbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.WEAVE | path.WEAVE | WEAVE | buffered analog |
+| hands.SEAM | path.SEAM | SEAM | buffered analog |
+| hands.STEPQ | clock.STEPQ | STEPQ | 3V2 contact or event |
+| hands.RSTQ | clock.RSTQ | RSTQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | conditioned output |
+| path.BSEL | send.BSEL | BSEL | conditioned output |
+| clock.GP16 BSEL | path.GP16 BSEL | GP16 BSEL | 3V2 GPIO |
+
+#### P237-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.48053 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **DC send BSEL** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 3 = 60 µs. GP40 upward, discard and retain at fixed address for each of LEN, WEAVE, SEAM
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 STEPQ, GP7 RSTQ
+- **Scheduling screen** · 12000 + 4 × (16 × 105 + 250) = 19720 cycles/block. Against 40960 gross. two modular positions, quota, seam and reset bounded by 250. two readers × 44 plus 17 for writers. Slice at most 250 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (512 + 2 × 16)/46875 = 11.60533 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 12 + 128 = 140 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.056 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.056 + 2.31 + 1.2 + 52.7544 + 7 = 71.32042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.67958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P237-B
+
+Can two drifting loops meet for exactly five steps in thirteen? Feed unlike attacks to A and B. Set LEN 64, WEAVE five and SEAM eight. Pulse STEP. Set REV and SLIP 127. Increase the B quota while lengthening the seam.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep WEAVE with SEAM between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put WEAVE with SEAM across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P237-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P237-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P237-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P237-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P237-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P237-B-Play-plugged.svg) · [Cutouts](/prototype-data/P237-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P237-B-Play-print.svg)
+
+Preferred front · Compact. 186 proposed fitted parts. [Expanded CSV](/prototype-data/P237-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P237-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iA Analysis audio · iB Analysis audio · iSTEP Advance mask · kLEN Slice length · sWEAVE Set B quota · kSEAM Crossfade at switch · oOUT Resynthesized voice · kSLIP Offset B start · tREV Reverse B reads
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Reserve for backward stutters because A timing stays intact.
+
+[Compare P237-B with the other versions](/docs/prototype/p237/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Reserve for backward stutters because A timing stays intact.
+
+**Risk** · Reverse borrows the A modulus.
+
+**Cable path** · Patch top to bottom at left. A → B → STEP → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, increase the B quota while lengthening the seam. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P237-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>Abuf, Bbuf, LEN, WEAVE, SEAM, SLIP<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>STEPQ, REV<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.Abuf | path.Abuf | Abuf | buffered analog |
+| hands.Bbuf | path.Bbuf | Bbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.WEAVE | path.WEAVE | WEAVE | buffered analog |
+| hands.SEAM | path.SEAM | SEAM | buffered analog |
+| hands.SLIP | path.SLIP | SLIP | buffered analog |
+| hands.STEPQ | clock.STEPQ | STEPQ | 3V2 contact or event |
+| hands.REV | clock.REV | REV | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | conditioned output |
+
+#### P237-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.48053 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **Direct scan** · 20 × 4 = 80 µs. GP40 upward, discard and retain at fixed address for each of LEN, WEAVE, SEAM, SLIP
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 STEPQ, GP7 REV
+- **Scheduling screen** · 12000 + 4 × (16 × 105 + 250) = 19720 cycles/block. Against 40960 gross. two modular positions, quota, seam and reset bounded by 250. two readers × 44 plus 17 for writers. Slice at most 250 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (512 + 2 × 16)/46875 = 11.60533 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 12 + 128 = 140 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

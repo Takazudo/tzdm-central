@@ -1,0 +1,344 @@
+---
+title: "P186 · Rim Walker"
+description: "Can a stereo image circulate after one strike? Set NOTE 220 Hz, WALK one turn/s, ROUND zero and TAIL 3 s. Trigger HIT and compare L and R. Walk through one revolution while holding tuning."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P046 · Strike Position Bar](/docs/prototype/p046/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P186-Core
+
+Can a stereo image circulate after one strike? Set NOTE 220 Hz, WALK one turn/s, ROUND zero and TAIL 3 s. Trigger HIT and compare L and R. Walk through one revolution while holding tuning. Quadrature readings exchange signs, then realign with the stationary trajectory.
+
+Choose Compact at 8 HP to save 1 HP. Follow the moving pair through a complete lap. Start at NOTE, then pinch between WALK and ROUND in the right finger column. Find ROUND 24 mm below the centre of WALK. Try Play for two independent hands. Set NOTE at the top. Move WALK with the right hand, keeping the other hand on ROUND, 12 mm above the centre of WALK. The low rail takes the leads outside both arcs. Keep for a stereo orbit independent of damping.
+
+[Compact · 8 HP](/prototype-data/P186-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P186-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P186-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P186-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P186-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P186-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P186-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P186-Core-Play-print.svg)
+
+Preferred front · Compact. 184 proposed fitted parts. [Expanded CSV](/prototype-data/P186-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P186-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Launch travelling modes m=1,2 at f and 2.2f from HIT plus IN. Read Re(z exp(imθ)) at θ and θ+π/2. ROUND sets the upper weight with a complementary lower weight. Use an unwrapped angle accumulator and wrap only at observation. Quadrature readings exchange signs, then realign with the stationary trajectory.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Launch travelling modes m=1,2 at f and 2.2f from HIT plus IN. Read Re(z exp(imθ)) at θ and θ+π/2. ROUND sets the upper weight with a complementary lower weight. Use an unwrapped angle accumulator and wrap only at observation. Quadrature readings exchange signs, then realign with the stationary trajectory.
+
+[Compare P186-Core with the other versions](/docs/prototype/p186/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Keep for a stereo orbit independent of damping.
+
+**Risk** · Check the predicted response under changing excitation. Quadrature readings exchange signs, then realign with the stationary trajectory. Keep for a stereo orbit independent of damping.
+
+**Cable path** · Patch top to bottom at left. HIT → IN → L → R. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep WALK to both ends while operating ROUND. Reject a snag, hidden legend or unintended change. For mode one require L²+R²=&#124;z&#124;² within 10⁻⁶. Reject any rotation-dependent state change or residual angle after one second.
+
+#### P186-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, NOTE, WALK, ROUND, TAIL<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>L, R<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.NOTE | path.NOTE | NOTE | buffered analog |
+| hands.WALK | path.WALK | WALK | buffered analog |
+| hands.ROUND | path.ROUND | ROUND | buffered analog |
+| hands.TAIL | path.TAIL | TAIL | buffered analog |
+| hands.HITQ | clock.HITQ | HITQ | 3V2 contact or event |
+| path.L | send.L | L | audio or envelope |
+| path.R | send.R | R | audio or envelope |
+
+#### P186-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 4 = 4 pins. GPIO40 onward in order NOTE, WALK, ROUND, TAIL. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 HITQ after GP0…5 codec.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P186-A
+
+Can a stereo image circulate after one strike? Set NOTE 220 Hz, WALK one turn/s, ROUND zero and TAIL 3 s. Trigger HIT and compare L and R. Add RATE +5 V and listen to LAP. Clip the speed after summation. Detect completed turns on the unwrapped accumulator and trigger the GP12 2 ms pulse through a 4.7 µs pole and separate buffer.
+
+Choose Compact at 9 HP to save 4 HP. Follow the moving pair through a complete lap. Start at NOTE, then pinch between WALK and ROUND in the right finger column. Find ROUND level with the centre of WALK. Try Play for two independent hands. Set NOTE at the top. Move WALK with the right hand, keeping the other hand on ROUND, 37 mm below the centre of WALK. The low rail takes the leads outside both arcs. Keep for marking the moving listening point.
+
+[Compact · 9 HP](/prototype-data/P186-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P186-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P186-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P186-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P186-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P186-A-Play-plugged.svg) · [Cutouts](/prototype-data/P186-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P186-A-Play-print.svg)
+
+Preferred front · Compact. 199 proposed fitted parts. [Expanded CSV](/prototype-data/P186-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P186-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Launch travelling modes m=1,2 at f and 2.2f from HIT plus IN. Read Re(z exp(imθ)) at θ and θ+π/2. ROUND sets the upper weight with a complementary lower weight. Use an unwrapped angle accumulator and wrap only at observation. Clip the speed after summation. Detect completed turns on the unwrapped accumulator and trigger the GP12 2 ms pulse through a 4.7 µs pole and separate buffer.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Launch travelling modes m=1,2 at f and 2.2f from HIT plus IN. Read Re(z exp(imθ)) at θ and θ+π/2. ROUND sets the upper weight with a complementary lower weight. Use an unwrapped angle accumulator and wrap only at observation. Clip the speed after summation. Detect completed turns on the unwrapped accumulator and trigger the GP12 2 ms pulse through a 4.7 µs pole and separate buffer.
+
+[Compare P186-A with the other versions](/docs/prototype/p186/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Keep for marking the moving listening point.
+
+**Risk** · Check the predicted response under changing excitation. Clip the speed after summation. Detect completed turns on the unwrapped accumulator and trigger the GP12 2 ms pulse through a 4.7 µs pole and separate buffer. Keep for marking the moving listening point.
+
+**Cable path** · Patch top to bottom at left. HIT → IN → RATE → L → R → LAP. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep WALK to both ends while operating ROUND. Reject a snag, hidden legend or unintended change. Require two pulses in (0,1&#93; s and none at zero speed. Reject a duplicate wrap at a block boundary.
+
+#### P186-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, NOTE, WALK, ROUND, TAIL, RATEbuf<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>L, R, LAP<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP12 lap<small>3V2 pulse</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.NOTE | path.NOTE | NOTE | buffered analog |
+| hands.WALK | path.WALK | WALK | buffered analog |
+| hands.ROUND | path.ROUND | ROUND | buffered analog |
+| hands.TAIL | path.TAIL | TAIL | buffered analog |
+| hands.RATEbuf | path.RATEbuf | RATEbuf | buffered analog |
+| hands.HITQ | clock.HITQ | HITQ | 3V2 contact or event |
+| path.L | send.L | L | audio or envelope |
+| path.R | send.R | R | audio or envelope |
+| path.LAP | send.LAP | LAP | audio or envelope |
+| clock.GP12 lap | path.GP12 lap | GP12 lap | 3V2 pulse |
+
+#### P186-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **RATEbuf guarded zero** · 6 / 4.2 = 1.42857 V. GP44 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order NOTE, WALK, ROUND, TAIL, RATEbuf. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 HITQ after GP0…5 codec.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P186-B
+
+Can a stereo image circulate after one strike? Set NOTE 220 Hz, WALK one turn/s, ROUND zero and TAIL 3 s. Trigger HIT and compare L and R. Select REV and pulse HOME halfway around. Set θ zero before evaluating the pickups. Reverse only the phase advance on later samples.
+
+Choose Compact at 9 HP to save 2 HP. Follow the moving pair through a complete lap. Start at NOTE, then pinch between WALK and DIR in the right finger column. Find DIR 24 mm below the centre of WALK. Try Play for two independent hands. Set NOTE at the top. Move WALK with the right hand, keeping the other hand on DIR, 11 mm below the centre of WALK. The low rail takes the leads outside both arcs. Prefer to cue a fixed location during a reverse sweep.
+
+[Compact · 9 HP](/prototype-data/P186-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P186-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P186-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P186-B-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P186-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P186-B-Play-plugged.svg) · [Cutouts](/prototype-data/P186-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P186-B-Play-print.svg)
+
+Preferred front · Compact. 193 proposed fitted parts. [Expanded CSV](/prototype-data/P186-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P186-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Launch travelling modes m=1,2 at f and 2.2f from HIT plus IN. Read Re(z exp(imθ)) at θ and θ+π/2. ROUND sets the upper weight with a complementary lower weight. Use an unwrapped angle accumulator and wrap only at observation. Set θ zero before evaluating the pickups. Reverse only the phase advance on later samples.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Launch travelling modes m=1,2 at f and 2.2f from HIT plus IN. Read Re(z exp(imθ)) at θ and θ+π/2. ROUND sets the upper weight with a complementary lower weight. Use an unwrapped angle accumulator and wrap only at observation. Set θ zero before evaluating the pickups. Reverse only the phase advance on later samples.
+
+[Compare P186-B with the other versions](/docs/prototype/p186/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Prefer to cue a fixed location during a reverse sweep.
+
+**Risk** · Check the predicted response under changing excitation. Set θ zero before evaluating the pickups. Reverse only the phase advance on later samples. Prefer to cue a fixed location during a reverse sweep.
+
+**Cable path** · Patch top to bottom at left. HIT → IN → HOME → L → R. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep WALK to both ends while operating DIR. Reject a snag, hidden legend or unintended change. Require immediate home alignment then decreasing phase. Reject any restart of the underlying decay.
+
+#### P186-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, NOTE, WALK, ROUND, TAIL<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>HITQ, HOMEQ, DIR<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>L, R<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.NOTE | path.NOTE | NOTE | buffered analog |
+| hands.WALK | path.WALK | WALK | buffered analog |
+| hands.ROUND | path.ROUND | ROUND | buffered analog |
+| hands.TAIL | path.TAIL | TAIL | buffered analog |
+| hands.HITQ | clock.HITQ | HITQ | 3V2 contact or event |
+| hands.HOMEQ | clock.HOMEQ | HOMEQ | 3V2 contact or event |
+| hands.DIR | clock.DIR | DIR | 3V2 contact or event |
+| path.L | send.L | L | audio or envelope |
+| path.R | send.R | R | audio or envelope |
+
+#### P186-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 4 = 4 pins. GPIO40 onward in order NOTE, WALK, ROUND, TAIL. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 3 pins. GP6 HITQ, GP7 HOMEQ, GP8 DIR after GP0…5 codec.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

@@ -4,8 +4,9 @@ import json
 import tempfile
 from pathlib import Path
 
+from .check import require_manifests
 from .circuits import check_circuit
-from .contract import ROLES, decode, digest, parse_register, require
+from .contract import GROUPS, ROLES, decode, digest, expand, parse_register, require
 from .designs import MINIMUM, check_design
 from .groups import load_all, load_group, owned
 
@@ -19,6 +20,14 @@ PILOTS = {
 REMOVALS = {"P021": ("sWINDOW", ["sWINA", "sWINB"]), "P055": ("iPACE", ["iHI", "iLO"]),
             "P059": ("sOPEN", ["sRATE", "sSPAN"]), "P069": ("sPULL", ["sUP", "sDOWN"]),
             "P080": ("oCLAP", ["kPAN", "oL", "oR"])}
+GROUP_CONTROLS = (
+    199, 211, 157, 159, 173, 188, 159, 149, 158, 166, 153, 153, 130, 137,
+    130, 158, 201, 144, 178, 164, 253, 286, 205, 233, 248, 271, 131, 192,
+    142, 145, 140, 147, 126, 131,  # P141–P170
+    119, 116, 125, 128, 119, 125,  # Resonators
+    128, 131, 134, 128, 128, 131,  # Effects
+    116, 125, 125, 131, 137, 122,  # DSP
+)
 
 
 def fixture(identity):
@@ -247,17 +256,34 @@ def populate(root, identities):
 def extension_mutations(identities):
     raw = Path(__file__).with_name("instruments.jsonl").read_bytes()
     lines = raw.splitlines(keepends=True)
+    reject("instrument lock changed through P140", lambda: parse_register(raw.replace(b"Rumble Press", b"Rumble Grid")))
+    reject("instrument lock changed through P170", lambda: parse_register(raw.replace(b"Twelve Doors", b"Twelve Gates")))
+    reject("instrument lock", lambda: parse_register(raw + lines[-1]))
+    reject("instrument lock", lambda: parse_register(b"".join(lines[:-1])))
+    reject("instrument lock", lambda: parse_register(raw.replace(b'"P260"', b'"P259"')))
+    last = decode(lines[-1])
+    for key in ("P000", "P261", "P01"):
+        reject("study out of range", lambda: expand(dict(last, id=key)))
+    for extra in ("iA", "kA"):
+        reject("duplicate", lambda: expand(dict(last, Core=last["Core"] + [extra])))
     lines[-2], lines[-1] = lines[-1], lines[-2]
     reject("instrument lock", lambda: parse_register(b"".join(lines)))
-    reject("instrument lock", lambda: parse_register(raw.replace(b"Rumble Press", b"Rumble Grid")))
     reject("instrument lock", lambda: parse_register(raw.replace(b"Scale Sweep", b"Scale Sweeq")))
-    reject("instrument lock", lambda: parse_register(b"".join(raw.splitlines(keepends=True)[:-1])))
 
-    for group, count in (("C27", 131), ("C28", 192), ("C29", 142), ("C30", 145), ("C31", 140),
-                         ("C32", 147), ("C33", 126), ("C34", 131)):
-        members = [v for v in identities.values() if v["circuit_group"] == group]
-        require(len(members) == 15 and sum(len(v["controls"]) for v in members) == count,
-                f"{group} extension totals")
+    require(len(GROUPS) == len(GROUP_CONTROLS) == 52, "group coverage")
+    for n, count in enumerate(GROUP_CONTROLS, 1):
+        members = [identities[f"P{i:03}-{v}"] for i in range(n * 5 - 4, n * 5 + 1)
+                   for v in ("Core", "A", "B")]
+        require(all(v["circuit_group"] == f"C{n:02}" and v["design_group"] == f"D{n:02}"
+                    for v in members) and sum(len(v["controls"]) for v in members) == count,
+                f"group {n} ownership or control count")
+
+    for study in ("P141", "P170", "P171", "P201", "P231", "P260"):
+        for version, other in (("A", "B"), ("B", "A")):
+            expected = identities[f"{study}-{version}"]
+            circuit, _ = fixture(expected)
+            circuit["delta"] = identities[f"{study}-{other}"]["delta"]
+            reject("stale delta", lambda: check_circuit(circuit, expected))
 
     expected = identities["P140-B"]
     circuit, _ = fixture(expected)
@@ -302,16 +328,23 @@ def self_test(data):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         populate(root, identities)
+        require_manifests(root)
         reject("wrong record scope", lambda: load_all(root, data))
         collection_mutations(root, data)
         index, rows = load_all(root, data, fixtures=True)
-        require(len(index) == 510 and sum(len(r["controls"]) for r in rows) == 5917, "projection")
-        require(sum(r["fitted"] for r in rows) == 8467 and
-                sum(len(r["layouts"]) for r in rows) == 1020, "fixture totals")
-        for group in ("C28", "D28", "C34", "D34"):
+        require(len(index) == len(rows) == 780, "projection")
+        for count, controls, fitted in ((420, 5086, 7186), (510, 5917, 8467), (780, 8185, 12085)):
+            prefix = rows[:count]
+            require(sum(len(r["controls"]) for r in prefix) == controls and
+                    sum(r["fitted"] for r in prefix) == fitted and
+                    sum(len(r["layouts"]) for r in prefix) == count * 2, f"{count} fixture totals")
+        for group in ("C00", "D00", "C53", "D53"):
+            reject("unknown group", lambda: load_group(root, data, group, fixtures=True))
+        for group in ("C28", "D28", "C34", "D34", "C52", "D52"):
             last = root / group / "records.json"
             saved = last.read_bytes()
             last.unlink()
+            reject(f"{group}/records.json", lambda: require_manifests(root))
             reject(f"{group}/records.json", lambda: load_all(root, data, fixtures=True))
             last.write_bytes(saved)
         load_group(root, data, "C01", fixtures=True)

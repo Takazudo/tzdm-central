@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 
 from prototype.shared.contract import GROUPS, catalog, decode, require
 from prototype.shared.groups import load_group, owned, records
+from prototype.site.drawings import drawing
 
 SOURCE = Path(__file__).resolve().parents[1]
 BASE = "/docs/prototype/"
@@ -31,7 +32,7 @@ def guide(path):
             if not p.startswith(("#", "|"))]
 
 
-def quantizer_notes(path, design, patch):
+def opening_notes(path, design, patch):
     """These guides go straight on with positions and links, so only their opening is prose for a player."""
     opening = path.read_text(encoding="utf-8").partition("\n## ")[0]
     prose = (p.replace("**", "").strip() for p in opening.strip().split("\n\n")[1:])
@@ -84,11 +85,11 @@ def project(entry, circuit, design, destination):
     circuit.pop("analysis")
     circuit["diagram"].pop("drawing")
     comparison = owned(ddir, design.pop("comparison"))
-    quantizer = entry["design_group"] in QUANTIZERS
-    notes = quantizer_notes(comparison, design, circuit["patch"]) if quantizer else guide(comparison)
+    use_opening = entry["design_group"] in QUANTIZERS or key >= "P171"
+    notes = opening_notes(comparison, design, circuit["patch"]) if use_opening else guide(comparison)
     recommendation = next((p.removeprefix("Curation. ") for p in notes if p.startswith("Curation. ")),
                           notes[0] if notes else design["selection_reason"])
-    if quantizer:
+    if use_opening:
         recommendation = design["selection_reason"]
     if entry["design_group"] in ("D27", "D28"):
         # In these guides the opening restates the patch. The second paragraph
@@ -102,7 +103,7 @@ def project(entry, circuit, design, destination):
         panels[name] = {k: layout[k] for k in ("hp", "width_mm", "height_mm")}
         for view in VIEWS:
             path = owned(ddir, layout.pop(view))
-            shutil.copyfile(path, destination / f"{key}-{name}-{view}.svg")
+            (destination / f"{key}-{name}-{view}.svg").write_bytes(drawing(key, path.read_bytes()))
             if view == "plugged":
                 warning = ElementTree.parse(path).find(".//*[@id='cable-warning']")
                 require(warning is not None, f"{key}: missing cable diagnostics")
@@ -189,7 +190,7 @@ def compile_site(doc, *, pilots=False):
         for rows in pool.map(compile_group, groups, [assets] * len(groups)):
             for row in rows:
                 studies[row["key"][:4]].append(row)
-    require(len(studies) == (10 if pilots else 170), "incomplete collection")
+    require(len(studies) == (10 if pilots else 260), "incomplete collection")
     links, index, dictionary = [], [], {}
     for study, versions in studies.items():
         first = versions[0]

@@ -15,7 +15,7 @@ class Choices(unittest.TestCase):
         cls.data = projection()
 
     def test_studies(self):
-        self.assertEqual(len(self.data["decisions"]), 510)
+        self.assertEqual(len(self.data["decisions"]), 780)
         at = {r["id"]: i for i, r in enumerate(self.rows)}
         for change in (
             lambda a: a.pop(),
@@ -24,6 +24,9 @@ class Choices(unittest.TestCase):
             lambda a: a[at["P138"]].update(compare="P136"),
             lambda a: a[at["P151"]].update(compare="P152"),
             lambda a: a[at["P169"]].update(compare="P167"),
+            lambda a: a[at["P171"]].update(compare="P187"),
+            lambda a: a[at["P203"]].update(compare="P201"),
+            lambda a: a[at["P234"]].update(compare="P248"),
             lambda a: a.append(a[0]),
             lambda a: a[0].update(compare="P000"),
             lambda a: a[1].update(compare="P002"),

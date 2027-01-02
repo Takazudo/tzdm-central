@@ -40,7 +40,8 @@ def editorial(names, rows):
                         ("P141", "P147"), ("P151", "P154"), ("P161", "P163")):
         require(by_id[left]["compare"] == right and by_id[right]["compare"] == left, left + " pair")
     for study, peer in (("P135", "P136"), ("P138", "P137"),
-                        ("P156", "P159"), ("P169", "P166")):
+                        ("P156", "P159"), ("P169", "P166"),
+                        ("P171", "P046"), ("P203", "P091"), ("P234", "P036")):
         require(by_id[study]["compare"] == peer, study + " comparison")
     return decisions
 
@@ -103,12 +104,17 @@ def compare(identity, circuit, design, known):
 
 
 def collect():
+    yield from _collect_groups(GROUPS)
+
+
+def _collect_groups(numbers):
+    """Workers validate the whole register, then join disjoint groups in the temporary tree."""
     names, identities = catalog()
     with (HERE / "choices.tsv").open(encoding="utf-8", newline="") as stream:
         choices = editorial(names, csv.DictReader(stream, delimiter="\t"))
     require(choices.keys() == identities.keys(), "version coverage")
     known = baseline()
-    for number in GROUPS:
+    for number in numbers:
         group = {k: i for k, i in identities.items() if i["design_group"] == "D" + number}
         circuits = records(ROOT, "C" + number, group)
         designs = records(ROOT, "D" + number, group)

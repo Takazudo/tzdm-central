@@ -1,0 +1,338 @@
+---
+title: "P179 · Accordion Lung"
+description: "Can a reed keep speaking below its starting pressure? Hold GATE high, ROOT 220 Hz, REED .6, DRAG 1 s. Monitor OUT. Sweep AIR to .7 then back through .5 slowly."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P049 · Bowed Mode](/docs/prototype/p049/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P179-Core
+
+Can a reed keep speaking below its starting pressure? Hold GATE high, ROOT 220 Hz, REED .6, DRAG 1 s. Monitor OUT. Sweep AIR to .7 then back through .5 slowly. The valve still speaks at .5 on descent.
+
+Choose Compact at 6 HP to save 3 HP. Keep the trip point accessible on either breath. Start at ROOT, then pinch between AIR and REED in the right finger column. Find REED 6 mm above the centre of AIR. Try Play for two independent hands. Set ROOT at the top. Move AIR with the right hand, keeping the other hand on REED, 37 mm below the centre of AIR. The low rail takes the leads outside both arcs. Keep to articulate phrases with one sustained gate.
+
+[Compact · 6 HP](/prototype-data/P179-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P179-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P179-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P179-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P179-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P179-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P179-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P179-Core-Play-print.svg)
+
+Preferred front · Compact. 175 proposed fitted parts. [Expanded CSV](/prototype-data/P179-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P179-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Low-pass gated AIR with 40 ms time constant. Open above REED and close below REED−.15. While speaking add .002 times pressure times a phase-locked bounded reed pulse. IN supplies separate acoustic excitation. Rotate pressure axes in ratio 1:2.03 and mix 3:1. No pressure or acoustic input means decay only. The valve still speaks at .5 on descent.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Low-pass gated AIR with 40 ms time constant. Open above REED and close below REED−.15. While speaking add .002 times pressure times a phase-locked bounded reed pulse. IN supplies separate acoustic excitation. Rotate pressure axes in ratio 1:2.03 and mix 3:1. No pressure or acoustic input means decay only. The valve still speaks at .5 on descent.
+
+[Compare P179-Core with the other versions](/docs/prototype/p179/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Keep to articulate phrases with one sustained gate.
+
+**Risk** · Check the predicted response under changing excitation. The valve still speaks at .5 on descent. Keep to articulate phrases with one sustained gate.
+
+**Cable path** · Patch left to right below the hands. IN → GATE → OUT. Drop leads vertically. Vertical leads cover 51.9% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep AIR to both ends while operating REED. Reject a snag, hidden legend or unintended change. Reject speaking at .5 from rest or persistence below .45 settled. With GATE low require passive decay after closure.
+
+#### P179-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, ROOT, AIR, REED, DRAG<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.ROOT | path.ROOT | ROOT | buffered analog |
+| hands.AIR | path.AIR | AIR | buffered analog |
+| hands.REED | path.REED | REED | buffered analog |
+| hands.DRAG | path.DRAG | DRAG | buffered analog |
+| hands.GATEQ | clock.GATEQ | GATEQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+
+#### P179-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 4 = 4 pins. GPIO40 onward in order ROOT, AIR, REED, DRAG. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 GATEQ after GP0…5 codec.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P179-A
+
+Can a reed keep speaking below its starting pressure? Hold GATE high, ROOT 220 Hz, REED .6, DRAG 1 s. Monitor OUT. Set AIR .3 and drive AIRCV +4 V. Monitor FLOW. Clip the sum then tap the signed drive before pressure integration into the body.
+
+Choose Compact at 9 HP to save 2 HP. Keep the trip point accessible on either breath. Start at ROOT, then pinch between AIR and REED in the left finger column. Find REED 2 mm below the centre of AIR. Try Play for two independent hands. Set ROOT at the top. Move AIR with the left hand, keeping the other hand on REED, 1 mm below the centre of AIR. The low rail takes the leads outside both arcs. Keep for distinguishing valve onset from cavity latency.
+
+[Compact · 9 HP](/prototype-data/P179-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P179-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P179-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P179-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P179-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P179-A-Play-plugged.svg) · [Cutouts](/prototype-data/P179-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P179-A-Play-print.svg)
+
+Preferred front · Compact. 194 proposed fitted parts. [Expanded CSV](/prototype-data/P179-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P179-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Low-pass gated AIR with 40 ms time constant. Open above REED and close below REED−.15. While speaking add .002 times pressure times a phase-locked bounded reed pulse. IN supplies separate acoustic excitation. Rotate pressure axes in ratio 1:2.03 and mix 3:1. No pressure or acoustic input means decay only. Clip the sum then tap the signed drive before pressure integration into the body.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Low-pass gated AIR with 40 ms time constant. Open above REED and close below REED−.15. While speaking add .002 times pressure times a phase-locked bounded reed pulse. IN supplies separate acoustic excitation. Rotate pressure axes in ratio 1:2.03 and mix 3:1. No pressure or acoustic input means decay only. Clip the sum then tap the signed drive before pressure integration into the body.
+
+[Compare P179-A with the other versions](/docs/prototype/p179/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Keep for distinguishing valve onset from cavity latency.
+
+**Risk** · Check the predicted response under changing excitation. Clip the sum then tap the signed drive before pressure integration into the body. Keep for distinguishing valve onset from cavity latency.
+
+**Cable path** · Patch top to bottom at right. IN → GATE → AIRCV → OUT → FLOW. Drop leads vertically. Vertical leads cover 22.8% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep AIR to both ends while operating REED. Reject a snag, hidden legend or unintended change. Require flow after .6 is crossed at about 78 ms and no pilot at zero drive. Reject pickup leakage into FLOW.
+
+#### P179-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, ROOT, AIR, REED, DRAG, AIRCVbuf<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, FLOW<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.ROOT | path.ROOT | ROOT | buffered analog |
+| hands.AIR | path.AIR | AIR | buffered analog |
+| hands.REED | path.REED | REED | buffered analog |
+| hands.DRAG | path.DRAG | DRAG | buffered analog |
+| hands.AIRCVbuf | path.AIRCVbuf | AIRCVbuf | buffered analog |
+| hands.GATEQ | clock.GATEQ | GATEQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+| path.FLOW | send.FLOW | FLOW | audio or envelope |
+
+#### P179-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **AIRCVbuf guarded zero** · 6 / 4.2 = 1.42857 V. GP44 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order ROOT, AIR, REED, DRAG, AIRCVbuf. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 GATEQ after GP0…5 codec.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P179-B
+
+Can a reed keep speaking below its starting pressure? Hold GATE high, ROOT 220 Hz, REED .6, DRAG 1 s. Monitor OUT. With AIR one, switch PUSH to PULL then open VENT fully. Reverse the source sign after hysteresis. Vent reduces the command before smoothing.
+
+Choose Compact at 9 HP to save 1 HP. Keep the trip point accessible on either breath. Start at ROOT, then pinch between AIR and VENT in the left finger column. Find VENT 1 mm below the centre of AIR. Try Play for two independent hands. Set ROOT at the top. Move AIR with the left hand, keeping the other hand on VENT, 27 mm above the centre of AIR. The low rail takes the leads outside both arcs. Prefer for reversing breath without clearing the room tone.
+
+[Compact · 9 HP](/prototype-data/P179-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P179-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P179-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P179-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P179-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P179-B-Play-plugged.svg) · [Cutouts](/prototype-data/P179-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P179-B-Play-print.svg)
+
+Preferred front · Compact. 183 proposed fitted parts. [Expanded CSV](/prototype-data/P179-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P179-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Low-pass gated AIR with 40 ms time constant. Open above REED and close below REED−.15. While speaking add .002 times pressure times a phase-locked bounded reed pulse. IN supplies separate acoustic excitation. Rotate pressure axes in ratio 1:2.03 and mix 3:1. No pressure or acoustic input means decay only. Reverse the source sign after hysteresis. Vent reduces the command before smoothing.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Low-pass gated AIR with 40 ms time constant. Open above REED and close below REED−.15. While speaking add .002 times pressure times a phase-locked bounded reed pulse. IN supplies separate acoustic excitation. Rotate pressure axes in ratio 1:2.03 and mix 3:1. No pressure or acoustic input means decay only. Reverse the source sign after hysteresis. Vent reduces the command before smoothing.
+
+[Compare P179-B with the other versions](/docs/prototype/p179/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Prefer for reversing breath without clearing the room tone.
+
+**Risk** · Check the predicted response under changing excitation. Reverse the source sign after hysteresis. Vent reduces the command before smoothing. Prefer for reversing breath without clearing the room tone.
+
+**Cable path** · Patch top to bottom at right. IN → GATE → OUT. Drop leads vertically. Vertical leads cover 20.3% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep AIR to both ends while operating VENT. Reject a snag, hidden legend or unintended change. At .5 settled retain the existing valve state. Reject a new onset there after releasing and reapplying GATE or a failure to invert drive.
+
+#### P179-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, ROOT, AIR, REED, DRAG, VENT<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>GATEQ, PULL<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.ROOT | path.ROOT | ROOT | buffered analog |
+| hands.AIR | path.AIR | AIR | buffered analog |
+| hands.REED | path.REED | REED | buffered analog |
+| hands.DRAG | path.DRAG | DRAG | buffered analog |
+| hands.VENT | path.VENT | VENT | buffered analog |
+| hands.GATEQ | clock.GATEQ | GATEQ | 3V2 contact or event |
+| hands.PULL | clock.PULL | PULL | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+
+#### P179-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order ROOT, AIR, REED, DRAG, VENT. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 2 pins. GP6 GATEQ, GP7 PULL after GP0…5 codec.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.182 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.182 + 2.31 + 1.2 + 52.7544 + 7 = 71.44642 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.55358 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

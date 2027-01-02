@@ -1,0 +1,357 @@
+---
+title: "P247 · Accent Map"
+description: "Can one rest soften just one accent on the next pass? Send percussion to IN and matching eighth notes to CLK. Set STEPS four, LEARN half and FORGET quarter. Monitor CV and ACC. Drop only the second hit of a repeated bar."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P089 · Spectral Balance](/docs/prototype/p089/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P247-Core
+
+Can one rest soften just one accent on the next pass? Send percussion to IN and matching eighth notes to CLK. Set STEPS four, LEARN half and FORGET quarter. Monitor CV and ACC. Drop only the second hit of a repeated bar. Balance decay and learning without brushing the clock lead.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep LEARN with FORGET between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put LEARN with FORGET across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P247-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P247-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P247-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P247-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P247-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P247-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P247-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P247-Core-Play-print.svg)
+
+Preferred front · Compact. 177 proposed fitted parts. [Expanded CSV](/prototype-data/P247-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P247-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iIN Analysis audio · iCLK Index accent steps · kSTEPS Set length · sLEARN Weight new strengths · kFORGET Decay on absence · oCV Stored strength · oACC Strong step
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Prefer for gradual shading because adjacent slots have independent decay.
+
+[Compare P247-Core with the other versions](/docs/prototype/p247/?variant=Core&compare=variants&view=plugged)
+
+**Advance** · Prefer for gradual shading because adjacent slots have independent decay.
+
+**Risk** · One rest wipes the row.
+
+**Cable path** · Patch top to bottom at left. IN → CLK → CV → ACC. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, balance decay and learning without brushing the clock lead. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P247-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, STEPS, LEARN, FORGET<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV, ACC<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP17 ACC<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.STEPS | path.STEPS | STEPS | buffered analog |
+| hands.LEARN | path.LEARN | LEARN | buffered analog |
+| hands.FORGET | path.FORGET | FORGET | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| path.ACC | send.ACC | ACC | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+| clock.GP17 ACC | path.GP17 ACC | GP17 ACC | 3V2 GPIO |
+
+#### P247-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.05387 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send ACC** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 3 = 60 µs. GP40 upward, discard and retain at fixed address for each of STEPS, LEARN, FORGET
+- **Logic inputs** · One GPIO per collector or switch = 1 pins. GP6 CLKQ
+- **Scheduling screen** · 12000 + 4 × (16 × 28 + 2500) = 23792 cycles/block. Against 40960 gross. 512 peak comparisons × 4 plus 452 slot operations. onset difference and pending read. Slice at most 2500 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (512 + 2 × 16)/46875 = 11.60533 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 8 = 16 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.056 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.056 + 2.31 + 1.2 + 52.7544 + 7 = 71.32042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.67958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P247-A
+
+Can one rest soften just one accent on the next pass? Send percussion to IN and matching eighth notes to CLK. Set STEPS four, LEARN half and FORGET quarter. Monitor CV and ACC. Pulse CLEAR with CLK and route LAP to a counter. Balance decay and learning without brushing the clock lead.
+
+Choose Compact at 8 HP. It saves 5 HP. Keep LEARN with FORGET between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put LEARN with FORGET across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P247-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P247-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P247-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P247-A-Compact-print.svg)
+
+[Play · 13 HP](/prototype-data/P247-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P247-A-Play-plugged.svg) · [Cutouts](/prototype-data/P247-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P247-A-Play-print.svg)
+
+Preferred front · Compact. 192 proposed fitted parts. [Expanded CSV](/prototype-data/P247-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P247-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iIN Analysis audio · iCLK Index accent steps · kSTEPS Set length · sLEARN Weight new strengths · kFORGET Decay on absence · oCV Stored strength · oACC Strong step · iCLEAR Erase pattern · oLAP First step
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Choose for live replacement because the restart is visible.
+
+[Compare P247-A with the other versions](/docs/prototype/p247/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Choose for live replacement because the restart is visible.
+
+**Risk** · A stale first beat is counted.
+
+**Cable path** · Patch top to bottom at left. IN → CLK → CLEAR → CV → ACC → LAP. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, balance decay and learning without brushing the clock lead. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P247-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, STEPS, LEARN, FORGET<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, CLEARQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV, ACC, LAP<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP17 ACC, GP18 LAP<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.STEPS | path.STEPS | STEPS | buffered analog |
+| hands.LEARN | path.LEARN | LEARN | buffered analog |
+| hands.FORGET | path.FORGET | FORGET | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.CLEARQ | clock.CLEARQ | CLEARQ | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| path.ACC | send.ACC | ACC | conditioned output |
+| path.LAP | send.LAP | LAP | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+| clock.GP17 ACC | path.GP17 ACC | GP17 ACC | 3V2 GPIO |
+| clock.GP18 LAP | path.GP18 LAP | GP18 LAP | 3V2 GPIO |
+
+#### P247-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.05387 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send ACC** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **DC send LAP** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP18 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 3 = 60 µs. GP40 upward, discard and retain at fixed address for each of STEPS, LEARN, FORGET
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 CLKQ, GP7 CLEARQ
+- **Scheduling screen** · 12000 + 4 × (16 × 28 + 2500) = 23792 cycles/block. Against 40960 gross. 512 peak comparisons × 4 plus 452 slot operations. onset difference and pending read. Slice at most 2500 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (512 + 2 × 16)/46875 = 11.60533 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 8 = 16 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.056 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 7 + 2.056 + 2.31 + 1.2 + 52.7544 + 7 = 72.32042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 7 + 8 = 15.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 23.67958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P247-B
+
+Can one rest soften just one accent on the next pass? Send percussion to IN and matching eighth notes to CLK. Set STEPS four, LEARN half and FORGET quarter. Monitor CV and ACC. Raise SWING in HOLD then shorten the clock period abruptly. Balance decay and learning without brushing the clock lead.
+
+Choose Compact at 8 HP. It saves 2 HP. Keep LEARN with FORGET between the left cable exits and the setup column. Follow the thumb vertically. Play changes the grip sequence. Put LEARN with FORGET across the centre stroke. Approach from the side and let leads fall below both wrists.
+
+[Compact · 8 HP](/prototype-data/P247-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P247-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P247-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P247-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P247-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P247-B-Play-plugged.svg) · [Cutouts](/prototype-data/P247-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P247-B-Play-print.svg)
+
+Preferred front · Compact. 185 proposed fitted parts. [Expanded CSV](/prototype-data/P247-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P247-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · iIN Analysis audio · iCLK Index accent steps · kSTEPS Set length · sLEARN Weight new strengths · kFORGET Decay on absence · oCV Stored strength · oACC Strong step · tHOLD Freeze learning · kSWING Delay odd read
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Condition controls and convert active signals** · Reserve for offbeat automation because the stored row stays aligned.
+
+[Compare P247-B with the other versions](/docs/prototype/p247/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Reserve for offbeat automation because the stored row stays aligned.
+
+**Risk** · Late read overwrites the following step.
+
+**Cable path** · Patch top to bottom at left. IN → CLK → CV → ACC. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With every jack occupied, balance decay and learning without brushing the clock lead. Reject if a lead hides a required mark, the setup control moves or the paired grip cannot reach both stops.
+
+#### P247-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, STEPS, LEARN, FORGET, SWING<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>CLKQ, HOLD<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>CV, ACC<small>conditioned output</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP16 CV<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP17 ACC<small>3V2 GPIO</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.STEPS | path.STEPS | STEPS | buffered analog |
+| hands.LEARN | path.LEARN | LEARN | buffered analog |
+| hands.FORGET | path.FORGET | FORGET | buffered analog |
+| hands.SWING | path.SWING | SWING | buffered analog |
+| hands.CLKQ | clock.CLKQ | CLKQ | 3V2 contact or event |
+| hands.HOLD | clock.HOLD | HOLD | 3V2 contact or event |
+| path.CV | send.CV | CV | conditioned output |
+| path.ACC | send.ACC | ACC | conditioned output |
+| clock.GP16 CV | path.GP16 CV | GP16 CV | 3V2 PWM |
+| clock.GP17 ACC | path.GP17 ACC | GP17 ACC | 3V2 GPIO |
+
+#### P247-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (ADC + DAC + 32)/46875 = 1.05387 ms. Active AC legs only, plus two scheduling windows. Add analysis, event and DC settling times.
+- **DC send CV** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP16 full-scale before cable. Scale duty for 0…5 V at calibrated load.
+- **DC send ACC** · 3.208 × (1 + (10 + 10)/20) = 6.416 V. GP17 full-scale before cable. Logic high.
+- **Direct scan** · 20 × 4 = 80 µs. GP40 upward, discard and retain at fixed address for each of STEPS, LEARN, FORGET, SWING
+- **Logic inputs** · One GPIO per collector or switch = 2 pins. GP6 CLKQ, GP7 HOLD
+- **Scheduling screen** · 12000 + 4 × (16 × 28 + 2500) = 23792 cycles/block. Against 40960 gross. 512 peak comparisons × 4 plus 452 slot operations. onset difference and pending read. Slice at most 2500 per block. No timing measurement.
+- **Recognition and commit bound** · 1000 × (512 + 2 × 16)/46875 = 11.60533 ms. One full window after alignment plus worker hop. Add converter traversal and multi-frame persistence.
+- **Signal state** · 8 + 8 = 16 KiB. First and second stripe reservations respectively. See memory ledger for platform overhead.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 71.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

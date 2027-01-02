@@ -13,7 +13,7 @@ from prototype.shared.contract import require
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--refresh", action="store_true", help="regenerate the five reviewed tables")
-    parser.add_argument("--export", type=Path, help="new directory for 510 BOM pairs and full index")
+    parser.add_argument("--export", type=Path, help="new directory for 780 BOM pairs and full index")
     parser.add_argument("--select", action="extend", nargs="+", default=[], metavar="P001[-A][:Play]",
                         help="one choice per study, defaults to Core and Compact")
     return parser.parse_args(argv)

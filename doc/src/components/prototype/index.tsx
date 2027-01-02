@@ -1,7 +1,7 @@
 "use client";
 
 import { getScope } from "@takazudo/zfb/zudo-react";
-import { base, data, layouts, get, family, choice, code, hp, label, readSet, study, variant, csv,
+import { base, data, layouts, loadSearch, family, choice, code, hp, label, readSet, study, variant, csv,
   type Choice, type Index, type Layout, type Version } from "./data";
 import { button, el, link, p, save, select, strip } from "./dom";
 import { candidates } from "./pcb";
@@ -13,19 +13,15 @@ const options = (strings: string[]): [string, string][] => strings.map(s => [s, 
 // A shared URL owns its explicit set. Plain in-site links carry no set parameter.
 // History entries should follow later edits in this tab, including a clear.
 const storageKey = "prototype.selected";
-// Client-side route changes reuse this module without updating document.referrer.
+// Keep a fallback for tabs where storage is disabled.
 let currentSet: string | undefined;
 function initialSet(query: URLSearchParams) {
   const link = query.get("set") || "";
   try {
     const revisit = history.state?.prototypeVisited;
     if (!revisit && query.has("set")) return link;
-    const internal = document.referrer && new URL(document.referrer).origin === location.origin;
-    // A page restored from the back/forward cache can have an older in-memory copy.
-    if (revisit || internal || currentSet !== undefined) {
-      return sessionStorage.getItem(storageKey) ?? currentSet ?? link;
-    }
-    return link;
+    // Plain links and restored pages retain the latest selection in this tab.
+    return sessionStorage.getItem(storageKey) ?? currentSet ?? link;
   } catch {
     return currentSet ?? link;
   }
@@ -68,15 +64,15 @@ function activate(root: HTMLElement, index: Index) {
   function sync() {
     const value = current().map(code).join(",");
     set("set", value);
+    const url = new URL(location.href);
+    url.search = query.toString();
+    history.replaceState({...history.state, prototypeVisited:true}, "", url);
     currentSet = value;
     try {
       sessionStorage.setItem(storageKey, value);
     } catch {
       // Shared URLs remain usable when browser storage is disabled.
     }
-    const url = new URL(location.href);
-    url.search = query.toString();
-    history.replaceState({...history.state, prototypeVisited:true}, "", url);
   }
   function destination(item?: Choice) {
     const url = new URL(item?.row.path || base, location.origin);
@@ -315,36 +311,55 @@ function activate(root: HTMLElement, index: Index) {
     if (isDetail) instrument(initial);
     else results();
   }
-  root.replaceChildren(el("p", "pt-notice", "Physical hold · Proposed 3U instruments. Hardware tests have not run."),
-    controls, basket, setStage, status, output);
-  sync();
-  updateSet();
-  if (!isDetail) searchForm();
-  draw(true);
-  return () => { pcb.dispose(); comparison?.disconnect(); };
+  const dispose = () => { pcb.dispose(); comparison?.disconnect(); };
+  try {
+    // Build links from the pending selection without committing it to the tab.
+    set("set", current().map(code).join(","));
+    root.replaceChildren(el("p", "pt-notice", "Physical hold · Proposed 3U instruments. Hardware tests have not run."),
+      controls, basket, setStage, status, output);
+    updateSet();
+    if (!isDetail) searchForm();
+    draw(true);
+    sync();
+    return dispose;
+  } catch (error) {
+    dispose();
+    throw error;
+  }
 }
 
 export default function PrototypeViewer() {
   const root = { current: null as HTMLElement | null };
   getScope().onActivate(() => {
     const target = root.current!;
-    const loaded = get<Index>(data + "index.json");
-    let disposed = false;
+    let request: AbortController | undefined;
     let stop: (() => void) | undefined;
-    const render = () => loaded.then(index => {
-      if (disposed) return;
-      stop?.();
-      stop = activate(target, index);
-    }).catch(() => {
-      target.replaceChildren(p("Viewer unavailable. Open the plain guide below for all links and downloads."));
-    });
+    const render = async () => {
+      request?.abort();
+      request = new AbortController();
+      const { signal } = request;
+      if (!stop) target.replaceChildren(p("Loading proposals…"));
+      try {
+        const index = await loadSearch(signal);
+        if (signal.aborted) return;
+        stop?.();
+        stop = undefined;
+        stop = activate(target, index);
+      } catch {
+        if (signal.aborted) return;
+        stop?.();
+        stop = undefined;
+        target.replaceChildren(p("Viewer unavailable. Open the plain guide below for all links and downloads."),
+          button("Retry loading proposals", () => void render()));
+      }
+    };
     void render();
     const restore = (event: PageTransitionEvent) => {
       if (event.persisted) void render();
     };
     window.addEventListener("pageshow", restore);
     return () => {
-      disposed = true;
+      request?.abort();
       stop?.();
       window.removeEventListener("pageshow", restore);
     };

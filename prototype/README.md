@@ -19,7 +19,7 @@ Set `PRIVATE_DIR` to an existing private directory outside any checkout. Exports
 
 * Self-test uses disposable synthetic objects for **every** version. It works before any groups or tools arrive. Even the “passing” coordinates, circuits, gaps, URLs and counts there are artificial. Fixture output is for adapter testing only.
 * A circuit run requires one whole group. A design run also checks the matching circuit group. Each prints PARTIAL and cannot export. Missing groups, plugins or evidence are failures.
-* Full mode and export without a mode require **all 34 pairs**. There is no discovery, fixture fallback or subset switch in full mode. Both work from the same validated records. A failure exits nonzero.
+* Full mode and export without a mode require **all 52 pairs**. There is no discovery, fixture fallback or subset switch in full mode. Both work from the same validated records. A failure exits nonzero.
 
 ## PCB tiles
 
@@ -27,9 +27,17 @@ Groups B29 to B34 hold small routed tiles for part of each quantizer circuit, P1
 
 ## Stable identity
 
-[The instrument register](shared/instruments.jsonl) contains one record per instrument. Family keys are lower-case slugs. Each record gives the full Core IDs and two independent lists of additions and removals. Use `catalog()` from [contract.py](shared/contract.py) to get names by study and 510 expanded identities by key. The register is byte-locked. A deliberate change needs a reviewed update to the lock and downstream consumers. Write UTF-8 with LF endings.
+[The instrument register](shared/instruments.jsonl) contains one record per instrument. Family keys are lower-case slugs. Each record gives the full Core IDs and two independent lists of additions and removals. Use `catalog()` from [contract.py](shared/contract.py) to get names by study and 780 expanded identities by key. The register is byte-locked. A deliberate change needs a reviewed update to the lock and downstream consumers. Write UTF-8 with LF endings.
 
-The 170 studies span 27 families. Across 510 options there are 5,917 stable controls and 1,020 fronts. P131–P138 belong to `drum-circuits` and P139–P140 to `kick-rumble`. P141–P150 are `scale-quantizers`, P151–P155 `chord-quantizers`, P156–P160 `quantized-melody`, P161–P165 `time-quantizers` and P166–P170 `quantized-control`. Groups 27 to 34 add 131, 192, 142, 145, 140, 147, 126 and 131 stable controls. The self-test counts 8,467 synthetic fitted instances. This figure has no bearing on real BOM quantities.
+The 260 studies span 45 families. The checker protects two historical prefixes as well as the whole file. These cumulative figures describe identities and test fixtures only. They establish neither proposal coverage nor real BOM quantities.
+
+| Through | Bytes | Options | Stable controls | Fronts | Synthetic fitted instances |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| P140 | 32,502 | 420 | 5,086 | 840 | 7,186 |
+| P170 | 38,819 | 510 | 5,917 | 1,020 | 8,467 |
+| P260 | 57,385 | 780 | 8,185 | 1,560 | 12,085 |
+
+P131–P138 belong to `drum-circuits` and P139–P140 to `kick-rumble`. P141–P150 are `scale-quantizers`, P151–P155 `chord-quantizers`, P156–P160 `quantized-melody`, P161–P165 `time-quantizers` and P166–P170 `quantized-control`. Groups 27 to 34 add 131, 192, 142, 145, 140, 147, 126 and 131 stable controls. The next three ranges each add 30 studies. [Resonators](https://github.com/Takazudo/tzdm-central/issues/318) occupy groups 35–40, [effects](https://github.com/Takazudo/tzdm-central/issues/317) groups 41–46 and [DSP instruments and utilities](https://github.com/Takazudo/tzdm-central/issues/316) groups 47–52. Each version still needs its own patch, signal path and proposed test.
 
 A key such as `P001-A` scopes its control IDs. The first character supplies the immutable role, the rest the original legend.
 
@@ -55,7 +63,7 @@ P021-B divides WINDOW into WINA and WINB. P055-B replaces PACE with HI and LO. P
 
 ## Ownership and files
 
-For study number *n* the two-digit group number is `1 + (n - 1) // 5`. The following paths are relative to `prototype/`. The groups run from C01/D01 for P001–P005 through C34/D34 for P166–P170. Each group owns its own directory and `records.json` array of exactly 15 independent records. Order on disk is free. The join uses study order then Core, A and B. A group contains its own nonempty supporting files. Use relative slash paths with letters, digits, underscores, dots and hyphens, without symlinks or traversal.
+For study number *n* the two-digit group number is `1 + (n - 1) // 5`. The following paths are relative to `prototype/`. The groups run from C01/D01 for P001–P005 through C52/D52 for P256–P260. Each group owns its own directory and `records.json` array of exactly 15 independent records. Order on disk is free. The join uses study order then Core, A and B. A group contains its own nonempty supporting files. Use relative slash paths with letters, digits, underscores, dots and hyphens, without symlinks or traversal.
 
 [The executable schema](shared/schema.py) defines all required JSON fields and enums. No additional properties, duplicate keys, blank strings, non-finite numbers or boolean quantities. A nullable field must be present with a value or JSON null. Use empty arrays for inapplicable lists. Real groups require `scope: "proposal"`. Self-test requires `scope: "fixture"` and preserves it through index and export. All records carry integer `version: 1`, `hold: true`, `tests: "NOT RUN"`, key and family. New wire fields need a coordinated contract change. Put domain-specific working data in sibling files.
 

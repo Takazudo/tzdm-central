@@ -10,7 +10,14 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(ROOT.parent))
 
 from prototype.shared.contract import GROUPS, catalog, require
-from prototype.shared.groups import load_all, load_group
+from prototype.shared.groups import load_all, load_group, owned
+
+
+def require_manifests(root):
+    """Report absent inputs before replaying any panel geometry."""
+    for group in GROUPS:
+        for kind in ("C", "D"):
+            owned(root, f"{kind}{group}/records.json")
 
 
 def export(destination, rows):
@@ -48,7 +55,11 @@ def main():
         from prototype.shared.fixtures import self_test
         rows = self_test(data)
         label = "SYNTHETIC ONLY"
+        print(f"{len(data[0])} studies / {len(GROUPS)} groups / "
+              f"{sum(len(r['controls']) for r in rows)} stable controls / "
+              f"{sum(r['fitted'] for r in rows)} synthetic fitted instances")
     else:
+        require_manifests(ROOT)
         _, rows = load_all(ROOT, data)
         label = "FULL STRUCTURAL CHECK"
     if args.export:

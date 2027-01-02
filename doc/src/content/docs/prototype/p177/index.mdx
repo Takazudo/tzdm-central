@@ -1,0 +1,334 @@
+---
+title: "P177 · Side Hole"
+description: "Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Sweep OPEN from sealed to full."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P050 · Overblown Pipe](/docs/prototype/p050/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P177-Core
+
+Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Sweep OPEN from sealed to full. The short path takes over while some energy leaves at the hole.
+
+Choose Compact at 6 HP to save 3 HP. Shorten the tube and check when its return disappears. Start at LEN, then pinch between OPEN and LOSS in the left finger column. Find LOSS 21 mm above the centre of OPEN. Try Play for two independent hands. Set LEN at the top. Move OPEN with the left hand, keeping the other hand on LOSS, 2 mm above the centre of OPEN. The low rail takes the leads outside both arcs. Keep as a continuous fingering exercise.
+
+[Compact · 6 HP](/prototype-data/P177-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P177-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P177-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P177-Core-Compact-print.svg)
+
+[Play · 9 HP](/prototype-data/P177-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P177-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P177-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P177-Core-Play-print.svg)
+
+Preferred front · Compact. 167 proposed fitted parts. [Expanded CSV](/prototype-data/P177-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P177-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. The short path takes over while some energy leaves at the hole.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. The short path takes over while some energy leaves at the hole.
+
+[Compare P177-Core with the other versions](/docs/prototype/p177/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · Keep as a continuous fingering exercise.
+
+**Risk** · Check the predicted response under changing excitation. The short path takes over while some energy leaves at the hole. Keep as a continuous fingering exercise.
+
+**Cable path** · Patch left to right below the hands. IN → PITCH → OUT. Drop leads vertically. Vertical leads cover 52.2% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At 48 kHz require effective delays 218.18 and 130.91 samples within .02. Reject loop gain above (1−.25x)&#91;(1−x)r^L+x r^(.6L)&#93; or unity under modulation.
+
+#### P177-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, PITCHbuf, LEN, OPEN, LOSS<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.PITCHbuf | path.PITCHbuf | PITCHbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.OPEN | path.OPEN | OPEN | buffered analog |
+| hands.LOSS | path.LOSS | LOSS | buffered analog |
+| path.OUT | send.OUT | OUT | audio or envelope |
+
+#### P177-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **PITCHbuf guarded zero** · 6 / 4.2 = 1.42857 V. GP40 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.
+- **External ADC reserve** · 8 − 4 = 4 pins. GPIO40 onward in order PITCHbuf, LEN, OPEN, LOSS. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Logic reserve** · 6 through 39 = 34 pins. Inputs disabled except GP0…5 and analog bank.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.056 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 5 + 2.056 + 2.31 + 1.2 + 52.7544 + 7 = 70.32042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 5 + 8 = 13.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 25.67958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P177-A
+
+Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. Feed +5 V to HOLE from mid travel. Compare VENT to OUT. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.
+
+Choose Compact at 9 HP to save 2 HP. Shorten the tube and check when its return disappears. Start at LEN, then pinch between OPEN and LOSS in the right finger column. Find LOSS 11 mm below the centre of OPEN. Try Play for two independent hands. Set LEN at the top. Move OPEN with the right hand, keeping the other hand on LOSS, 28 mm above the centre of OPEN. The low rail takes the leads outside both arcs. Keep for separately amplifying the side aperture.
+
+[Compact · 9 HP](/prototype-data/P177-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P177-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P177-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P177-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P177-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P177-A-Play-plugged.svg) · [Cutouts](/prototype-data/P177-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P177-A-Play-print.svg)
+
+Preferred front · Compact. 186 proposed fitted parts. [Expanded CSV](/prototype-data/P177-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P177-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split.
+
+[Compare P177-A with the other versions](/docs/prototype/p177/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · Keep for separately amplifying the side aperture.
+
+**Risk** · Check the predicted response under changing excitation. Clamp x then route .25x times the loss-weighted blend to the second DAC before the return split. Keep for separately amplifying the side aperture.
+
+**Cable path** · Patch top to bottom at left. IN → PITCH → HOLE → OUT → VENT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep OPEN to both ends while operating LOSS. Reject a snag, hidden legend or unintended change. At x=0 VENT must be silent. At one require 1:3 vent to reflected magnitude for the same lossy read.
+
+#### P177-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, PITCHbuf, LEN, OPEN, LOSS, HOLEbuf<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, VENT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.PITCHbuf | path.PITCHbuf | PITCHbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.OPEN | path.OPEN | OPEN | buffered analog |
+| hands.LOSS | path.LOSS | LOSS | buffered analog |
+| hands.HOLEbuf | path.HOLEbuf | HOLEbuf | buffered analog |
+| path.OUT | send.OUT | OUT | audio or envelope |
+| path.VENT | send.VENT | VENT | audio or envelope |
+
+#### P177-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **PITCHbuf guarded zero** · 6 / 4.2 = 1.42857 V. GP40 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.
+- **HOLEbuf guarded zero** · 6 / 4.2 = 1.42857 V. GP44 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order PITCHbuf, LEN, OPEN, LOSS, HOLEbuf. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Logic reserve** · 6 through 39 = 34 pins. Inputs disabled except GP0…5 and analog bank.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.056 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 5 + 2.056 + 2.31 + 1.2 + 52.7544 + 7 = 70.32042 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 5 + 8 = 13.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 25.67958 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P177-B
+
+Can a vent shorten a tone without a trigger? Inject a short noise burst at IN. Set LEN 220 Hz, PITCH zero and LOSS 1 s. Listen to OUT. At sealed aperture select CLOSED and increase TRIM to four samples. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation.
+
+Choose Compact at 9 HP to save 1 HP. Shorten the tube and check when its return disappears. Start at LEN, then pinch between OPEN and TRIM in the right finger column. Find TRIM 24 mm below the centre of OPEN. Try Play for two independent hands. Set LEN at the top. Move OPEN with the right hand, keeping the other hand on TRIM, 11 mm below the centre of OPEN. The low rail takes the leads outside both arcs. Prefer for a register jump without changing the bore.
+
+[Compact · 9 HP](/prototype-data/P177-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P177-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P177-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P177-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P177-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P177-B-Play-plugged.svg) · [Cutouts](/prototype-data/P177-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P177-B-Play-print.svg)
+
+Preferred front · Compact. 177 proposed fitted parts. [Expanded CSV](/prototype-data/P177-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P177-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert and condition audio and controls** · Use positive return length L=fs/f including a two-sample end correction. Read a second tap at .6L. Apply r^L to the long read and r^(.6L) to the short one before crossfading with OPEN x. Return fraction 1−.25x of this sum. Add IN, clip write to unity. Read the return before injection. At intermediate x pitch follows the combined phase, not a linear tuning scale. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation.
+
+[Compare P177-B with the other versions](/docs/prototype/p177/?variant=B&compare=variants&view=plugged)
+
+**Develop further** · Prefer for a register jump without changing the bore.
+
+**Risk** · Check the predicted response under changing excitation. OPEN retains positive return. CLOSED negates it for a half-frequency fundamental. Add trim after nominal end compensation. Prefer for a register jump without changing the bore.
+
+**Cable path** · Patch top to bottom at left. IN → PITCH → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · With all leads hanging, sweep OPEN to both ends while operating TRIM. Reject a snag, hidden legend or unintended change. Require 48000/(2×222.18) ≈108.02 Hz. Reject an unchanged sign or a second application of default correction.
+
+#### P177-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbuf, PITCHbuf, LEN, OPEN, LOSS, TRIM<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>END<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or envelope</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbuf | path.INbuf | INbuf | buffered analog |
+| hands.PITCHbuf | path.PITCHbuf | PITCHbuf | buffered analog |
+| hands.LEN | path.LEN | LEN | buffered analog |
+| hands.OPEN | path.OPEN | OPEN | buffered analog |
+| hands.LOSS | path.LOSS | LOSS | buffered analog |
+| hands.TRIM | path.TRIM | TRIM | buffered analog |
+| hands.END | clock.END | END | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or envelope |
+
+#### P177-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, omit ADC for voices and add event arbitration. Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **PITCHbuf guarded zero** · 6 / 4.2 = 1.42857 V. GP40 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order PITCHbuf, LEN, OPEN, LOSS, TRIM. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 END after GP0…5 codec.
+- **Nominal radius** · 10^(−3/46875) = 0.99985 ratio. T60 = 1 s. Keep unrounded coefficients.
+- **Per-frame ceiling** · 720 + 2 × 140 = 1000 cycles. Design allocation including both pickups and coincident events. Reject above 1920.
+- **State reserve** · 2 × 2 × 4096 × 4 + 32768 = 98304 bytes. Two float32 histories per mode plus shared work space. See engineering limits.
+- **Reference load** · 1.30 + .63 + .063 per knob = 2.119 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 5 + 2.119 + 2.31 + 1.2 + 52.7544 + 7 = 70.38342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 5 + 8 = 13.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 25.61658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

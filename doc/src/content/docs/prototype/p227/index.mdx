@@ -1,0 +1,341 @@
+---
+title: "P227 · Brake Pad"
+description: "How long can I drag a held note to a stop before I have to abandon its history? Feed an irregular phrase to IN. Set DOWN 100 ms, UP 200 ms and STOP full. Hold BRAKE for half a second, release and follow OUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs."
+wide: true
+hide_sidebar: true
+hide_toc: true
+---
+
+[All proposals](/docs/prototype/) · Compare [P092 · Spring Brake](/docs/prototype/p092/) · [Candidate evidence](/docs/research/prototype-parts/)
+
+<PrototypeViewer />
+
+## Plain guide and downloads
+
+**Physical hold · Hardware tests NOT RUN.** Each list covers one instrument with either front.
+
+### P227-Core
+
+How long can I drag a held note to a stop before I have to abandon its history? Feed an irregular phrase to IN. Set DOWN 100 ms, UP 200 ms and STOP full. Hold BRAKE for half a second, release and follow OUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Span the brake stroke with DOWN and UP, then rest the release hand over MIX. Trace the cable path first. Try STOP with DOWN, STOP with UP, STOP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kUP / sSTOP · 0.25 / 0.1.
+
+Choose Compact at 8 HP. It saves 2 HP. Run a finger up STOP beside the cable column. Pinch DOWN then UP on the right and descend to MIX. Play changes the grip sequence. Straddle STOP with DOWN and UP. Ride the stroke with a thumb and reach right for MIX above the leads.
+
+[Compact · 8 HP](/prototype-data/P227-Core-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P227-Core-Compact-plugged.svg) · [Cutouts](/prototype-data/P227-Core-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P227-Core-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P227-Core-Play-visual_evidence.svg) · [Plugged](/prototype-data/P227-Core-Play-plugged.svg) · [Cutouts](/prototype-data/P227-Core-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P227-Core-Play-print.svg)
+
+Preferred front · Compact. 175 proposed fitted parts. [Expanded CSV](/prototype-data/P227-Core.csv) · [Architecture, parts and trials in JSON](/prototype-data/P227-Core.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → performance-fx → wet guard → MIX → OUT DAC → drivers · Detector / event → BRAKEQ · GP40 onward → DOWN, UP, STOP, MIX → smoothed commands · No separate control output · Engine → Record continuously. Ramp the fractional reader from live to 1−STOP speed. Recover to 1.5× on release and pay down the gap before easing to unity. Fade to silent park if history runs short.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert the live signal and scan controls** · Record continuously. Ramp the fractional reader from live to 1−STOP speed. Recover to 1.5× on release and pay down the gap before easing to unity. Fade to silent park if history runs short.
+
+[Compare P227-Core with the other versions](/docs/prototype/p227/?variant=Core&compare=variants&view=plugged)
+
+**Develop further** · P092 brakes a spring response. P202 slows writing. Here the read cursor repays the distance to an uninterrupted live writer.
+
+**Risk** · The lag can exceed retained history.
+
+**Cable path** · Patch top to bottom at left. BRAKE → IN → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · Reject if either hand grazes a lead, masks the end scale or moves MIX unintentionally. Reject a forward jump to an unwritten cell, stuck DC at rest or recovery beyond 2.5 s.
+
+#### P227-Core signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbus, DOWN, UP, STOP, MIX<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BRAKEQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or recovered CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbus | path.INbus | INbus | buffered analog |
+| hands.DOWN | path.DOWN | DOWN | buffered analog |
+| hands.UP | path.UP | UP | buffered analog |
+| hands.STOP | path.STOP | STOP | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.BRAKEQ | clock.BRAKEQ | BRAKEQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or recovered CV |
+
+#### P227-Core calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 4 = 4 pins. GPIO40 onward in order DOWN, UP, STOP, MIX. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 BRAKEQ
+- **History allocation** · 48000 × 2 = 96000 bytes. Signed 16-bit stores including retap guards.
+- **Free SRAM** · 520 × 1024 − 160 × 1024 − 96000 = 272640 bytes. Reserve hot code, queues, tables, DMA and stacks even during overlap.
+- **Frame scheduling reserve** · 120000000 / 46875 − 480 − 1930 = 150 cycles. Worst active target 1930 with both readers or transitions, plus 480 service and scan. Measure contention.
+- **Reference load** · 1.30 + .63 + .40 bias + .063 per pot + 1.3 per signed = 2.519 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.519 + 2.31 + 1.2 + 52.7544 + 7 = 71.78342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 + signed load = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.21658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P227-A
+
+How long can I drag a held note to a stop before I have to abandon its history? Feed an irregular phrase to IN. Set DOWN 100 ms, UP 200 ms and STOP full. Hold BRAKE for half a second, release and follow OUT. Patch a positive TIME step before braking and check STILL. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Span the brake stroke with DOWN and UP, then rest the release hand over MIX. Trace the cable path first. Try STOP with DOWN, STOP with UP, STOP with MIX. Release the grip to read the marks. Closest simultaneous clearance in mm is kDOWN / sSTOP · 0.25 / 0.1.
+
+Choose Compact at 8 HP. It saves 3 HP. Run a finger up STOP beside the cable column. Pinch DOWN then UP on the right and descend to MIX. Play changes the grip sequence. Straddle STOP with DOWN and UP. Ride the stroke with a thumb and reach right for MIX above the leads.
+
+[Compact · 8 HP](/prototype-data/P227-A-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P227-A-Compact-plugged.svg) · [Cutouts](/prototype-data/P227-A-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P227-A-Compact-print.svg)
+
+[Play · 11 HP](/prototype-data/P227-A-Play-visual_evidence.svg) · [Plugged](/prototype-data/P227-A-Play-plugged.svg) · [Cutouts](/prototype-data/P227-A-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P227-A-Play-print.svg)
+
+Preferred front · Compact. 195 proposed fitted parts. [Expanded CSV](/prototype-data/P227-A.csv) · [Architecture, parts and trials in JSON](/prototype-data/P227-A.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → performance-fx → wet guard → MIX → OUT DAC → drivers · Detector / event → BRAKEQ · GP40 onward → DOWN, UP, STOP, MIX, TIMEbus → smoothed commands · GP10 → two poles → STILL before MIX · Engine → Record continuously. Ramp the fractional reader from live to 1−STOP speed. Recover to 1.5× on release and pay down the gap before easing to unity. Fade to silent park if history runs short. TIME scales DOWN by up to two. STILL goes high when stopped or parked.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert the live signal and scan controls** · Record continuously. Ramp the fractional reader from live to 1−STOP speed. Recover to 1.5× on release and pay down the gap before easing to unity. Fade to silent park if history runs short. TIME scales DOWN by up to two. STILL goes high when stopped or parked.
+
+[Compare P227-A with the other versions](/docs/prototype/p227/?variant=A&compare=variants&view=plugged)
+
+**Develop further** · STILL separates the end of braking from a quiet input.
+
+**Risk** · The lag can exceed retained history.
+
+**Cable path** · Patch top to bottom at left. BRAKE → IN → OUT → STILL → TIME. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · Reject if either hand grazes a lead, masks the end scale or moves MIX unintentionally. Reject a forward jump to an unwritten cell, stuck DC at rest or recovery beyond 2.5 s. Reject unchanged stop time or STILL high during the moving recovery.
+
+#### P227-A signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbus, DOWN, UP, STOP, MIX, TIMEbus<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BRAKEQ<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT, STILL<small>audio or recovered CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>GP10 STILL<small>3V2 PWM</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbus | path.INbus | INbus | buffered analog |
+| hands.DOWN | path.DOWN | DOWN | buffered analog |
+| hands.UP | path.UP | UP | buffered analog |
+| hands.STOP | path.STOP | STOP | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.TIMEbus | path.TIMEbus | TIMEbus | buffered analog |
+| hands.BRAKEQ | clock.BRAKEQ | BRAKEQ | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or recovered CV |
+| path.STILL | send.STILL | STILL | audio or recovered CV |
+| clock.GP10 STILL | path.GP10 STILL | GP10 STILL | 3V2 PWM |
+
+#### P227-A calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **TIMEbus guarded zero** · 6 / 4.2 = 1.42857 V. GP44 nominal unloaded (Vin + 6)/4.2. Fit both ±5 V endpoints and verify zero independently.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order DOWN, UP, STOP, MIX, TIMEbus. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 1 pins. GP6 BRAKEQ
+- **History allocation** · 48000 × 2 = 96000 bytes. Signed 16-bit stores including retap guards.
+- **Free SRAM** · 520 × 1024 − 160 × 1024 − 96000 = 272640 bytes. Reserve hot code, queues, tables, DMA and stacks even during overlap.
+- **Frame scheduling reserve** · 120000000 / 46875 − 480 − 1930 = 150 cycles. Worst active target 1930 with both readers or transitions, plus 480 service and scan. Measure contention.
+- **Reference load** · 1.30 + .63 + .40 bias + .063 per pot + 1.3 per signed = 2.519 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.519 + 2.31 + 1.2 + 52.7544 + 7 = 71.78342 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 + signed load = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.21658 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.
+
+### P227-B
+
+How long can I drag a held note to a stop before I have to abandon its history? Feed an irregular phrase to IN. Set DOWN 100 ms, UP 200 ms and STOP full. Hold BRAKE for half a second, release and follow OUT. Select BACK and raise FLUT. Begin at MIX .5, other unset dials halfway, first switch state and open optional inputs. Span the brake stroke with DOWN and UP, then rest the release hand over MIX. Trace the cable path first. Try STOP with DOWN, STOP with UP, STOP with MIX, BACK with STOP, FLUT with STOP. Release the grip to read the marks. Closest simultaneous clearance in mm is kUP / sSTOP · 0.25 / 0.1.
+
+Choose Compact at 8 HP. It saves 2 HP. Run a finger up STOP beside the cable column. Pinch DOWN then UP on the right and descend to MIX. Play changes the grip sequence. Straddle STOP with DOWN and UP. Ride the stroke with a thumb and reach right for MIX above the leads.
+
+[Compact · 8 HP](/prototype-data/P227-B-Compact-visual_evidence.svg) · [Plugged](/prototype-data/P227-B-Compact-plugged.svg) · [Cutouts](/prototype-data/P227-B-Compact-cut.svg) · [Print with 50 mm ruler](/prototype-data/P227-B-Compact-print.svg)
+
+[Play · 10 HP](/prototype-data/P227-B-Play-visual_evidence.svg) · [Plugged](/prototype-data/P227-B-Play-plugged.svg) · [Cutouts](/prototype-data/P227-B-Play-cut.svg) · [Print with 50 mm ruler](/prototype-data/P227-B-Play-print.svg)
+
+Preferred front · Compact. 183 proposed fitted parts. [Expanded CSV](/prototype-data/P227-B.csv) · [Architecture, parts and trials in JSON](/prototype-data/P227-B.json)
+
+- **Limit rack faults and isolate bias** · Feed front and processing from protected rails
+- **Sense patch and travel** · Terminate normals and read wipers locally
+- **Separate cable loads** · Each send has an independent limit
+- **Service synchronous audio and control** · INbus → pad → ADC → dry alignment ────────────────────┐ ·                        ↳ send → performance-fx → wet guard → MIX → OUT DAC → drivers · Detector / event → BRAKEQ, BACK · GP40 onward → DOWN, UP, STOP, MIX, FLUT → smoothed commands · No separate control output · Engine → Record continuously. Ramp the fractional reader from live to 1−STOP speed. Recover to 1.5× on release and pay down the gap before easing to unity. Fade to silent park if history runs short. BACK moves the full-stop target to −.25×. FLUT modulates moving brake speed at 4 Hz within guard limits.
+- **Keep converter clocks off the reference** · Dedicated nominal 5 V for audio ICs
+- **Convert the live signal and scan controls** · Record continuously. Ramp the fractional reader from live to 1−STOP speed. Recover to 1.5× on release and pay down the gap before easing to unity. Fade to silent park if history runs short. BACK moves the full-stop target to −.25×. FLUT modulates moving brake speed at 4 Hz within guard limits.
+
+[Compare P227-B with the other versions](/docs/prototype/p227/?variant=B&compare=variants&view=plugged)
+
+**Hold** · Flutter may mask the transition into reverse.
+
+**Risk** · The lag can exceed retained history.
+
+**Cable path** · Patch top to bottom at left. BRAKE → IN → OUT. Drop leads vertically. Vertical leads cover 0.0% of the bottom title ink and no control legend. Read the version before patching.
+
+**Next rehearsal** · Reject if either hand grazes a lead, masks the end scale or moves MIX unintentionally. Reject a forward jump to an unwritten cell, stuck DC at rest or recovery beyond 2.5 s. Reject a wrap into a new epoch or reverse motion continuing after catch-up.
+
+#### P227-B signal flow
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC, VEE, GND, +REF, -REF, GND<small>supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>VCC VEE GND<small>power</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC VEE GND ±REF<small>power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>power</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2 RESET MCLK BCLK LRCK DAC<small>power and 3V2 I²S</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>ADC and scan bank<small>I²S and 0…3 V</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>clock</strong><small>engine · logic</small></span><span>3V2, GND<small>digital supply</small></span><span><strong>hands</strong><small>front · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>rack</strong><small>engine · power</small></span><span>VCC GND<small>supply</small></span><span><strong>local</strong><small>engine · power</small></span></div>
+
+<div class="prototype-signal"><span><strong>local</strong><small>engine · power</small></span><span>VA GND<small>5 V analog power</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>INbus, DOWN, UP, STOP, MIX, FLUT<small>buffered analog</small></span><span><strong>path</strong><small>engine · mixed</small></span></div>
+
+<div class="prototype-signal"><span><strong>hands</strong><small>front · mixed</small></span><span>BRAKEQ, BACK<small>3V2 contact or event</small></span><span><strong>clock</strong><small>engine · logic</small></span></div>
+
+<div class="prototype-signal"><span><strong>path</strong><small>engine · mixed</small></span><span>OUT<small>audio or recovered CV</small></span><span><strong>send</strong><small>front · analog</small></span></div>
+
+| From | To | Signal | Domain |
+| --- | --- | --- | --- |
+| rack.VCC | hands.VCC | VCC | supply |
+| rack.VEE | hands.VEE | VEE | supply |
+| rack.GND | hands.GND | GND | supply |
+| rack.+REF | hands.+REF | +REF | supply |
+| rack.-REF | hands.-REF | -REF | supply |
+| rack.GND | hands.GND | GND | supply |
+| hands.VCC VEE GND | send.VCC VEE GND | VCC VEE GND | power |
+| rack.VCC VEE GND ±REF | path.VCC VEE GND ±REF | VCC VEE GND ±REF | power |
+| rack.VCC GND | clock.VCC GND | VCC GND | power |
+| clock.3V2 RESET MCLK BCLK LRCK DAC | path.3V2 RESET MCLK BCLK LRCK DAC | 3V2 RESET MCLK BCLK LRCK DAC | power and 3V2 I²S |
+| path.ADC and scan bank | clock.ADC and scan bank | ADC and scan bank | I²S and 0…3 V |
+| clock.3V2 | hands.3V2 | 3V2 | digital supply |
+| clock.GND | hands.GND | GND | digital supply |
+| rack.VCC GND | local.VCC GND | VCC GND | supply |
+| local.VA GND | path.VA GND | VA GND | 5 V analog power |
+| hands.INbus | path.INbus | INbus | buffered analog |
+| hands.DOWN | path.DOWN | DOWN | buffered analog |
+| hands.UP | path.UP | UP | buffered analog |
+| hands.STOP | path.STOP | STOP | buffered analog |
+| hands.MIX | path.MIX | MIX | buffered analog |
+| hands.FLUT | path.FLUT | FLUT | buffered analog |
+| hands.BRAKEQ | clock.BRAKEQ | BRAKEQ | 3V2 contact or event |
+| hands.BACK | clock.BACK | BACK | 3V2 contact or event |
+| path.OUT | send.OUT | OUT | audio or recovered CV |
+
+#### P227-B calculations
+
+Calculated proposals only. The full JSON includes terminal functions, channel assignments, unused states and source limits.
+
+- **Audio rail** · .768 × (1 + 55.7/10) = 5.04576 V. TPS562208 SLVSD91D §§5.5, 7.2.2. Calculated 4.866…5.229 V corners. Require ≤5.30 V including ripple.
+- **VA nominal** · 5 × 10 + 1 × .1 = 50.1 µF. Entire direct rail including pin bypass. Verify 20…68 µF effective under bias and temperature.
+- **VA lower screen** · 50 × .90 × .85 × .60 = 22.95 µF. Exclude bypass credit. Require ≥60% combined retention after initial tolerance and temperature.
+- **VA upper screen** · (50 + .1 × 1) × 1.10 × 1.15 = 63.3765 µF. No loss assumed. Recheck effective LC, load steps and start-up before accepting the reduced reservoirs.
+- **VA charging current** · 63.37650 µF × 6 V/ms = 0.38026 A. Conditional ramp ceiling. Allow another 0.65 A for all indirect loads including bias charging.
+- **Buck ripple** · (12/4)/(3.3 × .45) = 2.0202 A pp. Upper envelope over the ramp. Require effective L ≥3.3 µH and switching ≥450 kHz in this model.
+- **Start peak** · charging + .65 + ripple/2 = 2.04036 A. Screen at 2.10 A peak against 2.32 A derated. Check actual waveform and hot saturation.
+- **Start RMS** · sqrt((charging + .65)² + ripple²/12) = 1.18386 A. Triangular envelope. Screen at 1.20 A RMS against 1.60 A derated. Inrush excluded from continuous rail budget.
+- **Converter traversal** · 1000 × (17.4 + 20 + 32)/46875 = 1.48053 ms. ADC + DAC + two DMA windows, Excludes analog phase.
+- **DAC nominal** · 2 × 2.2 × 15/22 = 3 V peak. Negative signed code for positive output. Use 15/22 of FS per normalized unit, before cable.
+- **External ADC reserve** · 8 − 5 = 3 pins. GPIO40 onward in order DOWN, UP, STOP, MIX, FLUT. Signed CV biased by +REF. Others halved.
+- **Direct settle** · 5.05 kΩ × 10.5 nF × ln(8192) = 477.80368 µs. 12-bit half-code RC estimate, ignore input leakage and ADC kick. Continuous dedicated pools.
+- **Digital inputs** · Event and switch count = 2 pins. GP6 BRAKEQ, GP7 BACK
+- **History allocation** · 48000 × 2 = 96000 bytes. Signed 16-bit stores including retap guards.
+- **Free SRAM** · 520 × 1024 − 160 × 1024 − 96000 = 272640 bytes. Reserve hot code, queues, tables, DMA and stacks even during overlap.
+- **Frame scheduling reserve** · 120000000 / 46875 − 480 − 1930 = 150 cycles. Worst active target 1930 with both readers or transitions, plus 480 service and scan. Measure contention.
+- **Reference load** · 1.30 + .63 + .40 bias + .063 per pot + 1.3 per signed = 2.582 mA. Including threshold and divider allowance.
+- **Converted input** · (38 × 5.30 + 58 × 4.75)/(.8 × 11.3) = 52.75442 mA. Both converters at estimated ceilings.
+- **Positive rail** · 6 + 2.582 + 2.31 + 1.2 + 52.7544 + 7 = 71.84642 mA. Unloaded dual packages, REF load, lamp, reference IQ, converters and dynamic allowance.
+- **Negative rail** · 6 + 8 + signed load = 14.0 mA. Dual devices plus drive and negative bias.
+- **Hot margin** · 0.80 × 120 − larger rail = 24.15358 mA. 50 °C allocation. Reject over budget or hot foldback. Excludes faults and startup.

@@ -20,16 +20,26 @@ function pack(proposals) {
     })) })), profiles: profiles.map(p => JSON.parse(p)) };
 }
 const wire = JSON.parse(await readFile(dist + "/prototype-data/fronts.json"));
-const rows = unpack(wire);
-assert.deepEqual(pack(rows), wire);
+assert.equal(wire.v, 2);
+const rows = wire.proposals.map(([key,name,family,selected,ids,pair]) => {
+  const refs = ids.map(id => wire.labels[id]);
+  const controls = Object.fromEntries(refs.map(([ref,profile,label,centre]) =>
+    [ref,[wire.profiles[profile],label,centre]]));
+  const layouts = pair.map(([layout,size,points]) => {
+    const [hp,w,h,screws] = wire.sizes[size];
+    return {layout,hp,w,h,screws,points:points.map(([i,p]) => [refs[i][0],...wire.positions[p]])};
+  });
+  return {key,name,family,selected,controls,layouts};
+});
+assert.deepEqual(unpack(pack(rows)), rows);
 const catalog = JSON.parse(await readFile(dist + "/prototype-data/index.json"));
 assert.deepEqual(rows.map(r => r.key), catalog.versions.map(r => r.key));
 const cards = rows.flatMap(row => row.layouts.map(f => ({ ...f, row, id: row.key + "-" + f.layout })));
 const defaults = cards.filter(c => c.row.key.endsWith("-Core") && c.row.selected === c.layout);
 const studies = defaults.length;
-assert.equal(studies, 170);
-assert.equal(rows.length, 510);
-assert.equal(new Set(rows.map(r => r.family)).size, 27);
+assert.equal(studies, 260);
+assert.equal(rows.length, 780);
+assert.equal(new Set(rows.map(r => r.family)).size, 45);
 assert.equal(cards.filter(c => c.row.family === "drum-circuits").length, 48);
 assert.equal(cards.filter(c => c.row.family === "kick-rumble").length, 12);
 for (const [family, count] of [["scale-quantizers", 60], ["chord-quantizers", 30], ["quantized-melody", 30],
@@ -137,7 +147,17 @@ async function deepLinkReturn(id, list, query) {
       await pv.locator(`[data-front="${id}"] button:focus[aria-label="Enlarge ${id}"]`).waitFor();
       await capture(`${width}-${id}-${mode}-returned`);
       assert.equal(new URL(page.url()).searchParams.get("page"), "7");
-      assert.equal(await figures.count(), total);
+      // An old last card can now land within the 600 px append window.
+      // Reconstruct the original batch edge independently from the flex rows.
+      const edge = await figures.evaluateAll((figures, n) => {
+        const stage = figures[0].closest(".pv-stage");
+        const bottom = Math.max(...figures.slice(0, n).map(f => f.getBoundingClientRect().bottom));
+        return bottom + parseFloat(getComputedStyle(stage).paddingBottom);
+      }, total);
+      const expected = edge <= height + 600 ? Math.min(total + 20, list.length) : total;
+      await page.waitForFunction(n => document.querySelectorAll(".pv [data-front]").length === n, expected);
+      assert.deepEqual(await figures.evaluateAll(fs => fs.map(f => f.dataset.front)),
+        list.slice(0, expected).map(c => c.id));
       const { y, height: h } = await button.boundingBox();
       console.log(width, mode, id, "focused list button", y, y + h);
       assert(y >= 0 && y + h <= height, "Returned panel outside viewport");
@@ -504,13 +524,16 @@ async function resetAfterGrowth() {
       assert.equal(await figures.count(), 20);
       await page.evaluate(() => { window.delayEnd = false; window.lateEnd(); });
     }
+    // End follows the growing document. Return to the real tools in the same
+    // frame as card 40, before a round trip can leave us several batches behind.
+    await page.waitForFunction(() => {
+      if (!document.querySelectorAll(".pv [data-front]")[39]) return false;
+      document.querySelector(".pv .pv-tools").scrollIntoView({ block: "center", behavior: "instant" });
+      return true;
+    });
     await figures.nth(39).waitFor();
     assert.equal(await figures.nth(39).getAttribute("data-front"), cards[39].id);
-
-    // End can keep following a growing document long after card 40 mounts.
-    // Return to the tools before checking the actual Reset button's actionability.
     const reset = byName("Reset");
-    await reset.evaluate(b => b.scrollIntoView({ block: "center", behavior: "instant" }));
     await reset.click({ trial: true });
     const extent = await figures.count();
     assert(extent >= 40);
@@ -536,7 +559,7 @@ async function edgeCases() {
     change(row);
     return [row, ...rows.slice(1)];
   }
-  for (const bad of [rows, { ...wire, profiles: wire.profiles.slice(0, 1) }, ...[
+  for (const bad of [rows, { ...wire, v: 3 }, { ...wire, positions: [] }, { ...wire, profiles: wire.profiles.slice(0, 1) }, ...[
     rows.slice(1), [...rows.slice(1), rows[1]],
     [{ ...rows[0], layouts: [rows[0].layouts[0], rows[0].layouts[0]] }, ...rows.slice(1)],
     [{ ...rows[0], controls: {} }, ...rows.slice(1)],
@@ -652,6 +675,20 @@ async function edgeCases() {
 try {
   await linkProbeControls();
   await deepLinkReturn("P130-Core-Compact", defaults, "");
+  await page.goto(url + "?front=P260-B-Play");
+  await byName("Return to results").first().waitFor();
+  await page.reload();
+  await figures.locator("button:focus").waitFor();
+  assert.equal(await figures.first().getAttribute("data-front"), "P260-B-Play");
+  await page.keyboard.press("Enter");
+  await byName("Enlarge P260-B-Play").waitFor();
+  assert.equal(await figures.count(), studies);
+  await page.goBack();
+  await byName("Return to results").first().waitFor();
+  await page.goForward();
+  await byName("Enlarge P260-B-Play").waitFor();
+  await deepLinkReturn("P260-Core-Compact", defaults, "");
+  await deepLinkReturn("P260-B-Play", cards, "versions=All&layouts=Both&");
   await deepLinkReturn("P170-Core-Compact", defaults, "");
   await deepLinkReturn("P170-B-Play", cards, "versions=All&layouts=Both&");
   await mobileDrawing();
@@ -794,13 +831,13 @@ try {
       await page.keyboard.press("Enter");
       await byName("Return to results").last().waitFor();
       await ready();
-      assert.equal(new URL(page.url()).searchParams.get("front"), "P170-B-Play");
+      assert.equal(new URL(page.url()).searchParams.get("front"), "P260-B-Play");
       await figures.locator("a").first().click();
-      await page.waitForURL(/p170\/\?variant=B&layout=Play/);
+      await page.waitForURL(/p260\/\?variant=B&layout=Play/);
       await page.goBack();
       await figures.locator('a[data-control="details"]:focus').waitFor();
       await byName("Return to results").first().click();
-      await byName("Enlarge P170-B-Play").waitFor();
+      await byName("Enlarge P260-B-Play").waitFor();
       await ready();
       assert.equal(await figures.count(), collection.length);
       assert.equal(await last.locator("button:focus").count(), 1);
@@ -808,19 +845,25 @@ try {
     }
     await page.evaluate(() => scrollTo(0, 0));
     await ready();
-    await byName("Enlarge P001-Core-Compact").waitFor();
+    await byName("Enlarge " + collection[0].id).waitFor();
   }
   await traverse(cards);
   requests.length = 0;
   await byName("Reset").click();
   await traverse(defaults);
   await byName(`All ${cards.length} layouts`).click();
+  await menus.nth(2).selectOption("sound-memory");
+  const memory = cards.filter(card => card.row.family === "sound-memory");
+  assert.equal(memory.length, 30);
+  assert.equal(await figures.count(), 20);
+  await traverse(memory);
+  await byName(`All ${cards.length} layouts`).click();
   console.log(browser.version(), cards.length, "fronts", counts, Math.round(performance.now() - start), "ms");
   console.log("resources", await page.evaluate(() => ({
     nodes: document.querySelectorAll("*").length, heap: performance.memory?.usedJSHeapSize,
   })));
   for (const id of ["P001", "P061", "P106", "P130", ...Array.from({ length: 10 }, (_, i) => "P" + (131 + i)),
-    "P141", "P146", "P151", "P156", "P161", "P166", "P170"]) {
+    "P141", "P146", "P151", "P156", "P161", "P166", "P170", "P171", "P200", "P201", "P230", "P231", "P260"]) {
     await search.fill(id);
     assert.equal(await figures.count(), 6);
     await page.locator(".pv-stage").evaluate(s => s.scrollIntoView({block:"start"}));

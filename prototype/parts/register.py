@@ -1,4 +1,4 @@
-"""Offline C01–C34 consumer. One physical instance, one proposed line, one route."""
+"""Offline C01–C52 consumer. One physical instance, one proposed line, one route."""
 import csv
 import io
 import json
@@ -10,7 +10,7 @@ from prototype.shared.groups import artifacts, plugin, records
 from prototype.shared.circuits import check_circuit
 from prototype.site.compiler import public_sources
 from .identity import (CHECKED, HERE, IDENTITY_GAPS, LATEST_RECEIPT, check_identities,
-                       check_source, compare, owner_receipts, provider_checks, references, route_id, token)
+                       check_group_sources, check_source, compare, owner_receipts, provider_checks, references, route_id, token)
 
 PROTOTYPE = HERE.parent
 ASSEMBLY = ("standard", "global", "consigned", "hand", "unresolved")
@@ -42,6 +42,7 @@ def group_rows(group, data):
         except ValueError as exc:
             raise ValueError(f"{group}/{key}: {exc}") from exc
     ordered = [rows[k] for k in expected]
+    check_group_sources(group, ordered)
     plugin(PROTOTYPE, group, ordered, [])
     return ordered
 

@@ -6,17 +6,18 @@ import json
 import re
 import shutil
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from html import unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from prototype.curation.check import collect, documents, validate_sets
+from prototype.curation.check import _collect_groups, documents, validate_sets
 from prototype.parts.register import count_lines
-from prototype.shared.contract import catalog, decode, require
+from prototype.shared.contract import GROUPS, catalog, decode, require
 from prototype.shared.designs import index_entry
 from prototype.shared.groups import owned
 from prototype.site.compiler import SOURCE, VIEWS, project, write_json
-from . import pages, fronts
+from . import pages, fronts, packing
 from .procedures import PROCEDURES
 
 DOCS = SOURCE.parent / "doc/src/content/docs"
@@ -37,7 +38,7 @@ def check_downloads(target, keys):
         allowed.update((key + ".json", key + ".csv"))
         allowed.update(f"{key}-{layout}-{view}.svg" for layout in ("Compact", "Play") for view in VIEWS)
     require({p.name for p in target.iterdir()} == allowed | {"fronts.json"}, "unexpected or missing downloads")
-    require(len(allowed) == 5105, "download count")
+    require(len(allowed) == 7805, "download count")
     hashes = []
     total = largest = 0
     for name in sorted(allowed):
@@ -57,21 +58,13 @@ def check_downloads(target, keys):
     return ("\n".join(hashes) + "\n", projection)
 
 
-def render(target):
-    documents()
-    names, identities = catalog()
-    candidates = table("candidates.csv")
+def render_groups(target, numbers):
+    identities = catalog()[1]
     matrix = {r["route"]: r for r in table("where-used.csv")}
-    require(len(candidates) == len(matrix) == 162 and {r["route"] for r in candidates} == matrix.keys(),
-            "incorrect research routes")
-    for name in REGISTER:
-        shutil.copyfile(owned(SOURCE / "parts", name), target / name)
-    decisions, versions, terms, mpns = {}, {}, {}, {}
-    table_data = decode(fronts.TABLE.read_text())
-    panels = []
-    studies = defaultdict(list)
+    output = {}
     trials = lines = fitted = controls = 0
-    for choice, circuit, design in collect():
+    table_data = decode(fronts.TABLE.read_text())
+    for choice, circuit, design in _collect_groups(numbers):
         key = choice["key"]
         identity = identities[key]
         info = index_entry(choice["name"], identity, circuit, design)
@@ -84,8 +77,8 @@ def render(target):
         fitted += pop["fitted"]
         lines += len(pop["lines"])
         controls += len(circuit["controls"])
-        mpns[key] = {line["mpn"] for line in pop["lines"]}
-        panels.append(fronts.project_fronts(table_data, info, circuit, design))
+        mpns = {line["mpn"] for line in pop["lines"]}
+        panel = fronts.project_fronts(table_data, info, circuit, design)
         row = project(info, circuit, design, target)
         # Local guide navigation has no meaning as plain text in the viewer.
         file = target / f"{key}.json"
@@ -101,14 +94,48 @@ def render(target):
             behavior["procedure"] = row["path"] + "#" + procedure.anchor
         write_json(file, detail)
         require(assembly == row["burden"], key + " assembly")
+        output[key] = (choice, row, panel, mpns, pages.engineering(circuit, choice))
+    return output, trials, lines, fitted, controls
+
+
+def render(target):
+    documents()
+    names, identities = catalog()
+    candidates = table("candidates.csv")
+    matrix = {r["route"]: r for r in table("where-used.csv")}
+    require(len(candidates) == len(matrix) == 162 and {r["route"] for r in candidates} == matrix.keys(),
+            "incorrect research routes")
+    for name in REGISTER:
+        shutil.copyfile(owned(SOURCE / "parts", name), target / name)
+    decisions, versions, terms, mpns = {}, {}, {}, {}
+    panels = []
+    studies = defaultdict(list)
+    trials = lines = fitted = controls = 0
+    # Interleave groups to balance the extra polygon work on P171–P260.
+    # Only the parent assigns global term IDs, in exact register order.
+    joined = {}
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        jobs = [pool.submit(render_groups, target, GROUPS[i::3]) for i in range(3)]
+        for job in jobs:
+            group, t, n, f, c = job.result()
+            require(joined.keys().isdisjoint(group), "overlapping projections")
+            joined.update(group)
+            trials += t
+            lines += n
+            fitted += f
+            controls += c
+    require(joined.keys() == identities.keys(), "incomplete projection")
+    for key in identities:
+        choice, row, panel, mpns[key], engineering = joined[key]
+        panels.append(panel)
         decisions[key] = choice
         versions[key] = row
         row["parts"] = [terms.setdefault(t, len(terms)) for t in row["parts"]]
-        studies[key[:4]].append((row, choice, pages.engineering(circuit, choice)))
+        studies[key[:4]].append((row, choice, engineering))
 
-    require(list(versions) == list(identities) and len(versions) == 510 and len(studies) == 170
-            and len({r["family"] for r in versions.values()}) == 27, "collection coverage")
-    require((controls, lines, fitted) == (5917, 78293, 102259), "proposal ledger changed")
+    require(list(versions) == list(identities) and len(versions) == 780 and len(studies) == 260
+            and len({r["family"] for r in versions.values()}) == 45, "collection coverage")
+    require((controls, lines, fitted) == (8185, 118240, 151926), "proposal ledger changed")
     sets = decode(owned(SOURCE / "curation", "sets.json").read_text())
     validate_sets(list(decisions.values()), sets)
     for group in sets:
@@ -126,8 +153,8 @@ def render(target):
     for study, group in studies.items():
         # static_version consumes the diagram blocks before serializing the small search index.
         content["prototype/" + study.lower()] = pages.detail(group, names)
-    write_json(target / "fronts.json", fronts.pack(panels))
-    write_json(target / "index.json", dict(versions=list(versions.values()), terms=list(terms)))
+    write_json(target / "fronts.json", packing.fronts(panels))
+    write_json(target / "index.json", packing.search(list(versions.values()), list(terms)))
     return content, check_downloads(target, versions)
 
 
@@ -184,8 +211,13 @@ def main():
         check_pages(args.check, keys)
         return
 
-    with TemporaryDirectory() as folder:
-        target = Path(folder)
+    # Stage beside the destination, so a fresh build can move the complete
+    # verified directory without a second copy of all 7,806 files.
+    if args.output:
+        args.output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=args.output) as folder:
+        target = Path(folder) / "prototype-data"
+        target.mkdir()
         content, hashes = render(target)
         for name, value in content.items():
             file = DOCS / name / "index.mdx"
@@ -199,7 +231,11 @@ def main():
             FRONTS.write_text(hashes[1])
         else:
             require(hashes == (RECEIPT.read_text(), FRONTS.read_text()), "review changed downloads before publication")
-            shutil.copytree(target, args.output / "prototype-data", dirs_exist_ok=True)
+            destination = args.output / "prototype-data"
+            if destination.exists():
+                shutil.copytree(target, destination, dirs_exist_ok=True)
+            else:
+                target.rename(destination)
 
 
 if __name__ == "__main__":

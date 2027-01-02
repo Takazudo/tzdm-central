@@ -17,16 +17,47 @@ type Proposal = {
 };
 type Card = { row: Proposal; front: Front; id: string; focused: boolean; live: Signal<number[]> };
 const limit = 20;
-const studies = 170;
+const studies = 260;
 const versions = ["Core", "A", "B"];
 type Packed = Omit<Proposal, "controls"> & { controls: Record<string, [number, string, boolean]> };
 // fronts.json lists each part profile once and refers to it by position.
-function unpack({ profiles, proposals }: { profiles: Profile[]; proposals: Packed[] }): Proposal[] {
+function legacy({ profiles, proposals }: { profiles: Profile[]; proposals: Packed[] }): Proposal[] {
   return proposals.map(row => ({ ...row, controls: Object.fromEntries(
     Object.entries(row.controls).map(([ref, [profile, name, centred]]) => {
       if (!Object.hasOwn(profiles, profile)) throw Error("Unknown profile");
       return [ref, [profiles[profile], name, centred]];
     })) }));
+}
+type CompactFront = [Layout, number, [number, number][]];
+type CompactWire = {
+  v: number;
+  profiles: Profile[];
+  labels: [string, number, string, boolean][];
+  positions: [number, number, number][];
+  sizes: [number, number, number, number[][]][];
+  proposals: [string, string, string, Layout, number[], CompactFront[]][];
+};
+function at<T>(table: T[], index: number): T {
+  if (!Number.isInteger(index) || !Object.hasOwn(table, index)) throw Error("Unknown front reference");
+  return table[index];
+}
+function unpack(wire: CompactWire | Parameters<typeof legacy>[0]): Proposal[] {
+  if (!("v" in wire)) return legacy(wire);
+  if (wire.v !== 2) throw Error("Unknown front format");
+  return wire.proposals.map(([key, name, family, selected, ids, pair]) => {
+    const labels = ids.map(i => at(wire.labels, i));
+    const controls: Proposal["controls"] = {};
+    for (const [ref, profile, label, centre] of labels) {
+      if (Object.hasOwn(controls, ref)) throw Error("Duplicate control");
+      controls[ref] = [at(wire.profiles, profile), label, centre];
+    }
+    const layouts = pair.map(([layout, size, points]): Front => {
+      const [hp, w, h, screws] = at(wire.sizes, size);
+      return { layout, hp, w, h, screws, points: points.map(([i, p]) =>
+        [at(labels, i)[0], ...at(wire.positions, p)]) };
+    });
+    return { key, name, family, selected, controls, layouts };
+  });
 }
 function validate(rows: Proposal[]) {
   if (!Array.isArray(rows) || rows.length !== studies * versions.length) throw Error("Incomplete collection");
@@ -228,7 +259,15 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
       // A direct URL has no list entry. Keep enough slots to centre its card.
       if (!history.state?.panels) history.replaceState({ ...history.state,
         panels: { count, id, active: id, pans: {} } }, "");
-      return change({ front: "" });
+      const values: Record<string, string> = { front: "" };
+      // A direct link can imply a version or front absent from the default list.
+      // Keep those filters when the user returns to the card.
+      const params = new URLSearchParams(location.search);
+      for (const name of ["versions", "layouts"]) {
+        const menu = menus.get(name)!;
+        if (!params.has(name) && menu.selectedIndex > 0) values[name] = menu.value;
+      }
+      return change(values);
     }
     const listSize = Number(size.value);
     const zoom = Number(new URLSearchParams(location.search).get("zoom") ?? 6);
@@ -301,6 +340,12 @@ function activate(root: HTMLElement, rows: Proposal[], visible: Signal<Card[]>) 
     frame = 0;
     clearTimeout(timer);
     const params = new URLSearchParams(location.search);
+    const linked = cards.find(card => card.id === params.get("front"));
+    if (linked) {
+      if (!params.has("versions")) params.set("versions", linked.row.key.slice(5));
+      if (!params.has("layouts") && linked.front.layout !== linked.row.selected)
+        params.set("layouts", linked.front.layout);
+    }
     function read(key: string) {
       const menu = menus.get(key)!;
       menu.value = params.get(key) ?? "";
