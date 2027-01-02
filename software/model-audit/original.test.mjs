@@ -19,14 +19,18 @@ function envelope(rate) {
     gate = high || press
     if (state === 'hold' && mode !== 'asr') state = 'fall'
     if (mode === 'asr' && !gate && (state === 'rise' || state === 'hold')) state = 'fall'
-    if ((edge && env < 7.98) || (mode === 'loop' && state === 'idle' && !pulse)) state = 'rise'
+    if (edge && (state === 'fall' || state === 'idle')) {
+      if (env < 7.98) state = 'rise'
+      else if (mode === 'asr') state = 'hold' // Top still asserted. Resume charging without a stage pulse.
+    }
+    if (mode === 'loop' && state === 'idle' && !pulse) state = 'rise'
     const sample = {
       env, bip: 1.25 * env - 5, stg: stage === state ? 5 : 0, eoc: pulse ? 5 : 0,
       lamps: ['rise', 'fall'].map(part => part === state ? env / 8 : 0),
     }
     if (pulse) pulse--
-    if (state === 'rise' || state === 'fall') {
-      const up = state === 'rise'
+    if (state === 'rise' || state === 'fall' || (state === 'hold' && env < 8)) {
+      const up = state !== 'fall'
       const duration = up ? rise * 2 ** riseCv : fall * 2 ** fallCv
       const remaining = up ? 1 - env / 8 : env / 8
       const u = (curved ? Math.sqrt(remaining) : remaining) - 1 / (rate * duration)
@@ -80,6 +84,23 @@ test('AR · a fall during EOC leaves the first pulse width unchanged, then EOC r
     assert.equal(eoc, (n >= 96 && n < 254) || (n >= 336 && n < 494) ? 5 : 0, `frame ${n}`)
   }
   assert.deepEqual(bottoms, [96, 216, 336])
+})
+
+test('AR · only ASR accepts a new gate within 20 mV of the peak', () => {
+  for (const mode of ['ar', 'loop', 'asr']) {
+    const step = envelope(48000)
+    const tick = press => step({ mode, rise: 0.01, fall: 1, press })
+    for (let n = 0; n < 481; n++) tick(true)
+    const trace = [false, true, true, true, true].map(tick)
+    const drop = 8 / 48000
+    for (const [n, s] of trace.entries()) {
+      const fallingFrames = mode === 'asr' ? (n === 1 ? 1 : 0) : n + 1
+      near(s.env, 8 - drop * fallingFrames)
+      assert.equal(s.eoc, 0)
+      assert.equal(s.stg, 0)
+      if (mode === 'asr' && n > 0) assert.deepEqual(s.lamps, [0, 0])
+    }
+  }
 })
 
 test('AR · early ASR release, manual hold, mode changes and curved segments', () => {
