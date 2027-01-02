@@ -55,7 +55,7 @@ const wiring = plugs(session, view, { say, error, dismiss })
 const modulesUI = moduleMenu(session, PANEL_INDEX, { show, el, button, actions, command, partList, otherView })
 const cables = cableEditor({ session, view, show, el, button, actions, command, dismiss })
 const input = gestures(session, view, { cable: cables.open, placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
-let selected, returnTo, message, lastRevision, previousPhase, previousView, previousGesture, previousSource
+let selected, returnWidth, returnTo, message, lastRevision, previousPhase, previousView, previousGesture, previousSource
 const state = () => session.state
 const locked = () => state().pending || ['plug', 'move', 'position'].includes(state().gesture?.kind) || state().audio.phase === 'starting'
 
@@ -159,7 +159,8 @@ function dismiss(restore = true) {
     // A placement rebuilds the layout while the sheet still owns focus.
     // Follow the invoking instance, including when its old title is detached.
     const id = returnTo?.matches('button.node-head') && returnTo.closest('.face')?.dataset.instance
-    const target = returnTo?.isConnected && !returnTo.closest('[hidden]') ? returnTo : view.face(id)?.querySelector('.node-head') ?? stage
+    const resizedAdd = returnTo === byId('add') && returnWidth !== innerWidth
+    const target = !resizedAdd && returnTo?.isConnected && !returnTo.closest('[hidden]') ? returnTo : view.face(id)?.querySelector('.node-head') ?? stage
     target.focus({ preventScroll: true })
     // A responsive header can hide the invoker while its sheet is open.
     if (document.activeElement !== target) stage.focus({ preventScroll: true })
@@ -172,6 +173,7 @@ function show(heading, content, origin, compact = false, anchor) {
   const previous = sheet.hidden ? document.activeElement : returnTo
   dismiss(false)
   returnTo = origin ?? previous
+  returnWidth = innerWidth
   byId('heading').textContent = heading
   byId('problem').textContent = ''
   items.replaceChildren(...content)
@@ -730,6 +732,7 @@ function render(s) {
   if (muted) meters.clear()
   keys.render(s)
   updateCC?.()
+  byId('cables').disabled = s.mode !== 'physical'
   byId('add').hidden = s.mode !== 'physical'
   byId('undo').disabled = !s.undoDepth || locked()
   byId('undo').title = s.undoDepth + ' to undo · ' + s.redoDepth + ' to redo'
@@ -738,8 +741,8 @@ function render(s) {
   previousGesture = s.gesture
   previousView = s.view
   if (switched) {
-    byId('rack').ariaPressed = s.view === 'rack'
-    byId('diagram').ariaPressed = s.view === 'diagram'
+    byId('rack').ariaPressed = !view.split && s.view === 'rack'
+    byId('diagram').ariaPressed = !view.split && s.view === 'diagram'
   }
   if (redraw) {
     const prior = selected
@@ -827,8 +830,22 @@ byId('panic').onclick = async () => {
     else await session.panic()
   } catch (reason) { session.stop(); error(reason) }
 }
-byId('rack').onclick = () => switchView('rack')
-byId('diagram').onclick = () => switchView('diagram')
+function layout(name) {
+  input.cancel()
+  dismiss(false)
+  view.setSplit(name === 'split')
+  for (const id of ['split', 'rack', 'diagram']) byId(id).ariaPressed = id === name
+  if (!view.split) switchView(name)
+}
+for (const id of ['rack', 'diagram', 'split']) byId(id).onclick = () => layout(id)
+byId('cables').onclick = () => cables.open()
+byId('details').onclick = () => {
+  const id = state().selection
+  if (state().mode === 'physical' && state().active.sound.modules.some(m => m.id === id)) modulesUI.detail(id)
+  else if (selected) context(selected)
+  else if (state().mode === 'physical') modulesUI.list()
+  else partList()
+}
 for (const id of ['begin', 'add']) {
   byId(id).onclick = () => modulesUI.add(view.addPoint(), byId(id))
 }
@@ -879,3 +896,6 @@ document.addEventListener('pointerdown', e => {
   if (wiring.picking && (stage.contains(e.target) || e.target.closest('#inspect'))) return
   if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('#panic,#power')) dismiss(false)
 }, true)
+
+import { chrome } from './chrome.mjs'
+chrome({ byId, show, button, actions, dismiss, say })

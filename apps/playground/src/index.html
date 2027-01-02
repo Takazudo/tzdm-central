@@ -8,16 +8,20 @@
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
-<body>
-<header>
+<body class="zui-ui" data-density="standard">
+<header data-density="compact">
   <a class="brand" href="/docs/playground/#patch-book" aria-label="tzdm patch book">tzdm</a>
   <button id="power">Start</button>
   <button id="panic">Panic</button>
   <span id="audio" role="status"></span>
   <button id="lessons" aria-haspopup="dialog"><span></span></button>
+  <button id="language" aria-haspopup="dialog" aria-label="Language">EN</button>
   <div id="views" role="group" aria-label="Patch view">
     <button id="rack" aria-pressed="true">Rack</button>
+    <button id="split" aria-pressed="false">Split</button>
     <button id="diagram" aria-pressed="false">Diagram</button>
+    <button id="cables">Cables</button>
+    <button id="details">Details</button>
   </div>
   <button id="undo">Undo</button>
   <button id="add" aria-label="Add a module" aria-haspopup="dialog">+</button>

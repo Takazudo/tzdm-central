@@ -77,6 +77,34 @@ export function projections(session, index) {
   const diagram = projection(session, index, 'diagram', document.createElement('div'))
   const layers = { rack, diagram }
   let current = rack
+  let split = false
+  const panes = Object.values(layers)
+  for (const layer of panes) stage.append(layer.pane)
+  function visibility() {
+    for (const layer of panes) {
+      layer.pane.classList.toggle('current', layer === current)
+      layer.world.inert = !split && layer !== current
+      layer.pane.inert = layer.world.inert
+    }
+  }
+  function setSplit(value) {
+    split = value
+    stage.classList.toggle('split', split)
+    visibility()
+    for (const layer of panes) {
+      if (split && !layer.initialized) layer.render(session.state)
+      if (layer.initialized) layer.resize()
+    }
+    current.activate()
+  }
+  function target(event) {
+    const pane = event.target.closest('[data-pane]')
+    if (!split || !pane || pane === current.pane) return true
+    if (session.state.gesture || session.state.pending) return false
+    session.switchView(pane.dataset.pane)
+    return true
+  }
+  visibility()
   function render(state) {
     const next = layers[state.view]
     const changed = current !== next
@@ -84,10 +112,10 @@ export function projections(session, index) {
       next.world.classList.toggle('hide-cables', current.world.classList.contains('hide-cables'))
       // Retain each visited world's layout and paint resources. Reattaching
       // the SVG panels and all controls on every key press competes with audio.
-      current.world.inert = true
+
       current.world.removeAttribute('id')
       current = next
-      if (!next.world.isConnected) stage.append(next.world)
+      visibility()
       next.world.id = 'world'
       next.world.inert = false
       stage.ariaLabel = (current === rack ? 'Rack' : 'Diagram') + '. Arrows pan, plus and minus zoom, F fits all.'
@@ -95,6 +123,10 @@ export function projections(session, index) {
     // remember() already applied the last acknowledged revision to every
     // visited layer. Only a first visit or an edit needs a fresh projection.
     if (!changed || current.revision !== state.revision) current.render(state)
+    if (split) {
+      const other = current === rack ? diagram : rack
+      if (other.revision !== state.revision || state.gesture) other.render(state)
+    }
     if (changed) current.activate()
   }
   function remember(state) {
@@ -127,7 +159,7 @@ export function projections(session, index) {
     for (const layer of Object.values(layers)) if (layer.initialized) layer.resize()
   }).observe(stage)
   return {
-    render, remember, prepare,
+    render, remember, prepare, setSplit, target, get split() { return split },
     paint(ui) { for (const layer of Object.values(layers)) layer.wire?.paint(ui) },
     // A processor reply can arrive after this layer has left the stage.
     restore: (saved, persist) => layers[saved.name].restore(saved, persist),
@@ -143,7 +175,10 @@ export function projections(session, index) {
 // Rack world coordinates are front-view millimetres, Diagram uses pixels.
 // Transform an entire layer so cables and hit targets cannot diverge.
 function projection(session, index, name, world) {
-  const stage = byId('stage')
+  const stage = document.createElement('div')
+  stage.className = 'pane'
+  stage.dataset.pane = name
+  stage.append(world)
   const diagram = name === 'diagram'
   const unit = diagram ? 1 : 4.5
   world.classList.add('world')
@@ -385,6 +420,9 @@ function projection(session, index, name, world) {
   }
   function viewport() {
     const w = stage.clientWidth, h = stage.clientHeight
+    if (stage.parentNode.classList.contains('split')) {
+      return { cx: w / 2, cy: h / 2, width: Math.max(1, w - 24), height: Math.max(1, h - 40) }
+    }
     const height = document.body.clientHeight
     const side = height <= 510, compact = w <= 309
     const top = side ? 10 : w <= 980 ? 126 : 74
@@ -402,7 +440,7 @@ function projection(session, index, name, world) {
     const scale = camera.zoom * unit
     const x = cx + (camera.panX - width / 2) * scale, y = cy + (camera.panY - height / 2) * scale
     world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale / (diagram ? 1 : 10) + ')'
-    if (!world.inert) showScale()
+    if (world.id === 'world') showScale()
     if (persist) persistCamera()
   }
   function showScale() {
@@ -534,7 +572,7 @@ function projection(session, index, name, world) {
     if (views.get(source)?.fitted) fit(true)
     else set(camera)
   }
-  return { items, ports, world, render, remember, prepare, resize, activate, mark, highlight, offset, addPoint, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
+  return { items, ports, world, pane: stage, render, remember, prepare, resize, activate, mark, highlight, offset, addPoint, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
     get initialized() { return !!frame },
     get revision() { return revision },
     get wire() { return wire },

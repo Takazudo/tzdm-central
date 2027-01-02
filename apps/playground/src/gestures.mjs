@@ -10,6 +10,17 @@ const arrows = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }
 export function gestures(session, view, { cable, context, select, edit, reset, error, fine, dismiss, plugs, placing, tap, disambiguate }) {
   const stage = byId('stage')
   const pointers = new Map()
+  for (const type of ['pointerdown', 'focusin', 'contextmenu', 'wheel']) {
+    stage.addEventListener(type, event => {
+      if (pointers.size) {
+        const pane = event.target.closest('[data-pane]')
+        if (pane && pane.dataset.pane !== session.state.view) {
+          event.preventDefault()
+          event.stopImmediatePropagation()
+        }
+      } else if (!view.target(event)) event.stopImmediatePropagation()
+    }, true)
+  }
   let active, timer, firstTap, tapTimer
   // A value sheet can cover the dial on a phone. Keep the second mouse
   // click on that dial available for reset before displaying the sheet.
@@ -155,7 +166,8 @@ export function gestures(session, view, { cable, context, select, edit, reset, e
       item, id: e.pointerId, start, last: start, threshold: e.pointerType === 'touch' ? 8 : 4,
       module: e.target.closest('.face')?.dataset.instance,
     }
-    if (!item && !g.cable && g.module && session.state.mode === 'physical') {
+    if (!item && !g.cable && g.module && session.state.mode === 'physical' &&
+        (session.state.view === 'rack' || e.target.closest('button.node-head'))) {
       const face = e.target.closest('.face')
       g.offset = view.offset(start, g.module) ?? undefined
       g.face = face
@@ -206,7 +218,6 @@ export function gestures(session, view, { cable, context, select, edit, reset, e
     const g = active, p = point(e)
     if (!g || !pointers.has(e.pointerId)) return
     const before = [...pointers.values()]
-    pointers.set(e.pointerId, p)
     if (!g.nav && !g.ticket) {
       // A slow drag can still be below the drag threshold at 500 ms.
       // Movement ends a stationary hold before it commits an edit.
@@ -215,6 +226,7 @@ export function gestures(session, view, { cable, context, select, edit, reset, e
       clearTimeout(timer)
       if (travel < g.threshold) return
     }
+    pointers.set(e.pointerId, p)
     if (g.plug) {
       try { plugs.move(g, p) } catch (reason) { cancel(); error(reason) }
       return
