@@ -82,7 +82,7 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
   const dir = join(temp, 'dist')
   t.after(() => rmSync(temp, { recursive: true }))
   const hashes = build(dir)
-  assert.equal(Object.keys(hashes).length, 11)
+  assert.equal(Object.keys(hashes).length, 12)
   assert.deepEqual(build(dir), hashes)
   const mime = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.wasm': 'application/wasm' }
   const server = createServer((req, res) => {
@@ -107,9 +107,10 @@ test('standalone build, exact files, no implicit audio requests or docs host', {
   assert.equal(await page.locator('.face').count(), 3)
   await page.click('#lessons')
   const choices = await page.locator('#items button').allTextContents()
-  assert.equal(choices.length, 4)
+  assert.equal(choices.length, 5)
   assert.match(choices[2], /^Patch lab/)
   assert.match(choices[3], /^One oscillator, several jobs/)
+  assert.match(choices[4], /^New inputs/)
   assert.deepEqual(choices.slice(0, 2), [
     '01 · Folding a triangle · 20 HP · 2 cables', '02 · One envelope, two jobs · 40 HP · 8 cables',
   ])

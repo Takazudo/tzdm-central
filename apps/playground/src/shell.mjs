@@ -1,4 +1,4 @@
-import { chooseLesson, emptyRack, examples as basic, launch, lessons, patchTitle, receiverExample } from './lessons.mjs'
+import { chooseLesson, emptyRack, examples, launch, lessons, patchTitle } from './lessons.mjs'
 import { limits } from '@tzdm/contracts/rack-v3'
 import { createSession, guestInput } from '@tzdm/editor/session'
 import { adjust } from '@tzdm/editor/commands'
@@ -31,16 +31,13 @@ if (window.visualViewport) {
   sizePage()
 }
 
-// Set by build.mjs. Off in the public build, which has no ABI 3 engine file.
-const examples = RECEIVERS ? [...basic, receiverExample()] : basic
-const channels = RECEIVERS ? 'MIX4 2 has four channels.' : 'MIX4 currently models only channel 1.'
 const route = launch(location.search)
 const provenance = new WeakMap()
 const storage = {
   getItem: key => localStorage.getItem(key),
   setItem: (key, text) => localStorage.setItem(key, text),
 }
-const session = createSession({ audio: createAudioPort(RECEIVERS ? { runtime: receiverRuntime } : {}), storage,
+const session = createSession({ audio: createAudioPort({ runtime: receiverRuntime }), storage,
   initial: route.initial, fallback: route.fallback, now: () => performance.now(), onError: reportError })
 if (route.initial) provenance.set(session.state.source, lessons.find(l => l.input === route.initial))
 const view = projections(session, PANEL_INDEX)
@@ -389,7 +386,7 @@ function picker(start) {
       show('Unavailable ' + side, details, start.item.hit)
     }))
   }
-  rows.push(el('p', 'Any voltage can drive any free input. B-MULT splits a signal. ' + channels))
+  rows.push(el('p', 'Any voltage can drive any free input. B-MULT splits a signal.'))
   show((start.cable ? 'Move ' : 'Choose ') + side, rows, start.item.hit)
 }
 
@@ -430,7 +427,7 @@ function context(item, module, quick = false, point) {
           rows.push(button('Follow normal from ' + id, () => { dismiss(false); focusPart(view.ports.get(id), true) }))
         } else rows.push(el('p', normalV === undefined ? 'Unpatched' : 'Normal · ' + normalV + ' V'))
       }
-      rows.push(el('p', start.blocked || 'One plug per jack. B-MULT splits a signal. ' + (RECEIVERS ? channels : 'MIX4 has only channel 1.')))
+      rows.push(el('p', start.blocked || 'One plug per jack. B-MULT splits a signal.'))
       if (!start.blocked) rows.push(button(start.cable ? 'Move this end' : 'Connect', () => picker(start)))
       if (start.cable && state().mode === 'physical') {
         if (!start.blocked && part.spec.direction === 'out')
@@ -618,8 +615,8 @@ function help() {
     el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
     el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
     el('p', 'Drag a blank face to move it. Amber marks locked panels or shifted neighbours. In Modules choose Move, use arrows for HP and Enter to place. Add a row for more space.'),
-    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. ' + (RECEIVERS ? channels : 'MIX4 currently has only IN 1 and CV 1.')),
-    el('p', 'A slash marks an unavailable jack. In Lessons, open Patch lab to try every input. Use More actions → Set CC1 for manual control voltage.'),
+    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. An older module revision has fewer active jacks. Open Modules to switch it.'),
+    el('p', 'A slash marks an unavailable jack. In Lessons, open Patch lab or New inputs to try them. Use More actions → Set CC1 for manual control voltage.'),
     el('p', 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
     el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
     el('p', 'Rack and Diagram share the same patch. Press V to switch. Drag a node title to move it. Drag a value vertically or tap to type. Struck-through parts are unavailable.'),

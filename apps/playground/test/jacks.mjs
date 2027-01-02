@@ -42,7 +42,7 @@ export async function jackViews(p, url, capture, label) {
   await capture(p, label + '-starter-jacks')
   await action(p, /^Unavailable IN/).tap()
   assert.match(await p.innerText('#items'), /1V\/OCT/)
-  await action(p, /^Switch to OSC 2/).tap()
+  await action(p, /^Switch to OSC 3/).tap()
   await checkSheet(p)
   await capture(p, label + '-revision')
   await close(p)

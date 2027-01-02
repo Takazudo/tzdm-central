@@ -812,7 +812,7 @@ async function capacity(p, wasm, capture) {
     sessions.add(session)
     assert.equal(edits, 1)
     assert.equal(applied, 1)
-    assert.deepEqual(receipts, [{ frame: 0, generation: 1, abi: 2, physical: true }])
+    assert.deepEqual(receipts, [{ frame: 0, generation: 1, abi: 3, physical: true }])
     assert.deepEqual(streams[0].probeErrors, [], 'Diagram session ' + session + ' invalid probe observations')
     assert.equal(audio, rate + ' Hz')
     assert.deepEqual(playback.map(p => p.phase), ['applied', 'twoWindows',
@@ -924,7 +924,7 @@ async function matrix(p, wasm, capture) {
 
 async function recovery(p, wasm, capture) {
   await p.click('#diagram')
-  await p.route('**/engine.wasm', route => route.fulfill({ status: 404 }), { times: 1 })
+  await p.route('**/wide.wasm', route => route.fulfill({ status: 404 }), { times: 1 })
   await p.click('#power')
   await p.getByRole('button', { name: 'Retry' }).click()
   await p.getByRole('button', { name: 'Resume' }).click()

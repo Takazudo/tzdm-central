@@ -376,7 +376,7 @@ export async function controls(p, url) {
   assert(await p.isVisible('#print'))
   assert.match(await p.innerText('#print'), /motion.env → split.a-in/)
   await p.emulateMedia({ media: 'screen' })
-  await p.route('**/engine.wasm', route => route.fulfill({ status: 404 }), { times: 1 })
+  await p.route('**/wide.wasm', route => route.fulfill({ status: 404 }), { times: 1 })
   await p.click('#power')
   await btn(p, 'Retry').click()
   await btn(p, 'Resume').click()

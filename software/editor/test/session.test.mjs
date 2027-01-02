@@ -225,7 +225,7 @@ test('G2 all 924 pairs through editor commands from both ends, including two of 
 
 test('G4 exact capability, continuous travel, discrete fixture, press/release and cancellation', async () => {
   const { s, audio, storage, actions } = setup()
-  const index = manifest({ registry: v3.registry, variants, descriptor, receivers: true })
+  const index = manifest({ registry: v3.registry, variants, descriptor })
   for (const { variant, model, slots } of v3.registry) {
     const m = v3.createInstance('test', variant.model, model.revision)
     const parts = panelParts(index, m)

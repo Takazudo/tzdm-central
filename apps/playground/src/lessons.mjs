@@ -83,7 +83,7 @@ function sketch(title, description, connected) {
 }
 
 // One patch that uses a new input on each of the four newest revisions.
-export function receiverExample() {
+function receiverExample() {
   const { rack, add, wire } = builder()
   add('source', 'osc', 3, { hz: 110, 'fm-depth': .3, 'pwm-depth': .6, 'sync-mode': 1 })
   add('drive', 'osc', 3, { hz: 55 })
@@ -103,4 +103,5 @@ export function receiverExample() {
 export const examples = [
   sketch('Patch lab', 'Choose OSC SIN to try 11 free inputs, including its own pitch. Monitoring TRI leaves the jack free.', false),
   sketch('One oscillator, several jobs', 'SIN drives FOLD CV and ASR through B-MULT. TRI feeds FOLD. Inspect ENV in Diagram or move its plug to another input.', true),
+  receiverExample(),
 ]

@@ -14,13 +14,12 @@ execFileSync(process.execPath, ['--test', 'test/*.test.mjs'], {
 
 const directory = mkdtempSync(join(tmpdir(), 'tzdm-audio-'))
 try {
-  const receivers = !!process.env.ZIG
-  buildAudio(directory, { receivers })
+  buildAudio(directory)
   const wasm = readFileSync(join(directory, 'engine.wasm'))
   const module = await WebAssembly.compile(wasm)
   testProcessor(module)
-  const wide = receivers && await WebAssembly.compile(readFileSync(join(directory, 'wide.wasm')))
-  if (wide) testReceiverProcessor(wide, module, processor)
+  const wide = await WebAssembly.compile(readFileSync(join(directory, 'wide.wasm')))
+  testReceiverProcessor(wide, module, processor)
   await testHost(wasm)
   await testBrowser(directory, module, wide)
 } finally {

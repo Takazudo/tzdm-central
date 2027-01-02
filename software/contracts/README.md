@@ -18,7 +18,7 @@ The tests use local design records, synthetic patch cases and Ajv 2020-12. The C
 | [Host map](host-map.json) | Append-only zero-based indices per model and per category. Every null is permanently reserved. |
 | [Lesson](lesson.mjs) | The ordered first patch for “Folding a triangle”. Lesson changes have their own revision. |
 | [Study schema](fold-study.schema.json) | Frozen JSON Schema for `tzdm.patch` version 1, profile `fold-study.1`. |
-| [Receivers](receivers.md) | Bindings and reference laws for the last 14 inputs. Version 3 racks accept them. Only the candidate build plays them. |
+| [Receivers](receivers.md) | Bindings and reference laws for the last 14 inputs. Version 3 racks accept them and the Playground plays them. |
 | [Patch API](patch.mjs) | Semantic checks, migration, editable `tzdm.rack` version 1, import and save. |
 
 The model keys, parameter keys, port keys and instance IDs persist across changes of label, layout or array order. Use `resolveId(model, name)` for explicit lookup aliases only. Save canonical keys. No external synth format is inferred. Host indices never appear in a patch. For FOLD the parameter slots start with fold, depth, bias and level, the inputs with in, fold-cv and bias-cv, and the outputs with out.

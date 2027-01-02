@@ -1,5 +1,4 @@
-// The private candidate build with the 14 receiver inputs of #104. The public
-// build has none of this. browser.test.mjs covers that one.
+// The last 14 inputs of #104 in the built app. browser.test.mjs covers the rest.
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
@@ -12,14 +11,14 @@ import { receivers } from '@tzdm/contracts/receivers'
 import { openPatch, saveRack } from '@tzdm/contracts/rack-v3'
 import { voiceLesson } from '@tzdm/contracts/voice-lesson'
 
-process.env.TZDM_RECEIVERS = '1'
 const key = 'tzdm.playground.v3'
 
-test('receivers build: 14 inputs in Rack and Diagram, sound, switch, upgrade and saved racks', {
-  skip: process.env.ZIG ? false : 'Set ZIG to Zig 0.14.1 for the receivers build',
+test('14 inputs in Rack and Diagram, sound, switch, upgrade and saved racks', {
+  skip: process.env.ZIG ? false : 'Set ZIG to Zig 0.14.1 for the rack engine',
 }, async t => {
   const { build } = await import('./build.mjs')
-  const { receiverExample } = await import('./src/lessons.mjs')
+  const { examples } = await import('./src/lessons.mjs')
+  const { input } = examples.find(e => e.title === 'New inputs')
   const temp = mkdtempSync(join(tmpdir(), 'tzdm-receivers-'))
   const dir = join(temp, 'dist')
   t.after(() => rmSync(temp, { recursive: true }))
@@ -52,8 +51,8 @@ test('receivers build: 14 inputs in Rack and Diagram, sound, switch, upgrade and
   await page.goto(url)
 
   await t.test('each of the 14 jacks takes a cable in both views', async () => {
-    const example = JSON.parse(receiverExample().input)
-    assert.equal(saveRack(example), receiverExample().input)
+    const example = JSON.parse(input)
+    assert.equal(saveRack(example), input)
     for (const view of ['rack', 'diagram']) {
       for (const r of receivers) for (const [id, { ref }] of Object.entries(r.inputs)) {
         const rack = structuredClone(example)

@@ -27,11 +27,9 @@ test('all source parts, sparse slots and per-target bindings are stable by ref',
   assert.equal(new Set(faces.map(f => f.family)).size, 15)
   const entries = faces.flatMap(f => Object.values(f.capabilities))
   assert.equal(entries.length, 12)
-  // The default build offers the eight codes of its engine. The option adds four.
   const offered = faces => Object.values(faces).flatMap(f => Object.values(f.capabilities))
     .filter(c => c.targets.playground).map(c => c.code).sort((a, b) => a - b)
-  assert.deepEqual(offered(index.faces), [1, 2, 3, 4, 5, 6, 7, 8])
-  assert.deepEqual(offered(manifest({ ...contracts, receivers: true }).faces), [1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 15, 16])
+  assert.deepEqual(offered(index.faces), [1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 15, 16])
   for (const f of faces) {
     for (const p of f.parts) {
       assert(p.state && p.reason && !p.enabled)

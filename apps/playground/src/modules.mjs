@@ -10,11 +10,7 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
   const width = id => index.faces[module(id).variant].hp
   const position = id => layout().placements.find(p => p.id === id)
   const title = id => module(id).model + ' · ' + id
-  // The index lists every reviewed tuple. Offer only what this engine plays.
-  const playable = ({ code, variant }) => index.faces[variant.id].capabilities[code].targets.playground
   const upgrades = {
-    4: ['OSC 2 · 1V/OCT', 'Enables pitch input. Each volt raises the pitch by one octave. Phase can restart.'],
-    5: ['AR 2 · SIG / ASR', 'Stops looping. Drive SIG to hear the envelope. It rises at 2 V or above and falls at 1.2 V or below.'],
     13: ['OSC 3 · FM / PWM / SYNC', 'Enables 1V/OCT, FM, PWM and hard SYNC. PW starts at 50 %. Phase can restart.'],
     14: ['AR 3 · RISE CV / FALL CV', 'Needs SIG. A loop stops. Each volt at RISE CV or FALL CV doubles the time.'],
     15: ['VCF 2 · RES CV / GAIN CV', 'Enables RES CV, GAIN CV and OUT. GAIN starts at 0 and acts on OUT only.'],
@@ -66,7 +62,7 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
       15: 'IN · FREQ, RES and GAIN CV · LP + OUT',
       16: 'Four IN + CV · MASTER CV · raise LEVEL 1–4',
     }
-    const entries = descriptor.registry.filter(playable).sort((a, b) => b.model.revision - a.model.revision).map(({ code, variant: v, model }) => {
+    const entries = [...descriptor.registry].sort((a, b) => b.model.revision - a.model.revision).map(({ code, variant: v, model }) => {
       const label = v.model + ' · revision ' + model.revision + ' · ' + v.hp + ' HP · ' + v.units + 'U'
       const slot = direct && nearestSpan(target, v, layout().placements, width)
       const action = { type: 'add', code }
@@ -98,7 +94,7 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
   // With a panel ref, only when the newer revision makes that part work.
   function upgradeAction(id, ref) {
     const m = module(id)
-    const next = m && descriptor.registry.filter(playable)
+    const next = m && descriptor.registry
       .findLast(t => t.variant.model === m.model && t.model.revision > m.revision)
     if (!next || (ref && !index.faces[m.variant].capabilities[next.code].parts[ref].enabled)) return []
     const [name, effect] = upgrades[next.code]

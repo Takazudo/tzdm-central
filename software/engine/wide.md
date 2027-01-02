@@ -1,10 +1,10 @@
-# Wide plan budget · private ABI 3
+# Wide plan budget · ABI 3
 
 The default engine still takes 3,088-byte ABI 1 and 2 plans. The public
 [physical compiler](compile-v3.mjs) still emits ABI 2. Document version 3
-is independent of this study. The public site does not opt in. The
-[receivers build](../contracts/receivers.md) of the Playground does, through
-[compile-receivers.mjs](compile-receivers.mjs).
+is independent of this study. The Playground plays version 3 racks on ABI 3
+through [compile-receivers.mjs](compile-receivers.mjs), with the [receiver
+revisions](../contracts/receivers.md). Lessons and other hosts stay on ABI 2.
 
 ## Physical inventory
 
@@ -59,14 +59,14 @@ Use the private [build helper](wide-build.mjs) with the same Zig as the
 [normal build](README.md#build-and-verify). It builds a separate native
 object or Wasm module with shared lifecycle, event, probe and render
 functions. A native object needs `buildWide('native', path, false, ['-c'])`.
-Link exactly one engine implementation per binary. Do not put the alternate
-Wasm in the public site assets. Only the receivers build writes `wide.wasm`.
+Link exactly one engine implementation per binary. The [Web build](../web/build.mjs)
+writes the receivers build as `wide.wasm`, beside the default `engine.wasm`.
 
 1. Require the [wide functions](wide.h) in the target. Query
    `tzdm_wide_bytes(3, requiredFeatures)` before writing anything.
    Zero, missing symbols, unsupported version, unknown flags or disagreement
    with the exact byte count must stop the load. Never truncate, retry as ABI
-   2 or reuse a handle from a different binary. The site, R01-only builds
+   2 or reuse a handle from a different binary. The guided lessons, R01-only builds
    and existing native and plugin hosts do not negotiate this image.
 2. Feature mask 0 supports only the eight existing model codes. Bit 0 is
    reserved for synthetic conformance builds with `TZDM_WIDE_FIXTURES`.

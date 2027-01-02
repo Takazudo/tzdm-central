@@ -104,7 +104,7 @@ function geometry(panel, data) {
     asset: { path: '/panels/' + id + '.svg', sha256 } }
 }
 
-function capability(face, entry, portable, host, receivers) {
+function capability(face, entry, portable, host) {
   const { variant, model, code, slots } = entry
   const { panel } = variant
   assert.equal(variant.boardRevision, face.boardRevision)
@@ -157,8 +157,7 @@ function capability(face, entry, portable, host, receivers) {
   }
   return { tuple, code, slots, parts, panelRevision: panel.revision,
     calibration: { profile: 'digital-sketch', revision: null, measured: false },
-    // The default engine has no kernel above code 8.
-    targets: { playground: code <= 8 || receivers, rack: code === 3, metamodule: code === 3 } }
+    targets: { playground: true, rack: code === 3, metamodule: code === 3 } }
 }
 
 function freeze(value) {
@@ -169,7 +168,7 @@ function freeze(value) {
   return value
 }
 
-export function project({ registry, descriptor, variants, receivers = false }, data = sources()) {
+export function project({ registry, descriptor, variants }, data = sources()) {
   assert.equal(data.hub.length, 15)
   assert.equal(data.panels.length, 20)
   assert.deepEqual(sorted(new Set(data.panels.map(p => p.module))), sorted(data.hub.map(b => b.id)))
@@ -200,7 +199,7 @@ export function project({ registry, descriptor, variants, receivers = false }, d
   for (const entry of registry) {
     const face = faces[entry.variant.id]
     assert(!Object.hasOwn(face.capabilities, entry.code))
-    face.capabilities[entry.code] = capability(face, entry, descriptor.registry.find(e => e.code === entry.code), data.host[face.family], receivers)
+    face.capabilities[entry.code] = capability(face, entry, descriptor.registry.find(e => e.code === entry.code), data.host[face.family])
   }
   return freeze(structuredClone({ version: 1, unit: 'mm', faces: Object.fromEntries(sorted(Object.keys(faces)).map(id => [id, faces[id]])) }))
 }
@@ -210,8 +209,7 @@ export function fingerprints(index) {
 }
 
 export function manifest(contracts, data) {
-  // The review covers the default build. The receivers option changes only its targets.
-  const index = project({ ...contracts, receivers: false }, data)
+  const index = project(contracts, data)
   assert.deepEqual(fingerprints(index), json('software/panels/reviewed.json'), 'Unreviewed panel change')
-  return contracts.receivers ? project(contracts, data) : index
+  return index
 }

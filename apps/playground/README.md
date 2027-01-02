@@ -8,7 +8,6 @@ Install Playwright Chromium or set `CHROME` to a local Chromium executable.
 | --- | --- |
 | `pnpm build:docs` or `pnpm build` | Worker root in `doc/dist` with both the rack and the docs island |
 | `pnpm build:playground` | Independent app root in `apps/playground/dist` and SHA-256 inventory |
-| `TZDM_RECEIVERS=1 pnpm build:playground` | Candidate with the [last 14 inputs](../../software/contracts/receivers.md) and `wide.wasm`. Not for the public site |
 | `python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/playground/dist` | Local rack at `/playground/` |
 | `pnpm --filter @tzdm/playground test` or `pnpm test:packages` | Build boundary, repeat build, synthetic inputs and browser matrix |
 | `pnpm test:web` | Editor, host, processor and package tests |
@@ -63,16 +62,19 @@ requires Resume. Escape, page exit or lost window focus stops playback.
 ## Explore the jacks
 
 In Lessons, choose **Patch lab** and press Enter on OSC SIN → Choose jack.
-All eleven inputs of the public build are free. Try the oscillator’s own pitch input, then Undo.
+All eleven inputs in this patch are free. Try the oscillator’s own pitch input, then Undo.
 A monitor tap on TRI takes no plug. Colours suggest typical uses. Each
 cable sends the previous sample’s voltage to any implemented input.
 
-- OSC 2 adds 1V/OCT. AR 2 replaces the loop with ASR. Drive SIG high
+- From revision 2, OSC has 1V/OCT and AR is an ASR without the loop. Drive SIG high
   (≥2 V) for rise and low (≤1.2 V) for release. From the classic panel,
   select the unavailable input or open Modules to preview the switch.
   Oscillator phase can restart. Check settings and use Undo to go back.
-- FOLD has IN, FOLD CV and BIAS CV. VCF has IN and FREQ CV. MIX4 has
-  only IN 1 and CV 1. Raise LEVEL 1. Use B-MULT to fan out a signal.
+- The newest revisions add [14 more inputs](../../software/contracts/receivers.md):
+  OSC 3 FM, PWM and SYNC, AR 3 RISE CV and FALL CV, VCF 2 RES CV and
+  GAIN CV, MIX4 2 IN and CV 2–4 and M CV. Choose **New inputs** to hear some.
+  Saved racks keep their revisions. Open Modules to switch one.
+- Raise the LEVEL of each MIX4 channel you use. Use B-MULT to fan out a signal.
   Its B bank follows A until a B plug arrives, even a silent one.
   A slashed jack has no active binding. There is no dedicated trigger
   or clock input. See [#104](https://github.com/Takazudo/tzdm-central/issues/104).
@@ -91,8 +93,9 @@ cable sends the previous sample’s voltage to any implemented input.
 
 The shell owns a single editor session with the Web audio port. The checked
 panel manifest is filtered to the six approved faces at build time. The
-output includes HTML, CSS, one bundled browser module, original pinned SVGs
-and one matching worklet/Wasm pair. Only Start requests audio. The build
+output includes HTML, CSS, one bundled browser module, original pinned SVGs,
+one worklet and its two engines: `wide.wasm` for version 3 racks and
+`engine.wasm` for older patches. Only Start requests audio. The build
 rejects unexpected output files and symlinks. Use an empty directory for
 the first new build if a previous static receipt is still present.
 

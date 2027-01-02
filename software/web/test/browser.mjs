@@ -25,7 +25,7 @@ export async function testBrowser(directory, module, wide) {
     'contracts/rack-v2', 'contracts/registry-v2', 'contracts/registry-v3', 'contracts/receivers',
     'engine/compile-receivers', 'engine/wide-image', 'engine/compile', 'engine/compile-v2'])
     files.set('/' + name + '.mjs', readFileSync(new URL('../../' + name + '.mjs', import.meta.url)))
-  for (const asset of ['worklet.js', 'engine.wasm', ...(wide ? ['wide.wasm'] : [])])
+  for (const asset of ['worklet.js', 'engine.wasm', 'wide.wasm'])
     files.set('/playground-audio/' + asset, readFileSync(join(directory, asset)))
   const requests = []
   let fault = 'missing'

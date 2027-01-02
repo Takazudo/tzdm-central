@@ -14,9 +14,6 @@ import { descriptorFor, migrateStudy } from '@tzdm/contracts/rack-v2'
 import { compileRack } from '@tzdm/engine/compile-v2'
 import { buildAudio } from '@tzdm/web-audio/build'
 
-// A private candidate build with the 14 receiver inputs. The public build leaves
-// it unset. Turning it on there needs the listening and target reviews of #104.
-const receivers = process.env.TZDM_RECEIVERS === '1'
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 const panels = new Map()
 for (const [index, { patch }] of [lesson, voiceLesson].entries()) {
@@ -30,7 +27,7 @@ for (const [index, { patch }] of [lesson, voiceLesson].entries()) {
   }
 }
 
-const checked = manifest({ variants, registry, descriptor, receivers })
+const checked = manifest({ variants, registry, descriptor })
 const faces = Object.fromEntries(Object.entries(checked.faces).filter(([, face]) =>
   panels.get('playground' + face.asset.path) === face.asset.sha256))
 assert.equal(Object.keys(faces).length, panels.size)
@@ -41,11 +38,11 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 const bundle = buildSync({
   absWorkingDir: root, entryPoints: ['src/shell.mjs'], format: 'esm', platform: 'browser',
   bundle: true, write: false, metafile: true, minify: true, target: 'es2022',
-  define: { PANEL_INDEX: JSON.stringify({ version: checked.version, faces }), RECEIVERS: String(receivers) },
+  define: { PANEL_INDEX: JSON.stringify({ version: checked.version, faces }) },
 })
 export const inputs = bundle.metafile.inputs
 for (const name of Object.keys(inputs)) {
-  if (name.startsWith('<define:')) continue
+  if (name === '<define:PANEL_INDEX>') continue
   assert.match(name, /^(?:src|\.\.\/\.\.\/software\/(?:contracts(?:\/v3)?|editor|web|engine))\/[a-z0-9-]+\.mjs$/)
 }
 assert.equal(bundle.outputFiles.length, 1)
@@ -57,7 +54,7 @@ const assets = new Map([
 const engine = 'playground-audio/engine.wasm'
 const worklet = 'playground-audio/worklet.js'
 const wide = 'playground-audio/wide.wasm'
-const allowed = [...assets.keys(), engine, worklet, ...(receivers ? [wide] : []), ...panels.keys()].sort()
+const allowed = [...assets.keys(), engine, worklet, wide, ...panels.keys()].sort()
 
 function inspect(dir) {
   const files = []
@@ -97,7 +94,7 @@ export function build(dir) {
   const stage = mkdtempSync(dir + '-')
   try {
     emitStatic(stage)
-    buildAudio(join(stage, 'playground-audio'), { receivers })
+    buildAudio(join(stage, 'playground-audio'))
     const hashes = inventory(stage)
     if (existing) rmSync(dir, { recursive: true })
     renameSync(stage, dir)

@@ -2,13 +2,7 @@
 
 Part of [#104](https://github.com/Takazudo/tzdm-central/issues/104). The Playground has eleven active inputs on the newest revisions. These 14 complete OSC, AR, VCF and MIX4.
 
-**The public Playground does not offer them yet.** They play in a separate candidate build on the private ABI 3 engine:
-
-```sh
-TZDM_RECEIVERS=1 pnpm build:playground
-```
-
-The first eight tuples, the ABI 2 engine and all saved patches stay as they are. Turning the option on for the public site is the owner's decision, after the listening and target reviews of #104.
+The [Playground](../../apps/playground/README.md) plays them on the ABI 3 engine, `wide.wasm`. All earlier revisions stay, and a saved rack keeps its revisions until you switch a module. The guided lessons and older patches with one output feeding several inputs still play on the ABI 2 engine, `engine.wasm`.
 
 | File | Content |
 | --- | --- |
@@ -39,7 +33,7 @@ V is the jack voltage limited to ±12 V. Depth d is −1 to +1 with a centre cli
 - **Any output may drive any input.** Roles are hints. They never refuse a cable.
 - **CV is read on every sample without smoothing.** Only controls slew, as in the existing kernels.
 
-Project choices, free to change until a public build saves racks with them: AR times stop at 1 ms and 10 s. The MIX4 sum stops at ±11 V before MASTER, from the jack record. GAIN and LEVEL 2–4 start at 0. A sync restart has no edge correction and can alias.
+Project choices. Saved racks depend on them, so a change needs a new revision: AR times stop at 1 ms and 10 s. The MIX4 sum stops at ±11 V before MASTER, from the jack record. GAIN and LEVEL 2–4 start at 0. A sync restart has no edge correction and can alias.
 
 SYNC is saved as the number of its position, 0 for off and 1 for hard. A value between them is refused in files, commands and the engine.
 
