@@ -1,6 +1,22 @@
 import { icons } from './icons.mjs'
 
 const ja = {
+  __proto__: null,
+  'Patch view': 'パッチの表示', 'Hold a note': '長押しで発音', 'Monitor waveform': 'モニター波形',
+  'tzdm patch book': 'tzdm パッチ集', 'Monitor output': 'モニター出力',
+  'Play the rack': 'ラックの使い方', 'Read the patch book': 'パッチ集を読む',
+  'Free': '空き', 'Unavailable': '利用不可', 'no active binding': '有効な割り当てなし',
+  'Feedback cycle': 'フィードバック経路', 'Legacy playback': '旧形式の再生', 'read only': '読み取り専用',
+  'module actions': 'モジュール操作', 'drag to move': 'ドラッグして移動', locked: '固定中',
+  'Rack. Arrows pan, plus and minus zoom, F fits all.': 'ラック。矢印で移動、＋と−で拡大縮小、Fで全体表示。',
+  'Diagram. Arrows pan, plus and minus zoom, F fits all.': '配線図。矢印で移動、＋と−で拡大縮小、Fで全体表示。',
+  'Saved': '保存しました', 'Unsaved': '未保存', 'Save failed': '保存失敗', 'Applying…': '適用中…',
+  'Save locally to replace the previous rack': '端末に保存すると前のラックを置き換えます',
+  'Virtual position saved': '表示位置を保存しました', 'audio slot unchanged': '音声スロットは変更していません',
+  'Opened': '開きました', 'Save locally to keep': '残すには端末に保存してください',
+  'Local project unavailable': '端末のプロジェクトを利用できません', 'Download a project to keep changes': 'プロジェクトを保存して変更を残してください',
+  'Silent': '無音', 'Choose a monitor output': 'モニター出力を選んでください', 'Muted': '消音中',
+  'Resume when ready': '再開を押してください', 'Test': 'テスト', 'Locked': '固定中',
   'Classic · four waveforms, no inputs': '従来版 · 4波形、入力なし', 'Loop · cycles freely, no inputs': 'ループ · 自走、入力なし',
   'SIG · ASR needs a gate or waveform': 'SIG · ASRにはゲートか波形が必要です', 'A + B · three outputs per bank': 'A + B · 各バンクに3出力',
   'IN · FREQ CV · LP output': 'IN · FREQ CV · LP出力', 'IN 1 + CV 1 only · raise LEVEL 1': 'IN 1 と CV 1 のみ · LEVEL 1を上げてください',
@@ -33,7 +49,7 @@ const ja = {
   'Open JSON': 'JSONを開く', 'Download JSON': 'JSONを保存', 'Open project': 'プロジェクトを開く',
   'Download project': 'プロジェクトを保存', 'Save locally': '端末に保存', 'New rack': '新規ラック',
   'Rack actions': 'ラック操作', 'Diagram actions': '配線図の操作', Lessons: 'レッスン',
-  'Controls & jacks': '操作と端子', 'Monitor output': '出力モニター', 'Print patch': '印刷',
+  'Controls & jacks': '操作と端子', 'Print patch': '印刷',
   'Lock cables': '配線をロック', 'Unlock cables': '配線を解除', 'Hide cables': '配線を隠す',
   'Show cables': '配線を表示', 'Fit all': '全体表示', 'Actual size': '等倍', 'Zoom in': '拡大',
   'Zoom out': '縮小', Fit: '全体', Fine: '微調整', Help: 'ヘルプ', 'Patch book': 'パッチ集',
@@ -71,11 +87,13 @@ export function chrome({ byId, show, button, actions, dismiss, say }) {
   function translate(node, key) {
     const value = node[key]
     if (!value) return
-    const previous = original.get(node)
+    const fields = original.get(node) ?? {}
+    const previous = fields[key]
     const source = previous?.translated === value ? previous.source : value
     const translated = root.lang === 'ja' ? ja[source] ?? source.split(' · ').map(part => ja[part] ?? part).join(' · ') : source
     if (translated !== value) node[key] = translated
-    original.set(node, { source, translated })
+    fields[key] = { source, translated }
+    original.set(node, fields)
   }
   function refresh() {
     for (const container of [document.querySelector('header'), byId('items'), byId('empty'), byId('tools'), byId('sheet').querySelector('.top')]) {
@@ -90,7 +108,29 @@ export function chrome({ byId, show, button, actions, dismiss, say }) {
   for (const id of ['sheet', 'empty', 'power', 'panic', 'lessons']) {
     observer.observe(byId(id), { childList: true, subtree: true, characterData: true })
   }
+  function accessible(node) {
+    translate(node, 'ariaLabel')
+    if (node.hasAttribute('title')) translate(node, 'title')
+  }
+  const stage = byId('stage')
+  new MutationObserver(records => {
+    if (root.lang !== 'ja') return
+    for (const record of records) {
+      if (record.type === 'attributes') accessible(record.target)
+      for (const node of record.addedNodes) if (node.nodeType === Node.ELEMENT_NODE) {
+        accessible(node)
+        node.querySelectorAll('[aria-label]').forEach(accessible)
+      }
+    }
+  }).observe(stage, { childList: true, attributes: true, attributeFilter: ['aria-label'], subtree: true })
+  const status = byId('message')
+  const feedback = () => { if (status.firstChild) translate(status.firstChild, 'nodeValue') }
+  new MutationObserver(feedback).observe(status, { childList: true })
   function label() {
+    document.querySelectorAll('#strip [aria-label], #feedback [aria-label], #views').forEach(accessible)
+    accessible(stage)
+    stage.querySelectorAll('[aria-label]').forEach(accessible)
+    feedback()
     for (const node of document.querySelectorAll('.layout-panel span')) node.textContent = root.lang === 'ja' ? '配置専用' : 'Layout only'
     trigger.replaceChildren(icon('languages'), root.lang.toUpperCase(), icon('chevron-down'))
     trigger.ariaLabel = root.lang === 'ja' ? '言語 · JA' : 'Language · EN'

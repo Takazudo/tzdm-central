@@ -63,8 +63,14 @@ export function backdrop(stage) {
   canvas.className = 'ruler'
   canvas.ariaHidden = true
   stage.prepend(canvas)
-  let frame
+  let frame, last
+  function refresh() {
+    if (last) paint(...last)
+  }
+  new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh)
   function paint(ui, height, x, y, scale) {
+    last = [ui, height, x, y, scale]
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => {
       if (!stage.isConnected || stage.inert) return

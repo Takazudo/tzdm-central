@@ -262,7 +262,9 @@ function projection(session, index, name, world) {
     const fitted = prior?.fitted ?? (source.version < 3 && !(diagram && saved &&
       (saved.zoom !== 1 || saved.panX || saved.panY)))
     // Read-only legacy racks have no layout, so their pan is session-only.
-    const manual = prior?.camera ?? saved
+    // Prefer the rebased camera prepared for placement and history.
+    // A virtual view outside the v3 range has no saved counterpart.
+    const manual = prior && !storable(prior.camera) ? prior.camera : saved ?? prior?.camera
     if (!fitted && manual) return set(manual)
     fit()
     if (saved && !world.inert) {
@@ -492,9 +494,11 @@ function projection(session, index, name, world) {
   }
   // The v3 export can only store engine-range cameras. Keep wider views
   // local to the open document and never replace them with a clamped pan.
+  function storable(value) {
+    return value.zoom >= limits.minZoom && Math.max(Math.abs(value.panX), Math.abs(value.panY)) <= limits.coordinate
+  }
   function saveCamera(value) {
-    if (value.zoom >= limits.minZoom && Math.max(Math.abs(value.panX), Math.abs(value.panY)) <= limits.coordinate)
-      session.camera(name, value)
+    if (storable(value)) session.camera(name, value)
   }
   function persistCamera() {
     if (session.state.mode === 'physical') {

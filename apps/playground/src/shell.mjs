@@ -652,17 +652,28 @@ function monitor() {
 }
 function help() {
   show('Play the rack', [
-    el('p', 'Add OSC and FOLD. Drag TRI to FOLD IN. Choose FOLD OUT in the monitor, then press Start. Right-click or hold empty space to add at that position.'),
-    el('p', 'Start with the volume low. Lesson 01 loops. For 02, hold a note with a finger, Space or Enter. Panic mutes the rack. Resume explicitly. Escape stops audio.'),
-    el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
-    el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
-    el('p', 'Drag a blank face to move it. Amber marks locked panels or shifted neighbours. In Modules choose Move, use arrows for HP and Enter to place. Add a row for more space.'),
-    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. An older module revision has fewer active jacks. Open Modules to switch it.'),
-    el('p', 'A slash marks an unavailable jack. In Lessons, open Patch lab or New inputs to try them. Use More actions → Set CC1 for manual control voltage.'),
-    el('p', 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
-    el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
-    el('p', 'Rack and Diagram share the same patch. Press V to switch. Drag a node title to move it. Drag a value vertically or tap to type. Struck-through parts are unavailable.'),
-    el('p', 'Arrows point to inputs. A loop marks feedback and a ring marks the monitor tap. Select a jack to prioritise its voltage and peer among eight live readings. Settings and modulation voltages appear separately.'),
+    el('p', document.documentElement.lang === 'ja' ? 'OSC と FOLD を追加し、TRI を FOLD の IN にドラッグします。モニターで FOLD の OUT を選んで開始します。空白を長押しするか右クリックすると、その位置に追加できます。'
+      : 'Add OSC and FOLD. Drag TRI to FOLD IN. Choose FOLD OUT in the monitor, then press Start. Right-click or hold empty space to add at that position.'),
+    el('p', document.documentElement.lang === 'ja' ? '音量は小さくして始めてください。レッスン01は繰り返し再生します。02では指、スペース、Enter で音を押さえます。消音後は再開を押してください。Escape で音を止められます。'
+      : 'Start with the volume low. Lesson 01 loops. For 02, hold a note with a finger, Space or Enter. Panic mutes the rack. Resume explicitly. Escape stops audio.'),
+    el('p', document.documentElement.lang === 'ja' ? '操作できるつまみは上下にドラッグします。微調整または Shift で変化量が10分の1になります。つまみやスライダーをタップして値を入力するか、矢印、Home、End で変更できます。Delete またはつまみのダブルクリックで初期値に戻ります。'
+      : 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
+    el('p', document.documentElement.lang === 'ja' ? '背景をドラッグするかマウスの中央ボタンで移動します。ピンチまたは＋と−で拡大・縮小します。F で全体表示、[ と ] でモジュール間を移動します。小さい部品は「操作と端子」から選べます。長押し、右クリック、Shift+F10 で操作を開きます。'
+      : 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
+    el('p', document.documentElement.lang === 'ja' ? 'パネルの空白をドラッグして移動します。固定したパネルや隣の移動候補は琥珀色になります。「モジュール」の「移動」では矢印でHPを調整し、Enter で配置します。場所が足りなければ段を追加してください。'
+      : 'Drag a blank face to move it. Amber marks locked panels or shifted neighbours. In Modules choose Move, use arrows for HP and Enter to place. Add a row for more space.'),
+    el('p', document.documentElement.lang === 'ja' ? 'プラグを同じ向きの空き端子へドラッグできます。新しい配線は入出力間をドラッグするか両端を順にタップします。どの出力も空いている入力につなげます。色は音声、CV、ゲートの目安です。B-MULT で信号を分岐できます。古い版は利用できる端子が少ないため「モジュール」で版を切り替えてください。'
+      : 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. An older module revision has fewer active jacks. Open Modules to switch it.'),
+    el('p', document.documentElement.lang === 'ja' ? '斜線のある端子は使えません。レッスンの Patch lab や New inputs で試してください。メニューの「CC1の設定」で制御電圧を指定できます。'
+      : 'A slash marks an unavailable jack. In Lessons, open Patch lab or New inputs to try them. Use More actions → Set CC1 for manual control voltage.'),
+    el('p', document.documentElement.lang === 'ja' ? '端子で Enter を押して接続先を選びます。Delete、取り外し領域へのドロップ、またはプラグの操作で外せます。「ラック操作」で配線をロックできます。'
+      : 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
+    el('p', document.documentElement.lang === 'ja' ? '印のある部品だけを操作できます。固定値は部品を選んで確認してください。スイッチの向きは未確認です。表示値はソフトウェア上の計算値です。'
+      : 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
+    el('p', document.documentElement.lang === 'ja' ? 'ラックと配線図は同じパッチを編集します。V で切り替えます。タイトルをドラッグしてノードを移動します。値は上下にドラッグするかタップして入力できます。取り消し線のある部品は使えません。'
+      : 'Rack and Diagram share the same patch. Press V to switch. Drag a node title to move it. Drag a value vertically or tap to type. Struck-through parts are unavailable.'),
+    el('p', document.documentElement.lang === 'ja' ? '矢印は入力の向き、ループはフィードバック、丸はモニターの位置です。端子を選ぶと、その端子と接続先を最大8件の電圧表示に優先して含めます。設定値と変調電圧は別々に表示されます。'
+      : 'Arrows point to inputs. A loop marks feedback and a ring marks the monitor tap. Select a jack to prioritise its voltage and peer among eight live readings. Settings and modulation voltages appear separately.'),
     link('Read the patch book', '/docs/playground/#patch-book'),
   ])
 }
