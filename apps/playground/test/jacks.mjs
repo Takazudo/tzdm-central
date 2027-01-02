@@ -90,7 +90,10 @@ async function compactPicker(p, url, capture, theme) {
     await writes(p, 1)
     assert.deepEqual((await saved(p)).sound.cables.at(-1), { id: 'cable-3', from: 'source.sin', to: 'tone.bias-cv' })
     // This dedicated isolated page only contains this test's guest patch.
-    await p.evaluate(() => localStorage.removeItem('tzdm.playground.v3'))
+    await p.evaluate(() => {
+      localStorage.removeItem('tzdm.playground.v3')
+      localStorage.removeItem('tzdm.playground.project.v1')
+    })
   }
 }
 

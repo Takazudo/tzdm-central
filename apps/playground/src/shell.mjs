@@ -1,3 +1,7 @@
+import { chrome, initialLocale } from './chrome.mjs'
+import { inspector, docking } from './inspector.mjs'
+import { guestProject, customized, presentation, encodeProject, decodeProject } from './project.mjs'
+import { cableEditor } from './cables.mjs'
 import { chooseLesson, emptyRack, examples, launch, lessons, patchTitle } from './lessons.mjs'
 import { limits } from '@tzdm/contracts/rack-v3'
 import { createSession, guestInput } from '@tzdm/editor/session'
@@ -31,13 +35,16 @@ if (window.visualViewport) {
   sizePage()
 }
 
+initialLocale()
 const route = launch(location.search)
 const provenance = new WeakMap()
 const storage = {
   getItem: key => localStorage.getItem(key),
+  removeItem: key => localStorage.removeItem(key),
   setItem: (key, text) => localStorage.setItem(key, text),
 }
-const session = createSession({ audio: createAudioPort({ runtime: receiverRuntime }), storage,
+let recoveryNotice
+const session = createSession({ presentation: presentation(storage, warning => { recoveryNotice = warning }), audio: createAudioPort({ runtime: receiverRuntime }), storage,
   initial: route.initial, fallback: route.fallback, now: () => performance.now(), onError: reportError })
 if (route.initial) provenance.set(session.state.source, lessons.find(l => l.input === route.initial))
 const view = projections(session, PANEL_INDEX)
@@ -49,9 +56,12 @@ const ctx = canvas.getContext('2d')
 let scopeFrame, scopeSamples
 const fine = () => byId('fine').ariaPressed === 'true'
 const wiring = plugs(session, view, { say, error, dismiss })
-const modulesUI = moduleMenu(session, PANEL_INDEX, { show, el, button, actions, command, partList, otherView })
-const input = gestures(session, view, { placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
-let selected, returnTo, message, lastRevision, previousPhase, previousView, previousGesture, previousSource
+const refreshDock = docking(sheet)
+const details = inspector(session, PANEL_INDEX, { show, el, button, actions, command, problem, byId, refreshDock })
+const modulesUI = moduleMenu(session, PANEL_INDEX, { details, show, el, button, actions, command, partList, otherView })
+const cables = cableEditor({ session, view, show, el, button, actions, command, dismiss })
+const input = gestures(session, view, { cable: cables.open, placing: placement(session, view, say), context, select, edit, reset, error, fine, dismiss, plugs: wiring, tap, disambiguate })
+let selected, returnWidth, returnTo, message, lastRevision, previousPhase, previousView, previousGesture, previousSource
 const state = () => session.state
 const locked = () => state().pending || ['plug', 'move', 'position'].includes(state().gesture?.kind) || state().audio.phase === 'starting'
 
@@ -76,11 +86,14 @@ function updateText(node, text) {
   if (node.textContent !== text) node.textContent = text
 }
 
+function recoveryAction(s) {
+  return s.mode === 'physical' && customized(s.ui, s.active) ? 'Download project' : 'Download JSON'
+}
 function feedback() {
   const s = state()
   const status = s.mode === 'legacy' ? 'Legacy playback · read only'
     : s.storageError === 'REPLACE' ? 'Unsaved · Save locally to replace the previous rack'
-    : s.storageError ? 'Unsaved · Download JSON' : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
+    : s.storageError ? (message?.startsWith('Save failed') ? 'Unsaved' : 'Unsaved · ' + recoveryAction(s)) : s.recovery ? 'Local copy protected' : s.cablesLocked ? 'Cables locked' : ''
   let value = ''
   if (selected?.param) value = selected.part.spec.label + ' · ' + selected.hit.ariaValueText
   else if (selected?.part.spec?.direction) value = selected.part.address + ' · ' + selected.reason
@@ -145,8 +158,13 @@ function revealActions(item) {
 
 function dismiss(restore = true) {
   if (sheet.hidden) return
+  cables.cancel()
+  if (sheet.classList.contains('inspector')) {
+    sheet.style.removeProperty('height')
+    sheet.style.removeProperty('width')
+  }
   sheet.hidden = true
-  sheet.classList.remove('choosing')
+  sheet.classList.remove('choosing', 'inspector', 'half', 'minimized')
   if (wiring.picking) wiring.pick(null)
   updateCC = undefined
   meters.close()
@@ -154,7 +172,8 @@ function dismiss(restore = true) {
     // A placement rebuilds the layout while the sheet still owns focus.
     // Follow the invoking instance, including when its old title is detached.
     const id = returnTo?.matches('button.node-head') && returnTo.closest('.face')?.dataset.instance
-    const target = returnTo?.isConnected && !returnTo.closest('[hidden]') ? returnTo : view.face(id)?.querySelector('.node-head') ?? stage
+    const resizedAdd = returnTo === byId('add') && returnWidth !== innerWidth
+    const target = !resizedAdd && returnTo?.isConnected && !returnTo.closest('[hidden]') ? returnTo : view.face(id)?.querySelector('.node-head') ?? stage
     target.focus({ preventScroll: true })
     // A responsive header can hide the invoker while its sheet is open.
     if (document.activeElement !== target) stage.focus({ preventScroll: true })
@@ -167,6 +186,7 @@ function show(heading, content, origin, compact = false, anchor) {
   const previous = sheet.hidden ? document.activeElement : returnTo
   dismiss(false)
   returnTo = origin ?? previous
+  returnWidth = innerWidth
   byId('heading').textContent = heading
   byId('problem').textContent = ''
   items.replaceChildren(...content)
@@ -181,6 +201,7 @@ function show(heading, content, origin, compact = false, anchor) {
     sheet.style.left = 'clamp(8px, ' + left + 'px, 100% - ' + (sheet.offsetWidth + 8) + 'px)'
     sheet.style.top = 'clamp(8px, ' + top + 'px, 100% - ' + (sheet.offsetHeight + 8) + 'px)'
   }
+  refreshDock()
   sheet.scrollTop = 0
   const focus = items.querySelector('input:enabled,button:enabled,a') ?? byId('close')
   focus.focus({ preventScroll: true })
@@ -397,9 +418,15 @@ function tap(item, first) {
 
 function context(item, module, quick = false, point) {
   if (!item) {
+    if (point && !module) {
+      const panelId = document.elementFromPoint(point.x, point.y)?.closest('.layout-panel')?.dataset.layoutId
+      if (panelId) return details.placed(state().ui.panels.find(p => p.id === panelId))
+    }
     if (!module) return state().mode === 'physical' && state().view === 'rack'
       ? modulesUI.add(view.addPoint(point), stage) : menu()
     select(null, module)
+    if (quick && state().mode === 'physical' && matchMedia('(max-width:760px), (max-width:1000px) and (max-height:500px)').matches)
+      return details.inspect(state().active.sound.modules.find(m => m.id === module))
     return state().mode === 'physical' ? modulesUI.detail(module) : partList(module)
   }
   select(item)
@@ -501,14 +528,14 @@ async function replace(input, ticket, confirm = false, query) {
   try { ticket ??= session.capture() } catch (reason) { return error(reason) }
   if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
   if (state().dirty || confirm) {
-    show(state().dirty ? 'Replace unsaved patch?' : 'Start a new rack?', [button('Keep editing', () => dismiss()), button('Download JSON', download),
+    show(state().dirty ? 'Replace unsaved patch?' : input?.ui ? 'Open project?' : 'Start a new rack?', [button('Keep editing', () => dismiss()), button('Download JSON', download), projectDownload(),
       button('Replace patch', () => open(input, ticket, query))])
   } else await open(input, ticket, query)
 }
 async function open(input, ticket, query) {
   if (state().cablesLocked) return error(Error('Unlock cables before opening a patch'))
   try {
-    await session.dispatch({ type: 'open', input }, ticket)
+    await session.dispatch({ type: 'open', ...(input?.ui ? input : { input }) }, ticket)
     if (query && query !== location.search) {
       history.pushState(null, '', query)
       currentQuery = location.search
@@ -528,11 +555,26 @@ async function open(input, ticket, query) {
   } catch (reason) { error(reason) }
 }
 
-function download() {
-  const node = link('Download', URL.createObjectURL(new Blob([session.exportText()], { type: 'application/json' })))
-  node.download = 'tzdm-rack.json'
+function projectDownload() {
+  return button('Download project', () => exportFile(encodeProject(state().active, state().ui), 'tzdm-project.json'), state().mode !== 'physical')
+}
+function download() { exportFile(session.exportText(), 'tzdm-rack.json') }
+function exportFile(text, filename) {
+  const node = link('Download', URL.createObjectURL(new Blob([text], { type: 'application/json' })))
+  node.download = filename
   node.click()
   setTimeout(() => URL.revokeObjectURL(node.href), 1000)
+}
+byId('project').onchange = async e => {
+  const file = e.target.files[0]
+  e.target.value = ''
+  if (!file) return
+  try {
+    const ticket = session.capture()
+    if (file.size > 1024 * 1024) throw Error('Project exceeds 1 MiB')
+    const project = decodeProject(new Uint8Array(await file.arrayBuffer()))
+    await replace(project, ticket, true)
+  } catch (reason) { error(reason) }
 }
 byId('file').onchange = async e => {
   const file = e.target.files[0]
@@ -610,17 +652,28 @@ function monitor() {
 }
 function help() {
   show('Play the rack', [
-    el('p', 'Add OSC and FOLD. Drag TRI to FOLD IN. Choose FOLD OUT in the monitor, then press Start. Right-click or hold empty space to add at that position.'),
-    el('p', 'Start with the volume low. Lesson 01 loops. For 02, hold a note with a finger, Space or Enter. Panic mutes the rack. Resume explicitly. Escape stops audio.'),
-    el('p', 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
-    el('p', 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
-    el('p', 'Drag a blank face to move it. Amber marks locked panels or shifted neighbours. In Modules choose Move, use arrows for HP and Enter to place. Add a row for more space.'),
-    el('p', 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. An older module revision has fewer active jacks. Open Modules to switch it.'),
-    el('p', 'A slash marks an unavailable jack. In Lessons, open Patch lab or New inputs to try them. Use More actions → Set CC1 for manual control voltage.'),
-    el('p', 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
-    el('p', 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
-    el('p', 'Rack and Diagram share the same patch. Press V to switch. Drag a node title to move it. Drag a value vertically or tap to type. Struck-through parts are unavailable.'),
-    el('p', 'Arrows point to inputs. A loop marks feedback and a ring marks the monitor tap. Select a jack to prioritise its voltage and peer among eight live readings. Settings and modulation voltages appear separately.'),
+    el('p', document.documentElement.lang === 'ja' ? 'OSC と FOLD を追加し、TRI を FOLD の IN にドラッグします。モニターで FOLD の OUT を選んで開始します。空白を長押しするか右クリックすると、その位置に追加できます。'
+      : 'Add OSC and FOLD. Drag TRI to FOLD IN. Choose FOLD OUT in the monitor, then press Start. Right-click or hold empty space to add at that position.'),
+    el('p', document.documentElement.lang === 'ja' ? '音量は小さくして始めてください。レッスン01は繰り返し再生します。02では指、スペース、Enter で音を押さえます。消音後は再開を押してください。Escape で音を止められます。'
+      : 'Start with the volume low. Lesson 01 loops. For 02, hold a note with a finger, Space or Enter. Panic mutes the rack. Resume explicitly. Escape stops audio.'),
+    el('p', document.documentElement.lang === 'ja' ? '操作できるつまみは上下にドラッグします。微調整または Shift で変化量が10分の1になります。つまみやスライダーをタップして値を入力するか、矢印、Home、End で変更できます。Delete またはつまみのダブルクリックで初期値に戻ります。'
+      : 'Drag a marked control up or down. Fine or Shift gives one tenth travel. Tap a dial or slider cap for a value. Use arrows, Home, End or Delete to reset. Double-click a dial to reset.'),
+    el('p', document.documentElement.lang === 'ja' ? '背景をドラッグするかマウスの中央ボタンで移動します。ピンチまたは＋と−で拡大・縮小します。F で全体表示、[ と ] でモジュール間を移動します。小さい部品は「操作と端子」から選べます。長押し、右クリック、Shift+F10 で操作を開きます。'
+      : 'Pan on the background or with the middle button. Pinch or use + and − to zoom. Press F to fit or [ and ] to move between modules. For small targets, use Controls & jacks. Hold, right-click or press Shift+F10 for actions.'),
+    el('p', document.documentElement.lang === 'ja' ? 'パネルの空白をドラッグして移動します。固定したパネルや隣の移動候補は琥珀色になります。「モジュール」の「移動」では矢印でHPを調整し、Enter で配置します。場所が足りなければ段を追加してください。'
+      : 'Drag a blank face to move it. Amber marks locked panels or shifted neighbours. In Modules choose Move, use arrows for HP and Enter to place. Add a row for more space.'),
+    el('p', document.documentElement.lang === 'ja' ? 'プラグを同じ向きの空き端子へドラッグできます。新しい配線は入出力間をドラッグするか両端を順にタップします。どの出力も空いている入力につなげます。色は音声、CV、ゲートの目安です。B-MULT で信号を分岐できます。古い版は利用できる端子が少ないため「モジュール」で版を切り替えてください。'
+      : 'Drag either plug to a free jack of the same direction. From an empty jack, drag to the opposite direction or tap two jacks. Any OUT can feed any free IN. Colours suggest audio, CV or gate roles. B-MULT splits a source. An older module revision has fewer active jacks. Open Modules to switch it.'),
+    el('p', document.documentElement.lang === 'ja' ? '斜線のある端子は使えません。レッスンの Patch lab や New inputs で試してください。メニューの「CC1の設定」で制御電圧を指定できます。'
+      : 'A slash marks an unavailable jack. In Lessons, open Patch lab or New inputs to try them. Use More actions → Set CC1 for manual control voltage.'),
+    el('p', document.documentElement.lang === 'ja' ? '端子で Enter を押して接続先を選びます。Delete、取り外し領域へのドロップ、またはプラグの操作で外せます。「ラック操作」で配線をロックできます。'
+      : 'Press Enter on a jack to choose a destination. Use Delete, drop on Unplug or open plug actions to disconnect. Lock cables in Rack actions to prevent rewiring.'),
+    el('p', document.documentElement.lang === 'ja' ? '印のある部品だけを操作できます。固定値は部品を選んで確認してください。スイッチの向きは未確認です。表示値はソフトウェア上の計算値です。'
+      : 'Only marked controls are editable. Check fixed software settings by selecting the part. Switch directions are unverified. Readings come from the software model.'),
+    el('p', document.documentElement.lang === 'ja' ? 'ラックと配線図は同じパッチを編集します。V で切り替えます。タイトルをドラッグしてノードを移動します。値は上下にドラッグするかタップして入力できます。取り消し線のある部品は使えません。'
+      : 'Rack and Diagram share the same patch. Press V to switch. Drag a node title to move it. Drag a value vertically or tap to type. Struck-through parts are unavailable.'),
+    el('p', document.documentElement.lang === 'ja' ? '矢印は入力の向き、ループはフィードバック、丸はモニターの位置です。端子を選ぶと、その端子と接続先を最大8件の電圧表示に優先して含めます。設定値と変調電圧は別々に表示されます。'
+      : 'Arrows point to inputs. A loop marks feedback and a ring marks the monitor tap. Select a jack to prioritise its voltage and peer among eight live readings. Settings and modulation voltages appear separately.'),
     link('Read the patch book', '/docs/playground/#patch-book'),
   ])
 }
@@ -628,7 +681,7 @@ function save() {
   try {
     session.save()
     dismiss()
-    say(state().dirty ? 'Save failed · Download JSON' : 'Saved')
+    say(state().dirty ? 'Save failed · ' + recoveryAction(state()) : 'Saved')
   } catch (reason) { error(reason) }
 }
 function menu() {
@@ -649,11 +702,15 @@ function menu() {
       session.lockCables(!s.cablesLocked).catch(error)
       dismiss()
     }, s.pending),
+    ...(s.mode === 'physical' ? [button('Module library', details.library), button('Row pattern & guides', details.guides)] : []),
+    button('Cables', () => cables.open(), s.mode !== 'physical'),
+    button('Open project', () => byId('project').click()),
+    projectDownload(),
     button('Open JSON', () => byId('file').click()), button('Download JSON', download),
     button('Save locally', () => {
       if (!state().replaceOnSave) return save()
       show('Replace local rack?', [el('p', 'Saving replaces the rack stored on this device.'),
-        button('Keep editing', () => dismiss()), button('Download JSON', download), button('Replace local rack', save)])
+        button('Keep editing', () => dismiss()), button('Download JSON', download), projectDownload(), button('Replace local rack', save)])
     }, s.mode !== 'physical'),
     button('Print patch', () => window.print()), button('Help', help), link('Patch book', '/docs/playground/#patch-book'),
   ]
@@ -674,7 +731,7 @@ function updateTitle(s) {
   const { modules, cables, monitor } = s.active.sound
   const title = patchTitle(provenance.get(s.source), s.active)
   document.title = title + ' · tzdm Playground'
-  byId('empty').hidden = !!modules.length || s.mode !== 'physical'
+  byId('empty').hidden = !!modules.length || !!s.ui.panels.length || s.mode !== 'physical'
   if (!byId('empty').hidden) {
     const { rows } = s.active.layout.rack
     const label = rows.length === 1 ? rows[0].hp + ' HP ' + rows[0].u + 'U' : rows.length + ' rows'
@@ -710,6 +767,7 @@ function render(s) {
   if (muted) meters.clear()
   keys.render(s)
   updateCC?.()
+  byId('cables').disabled = s.mode !== 'physical'
   byId('add').hidden = s.mode !== 'physical'
   byId('undo').disabled = !s.undoDepth || locked()
   byId('undo').title = s.undoDepth + ' to undo · ' + s.redoDepth + ' to redo'
@@ -718,8 +776,8 @@ function render(s) {
   previousGesture = s.gesture
   previousView = s.view
   if (switched) {
-    byId('rack').ariaPressed = s.view === 'rack'
-    byId('diagram').ariaPressed = s.view === 'diagram'
+    byId('rack').ariaPressed = !view.split && s.view === 'rack'
+    byId('diagram').ariaPressed = !view.split && s.view === 'diagram'
   }
   if (redraw) {
     const prior = selected
@@ -770,6 +828,7 @@ function paintScope() {
 }
 session.subscribe(render)
 render(state())
+if (recoveryNotice) say(recoveryNotice)
 if (session.usedFallback) view.fit(true)
 const invalidLink = 'Invalid lesson link · Choose 01 or 02 from Lessons'
 if (route.invalid) say(invalidLink)
@@ -781,7 +840,7 @@ window.addEventListener('popstate', () => {
   if (next.invalid) return say(invalidLink)
   if (next.initial) return replace(next.initial)
   try {
-    replace(guestInput(storage, next.fallback))
+    replace(guestProject(storage, guestInput(storage, next.fallback)))
   } catch { say('Local rack unavailable · Keep editing or download JSON') }
 })
 window.addEventListener('beforeunload', event => {
@@ -806,8 +865,23 @@ byId('panic').onclick = async () => {
     else await session.panic()
   } catch (reason) { session.stop(); error(reason) }
 }
-byId('rack').onclick = () => switchView('rack')
-byId('diagram').onclick = () => switchView('diagram')
+function layout(name) {
+  input.cancel()
+  dismiss(false)
+  view.setSplit(name === 'split')
+  for (const id of ['split', 'rack', 'diagram']) byId(id).ariaPressed = id === name
+  if (!view.split) switchView(name)
+}
+for (const id of ['rack', 'diagram', 'split']) byId(id).onclick = () => layout(id)
+byId('cables').onclick = () => cables.open()
+byId('details').onclick = () => {
+  const id = state().selection
+  const instance = state().active.sound.modules.find(m => m.id === (selected?.module ?? id))
+  if (state().mode === 'physical' && instance) details.inspect(instance)
+  else if (selected) context(selected)
+  else if (state().mode === 'physical') modulesUI.list()
+  else partList()
+}
 for (const id of ['begin', 'add']) {
   byId(id).onclick = () => modulesUI.add(view.addPoint(), byId(id))
 }
@@ -841,7 +915,7 @@ window.addEventListener('blur', () => activationKeys.clear())
 
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') { input.cancel(); dismiss(); return }
-  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
+  if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
   if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'v') {
     e.preventDefault()
     otherView()
@@ -858,3 +932,5 @@ document.addEventListener('pointerdown', e => {
   if (wiring.picking && (stage.contains(e.target) || e.target.closest('#inspect'))) return
   if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('#panic,#power')) dismiss(false)
 }, true)
+
+chrome({ byId, show, button, actions, dismiss, say })

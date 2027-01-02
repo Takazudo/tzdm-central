@@ -50,13 +50,14 @@ export function guestInput(storage, fallback) {
 // The source, conflicts and original bytes follow a document through undo.
 // A boundary is an import/conversion in either direction and always resets
 // the processor, even when IDs and parameter values happen to be identical.
-export function createSession({ audio, storage, initial, fallback, now = Date.now, onError = () => {} }) {
+export function createSession({ audio, storage, initial, fallback, presentation, now = Date.now, onError = () => {} }) {
   let { opened, saved, recovery, usedFallback } = restore(storage, initial, fallback, audio.check)
   // Standalone launches can select a fixture instead of the saved document.
   // Only its owner may autosave over an existing copy. Other callers retain
   // their original persistence policy. History restores the source identity.
   let owner = initial === undefined ? opened : null
   let active = opened.rack, revision = 0, serial = 0
+  let ui = presentation?.initial(active, initial === undefined && !usedFallback && saved !== null)
   let past = [], future = [], pending = false, disposed = false
   let view = 'rack', selection = null, cablesLocked = false, gesture = null
   let dirty = false, storageError = null
@@ -64,7 +65,8 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
   const listeners = new Set(), notes = new Map()
   let tickets = new WeakSet()
   const physical = () => active.version === 3
-  audio.open(active)
+  const projectAudio = (rack, settings) => presentation?.audio?.(rack, settings) ?? rack
+  audio.open(projectAudio(active, ui))
 
   function snapshot() {
     // An acknowledgement resolves the host promise before the editor adopts
@@ -72,7 +74,7 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
     const transport = pending && audio.state.generation > state.audio.generation
       ? state.audio : audio.state
     return freeze({
-      active, revision, mode: physical() ? 'physical' : 'legacy',
+      active, revision, ...(presentation ? { ui } : {}), mode: physical() ? 'physical' : 'legacy',
       source: opened.source, conflicts: physical() ? [] : opened.conflicts,
       view, selection, cablesLocked, gesture: gesture?.display ?? null,
       pending, undoDepth: past.length, redoDepth: future.length,
@@ -146,11 +148,13 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
         return
       }
       const text = saveRack(active)
-      if (fallback !== undefined && !explicit && saved !== null && owner !== opened && text !== saved) {
+      if (fallback !== undefined && !explicit && saved !== null && owner !== opened && (presentation || text !== saved)) {
         storageError = 'REPLACE'
         return
       }
-      storage.setItem(storageKey, text)
+      const write = () => storage.setItem(storageKey, text)
+      if (presentation) presentation.save(text, ui, write)
+      else write()
       owner = opened
       saved = text
       dirty = false
@@ -185,8 +189,11 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
   }
 
   async function apply(next, { direction, boundary = false, opening = false, audition } = {}) {
-    const previous = { rack: active, opened, boundary }
-    if (!boundary && same(active, next.rack)) {
+    const previous = { rack: active, opened, boundary, ui }
+    // Validate before posting audio. History carries the exact associated UI
+    // across document boundaries even if two patches reuse every ID.
+    const nextUI = direction ? next.ui : presentation?.next(ui, active, next.rack, next.command, boundary)
+    if (!boundary && same(active, next.rack) && same(ui, nextUI)) {
       if (audition) await restorePreview(audition)
       else if (state.gesture) publish()
       return active
@@ -194,14 +201,15 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
     // Addresses identify jacks only within a document. An import, conversion
     // or history step across that boundary can reuse every cable and port ID.
     if (cablesLocked) check(!boundary && same(active.sound.cables, next.rack.sound.cables), 'LOCKED')
-    const sound = boundary || !same(active.sound, next.rack.sound)
+    const output = projectAudio(next.rack, nextUI)
+    const sound = boundary || !same(projectAudio(active, ui).sound, output.sound)
     const release = boundary || (sound && notes.size && !keepsNotes(active, next.rack))
     pending = true
     try {
       if (sound) {
         // Post first. A synchronous subscriber can then release a key or
         // panic on the same ordered port, even while the result is pending.
-        const accepted = audition ? audition.commit() : audio.apply(next.rack, boundary)
+        const accepted = audition ? audition.commit() : audio.apply(output, boundary)
         publish()
         await accepted
       }
@@ -214,6 +222,7 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
       }
       if (release) notes.clear()
       if (sound) invalidateProbes()
+      ui = nextUI
       opened = next.opened
       active = boundary ? next.rack : withCameras(next.rack, active.layout.cameras)
       if (boundary || !selectable(active, selection)) selection = null
@@ -234,14 +243,18 @@ export function createSession({ audio, storage, initial, fallback, now = Date.no
     const { type } = command
     if (type === 'open') {
       const source = openPatch(command.input)
-      return apply({ rack: source.rack, opened: source }, { boundary: true, opening: true })
+      return apply({ rack: source.rack, opened: source, command }, { boundary: true, opening: true })
     }
     if (type === 'undo' || type === 'redo') {
       const next = (type === 'undo' ? past : future).at(-1)
       check(next)
       return apply(next, { direction: type, boundary: next.boundary })
     }
-    return apply({ rack: candidate(command), opened })
+    if (type === 'presentation') {
+      check(presentation && physical(), 'SHAPE')
+      return apply({ rack: active, opened, command })
+    }
+    return apply({ rack: candidate(command), opened, command })
   }
 
   function conversion(choices) {

@@ -1,9 +1,10 @@
+import { snap } from './virtual.mjs'
 import { nearestSpan } from './placement.mjs'
 import { diagramFrame, revision } from './diagram.mjs'
 import { descriptor, limits } from '@tzdm/contracts/rack-v3'
 import { reduce } from '@tzdm/editor/commands'
 
-export function moduleMenu(session, index, { show, el, button, actions, command, partList, otherView }) {
+export function moduleMenu(session, index, { details, show, el, button, actions, command, partList, otherView }) {
   const rack = () => session.state.active
   const layout = () => rack().layout.rack
   const module = id => rack().sound.modules.find(m => m.id === id)
@@ -27,6 +28,8 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
   function list() {
     show('Modules', [
       actions(button('Add module', add), button('Add 84 HP row', addRow, layout().rows.length >= limits.rows)),
+      button('Module library', details.library), button('Row pattern & guides', details.guides),
+      ...session.state.ui.panels.map(p => button(p.panel + ' · Layout only · ' + p.left + ' HP', () => details.placed(p))),
       ...layout().placements.map(p => button(title(p.id) + ' · ' + place(p) + (p.locked ? ' · locked' : ''), () => detail(p.id))),
     ])
   }
@@ -66,7 +69,11 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
       const label = v.model + ' · revision ' + model.revision + ' · ' + v.hp + ' HP · ' + v.units + 'U'
       const slot = direct && nearestSpan(target, v, layout().placements, width)
       const action = { type: 'add', code }
-      const hint = !direct ? '' : slot ? place(slot) : 'No free span'
+      const outside = target?.point && (target.index < 0 || target.index >= target.rows.length ||
+        target.left < -0.5 || target.left >= target.rows[0]?.hp)
+      if (outside && slot) action.virtual = { row: target.index, left: snap(session.state.ui, target.left, v.hp) }
+      const hint = action.virtual ? place(action.virtual) + ' · v3 → ' + place(slot)
+        : !direct ? '' : slot ? place(slot) : 'No free span'
       const choice = button(label, () => {
         if (session.state.revision !== revision) return show('Rack changed', [el('p', 'Choose a position again.')])
         if (!slot) return choose(action, v.units)
@@ -88,7 +95,7 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
     }
     search.oninput()
     const extra = direct ? [button('Precise placement', () => add())] : []
-    show('Add module', [search, status, ...entries, ...extra,
+    show('Add module', [search, status, ...entries, ...extra, button('Module library', details.library),
       button('Add 84 HP row', addRow, layout().rows.length >= limits.rows)], origin, false, target?.point)
   }
   // With a panel ref, only when the newer revision makes that part work.
@@ -123,6 +130,17 @@ export function moduleMenu(session, index, { show, el, button, actions, command,
         button('Duplicate', () => choose({ type: 'duplicate', id }), rack().sound.modules.length >= limits.modules)),
       button(p.locked ? 'Unlock placement' : 'Lock placement', () => command({ type: 'lock', id, locked: !p.locked })),
       button('Controls & jacks', () => partList(id)),
+      button('Details', () => details.inspect(module(id))),
+      button(session.state.ui.muted.includes(id) ? 'Unmute' : 'Mute outputs…', () => {
+        const ui = structuredClone(session.state.ui)
+        if (ui.muted.includes(id)) {
+          ui.muted = ui.muted.filter(value => value !== id)
+          return command({ type: 'presentation', ui })
+        }
+        ui.muted.push(id)
+        show('Mute ' + id + '?', [el('p', 'Outgoing signals and monitor will disconnect until unmuted. Normalled inputs can become active. Original JSON keeps all cables.'),
+          button('Keep', () => detail(id)), button('Mute outputs', () => command({ type: 'presentation', ui }))])
+      }, session.state.cablesLocked),
       ...upgradeAction(id),
       button('Remove…', () => remove(id), p.locked),
       button(diagram ? 'Show in Rack' : 'Show in Diagram', () => otherView(id)),

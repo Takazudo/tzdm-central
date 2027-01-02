@@ -7,9 +7,20 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const centre = (a, b = a) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
 const arrows = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }
 
-export function gestures(session, view, { context, select, edit, reset, error, fine, dismiss, plugs, placing, tap, disambiguate }) {
+export function gestures(session, view, { cable, context, select, edit, reset, error, fine, dismiss, plugs, placing, tap, disambiguate }) {
   const stage = byId('stage')
   const pointers = new Map()
+  for (const type of ['pointerdown', 'focusin', 'contextmenu', 'wheel']) {
+    stage.addEventListener(type, event => {
+      if (pointers.size) {
+        const pane = event.target.closest('[data-pane]')
+        if (pane && pane.dataset.pane !== session.state.view) {
+          event.preventDefault()
+          event.stopImmediatePropagation()
+        }
+      } else if (!view.target(event)) event.stopImmediatePropagation()
+    }, true)
+  }
   let active, timer, firstTap, tapTimer
   // A value sheet can cover the dial on a phone. Keep the second mouse
   // click on that dial available for reset before displaying the sheet.
@@ -44,6 +55,10 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     cancel()
     const item = e.type === 'contextmenu' ? pickupAt(e) : getItem(e.target)
     if (Array.isArray(item)) return disambiguate(item)
+    if (!item && e.type === 'contextmenu') {
+      const id = view.wire.cableAt(point(e))
+      if (id) return cable(id)
+    }
     context(item, e.target.closest('.face')?.dataset.instance, false,
       e.type === 'contextmenu' ? point(e) : undefined)
   }
@@ -144,14 +159,15 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       return
     }
     const g = active = {
-      picking,
+      layout: e.target.closest('.layout-panel'), picking, cable: !item && !picking && view.wire.cableAt(start),
       // A second tap completes a choice. A fresh drag always lifts the
       // actual jack under this contact, even with a prior choice open.
       plug: item?.hit.dataset.port && pickup(session.state, item),
       item, id: e.pointerId, start, last: start, threshold: e.pointerType === 'touch' ? 8 : 4,
       module: e.target.closest('.face')?.dataset.instance,
     }
-    if (!item && g.module && session.state.mode === 'physical') {
+    if (!item && !g.cable && g.module && session.state.mode === 'physical' &&
+        (session.state.view === 'rack' || e.target.closest('button.node-head'))) {
       const face = e.target.closest('.face')
       g.offset = view.offset(start, g.module) ?? undefined
       g.face = face
@@ -174,6 +190,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     timer = setTimeout(() => {
       clear()
       if (g.plug && (!item.hit.isConnected || g.plug.revision !== session.state.revision)) return
+      if (g.cable) return cable(g.cable)
       context(item, g.module, false, g.start)
     }, 500)
   })
@@ -201,7 +218,6 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     const g = active, p = point(e)
     if (!g || !pointers.has(e.pointerId)) return
     const before = [...pointers.values()]
-    pointers.set(e.pointerId, p)
     if (!g.nav && !g.ticket) {
       // A slow drag can still be below the drag threshold at 500 ms.
       // Movement ends a stationary hold before it commits an edit.
@@ -210,6 +226,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       clearTimeout(timer)
       if (travel < g.threshold) return
     }
+    pointers.set(e.pointerId, p)
     if (g.plug) {
       try { plugs.move(g, p) } catch (reason) { cancel(); error(reason) }
       return
@@ -236,6 +253,8 @@ export function gestures(session, view, { context, select, edit, reset, error, f
       if (!pointers.size) clear()
       return
     }
+    if (g.layout) { clear(); return context(null, null, false, g.start) }
+    if (g.cable) { clear(); return cable(g.cable) }
     if (g.plug) {
       if (g.ticket) plugs.drop(g, point(e))
       else if (g.plug.revision === session.state.revision && g.item.hit.isConnected) tap(g.item, g.picking)
@@ -244,7 +263,7 @@ export function gestures(session, view, { context, select, edit, reset, error, f
     }
     if (g.face) {
       if (g.ticket) placing.drop(g, point(e))
-      else if (g.face.isConnected) context(null, g.module)
+      else if (g.face.isConnected) context(null, g.module, e.pointerType === 'touch')
       clear()
       return
     }

@@ -1,3 +1,4 @@
+import { backdrop, grid, panels as library, snap, units } from './virtual.mjs'
 import { connections, diagramFrame, mountDiagram, routeDiagram } from './diagram.mjs'
 import { descriptor, limits } from '@tzdm/contracts/rack-v3'
 import { wiring } from './wire.mjs'
@@ -77,6 +78,34 @@ export function projections(session, index) {
   const diagram = projection(session, index, 'diagram', document.createElement('div'))
   const layers = { rack, diagram }
   let current = rack
+  let split = false
+  const panes = Object.values(layers)
+  for (const layer of panes) stage.append(layer.pane)
+  function visibility() {
+    for (const layer of panes) {
+      layer.pane.classList.toggle('current', layer === current)
+      layer.world.inert = !split && layer !== current
+      layer.pane.inert = layer.world.inert
+    }
+  }
+  function setSplit(value) {
+    split = value
+    stage.classList.toggle('split', split)
+    visibility()
+    for (const layer of panes) {
+      if (split && !layer.initialized) layer.render(session.state)
+      if (layer.initialized) layer.resize()
+    }
+    current.activate()
+  }
+  function target(event) {
+    const pane = event.target.closest('[data-pane]')
+    if (!split || !pane || pane === current.pane) return true
+    if (session.state.gesture || session.state.pending) return false
+    session.switchView(pane.dataset.pane)
+    return true
+  }
+  visibility()
   function render(state) {
     const next = layers[state.view]
     const changed = current !== next
@@ -84,10 +113,10 @@ export function projections(session, index) {
       next.world.classList.toggle('hide-cables', current.world.classList.contains('hide-cables'))
       // Retain each visited world's layout and paint resources. Reattaching
       // the SVG panels and all controls on every key press competes with audio.
-      current.world.inert = true
+
       current.world.removeAttribute('id')
       current = next
-      if (!next.world.isConnected) stage.append(next.world)
+      visibility()
       next.world.id = 'world'
       next.world.inert = false
       stage.ariaLabel = (current === rack ? 'Rack' : 'Diagram') + '. Arrows pan, plus and minus zoom, F fits all.'
@@ -95,6 +124,10 @@ export function projections(session, index) {
     // remember() already applied the last acknowledged revision to every
     // visited layer. Only a first visit or an edit needs a fresh projection.
     if (!changed || current.revision !== state.revision) current.render(state)
+    if (split) {
+      const other = current === rack ? diagram : rack
+      other.render(state)
+    }
     if (changed) current.activate()
   }
   function remember(state) {
@@ -127,7 +160,8 @@ export function projections(session, index) {
     for (const layer of Object.values(layers)) if (layer.initialized) layer.resize()
   }).observe(stage)
   return {
-    render, remember, prepare,
+    render, remember, prepare, setSplit, target, get split() { return split },
+    paint(ui) { for (const layer of Object.values(layers)) layer.wire?.paint(ui) },
     // A processor reply can arrive after this layer has left the stage.
     restore: (saved, persist) => layers[saved.name].restore(saved, persist),
     get items() { return current.items },
@@ -142,7 +176,10 @@ export function projections(session, index) {
 // Rack world coordinates are front-view millimetres, Diagram uses pixels.
 // Transform an entire layer so cables and hit targets cannot diverge.
 function projection(session, index, name, world) {
-  const stage = byId('stage')
+  const stage = document.createElement('div')
+  stage.className = 'pane'
+  stage.dataset.pane = name
+  stage.append(world)
   const diagram = name === 'diagram'
   const unit = diagram ? 1 : 4.5
   world.classList.add('world')
@@ -154,21 +191,25 @@ function projection(session, index, name, world) {
   let width, height, topology, source, camera, wire, previousEdges, focused
   const faces = new Map()
   let rows, anchors, marked, revealed
+  const height3 = Object.values(index.faces)[0].h
+  const drawRails = !diagram && backdrop(stage)
+  const virtual = () => grid(session.state.ui, height3)
   // Use identical bounds for the displayed rack and its next autosave.
-  function measure(rack) {
+  function measure(rack, ui = session.state.ui) {
     if (diagram) return diagramFrame(rack, index, source)
+    const geometry = grid(ui, height3)
     const panels = new Map()
     const rail = rack.sound.modules.length > 0
     const compact = rack.sound.modules.reduce((hp, m) => hp + index.faces[m.variant].hp, 0) <= 20
     const stripWidth = compact ? 101.6 : 122
     let width = rail ? stripWidth : 60, height = rail ? 0 : 12
-    let next = 0
+    let next = 0, minX = 0, minY = 0
     const layout = rack.layout?.rack
     let top = 16
     const panelHeight = Object.values(index.faces)[0].h
     const rows = (layout?.rows ?? []).map(row => {
       const h = row.u === 3 ? panelHeight : panelHeight / 3
-      const entry = { ...row, top, h }
+      const entry = { ...row, top: geometry.top(layout.rows.indexOf(row)), h }
       top += h + 12
       return entry
     })
@@ -178,14 +219,24 @@ function projection(session, index, name, world) {
       const face = index.faces[module.variant]
       const placement = layout?.placements.find(p => p.id === module.id)
       const row = layout?.rows.findIndex(r => r.id === placement.row) ?? 0
-      const x = (placement?.left ?? next) * 5.08
-      const y = rows[row]?.top ?? 16
+      const override = ui.positions[module.id]
+      const x = (override?.left ?? placement?.left ?? next) * 5.08
+      const y = override ? geometry.top(override.row) : rows[row]?.top ?? 16
       next += face.hp
+      minX = Math.min(minX, x)
+      minY = Math.min(minY, y)
       width = Math.max(width, x + face.w)
       height = Math.max(height, y + face.h)
       panels.set(module.id, { x, y, face, placement })
     }
-    return { width, height, rows, panels, compact, stripWidth, source }
+    for (const p of ui.panels) {
+      const v = library.get(p.panel)
+      minX = Math.min(minX, p.left * 5.08)
+      minY = Math.min(minY, geometry.top(p.row))
+      width = Math.max(width, (p.left + v.hp) * 5.08)
+      height = Math.max(height, geometry.top(p.row) + v.u * height3 / 3)
+    }
+    return { width, height, rows, panels, compact, stripWidth, source, minX, minY }
   }
   let frame
   function mount(rack) {
@@ -212,13 +263,15 @@ function projection(session, index, name, world) {
     const fitted = prior?.fitted ?? (source.version < 3 && !(diagram && saved &&
       (saved.zoom !== 1 || saved.panX || saved.panY)))
     // Read-only legacy racks have no layout, so their pan is session-only.
-    const manual = saved ?? prior?.camera
+    // Prefer the rebased camera prepared for placement and history.
+    // A virtual view outside the v3 range has no saved counterpart.
+    const manual = prior && !storable(prior.camera) ? prior.camera : saved ?? prior?.camera
     if (!fitted && manual) return set(manual)
     fit()
     if (saved && !world.inert) {
       const measured = camera
       queueMicrotask(() => {
-        if (camera === measured && !world.inert) session.camera(name, measured)
+        if (camera === measured && !world.inert) saveCamera(measured)
       })
     }
   }
@@ -241,6 +294,15 @@ function projection(session, index, name, world) {
         element('span', '', socket).textContent = name
         anchors.set(id, { x, y: 7, id })
       })
+    }
+    for (const p of session.state.ui.panels) {
+      const v = library.get(p.panel)
+      const node = element('div', 'layout-panel', world)
+      node.dataset.layoutId = p.id
+      box(node, p.left * 5.08, virtual().top(p.row), v.hp * 5.08, v.u * height3 / 3)
+      element('strong', '', node).textContent = v.model.id.slice(5).toUpperCase()
+      element('span', '', node).textContent = document.documentElement.lang === 'ja' ? '配置専用' : 'Layout only'
+      element('small', '', node).textContent = v.hp + ' HP · ' + v.u + 'U'
     }
     for (const row of rows) {
       const guide = element('div', 'row-guide', world)
@@ -284,9 +346,10 @@ function projection(session, index, name, world) {
     wire.highlight(id, ports)
   }
 
-  function render({ active, gesture, source: documentSource }) {
+  let painted
+  function render({ active, gesture, source: documentSource, ui }) {
     const layout = diagram ? [active.layout?.diagram, active.layout?.rack.placements.map(p => p.locked)] : active.layout?.rack
-    const key = JSON.stringify([active.version, layout, active.sound.modules.map(m =>
+    const key = JSON.stringify([active.version, layout, !diagram && [ui.positions, ui.panels, ui.pattern, ui.origin, ui.guides], active.sound.modules.map(m =>
       [m.id, m.variant, m.revision, m.variantRevision, m.dspRevision])])
     // Each open owns a distinct source, retained through edits and history.
     // A cable-only edit redraws the routes without replacing focused
@@ -301,8 +364,14 @@ function projection(session, index, name, world) {
       previousEdges = next
       connections(ports, active.sound.cables, active.sound.monitor)
       wire.render(active.sound.cables)
+      painted = null
       focused = undefined
       highlight(session.state.selection)
+    }
+    if (ui && ui !== painted) {
+      wire.paint(ui)
+      for (const [id, { node }] of faces) node.classList.toggle('outputs-muted', ui.muted.includes(id))
+      painted = ui
     }
     for (const item of items.values()) {
       if (item.part.group !== 'params') continue
@@ -322,8 +391,9 @@ function projection(session, index, name, world) {
       const origin = frame.panels.get(id)
       const pos = layout?.positions?.find(p => p.id === id)
       const p = layout?.placements?.find(p => p.id === id) ?? placement
-      const x = diagram ? (pos ? pos.x - frame.left : origin.x) : p.left * 5.08
-      const y = diagram ? (pos ? pos.y - frame.top : origin.y) : rows.find(r => r.id === p.row).top
+      const virtualPos = layout?.virtual?.[id] ?? session.state.ui.positions[id]
+      const x = diagram ? (pos ? pos.x - frame.left : origin.x) : (virtualPos?.left ?? p.left) * 5.08
+      const y = diagram ? (pos ? pos.y - frame.top : origin.y) : virtualPos ? virtual().top(virtualPos.row) : rows.find(r => r.id === p.row).top
       const changed = x !== origin.x || y !== origin.y
       node.classList.toggle('ghost', moving === id)
       node.classList.toggle('shifted', changed && moving !== id)
@@ -349,8 +419,7 @@ function projection(session, index, name, world) {
   function offset(point, id) {
     const panel = faces.get(id)
     if (!diagram) {
-      const start = slot(point, 0)
-      return start && start.left - panel.placement.left
+      return (point.x - panel.node.getBoundingClientRect().x) / (camera.zoom * unit * 5.08)
     }
     const rect = panel.node.getBoundingClientRect()
     return { x: (point.x - rect.x) / camera.zoom, y: (point.y - rect.y) / camera.zoom }
@@ -366,9 +435,9 @@ function projection(session, index, name, world) {
     const level = (y - rect.top) / scale
     const distance = row => Math.max(0, row.top - level, level - row.top - row.h)
     const ordered = [...rows].sort((a, b) => distance(a) - distance(b))
-    return { point, rows: ordered, left: (x - rect.left) / (scale * 5.08) }
+    return { point, rows: ordered, index: virtual().rowAt(level), left: (x - rect.left) / (scale * 5.08) }
   }
-  function slot(point, offset) {
+  function slot(point, offset, id) {
     const rect = world.getBoundingClientRect(), scale = camera.zoom * unit
     if (diagram) return onStage(point) ? {
       x: Math.round((point.x - rect.x) / scale - offset.x + frame.left),
@@ -376,11 +445,23 @@ function projection(session, index, name, world) {
     } : null
     const y = (point.y - rect.y) / scale
     const row = rows.find(r => y >= r.top && y <= r.top + r.h)
-    if (!row || !onStage(point)) return null
-    return { row: row.id, left: (point.x - rect.x) / (scale * 5.08) - offset }
+    if (!onStage(point)) return null
+    const ui = session.state.ui
+    const index = virtual().rowAt(y)
+    const hp = frame.panels.get(id)?.face.hp ?? 0
+    const raw = (point.x - rect.x) / (scale * 5.08) - offset
+    const left = ui.guides.length ? snap(ui, raw, hp) : raw
+    if (!row || left < -.5 || left + hp > row.hp + .5 || ui.positions[id] || ui.panels.length) {
+      if (units(ui, index) !== 3 || y > virtual().top(index) + height3) return null
+      return { virtual: true, row: index, left: Math.round(left) }
+    }
+    return { row: row.id, left }
   }
   function viewport() {
     const w = stage.clientWidth, h = stage.clientHeight
+    if (stage.parentNode.classList.contains('split')) {
+      return { cx: w / 2, cy: h / 2, width: Math.max(1, w - 24), height: Math.max(1, h - 40) }
+    }
     const height = document.body.clientHeight
     const side = height <= 510, compact = w <= 309
     const top = side ? 10 : w <= 980 ? 126 : 74
@@ -390,31 +471,48 @@ function projection(session, index, name, world) {
     return { cx: (w + left - right) / 2, cy: (h + top - bottom) / 2,
       width: w - left - right, height: h - top - bottom }
   }
+  const floor = () => diagram ? limits.minZoom : Math.min(limits.minZoom,
+    Math.max(.00001, Math.min(viewport().width / (width - frame.minX), viewport().height / (height - frame.minY + 5)) / unit))
   function set({ zoom, panX, panY }, fitted = false, persist = false) {
     const { cx, cy } = viewport()
-    const bound = n => clamp(n, -limits.coordinate, limits.coordinate)
-    camera = { zoom: clamp(zoom, limits.minZoom, limits.maxZoom), panX: bound(panX), panY: bound(panY) }
+    const range = diagram ? limits.coordinate : 1600000
+    const bound = n => clamp(n, -range, range)
+    camera = { zoom: clamp(zoom, floor(), limits.maxZoom), panX: bound(panX), panY: bound(panY) }
     views.set(source, { fitted, camera })
     const scale = camera.zoom * unit
     const x = cx + (camera.panX - width / 2) * scale, y = cy + (camera.panY - height / 2) * scale
+    if (drawRails && session.state.mode === 'physical') {
+      drawRails(session.state.ui, height3, x, y, scale)
+      if (session.state.ui.panels.length) for (const panel of world.querySelectorAll('.layout-panel'))
+        panel.classList.toggle('overview', scale < 1.5)
+    }
     world.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale / (diagram ? 1 : 10) + ')'
-    if (!world.inert) showScale()
+    if (world.id === 'world') showScale()
     if (persist) persistCamera()
   }
   function showScale() {
-    byId('scale').textContent = Math.round(camera.zoom * 100) + '%'
+    byId('scale').textContent = (camera.zoom < .01 ? Number((camera.zoom * 100).toPrecision(2)) : Math.round(camera.zoom * 100)) + '%'
+  }
+  // The v3 export can only store engine-range cameras. Keep wider views
+  // local to the open document and never replace them with a clamped pan.
+  function storable(value) {
+    return value.zoom >= limits.minZoom && Math.max(Math.abs(value.panX), Math.abs(value.panY)) <= limits.coordinate
+  }
+  function saveCamera(value) {
+    if (storable(value)) session.camera(name, value)
   }
   function persistCamera() {
     if (session.state.mode === 'physical') {
       const saved = session.state.active.layout.cameras[name]
       if (saved.zoom !== camera.zoom || saved.panX !== camera.panX || saved.panY !== camera.panY)
-        session.camera(name, camera)
+        saveCamera(camera)
     }
   }
   function fittedCamera(bounds) {
     const v = viewport()
-    const zoom = Math.min(v.width / bounds.width, v.height / (bounds.height + 5)) / unit
-    return { zoom: clamp(zoom, limits.minZoom, limits.maxZoom), panX: 0, panY: 0 }
+    const { minX = 0, minY = 0 } = bounds
+    const zoom = Math.min(v.width / (bounds.width - minX), v.height / (bounds.height - minY + 5)) / unit
+    return { zoom: clamp(zoom, diagram ? limits.minZoom : .00001, limits.maxZoom), panX: -minX / 2, panY: -minY / 2 }
   }
   function fit(persist = false) {
     set(fittedCamera(frame), true, persist)
@@ -434,17 +532,21 @@ function projection(session, index, name, world) {
     frames[depth] = frame
   }
   function prepare(action, dragging = false) {
-    if (!['move', 'position', 'add', 'duplicate', 'remove', 'addRow', 'undo', 'redo'].includes(action.type)) return
+    if (action.type === 'presentation') {
+      if (diagram) return
+      const ui = session.state.ui
+      if (['positions', 'panels', 'origin', 'pattern'].every(key => JSON.stringify(ui[key]) === JSON.stringify(action.ui[key]))) return
+    } else if (!['move', 'position', 'add', 'duplicate', 'remove', 'addRow', 'undo', 'redo'].includes(action.type)) return
     const { active, mode } = session.state
     if (mode !== 'physical') return
     const destination = action.type === 'undo' ? frames[depth - 1] : action.type === 'redo' ? frames[depth + 1]
-      : measure(reduce(active, action))
+      : action.type === 'presentation' ? measure(active, action.ui) : measure(reduce(active, action))
     if (!destination || destination.source !== source || destination === frame) return
     const previous = active.layout.cameras[name]
     const next = views.get(source).fitted ? fittedCamera(destination)
       : rebase(destination, ['move', 'position'].includes(action.type) ? action.id : null, dragging)
     if (next.zoom === previous.zoom && next.panX === previous.panX && next.panY === previous.panY) return
-    session.camera(name, next)
+    saveCamera(next)
     return () => session.camera(name, previous)
   }
   function rebase(destination, target, dragging) {
@@ -479,7 +581,7 @@ function projection(session, index, name, world) {
   function navigate(dx, dy, factor = 1, anchor, persist = true) {
     const { cx, cy } = viewport()
     const rect = stage.getBoundingClientRect()
-    const zoom = clamp(camera.zoom * factor, limits.minZoom, limits.maxZoom)
+    const zoom = clamp(camera.zoom * factor, floor(), limits.maxZoom)
     const k = (1 / zoom - 1 / camera.zoom) / unit
     set({ zoom,
       panX: camera.panX + dx / (unit * zoom) + (anchor ? (anchor.x - rect.x - cx) * k : 0),
@@ -494,7 +596,7 @@ function projection(session, index, name, world) {
       if (p > hi - 24) return -Math.min(8, Math.max(0, end - hi + 24))
       return 0
     }
-    if (diagram && placing) {
+    if (placing) {
       const dx = step(x, r.left, r.right, -Infinity, Infinity)
       const dy = step(y, r.top, r.bottom, -Infinity, Infinity)
       if (!dx && !dy) return false
@@ -530,13 +632,13 @@ function projection(session, index, name, world) {
     if (views.get(source)?.fitted) fit(true)
     else set(camera)
   }
-  return { items, ports, world, render, remember, prepare, resize, activate, mark, highlight, offset, addPoint, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
+  return { items, ports, world, pane: stage, render, remember, prepare, resize, activate, mark, highlight, offset, addPoint, slot, onStage, previewLayout, navigate, fit, reveal, edgeScroll,
     get initialized() { return !!frame },
     get revision() { return revision },
     get wire() { return wire },
     face: id => faces.get(id)?.node,
     snapshot: () => ({ name, ...views.get(source) }),
     restore: (saved, persist) => saved.fitted ? fit(persist) : set(saved.camera, false, persist),
-    saveCamera: () => session.camera(name, camera),
+    saveCamera: () => saveCamera(camera),
     actual: () => set({ ...camera, zoom: 1 }, false, true) }
 }
