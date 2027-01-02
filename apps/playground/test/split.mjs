@@ -65,7 +65,7 @@ export async function splitChecks(browser, url) {
     assert.doesNotMatch(await page.locator('#items').innerText(), /bank1|J5/)
     await button('Properties')
     assert.match(await page.locator('#items').innerText(), /J4 · out/)
-    assert.doesNotMatch(await page.locator('#items').innerText(), /J5 · in/)
+    assert.doesNotMatch(await page.locator('#items').innerText(), /J5 · in|Feed A into empty B/)
     await page.tap('#close')
     assert.equal(await page.evaluate(() => localStorage.getItem('tzdm.playground.project.v1')), saved)
     await page.tap('#language')

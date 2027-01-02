@@ -55,18 +55,40 @@ test('invalid companion cannot replace project or consume an undo step', async (
 import { models } from './src/models.mjs'
 import { panels, grid, snap, units } from './src/virtual.mjs'
 
-test('reference inventory and repeating 7U rows are reversible across the origin', () => {
-  // Pin the original inventory while allowing additional discovered definitions.
-  const codes = 'OSC AR B-MULT FOLD VCF MIX4 OUT KEY NOISE SH AO P-MULT AB MIX5 SEL-V MINMAX SCOPES'.split(' ')
-  const originals = codes.map(code => models[code])
-  assert.equal(new Set(originals.map(m => m.id)).size, 17)
-  const faces = originals.flatMap(m => m.panels)
-  assert.equal(faces.length, 28)
-  for (const p of faces) assert.equal(panels.get(p.id).model.panels.includes(p), true)
-  const points = faces.flatMap(p => p.points)
-  assert.equal(points.length, 108)
-  assert.equal(new Set(points.map(p => p.id)).size, 108)
+import original from './test/original-refs.json' with { type: 'json' }
+import { layoutExample } from './examples/layout.mjs'
+
+test('the reference inventory retains the original panel and point identities', () => {
+  const seen = new Set()
+  let count = 0
+  for (const [model, faces] of Object.entries(original)) for (const [id, refs] of Object.entries(faces)) {
+    const panel = panels.get(id)
+    assert.equal(panel.model.id, model)
+    assert.equal(models[panel.code], panel.model)
+    count++
+    for (const ref of refs) {
+      const key = id + '/' + ref
+      assert(panel.points.some(point => point.id === key && point.ref === ref), key)
+      seen.add(key)
+    }
+  }
+  assert.equal(Object.keys(original).length, 17)
+  assert.equal(count, 28)
+  assert.equal(seen.size, 108)
   assert.equal(panels.size, Object.values(models).flatMap(m => m.panels).length)
+})
+
+test('layout examples open as real projects, without borrowing any live jacks', () => {
+  for (const [code, m] of Object.entries(models)) {
+    const { input, ui } = decodeProject(layoutExample(code))
+    assert.deepEqual(ui.panels.map(p => p.panel), m.panels.map(p => p.id))
+    assert.deepEqual(ui.pattern, m.panels.map(p => p.u))
+    assert.deepEqual(JSON.parse(input).sound, { cables: [], modules: [], monitor: null })
+  }
+  assert.throws(() => layoutExample('missing'), /Unknown/)
+})
+
+test('repeating 7U rows are reversible across the origin', () => {
   const ui = { origin: -3, pattern: [3, 3, 1], guides: [{ hp: 60, repeat: true, snap: true }] }
   const { rowAt, top } = grid(ui, 129)
   for (let i = -200; i <= 200; i++) {

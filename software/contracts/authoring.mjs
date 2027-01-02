@@ -184,6 +184,9 @@ export function validateCatalog(models) {
       for (const ref of validatePanel(model, panel, ports, points)) refs.add(ref)
     }
     for (const ref of ports.keys()) check(refs.has(ref), code + ' · unused port ' + ref)
+    // An extension may apply only to certain faces, e.g. B-MULT's second bank.
+    for (const extension of model.extensions ?? []) if ('requires' in extension)
+      check(refs.has(extension.requires), code + ' · ' + extension.id + ' · unknown required ref ' + extension.requires)
     if (model.routing && model.panels.every(p => p.routing))
       routing(model.routing, refs, code + ' · routing')
   }

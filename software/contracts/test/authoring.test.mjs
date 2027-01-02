@@ -42,6 +42,17 @@ test('stable identity at catalog, panel and part scope', () => {
   reject((m, p) => { p.disabled = ['MISSING'] }, /disabled/)
 })
 
+test('an extension may require a part on a subset of faces, but not a missing part', () => {
+  const catalog = { 'B-MULT': structuredClone(models['B-MULT']) }
+  const mult = catalog['B-MULT']
+  const extension = mult.extensions.find(e => e.bind === 'normalizeB')
+  assert.equal(extension.requires, 'J5')
+  assert.ok(!mult.panels.find(p => p.u === 1).ports.includes(extension.requires))
+  validateCatalog(catalog)
+  extension.requires = 'J99'
+  assert.throws(() => validateCatalog(catalog), /normalizeB · unknown required ref J99/)
+})
+
 test('geometry uses top-left percentages or the mapped part centre, never a partial pair', () => {
   const panel = models.OSC.panels.find(p => p.id === 'tzdm-osc-3u')
   const { w, h, parts } = panel.layout

@@ -1,8 +1,8 @@
 import { models } from './models.mjs'
 import { descriptor } from '@tzdm/contracts/rack-v3'
 
-export const panels = new Map(Object.values(models).flatMap(model =>
-  model.panels.map(panel => [panel.id, { ...panel, model }])))
+export const panels = new Map(Object.entries(models).flatMap(([code, model]) =>
+  model.panels.map(panel => [panel.id, { ...panel, model, code }])))
 const mod = (n, length) => ((n % length) + length) % length
 export const units = (ui, row) => ui.pattern[mod(row - ui.origin, ui.pattern.length)]
 export function grid(ui, height) {

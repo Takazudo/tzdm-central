@@ -161,11 +161,13 @@ export function inspector(session, index, { show, el, button, actions, command, 
     function properties() {
       const availability = negotiateCapabilities(model, ['layout', 'guide', ...(live.length ? ['audio'] : [])])
       const external = model.ports.filter(p => panel.ports.includes(p.ref))
+      const refs = new Set([...panel.ports, ...panel.controls])
+      const extensions = (model.extensions ?? []).filter(e => !e.requires || refs.has(e.requires))
       return [el('p', local(model.spec)),
         ...(availability.unsupported.length ? [el('p', t('Unavailable here · ', 'この表示では無効 · ') + availability.unsupported.join(', '))] : []),
         el('p', [state().ui.id, model.id, id, selected].filter(Boolean).join(' · ')),
         el('p', Object.keys(model.baseProperties ?? {}).join(' · ')),
-        ...(model.extensions ?? []).map(e => el('p', local(e.label) + ' · ' + e.default + ' ' + (e.unit ?? '') + ' · ' + t('reference', '参考値'))),
+        ...extensions.map(e => el('p', local(e.label) + ' · ' + e.default + ' ' + (e.unit ?? '') + ' · ' + t('reference', '参考値'))),
         el('h3', t('External ports', '外部端子')),
         ...(instance ? live.filter(p => p.spec?.direction).map(p => el('p', p.ref + ' · ' + p.spec.direction + ' · ' + p.address))
           : external.map(p => el('p', p.ref + ' · ' + p.dir + ' · ' + local(p.label))))]
